@@ -10,7 +10,7 @@
       var email = form.email.value.trim();
       fetch(API + "?route=subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email, slug: form.dataset.slug || "" }) })
         .then(function (r) { return r.json(); })
-        .then(function (j) { msg.textContent = j.ok ? "You're on the list." : "That email didn't work. Try again?"; if (j.ok) form.reset(); })
+        .then(function (j) { msg.textContent = j.ok ? (form.dataset.slug ? "Sent! Check your inbox in a few minutes (and your promotions folder)." : "You're on the list.") : "That email didn't work. Try again?"; if (j.ok) form.reset(); })
         .catch(function () { msg.textContent = "Something went wrong. Try again in a minute."; });
     });
   });
