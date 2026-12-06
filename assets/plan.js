@@ -56,6 +56,12 @@
         r.aid_stations.map(function (a) { return "<tr><td>" + esc(a.name) + '</td><td class="n">' + esc(a.mile) + "</td><td>" + esc(a.cutoff || "—") + "</td></tr>"; }).join("") +
         '</tbody></table></div><p class="note">As published by the race; always check the official participant guide before race day.</p>';
     }
+    if (state.app && state.app.code) {
+      html = '<div class="card best noprint" style="margin-bottom:24px"><h3>Your bonus: 3 months of 100 Mile Coach premium, free</h3>' +
+        '<p>100 Mile Coach is our iPhone app: it adapts your training as you go and has a coach you can ask anything. Tap below on your iPhone to claim it (one use).</p>' +
+        '<p style="margin:12px 0"><a class="btn" href="' + esc(state.app.url) + '">Redeem 3 months free</a></p>' +
+        '<p class="note">Or open the App Store, tap your photo, then "Redeem Gift Card or Code" and enter <b>' + esc(state.app.code) + '</b>. After 3 months it renews at the normal yearly price unless you cancel in Settings.</p></div>' + html;
+    }
     html += '<h2 class="noprint">Keep training with 100 Mile Coach</h2><p class="noprint">Want the plan to adapt as you train? <a href="https://apps.apple.com/app/id6773119878">Get 100 Mile Coach</a>.</p>' +
       '<p class="note">Training guidance, not medical advice. Questions or a refund: <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>';
     root.innerHTML = html;
