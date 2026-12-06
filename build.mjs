@@ -247,6 +247,9 @@ ${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td><td cl
 <div id="calc-out"></div>
 <script type="application/json" id="calc-data">${JSON.stringify(calcData).replace(/</g, "\\u003c")}</script>
 <p class="note">Even-effort estimate: it splits your time by distance only, so real splits will be slower on climbs and faster on descents. Use it to see where cutoffs get tight.</p>
+<div class="card" style="margin-top:16px"><h3>Get the printable ${esc(r.name)} pace chart</h3>
+<p>Arrival times at every aid station for three finish goals, with your buffer on each cutoff, sent to your inbox. Free.</p>
+${signupBox(r.slug, "Email me the pace chart")}</div>
 
 ${w ? `<h2>Race-day weather history</h2>
 <div class="grid">
@@ -359,7 +362,7 @@ write(`${BASE}/legal/index.html`, page({
 <h2>Refunds</h2><p>If you're not happy with your plan, email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> within 30 days of purchase and we'll refund you in full. No questions asked.</p>
 <h2>Health and safety</h2><p>Plans are general training guidance, not medical advice. Check with a doctor before starting a new training program, and stop and get help if you feel unwell. You are responsible for your own safety in training and racing.</p>
 <h2>Race information</h2><p>We're independent and not affiliated with or endorsed by any race. Race names belong to their owners and are used only to describe which race a guide is for. Details come from each race's published information and can change; the official race website and participant guide always take priority.</p>
-<h2>Privacy</h2><p>At checkout, Stripe processes your payment; we receive your email address, the race you chose and your training answers so we can build your plan. If you join our email list we store your email address to send you race guide updates, and you can ask us to delete it at any time. We don't sell your information.</p>
+<h2>Privacy</h2><p>At checkout, Stripe processes your payment; we receive your email address, the race you chose and your training answers so we can build your plan. We email you a link to your plan so you can always get back to it. If you ask for a pace chart, we store your email address to send it, and every email has a link to stop further emails; you can also ask us to delete your address at any time. Emails are sent through our email provider, Resend. We don't sell your information.</p>
 <h2>Contact</h2><p><a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>`,
 }));
 
@@ -374,6 +377,7 @@ write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
 write(`${BASE}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}${BASE}/sitemap.xml\n`);
 write(`/.nojekyll`, "");
+write(`${BASE}/unsubscribed/index.html`, page({ title: "Unsubscribed | 100 Mile Supply", description: "You're unsubscribed.", path: `${BASE}/unsubscribed/`, noindex: true, body: `<section class="hero"><h1>You're unsubscribed</h1><p class="sub">You won't get any more emails from 100 Mile Supply race guides. <a href="${BASE}/">Back to the race guides</a></p></section>` }));
 write(`/404.html`, page({ title: "Page not found | 100 Mile Supply", description: "Page not found", path: `${BASE}/`, noindex: true, body: `<section class="hero"><h1>Page not found</h1><p class="sub"><a href="${BASE}/">See all race guides</a></p></section>` }));
 
 // Pinterest pin images (SVG; the workflow converts them to PNG)
