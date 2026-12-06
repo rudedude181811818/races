@@ -379,9 +379,9 @@ write(`/404.html`, page({ title: "Page not found | 100 Mile Supply", description
 // Pinterest pin images (SVG; the workflow converts them to PNG)
 for (const r of races) {
   const f = r.facts, rows = aidRows(r);
-  const name = r.name.length > 26 ? r.name.replace(/\s*(Endurance Run|Mile Endurance Run|Trail Run|Hundred Mile Endurance Run)$/i, "") : r.name;
+  const name = shortName(r);
   const words = name.split(" "); const lines = []; let cur = "";
-  for (const w0 of words) { if ((cur + " " + w0).trim().length > 16) { lines.push(cur.trim()); cur = w0; } else cur += " " + w0; }
+  for (const w0 of words) { if (cur && (cur + " " + w0).trim().length > 12) { lines.push(cur.trim()); cur = w0; } else cur += " " + w0; }
   lines.push(cur.trim());
   const max = Math.max(1, ...rows.map((x) => x.gap));
   const bars = rows.slice(0, 30).map((a, i, arr) => { const bw = 820 / arr.length, h = a.gap / max * 180; return `<rect x="${90 + i * bw}" y="${1180 - h}" width="${bw - 6}" height="${h}" rx="4" fill="#92be2b" opacity="${0.45 + 0.55 * a.gap / max}"/>`; }).join("");
@@ -389,7 +389,7 @@ for (const r of races) {
   write(`${BASE}/pins/${r.slug}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
 <rect width="1000" height="1500" fill="#0a0a0a"/>
 <text x="90" y="170" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="bold" fill="#92be2b" letter-spacing="4">TRAINING PLAN + COURSE GUIDE</text>
-${lines.map((l, i) => `<text x="90" y="${300 + i * 118}" font-family="DejaVu Sans, Arial, sans-serif" font-size="104" font-weight="bold" fill="#ffffff">${esc(l)}</text>`).join("")}
+${lines.map((l, i) => `<text x="90" y="${300 + i * 118}" font-family="DejaVu Sans, Arial, sans-serif" font-size="${lines.length > 3 ? 76 : 92}" font-weight="bold" fill="#ffffff">${esc(l)}</text>`).join("")}
 <text x="90" y="${330 + lines.length * 118}" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#a3a3a3">${esc(dateLabel(r).replace(" (date not yet announced)", ""))}</text>
 <text x="90" y="${400 + lines.length * 118}" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#a3a3a3">${esc(place(r))}</text>
 ${facts.map((t, i) => `<text x="90" y="${560 + lines.length * 118 + i * 70}" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">${esc(t)}</text>`).join("")}
