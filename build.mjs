@@ -140,8 +140,8 @@ function offerBlock(r) {
   }
   const short = r.name.replace(/\s*(Endurance Run|Mile Endurance Run|Trail Run)$/i, "");
   return `<div class="offer">
-${plan ? `<div class="card best"><span class="pill">Most popular</span>
-<h3 style="margin-top:10px">${esc(short)} Race Plan</h3><div class="price">${esc(offers.plan.price)}</div>
+${plan ? `<div class="card best">
+<h3>${esc(short)} Race Plan</h3><div class="price">${esc(offers.plan.price)}</div>
 <ul><li>A week-by-week plan counted back from race day</li><li>Scaled to the hours you can train each week and your experience</li>
 <li>Workouts matched to this course: ${r.content?.stats?.profile ? esc(r.content.stats.profile) + " terrain, " : ""}climbing, descents and cutoffs</li>
 <li>Calendar file for your phone, and a printable PDF</li><li>Includes the full Race Day Kit</li></ul>
@@ -180,7 +180,7 @@ function gapChart(rows) {
 <figcaption class="note">Miles between aid stations. Longest stretch (green): ${longest.gap} mi, arriving at ${esc(longest.name)}.</figcaption></figure>`;
 }
 
-const shortName = (r) => (r.content?.title || "").split(/\s+(Training Plan|Course Guide|Race Guide|Guide)\b/)[0].trim() || r.name;
+const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+20\d\d$/, "").trim() || r.name;
 function racePage(r0, all) {
   const r = { ...r0, name: shortName(r0) };
   const f = r.facts, c = r.content, st = c.stats || {}, w = r.weather;
@@ -287,7 +287,7 @@ ${related.length ? `<h2>Similar races</h2><div class="cards list">${related.map(
 <p>Our app builds and adapts your training around your real runs. <a href="${APP_URL}">Get 100 Mile Coach on the App Store</a>.</p>
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
   return page({
-    title: c.title.length <= 60 ? `${c.title} | 100 Mile Supply` : c.title,
+    title: /100 Mile Supply/i.test(c.title) ? c.title : c.title.length <= 60 ? `${c.title} | 100 Mile Supply` : c.title,
     description: c.meta_description || c.intro.slice(0, 155), path, body,
     jsonld: [faqLd, crumbs, ...eventLd],
   });
@@ -316,7 +316,7 @@ for (const r of races) {
   const g = distGroup(r); if (!groups.has(g.slug)) groups.set(g.slug, { ...g, items: [] }); groups.get(g.slug).items.push(r);
   if (r.state) { if (!states.has(r.state)) states.set(r.state, []); states.get(r.state).push(r); }
 }
-const hubLinks = `<div class="meta">${[...groups.values()].map((g) => `<a class="chip" href="${BASE}/distance/${g.slug}/">${esc(g.label)}</a>`).join("")}
+const hubLinks = `<div class="meta">${[...groups.values()].filter((g) => g.items.length >= 2).map((g) => `<a class="chip" href="${BASE}/distance/${g.slug}/">${esc(g.label)}</a>`).join("")}
 ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("")}</div>`;
 
 write(`${BASE}/index.html`, listPage({
@@ -327,6 +327,7 @@ write(`${BASE}/index.html`, listPage({
 }));
 const urls = [`${ORIGIN}${BASE}/`];
 for (const g of groups.values()) {
+  if (g.items.length < 2) continue;
   const p = `${BASE}/distance/${g.slug}/`;
   write(`${p}index.html`, listPage({ path: p, title: `${g.label}: Training Plans & Course Guides | 100 Mile Supply`, h1: `${g.label}: training plans and course guides`,
     intro: `Course stats, cutoffs, weather history and race-specific training plans for ${g.items.length} ${g.label.toLowerCase()}.`, items: g.items, extra: hubLinks }));
