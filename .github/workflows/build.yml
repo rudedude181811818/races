@@ -1,0 +1,41 @@
+name: build-race-guides
+# Rebuilds the static race guides from the races-engine data and publishes them to the gh-pages branch.
+# Served at https://100milesupply.com/races/ (proxied) and https://autoleadhq.github.io/races/.
+on:
+  schedule:
+    - cron: "25 */3 * * *"   # every 3 hours; GitHub schedules can lag, so this self-heals
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: pages-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build site
+        run: node build.mjs
+      - name: Pin images (SVG to PNG)
+        run: |
+          sudo apt-get install -y -qq librsvg2-bin fonts-dejavu-core >/dev/null
+          for f in out/pins/*.svg; do [ -e "$f" ] && rsvg-convert -w 1000 -h 1500 "$f" -o "${f%.svg}.png"; done
+          ls out/pins | head
+      - name: Publish to gh-pages
+        run: |
+          cd out
+          git init -q
+          git checkout -q -b gh-pages
+          git config user.name "race-guides-bot"
+          git config user.email "race-guides-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+      - name: Ping IndexNow for new pages
+        run: node indexnow.mjs
