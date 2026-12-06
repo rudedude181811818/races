@@ -1,0 +1,401 @@
+// Builds the static race-guide site served at https://100milesupply.com/races/
+// Data comes from the races-engine edge function (Supabase). No dependencies: node build.mjs
+import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
+import { dirname } from "node:path";
+
+const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
+const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
+const ORIGIN = "https://100milesupply.com";
+const BASE = "/races";
+const OUT = process.env.OUT || "out";
+const APP_URL = "https://apps.apple.com/app/id6773119878";
+const STORE_URL = "https://100milesupply.com/";
+
+const data = await (await fetch(EXPORT_URL)).json();
+const races = (data.races || []).filter((r) => r.content && r.facts);
+const offers = data.offers || {};
+const buildTime = new Date().toISOString();
+
+rmSync(OUT, { recursive: true, force: true });
+// The repo is published as a GitHub Pages project site at /races/, so files live at the branch root
+// while every URL keeps the /races prefix (same paths on github.io and on 100milesupply.com via proxy).
+const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(BASE.length) : p}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
+
+// ---------- helpers ----------
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const num = (n) => (n == null || n === "" ? null : Number(n).toLocaleString("en-US"));
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const fmtDate = (iso) => { if (!iso) return ""; const [y, m, d] = iso.split("-").map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+const monthKey = (iso) => { const [y, m] = iso.split("-").map(Number); return `${MONTHS[m - 1]} ${y}`; };
+const dateLabel = (r) => r.edition_date ? (r.date_estimated ? `Expected ${fmtDate(r.edition_date)} (date not yet announced)` : fmtDate(r.edition_date)) : "Date to be announced";
+const place = (r) => [r.city, r.state].filter(Boolean).join(", ");
+function distGroup(r) {
+  const mi = Number(r.distance_mi || 0);
+  if (mi >= 150) return { slug: "200-plus", label: "200+ milers" };
+  if (mi >= 95) return { slug: "100-mile", label: "100 milers" };
+  if (mi >= 55) return { slug: "100k", label: "100K and 100-mile-lite" };
+  if (mi >= 40) return { slug: "50-mile", label: "50 milers" };
+  if (mi >= 27) return { slug: "50k", label: "50Ks" };
+  if (mi >= 25) return { slug: "marathon", label: "Marathons" };
+  return { slug: "half-and-shorter", label: "Half marathons and shorter" };
+}
+const STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
+const stateName = (s) => STATES[s] || s;
+const buyLink = (tier, slug) => offers[tier]?.link ? `${offers[tier].link}${offers[tier].link.includes("?") ? "&" : "?"}client_reference_id=${encodeURIComponent(slug)}` : "";
+
+// ---------- layout ----------
+const CSS = `
+:root{--bg:#0a0a0a;--panel:#141414;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#92be2b;--accent-ink:#0a0a0a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}a:hover{opacity:.85}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-weight:900;letter-spacing:.08em;color:var(--text);text-decoration:none;font-size:14px}
+.brand span{color:var(--accent)}
+nav.links{margin-left:auto;display:flex;gap:18px;font-size:14px}nav.links a{color:var(--muted);text-decoration:none}nav.links a:hover{color:var(--text)}
+.hero{padding:48px 0 28px}
+.kicker{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:10px 0 14px;font-weight:900;letter-spacing:-.02em}
+h2{font-size:24px;margin:48px 0 14px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:17px;max-width:720px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;text-decoration:none;border-radius:10px;padding:13px 20px;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:22px;font-weight:800}.stat small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:0;color:#d4d4d4}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.note{color:var(--muted);font-size:13px}
+.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.offer .card{padding:24px}.offer .price{font-size:34px;font-weight:900;margin:6px 0}
+.offer ul{padding-left:18px;color:#d4d4d4;margin:12px 0 20px}.offer .best{border-color:var(--accent)}
+.week{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px}
+.week ol{margin:8px 0 0;padding-left:0;list-style:none}.week li{padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}.week li:last-child{border:0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:#d4d4d4}
+.calc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
+input,select{background:#0f0f0f;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:15px}
+.ok{color:var(--accent)}.warn{color:#f5b041}.bad{color:#ef5350}
+.list a{display:block;text-decoration:none;color:var(--text)}.list .card:hover{border-color:#3a3a3a}
+.list .card small{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;color:var(--muted);font-size:13px}
+.signup{display:flex;gap:8px;flex-wrap:wrap}.signup input{flex:1;min-width:220px}
+.pill{display:inline-block;background:rgba(146,190,43,.12);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+@media print{header.top,footer,.noprint{display:none}body{background:#fff;color:#000}.week,.card,details{background:#fff;border-color:#ccc}a{color:#000}}
+`;
+
+function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false }) {
+  const canonical = `${ORIGIN}${path}`;
+  return `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${canonical}">
+${noindex ? '<meta name="robots" content="noindex">' : ""}
+<meta name="generator" content="100ms-races">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${BASE}/assets/site.css?v=${buildTime.slice(0, 10)}">
+${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
+${extraHead}
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="${STORE_URL}">100 MILE <span>SUPPLY</span></a>
+<nav class="links"><a href="${BASE}/">Race guides</a><a href="${STORE_URL}">Store</a><a href="${APP_URL}">App</a></nav>
+</div></header>
+<main class="wrap">${body}</main>
+<footer><div class="wrap">
+<p>100 Mile Supply race guides are independent and not affiliated with or endorsed by any race. Race details come from each race's published information and can change; always confirm with the official race website and participant guide.</p>
+<p>Training plans are general guidance, not medical advice. Check with a doctor before starting a new training program.</p>
+<p><a href="${BASE}/">All race guides</a> · <a href="${BASE}/legal/">Terms, refunds &amp; privacy</a> · <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>
+</div></footer>
+</body></html>`;
+}
+
+function signupBox(slug, text) {
+  return `<form class="signup noprint" data-signup data-slug="${esc(slug || "")}">
+<input type="email" name="email" required placeholder="you@email.com" aria-label="Email">
+<button class="btn" type="submit">${esc(text)}</button></form>
+<p class="note" data-signup-msg></p>`;
+}
+
+function offerBlock(r) {
+  const plan = buyLink("plan", r.slug), kit = buyLink("kit", r.slug);
+  if (!plan && !kit) {
+    return `<div class="card best"><h3>${esc(r.name)} race plans are opening soon</h3>
+<p>We're finishing the checkout. Leave your email and we'll tell you the day it opens.</p><br>${signupBox(r.slug, "Notify me")}</div>`;
+  }
+  const short = r.name.replace(/\s*(Endurance Run|Mile Endurance Run|Trail Run)$/i, "");
+  return `<div class="offer">
+${plan ? `<div class="card best"><span class="pill">Most popular</span>
+<h3 style="margin-top:10px">${esc(short)} Race Plan</h3><div class="price">${esc(offers.plan.price)}</div>
+<ul><li>A week-by-week plan counted back from race day</li><li>Scaled to the hours you can train each week and your experience</li>
+<li>Workouts matched to this course: ${r.content?.stats?.profile ? esc(r.content.stats.profile) + " terrain, " : ""}climbing, descents and cutoffs</li>
+<li>Calendar file for your phone, and a printable PDF</li><li>Includes the full Race Day Kit</li></ul>
+<a class="btn" href="${plan}" rel="nofollow">Get the race plan</a></div>` : ""}
+${kit ? `<div class="card"><h3>${esc(short)} Race Day Kit</h3><div class="price">${esc(offers.kit.price)}</div>
+<ul><li>Pacing plan by aid station with cutoff buffers</li><li>Fueling and hydration for the race-day weather</li>
+<li>Drop bag, crew and gear checklists</li><li>Night running notes if you'll be out after dark</li></ul>
+<a class="btn ghost" href="${kit}" rel="nofollow">Get the race day kit</a></div>` : ""}
+</div>
+<p class="note">Delivered instantly after checkout. 30-day no-questions refund: email support@100milesupply.com.</p>`;
+}
+
+// ---------- race page ----------
+function aidRows(r) {
+  const f = r.facts, aids = (f.aid_stations || []).filter((a) => typeof a.mile === "number").sort((a, b) => a.mile - b.mile);
+  let prev = 0;
+  const rows = aids.map((a) => { const gap = Math.round((a.mile - prev) * 10) / 10; prev = a.mile; return { ...a, gap }; });
+  if (f.distance_mi && aids.length && aids[aids.length - 1].mile < Number(f.distance_mi) - 0.3) rows.push({ name: "Finish", mile: Number(f.distance_mi), gap: Math.round((Number(f.distance_mi) - prev) * 10) / 10, cutoff: f.time_limit_hours ? `${f.time_limit_hours} h limit` : null });
+  return rows;
+}
+function gapChart(rows) {
+  if (rows.length < 3) return "";
+  const W = 900, H = 220, padL = 36, padB = 46, top = 16;
+  const max = Math.max(...rows.map((r) => r.gap));
+  const bw = (W - padL - 10) / rows.length;
+  const longest = rows.reduce((a, b) => (b.gap > a.gap ? b : a));
+  const bars = rows.map((r, i) => {
+    const h = (r.gap / max) * (H - padB - top), x = padL + i * bw + 3, y = H - padB - h;
+    const hot = r === longest;
+    return `<g><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${hot ? "#92be2b" : "#3a3a3a"}"><title>${esc(r.name)}: ${r.gap} mi from the previous station</title></rect>` +
+      (bw > 26 ? `<text x="${(x + (bw - 6) / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="11" fill="#a3a3a3">${r.gap}</text>` : "") +
+      `<text transform="translate(${(x + (bw - 6) / 2).toFixed(1)},${H - padB + 12}) rotate(40)" font-size="10" fill="#a3a3a3">${esc(r.name.slice(0, 16))}</text></g>`;
+  }).join("");
+  return `<figure style="margin:14px 0"><svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="Miles between aid stations; the longest gap is ${longest.gap} miles, before ${esc(longest.name)}">
+<text x="0" y="12" font-size="12" fill="#a3a3a3">miles</text>${bars}</svg>
+<figcaption class="note">Miles between aid stations. Longest stretch (green): ${longest.gap} mi, arriving at ${esc(longest.name)}.</figcaption></figure>`;
+}
+
+const shortName = (r) => (r.content?.title || "").split(/\s+(Training Plan|Course Guide|Race Guide|Guide)\b/)[0].trim() || r.name;
+function racePage(r0, all) {
+  const r = { ...r0, name: shortName(r0) };
+  const f = r.facts, c = r.content, st = c.stats || {}, w = r.weather;
+  const path = `${BASE}/${r.slug}/`;
+  const rows = aidRows(r);
+  const stats = [
+    ["Distance", f.distance_label || (f.distance_mi ? `${f.distance_mi} mi` : null)],
+    ["Elevation gain", f.elevation_gain_ft ? `${num(f.elevation_gain_ft)} ft` : null],
+    ["Elevation loss", f.elevation_loss_ft ? `${num(f.elevation_loss_ft)} ft` : null],
+    ["Gain per mile", st.gain_per_mile_ft ? `${st.gain_per_mile_ft} ft` : null],
+    ["High point", f.high_point_ft ? `${num(f.high_point_ft)} ft` : null],
+    ["Time limit", f.time_limit_hours ? `${f.time_limit_hours} hours` : null],
+    ["Start time", f.start_time],
+    ["Aid stations", st.aid_count || null],
+    ["Longest aid gap", st.longest_gap ? `${st.longest_gap.miles} mi` : null],
+    ["Finish rate", f.finish_rate_pct ? `${f.finish_rate_pct}%` : null],
+    ["Field size", f.field_size ? num(f.field_size) : null],
+    ["Course", f.course_type],
+  ].filter(([, v]) => v != null && v !== "");
+  const related = all.filter((x) => x.slug !== r.slug && (x.state === r.state || distGroup(x).slug === distGroup(r).slug)).slice(0, 6);
+  const calcData = {
+    distance: Number(f.distance_mi || 0), start: f.start_time || null, date: r.edition_date, limit: f.time_limit_hours || null,
+    aids: rows.map((a) => ({ name: a.name, mile: a.mile, cutoff: a.cutoff || null })),
+  };
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: (c.faq || []).map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };
+  const eventLd = r.edition_date && !r.date_estimated ? [{
+    "@context": "https://schema.org", "@type": "SportsEvent", name: f.official_name || r.name, startDate: r.edition_date, sport: "Running",
+    eventStatus: "https://schema.org/EventScheduled", url: r.website,
+    location: { "@type": "Place", name: place(r), address: { "@type": "PostalAddress", addressLocality: r.city, addressRegion: r.state, addressCountry: "US" } },
+  }] : [];
+  const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Race guides", item: `${ORIGIN}${BASE}/` },
+    { "@type": "ListItem", position: 2, name: r.name, item: `${ORIGIN}${path}` }] };
+
+  const body = `
+<section class="hero">
+<div class="kicker"><a href="${BASE}/" style="color:inherit;text-decoration:none">Race guides</a> · ${esc(distGroup(r).label)} · ${esc(stateName(r.state))}</div>
+<h1>${esc(c.title)}</h1>
+<p class="sub">${esc(c.intro)}</p>
+<div class="meta"><span class="chip">${esc(dateLabel(r))}</span><span class="chip">${esc(place(r))}</span>${f.distance_label ? `<span class="chip">${esc(f.distance_label)}</span>` : ""}${f.elevation_gain_ft ? `<span class="chip">${num(f.elevation_gain_ft)} ft gain</span>` : ""}</div>
+<a class="btn" href="#plan">See the race plan</a> <a class="btn ghost" href="#pacing">Free pace calculator</a>
+</section>
+
+<h2>${esc(r.name)} at a glance</h2>
+${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
+<div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
+${f.entry ? `<p class="note" style="margin-top:12px"><b>Entry:</b> ${esc(f.entry)}</p>` : ""}
+${f.date_note ? `<p class="note"><b>Date:</b> ${esc(f.date_note)}</p>` : ""}
+
+<h2>The course</h2>
+<p>${esc(c.course_summary)}</p>
+${f.terrain ? `<p class="note">${esc(f.terrain)}</p>` : ""}
+
+${rows.length ? `<h2>Aid stations and cutoffs</h2>
+${gapChart(rows)}
+<div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th class="n">Gap</th><th>Cutoff</th></tr></thead><tbody>
+${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td><td class="n">${a.gap}</td><td>${esc(a.cutoff || "—")}</td></tr>`).join("")}
+</tbody></table></div>
+<p class="note">As published by the race. Cutoffs and mileages can change; confirm them in the official participant guide before race day.</p>` : ""}
+
+<h2 id="pacing">Free ${esc(r.name)} pace calculator</h2>
+<p>Enter a goal finish time to see when you'd reach each aid station at an even effort, and how much buffer you'd have on each cutoff.</p>
+<div class="calc noprint"><label>Goal finish time <input id="goal" placeholder="e.g. 28:30" size="8"></label><button class="btn" id="calc" type="button">Calculate</button></div>
+<div id="calc-out"></div>
+<script type="application/json" id="calc-data">${JSON.stringify(calcData).replace(/</g, "\\u003c")}</script>
+<p class="note">Even-effort estimate: it splits your time by distance only, so real splits will be slower on climbs and faster on descents. Use it to see where cutoffs get tight.</p>
+
+${w ? `<h2>Race-day weather history</h2>
+<div class="grid">
+<div class="stat"><small>Average high</small><b>${w.avg_high_f}°F</b></div>
+<div class="stat"><small>Average low</small><b>${w.avg_low_f}°F</b></div>
+<div class="stat"><small>Hottest day</small><b>${w.hottest_f}°F</b></div>
+<div class="stat"><small>Coldest night</small><b>${w.coldest_f}°F</b></div>
+<div class="stat"><small>Days with rain</small><b>${w.rain_day_pct}%</b></div></div>
+<p class="note">Daily highs and lows in ${esc(r.city || "the start town")} for the 7 days around race day, ${esc(w.years)} (${w.days} days, Open-Meteo historical data). Conditions on the course can be very different from the start town, especially in canyons and at altitude.</p>` : ""}
+
+<h2>What makes this race hard</h2>
+<div class="cards">${(c.key_challenges || []).map((k) => `<div class="card"><h3>${esc(k.title)}</h3><p>${esc(k.detail)}</p></div>`).join("")}</div>
+
+<h2>How to train for ${esc(r.name)}</h2>
+<div class="cards">${(c.training_focus || []).map((k) => `<div class="card"><h3>${esc(k.title)}</h3><p>${esc(k.detail)}</p></div>`).join("")}</div>
+
+<h2>Free preview: the first two weeks</h2>
+${c.preview?.note ? `<p class="note">${esc(c.preview.note)}</p>` : ""}
+${(c.preview?.weeks || []).map((wk) => `<div class="week"><h3>${esc(wk.label)}${wk.focus ? ` — <span style="font-weight:400;color:#a3a3a3">${esc(wk.focus)}</span>` : ""}</h3><ol>${(wk.days || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ol></div>`).join("")}
+
+<h2 id="plan">Get your ${esc(r.name)} plan</h2>
+${offerBlock(r)}
+
+<h2>Race-day tips</h2>
+<ul>${(c.race_day || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+
+<h2>${esc(r.name)} FAQ</h2>
+${(c.faq || []).map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("")}
+
+<h2>Sources</h2>
+<p class="note">Official website: <a href="${esc(r.website)}" rel="nofollow noopener">${esc(r.website)}</a></p>
+<ul class="note">${[...new Map((f.sources || []).filter((s) => /^https?:/.test(s.url || "")).map((s) => [s.url, s])).values()].slice(0, 12).map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>${s.fields ? ` — ${esc(String(s.fields).slice(0, 80))}` : ""}</li>`).join("")}</ul>
+<p class="note">Last checked ${esc(fmtDate((r.updated_at || buildTime).slice(0, 10)))}.</p>
+
+${related.length ? `<h2>Similar races</h2><div class="cards list">${related.map(cardHtml).join("")}</div>` : ""}
+
+<h2>Training for a race? Try 100 Mile Coach</h2>
+<p>Our app builds and adapts your training around your real runs. <a href="${APP_URL}">Get 100 Mile Coach on the App Store</a>.</p>
+<script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
+  return page({
+    title: c.title.length <= 60 ? `${c.title} | 100 Mile Supply` : c.title,
+    description: c.meta_description || c.intro.slice(0, 155), path, body,
+    jsonld: [faqLd, crumbs, ...eventLd],
+  });
+}
+
+function cardHtml(r) {
+  return `<a href="${BASE}/${r.slug}/"><div class="card"><h3>${esc(shortName(r))}</h3><small>${esc(r.edition_date ? (r.date_estimated ? `~${fmtDate(r.edition_date)}` : fmtDate(r.edition_date)) : "Date TBA")} · ${esc(place(r))}</small>
+<p style="margin-top:8px">${esc([r.facts?.distance_label, r.facts?.elevation_gain_ft ? `${num(r.facts.elevation_gain_ft)} ft gain` : null, r.facts?.time_limit_hours ? `${r.facts.time_limit_hours} h limit` : null].filter(Boolean).join(" · "))}</p></div></a>`;
+}
+
+function listPage({ path, title, h1, intro, items, extra = "" }) {
+  const byMonth = new Map();
+  for (const r of items) { const k = r.edition_date ? monthKey(r.edition_date) : "Date to be announced"; if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(r); }
+  const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div><h1>${esc(h1)}</h1><p class="sub">${esc(intro)}</p></section>
+${extra}
+${[...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards list">${rs.map(cardHtml).join("")}</div>`).join("")}
+<h2>New race guides every week</h2><p>Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates")}
+<script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
+  const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: items.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}${BASE}/${r.slug}/`, name: r.name })) };
+  return page({ title, description: intro.slice(0, 155), path, body, jsonld: [ld] });
+}
+
+// ---------- pages ----------
+const groups = new Map(), states = new Map();
+for (const r of races) {
+  const g = distGroup(r); if (!groups.has(g.slug)) groups.set(g.slug, { ...g, items: [] }); groups.get(g.slug).items.push(r);
+  if (r.state) { if (!states.has(r.state)) states.set(r.state, []); states.get(r.state).push(r); }
+}
+const hubLinks = `<div class="meta">${[...groups.values()].map((g) => `<a class="chip" href="${BASE}/distance/${g.slug}/">${esc(g.label)}</a>`).join("")}
+${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("")}</div>`;
+
+write(`${BASE}/index.html`, listPage({
+  path: `${BASE}/`, title: "Race Training Plans & Course Guides | 100 Mile Supply",
+  h1: "Training plans and course guides, race by race",
+  intro: "Course stats, aid station gaps, cutoff pacing, race-day weather history and a training plan built for each specific race, from 50Ks to 100 milers.",
+  items: races, extra: hubLinks,
+}));
+const urls = [`${ORIGIN}${BASE}/`];
+for (const g of groups.values()) {
+  const p = `${BASE}/distance/${g.slug}/`;
+  write(`${p}index.html`, listPage({ path: p, title: `${g.label}: Training Plans & Course Guides | 100 Mile Supply`, h1: `${g.label}: training plans and course guides`,
+    intro: `Course stats, cutoffs, weather history and race-specific training plans for ${g.items.length} ${g.label.toLowerCase()}.`, items: g.items, extra: hubLinks }));
+  urls.push(`${ORIGIN}${p}`);
+}
+for (const [s, items] of states) {
+  if (items.length < 2) continue;
+  const p = `${BASE}/state/${s.toLowerCase()}/`;
+  write(`${p}index.html`, listPage({ path: p, title: `${stateName(s)} Races: Training Plans & Course Guides | 100 Mile Supply`, h1: `${stateName(s)} races: training plans and course guides`,
+    intro: `Course stats, cutoffs, weather history and race-specific training plans for ${items.length} races in ${stateName(s)}.`, items, extra: hubLinks }));
+  urls.push(`${ORIGIN}${p}`);
+}
+for (const r of races) { write(`${BASE}/${r.slug}/index.html`, racePage(r, races)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
+
+// buyer plan page (private, noindex)
+write(`${BASE}/plan/index.html`, page({
+  title: "Your race plan | 100 Mile Supply", description: "Your race plan.", path: `${BASE}/plan/`, noindex: true,
+  body: `<section class="hero"><div class="kicker">Your race plan</div><h1 id="plan-title">Building your plan…</h1>
+<p class="sub" id="plan-sub">This usually takes about a minute. Keep this page open; it updates on its own.</p></section>
+<div id="plan-root"></div>
+<script>window.RACES_API=${JSON.stringify(API)};</script>
+<script src="${BASE}/assets/plan.js?v=${buildTime.slice(0, 10)}" defer></script>`,
+}));
+
+write(`${BASE}/legal/index.html`, page({
+  title: "Terms, refunds & privacy | 100 Mile Supply race guides", description: "Terms, refund policy and privacy for 100 Mile Supply race plans.", path: `${BASE}/legal/`,
+  body: `<section class="hero"><h1>Terms, refunds &amp; privacy</h1><p class="sub">For race guides and race plans sold at 100milesupply.com/races.</p></section>
+<h2>What you're buying</h2><p>Race plans and race day kits are digital training guides generated for the race and the details you choose at checkout. They are delivered on a private page right after payment. Keep the link; you can print it to PDF and download a calendar file.</p>
+<h2>Refunds</h2><p>If you're not happy with your plan, email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> within 30 days of purchase and we'll refund you in full. No questions asked.</p>
+<h2>Health and safety</h2><p>Plans are general training guidance, not medical advice. Check with a doctor before starting a new training program, and stop and get help if you feel unwell. You are responsible for your own safety in training and racing.</p>
+<h2>Race information</h2><p>We're independent and not affiliated with or endorsed by any race. Race names belong to their owners and are used only to describe which race a guide is for. Details come from each race's published information and can change; the official race website and participant guide always take priority.</p>
+<h2>Privacy</h2><p>At checkout, Stripe processes your payment; we receive your email address, the race you chose and your training answers so we can build your plan. If you join our email list we store your email address to send you race guide updates, and you can ask us to delete it at any time. We don't sell your information.</p>
+<h2>Contact</h2><p><a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>`,
+}));
+
+// sitemap + indexnow key + assets
+write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => {
+  const r = races.find((x) => u.endsWith(`/${x.slug}/`));
+  return `<url><loc>${u}</loc><lastmod>${(r?.updated_at || buildTime).slice(0, 10)}</lastmod></url>`;
+}).join("\n")}\n</urlset>\n`);
+if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
+write(`${BASE}/assets/site.css`, CSS);
+write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
+write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
+write(`${BASE}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}${BASE}/sitemap.xml\n`);
+write(`/.nojekyll`, "");
+write(`/404.html`, page({ title: "Page not found | 100 Mile Supply", description: "Page not found", path: `${BASE}/`, noindex: true, body: `<section class="hero"><h1>Page not found</h1><p class="sub"><a href="${BASE}/">See all race guides</a></p></section>` }));
+
+// Pinterest pin images (SVG; the workflow converts them to PNG)
+for (const r of races) {
+  const f = r.facts, rows = aidRows(r);
+  const name = r.name.length > 26 ? r.name.replace(/\s*(Endurance Run|Mile Endurance Run|Trail Run|Hundred Mile Endurance Run)$/i, "") : r.name;
+  const words = name.split(" "); const lines = []; let cur = "";
+  for (const w0 of words) { if ((cur + " " + w0).trim().length > 16) { lines.push(cur.trim()); cur = w0; } else cur += " " + w0; }
+  lines.push(cur.trim());
+  const max = Math.max(1, ...rows.map((x) => x.gap));
+  const bars = rows.slice(0, 30).map((a, i, arr) => { const bw = 820 / arr.length, h = a.gap / max * 180; return `<rect x="${90 + i * bw}" y="${1180 - h}" width="${bw - 6}" height="${h}" rx="4" fill="#92be2b" opacity="${0.45 + 0.55 * a.gap / max}"/>`; }).join("");
+  const facts = [f.distance_label, f.elevation_gain_ft ? `${num(f.elevation_gain_ft)} ft gain` : null, f.time_limit_hours ? `${f.time_limit_hours} h cutoff` : null].filter(Boolean);
+  write(`${BASE}/pins/${r.slug}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+<rect width="1000" height="1500" fill="#0a0a0a"/>
+<text x="90" y="170" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="bold" fill="#92be2b" letter-spacing="4">TRAINING PLAN + COURSE GUIDE</text>
+${lines.map((l, i) => `<text x="90" y="${300 + i * 118}" font-family="DejaVu Sans, Arial, sans-serif" font-size="104" font-weight="bold" fill="#ffffff">${esc(l)}</text>`).join("")}
+<text x="90" y="${330 + lines.length * 118}" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#a3a3a3">${esc(dateLabel(r).replace(" (date not yet announced)", ""))}</text>
+<text x="90" y="${400 + lines.length * 118}" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#a3a3a3">${esc(place(r))}</text>
+${facts.map((t, i) => `<text x="90" y="${560 + lines.length * 118 + i * 70}" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">${esc(t)}</text>`).join("")}
+${bars ? `${bars}<text x="90" y="1240" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#a3a3a3">Miles between aid stations</text>` : ""}
+<rect x="90" y="1320" width="820" height="100" rx="18" fill="#92be2b"/>
+<text x="500" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#0a0a0a">100milesupply.com/races</text>
+</svg>`);
+}
+writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, races: races.map((r) => ({ slug: r.slug, name: r.name, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
+console.log(`built ${races.length} race pages, ${urls.length} urls`);
