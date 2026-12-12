@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+<rect width="1000" height="1500" fill="#0a0a0a"/>
+<text x="90" y="170" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="bold" fill="#92be2b" letter-spacing="4">TRAINING PLAN + COURSE GUIDE</text>
+<text x="90" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="92" font-weight="bold" fill="#ffffff">Broken Arrow</text><text x="90" y="418" font-family="DejaVu Sans, Arial, sans-serif" font-size="92" font-weight="bold" fill="#ffffff">Skyrace 46K</text>
+<text x="90" y="566" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#a3a3a3">June 19, 2027</text>
+<text x="90" y="636" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#a3a3a3">Olympic Valley (Palisades Tahoe), CA</text>
+<text x="90" y="796" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">46K</text><text x="90" y="866" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">9,000 ft gain</text><text x="90" y="936" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">12 h cutoff</text>
+<rect x="90" y="1151.2426035502958" width="199" height="28.757396449704142" rx="4" fill="#92be2b" opacity="0.5378698224852071"/><rect x="295" y="1115.0295857988165" width="199" height="64.97041420118343" rx="4" fill="#92be2b" opacity="0.6485207100591717"/><rect x="500" y="1149.112426035503" width="199" height="30.887573964497044" rx="4" fill="#92be2b" opacity="0.5443786982248521"/><rect x="705" y="1000" width="199" height="180" rx="4" fill="#92be2b" opacity="1"/><text x="90" y="1240" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#a3a3a3">Miles between aid stations</text>
+<rect x="90" y="1320" width="820" height="100" rx="18" fill="#92be2b"/>
+<text x="500" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#0a0a0a">100milesupply.com/races</text>
+</svg>
