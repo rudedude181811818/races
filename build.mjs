@@ -371,7 +371,7 @@ for (const [s, items] of states) {
 for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
-const MOVED = { "mohican-trail-run": "mohican-100" };
+const MOVED = { "mohican-trail-run": "mohican-100", "superior-fall-trail-race": "superior-100" };
 for (const [from, to] of Object.entries(MOVED)) {
   if (races.some((r) => r.slug === from) || !races.some((r) => r.slug === to)) continue;
   const stub = slashStub(`${BASE}/${to}`);
