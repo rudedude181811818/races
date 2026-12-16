@@ -101,6 +101,8 @@ input,select{background:#0f0f0f;border:1px solid var(--line);color:var(--text);b
 footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;color:var(--muted);font-size:13px}
 .signup{display:flex;gap:8px;flex-wrap:wrap}.signup input{flex:1;min-width:220px}
 .pill{display:inline-block;background:rgba(146,190,43,.12);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+/* Long source links and stat text wrap on phones instead of making the page scroll sideways (sitecheck Dec 16). */
+a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min-width:0}
 @media print{header.top,footer,.noprint{display:none}body{background:#fff;color:#000}.week,.card,details{background:#fff;border-color:#ccc}a{color:#000}}
 `;
 
