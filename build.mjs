@@ -10,6 +10,10 @@ const BASE = "/races";
 const OUT = process.env.OUT || "out";
 const APP_URL = "https://apps.apple.com/app/id6773119878";
 const STORE_URL = "https://100milesupply.com/";
+const PLAN50K_URL = "https://100mile.ai-systems.cc/?utm_source=guides&utm_medium=race_guide&utm_content=pace_chart";
+const STORY_URL = "https://100mile.ai-systems.cc/run-your-story/?utm_source=guides&utm_medium=race_guide&utm_content=bottom";
+// AI Max analytics (same tracker as every AI Max site): views, scroll, clicks.
+const TRACK_TAG = '<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script>';
 
 const data = await (await fetch(EXPORT_URL)).json();
 const races = (data.races || []).filter((r) => r.content && r.facts);
@@ -122,6 +126,7 @@ ${extraHead}
 <p>Training plans are general guidance, not medical advice. Check with a doctor before starting a new training program.</p>
 <p><a href="${BASE}/">All race guides</a> · <a href="${BASE}/legal/">Terms, refunds &amp; privacy</a> · <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>
 </div></footer>
+${TRACK_TAG}
 </body></html>`;
 }
 
@@ -250,6 +255,7 @@ ${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td><td cl
 <div class="card" style="margin-top:16px"><h3>Get the printable ${esc(r.name)} pace chart</h3>
 <p>Arrival times at every aid station for three finish goals, with your buffer on each cutoff, sent to your inbox. Free.</p>
 ${signupBox(r.slug, "Email me the pace chart")}</div>
+<p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${PLAN50K_URL}">Get the free dated 12-week 50K plan</a>.</p>
 
 ${w ? `<h2>Race-day weather history</h2>
 <div class="grid">
@@ -285,6 +291,9 @@ ${(c.faq || []).map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)
 <p class="note">Last checked ${esc(fmtDate((r.updated_at || buildTime).slice(0, 10)))}.</p>
 
 ${related.length ? `<h2>Similar races</h2><div class="cards list">${related.map(cardHtml).join("")}</div>` : ""}
+
+<h2>Ran ${esc(r.name)}?</h2>
+<p>Tell other runners how it went. <a href="${STORY_URL}">Share your race story</a>.</p>
 
 <h2>Training for a race? Try 100 Mile Coach</h2>
 <p>Our app builds and adapts your training around your real runs. <a href="${APP_URL}">Get 100 Mile Coach on the App Store</a>.</p>
