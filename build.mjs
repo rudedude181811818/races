@@ -24,6 +24,11 @@ rmSync(OUT, { recursive: true, force: true });
 // The repo is published as a GitHub Pages project site at /races/, so files live at the branch root
 // while every URL keeps the /races prefix (same paths on github.io and on 100milesupply.com via proxy).
 const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(BASE.length) : p}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
+// GitHub Pages answers a folder URL without its trailing slash (/races/bear-100) with a 301 to rudedude181811818.github.io,
+// and the 100milesupply.com proxy passes that on, so visitors left the domain. A same-named .html file is served for the
+// no-slash URL instead; it sends the visitor to the real page on the same domain (keeping ?query and #hash).
+const slashStub = (dir) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${ORIGIN}${dir}/"><meta http-equiv="refresh" content="0; url=${dir}/"><script>location.replace("${dir}/"+location.search+location.hash)</script><title>Moved</title></head><body><a href="${dir}/">Continue</a></body></html>`;
+const writeDir = (dir, s) => { write(`${dir}/index.html`, s); if (dir !== BASE) write(`${dir}.html`, slashStub(dir)); };
 
 // ---------- helpers ----------
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -341,21 +346,21 @@ const urls = [`${ORIGIN}${BASE}/`];
 for (const g of groups.values()) {
   if (g.items.length < 2) continue;
   const p = `${BASE}/distance/${g.slug}/`;
-  write(`${p}index.html`, listPage({ path: p, title: `${g.label}: Training Plans & Course Guides | 100 Mile Supply`, h1: `${g.label}: training plans and course guides`,
+  writeDir(p.slice(0, -1), listPage({ path: p, title: `${g.label}: Training Plans & Course Guides | 100 Mile Supply`, h1: `${g.label}: training plans and course guides`,
     intro: `Course stats, cutoffs, weather history and race-specific training plans for ${g.items.length} ${g.label.toLowerCase()}.`, items: g.items, extra: hubLinks }));
   urls.push(`${ORIGIN}${p}`);
 }
 for (const [s, items] of states) {
   if (items.length < 2) continue;
   const p = `${BASE}/state/${s.toLowerCase()}/`;
-  write(`${p}index.html`, listPage({ path: p, title: `${stateName(s)} Races: Training Plans & Course Guides | 100 Mile Supply`, h1: `${stateName(s)} races: training plans and course guides`,
+  writeDir(p.slice(0, -1), listPage({ path: p, title: `${stateName(s)} Races: Training Plans & Course Guides | 100 Mile Supply`, h1: `${stateName(s)} races: training plans and course guides`,
     intro: `Course stats, cutoffs, weather history and race-specific training plans for ${items.length} races in ${stateName(s)}.`, items, extra: hubLinks }));
   urls.push(`${ORIGIN}${p}`);
 }
-for (const r of races) { write(`${BASE}/${r.slug}/index.html`, racePage(r, races)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
+for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
 
 // buyer plan page (private, noindex)
-write(`${BASE}/plan/index.html`, page({
+writeDir(`${BASE}/plan`, page({
   title: "Your race plan | 100 Mile Supply", description: "Your race plan.", path: `${BASE}/plan/`, noindex: true,
   body: `<section class="hero"><div class="kicker">Your race plan</div><h1 id="plan-title">Building your plan…</h1>
 <p class="sub" id="plan-sub">This usually takes about a minute. Keep this page open; it updates on its own.</p></section>
@@ -364,7 +369,7 @@ write(`${BASE}/plan/index.html`, page({
 <script src="${BASE}/assets/plan.js?v=${buildTime.slice(0, 10)}" defer></script>`,
 }));
 
-write(`${BASE}/legal/index.html`, page({
+writeDir(`${BASE}/legal`, page({
   title: "Terms, refunds & privacy | 100 Mile Supply race guides", description: "Terms, refund policy and privacy for 100 Mile Supply race plans.", path: `${BASE}/legal/`,
   body: `<section class="hero"><h1>Terms, refunds &amp; privacy</h1><p class="sub">For race guides and race plans sold at 100milesupply.com/races.</p></section>
 <h2>What you're buying</h2><p>Race plans and race day kits are digital training guides generated for the race and the details you choose at checkout. They are delivered on a private page right after payment. Keep the link; you can print it to PDF and download a calendar file.</p>
