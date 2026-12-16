@@ -247,7 +247,7 @@ ${f.date_note ? `<p class="note"><b>Date:</b> ${esc(f.date_note)}</p>` : ""}
 ${f.terrain ? `<p class="note">${esc(f.terrain)}</p>` : ""}
 
 ${rows.length ? `<h2>Aid stations and cutoffs</h2>
-${gapChart(rows)}
+${f.aid_list_note ? `<p class="note">${esc(f.aid_list_note)}</p>` : gapChart(rows)}
 <div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th class="n">Gap</th><th>Cutoff</th></tr></thead><tbody>
 ${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td><td class="n">${a.gap}</td><td>${esc(a.cutoff || "—")}</td></tr>`).join("")}
 </tbody></table></div>
@@ -404,7 +404,7 @@ for (const r of races) {
   for (const w0 of words) { if (cur && (cur + " " + w0).trim().length > 12) { lines.push(cur.trim()); cur = w0; } else cur += " " + w0; }
   lines.push(cur.trim());
   const max = Math.max(1, ...rows.map((x) => x.gap));
-  const bars = rows.slice(0, 30).map((a, i, arr) => { const bw = 820 / arr.length, h = a.gap / max * 180; return `<rect x="${90 + i * bw}" y="${1180 - h}" width="${bw - 6}" height="${h}" rx="4" fill="#92be2b" opacity="${0.45 + 0.55 * a.gap / max}"/>`; }).join("");
+  const bars = f.aid_list_note ? "" : rows.slice(0, 30).map((a, i, arr) => { const bw = 820 / arr.length, h = a.gap / max * 180; return `<rect x="${90 + i * bw}" y="${1180 - h}" width="${bw - 6}" height="${h}" rx="4" fill="#92be2b" opacity="${0.45 + 0.55 * a.gap / max}"/>`; }).join("");
   const facts = [f.distance_label, f.elevation_gain_ft ? `${num(f.elevation_gain_ft)} ft gain` : null, f.time_limit_hours ? `${f.time_limit_hours} h cutoff` : null].filter(Boolean);
   write(`${BASE}/pins/${r.slug}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
 <rect width="1000" height="1500" fill="#0a0a0a"/>
