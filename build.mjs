@@ -254,11 +254,11 @@ ${f.date_note ? `<p class="note"><b>Date:</b> ${esc(f.date_note)}</p>` : ""}
 <p>${esc(c.course_summary)}</p>
 ${f.terrain ? `<p class="note">${esc(f.terrain)}</p>` : ""}
 
-${rows.length ? `<h2>Aid stations and cutoffs</h2>
+${rows.length || f.aid_list_note ? `<h2>Aid stations and cutoffs</h2>
 ${f.aid_list_note ? `<p class="note">${esc(f.aid_list_note)}</p>` : gapChart(rows)}
-<div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th class="n">Gap</th><th>Cutoff</th></tr></thead><tbody>
+${rows.length ? `<div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th class="n">Gap</th><th>Cutoff</th></tr></thead><tbody>
 ${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td><td class="n">${a.gap}</td><td>${esc(a.cutoff || "—")}</td></tr>`).join("")}
-</tbody></table></div>
+</tbody></table></div>` : ""}
 <p class="note">As published by the race. Cutoffs and mileages can change; confirm them in the official participant guide before race day.</p>` : ""}
 
 <h2 id="pacing">Free ${esc(r.name)} pace calculator</h2>
