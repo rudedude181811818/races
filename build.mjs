@@ -176,9 +176,9 @@ function aidRows(r) {
 }
 function gapChart(rows) {
   if (rows.length < 3) return "";
-  const W = 900, H = 220, padL = 36, padB = 46, top = 16;
+  const W = 900, H = 220, padL = 36, padR = 64, padB = 46, top = 16; // padR: room for the last rotated station label
   const max = Math.max(...rows.map((r) => r.gap));
-  const bw = (W - padL - 10) / rows.length;
+  const bw = (W - padL - padR) / rows.length;
   const longest = rows.reduce((a, b) => (b.gap > a.gap ? b : a));
   const bars = rows.map((r, i) => {
     const h = (r.gap / max) * (H - padB - top), x = padL + i * bw + 3, y = H - padB - h;
