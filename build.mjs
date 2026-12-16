@@ -100,6 +100,12 @@ input,select{background:#0f0f0f;border:1px solid var(--line);color:var(--text);b
 .list .card small{color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;color:var(--muted);font-size:13px}
 .signup{display:flex;gap:8px;flex-wrap:wrap}.signup input{flex:1;min-width:220px}
+/* Email capture in the hero: visible on a phone without scrolling (job 126, Dec 16). */
+.capture{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:4px 0 10px;max-width:640px}
+.capture p{margin:0 0 10px;font-size:15px;line-height:1.45}.capture .note{margin:8px 0 0;font-size:13px}.capture .note:empty{display:none}
+.brand,nav.links a{white-space:nowrap;overflow-wrap:normal}@media (max-width:400px){header.top .wrap{gap:12px}nav.links{gap:12px;font-size:13px}}@media (max-width:350px){.brand{font-size:12px;letter-spacing:.04em}nav.links{gap:9px;font-size:12px}}
+.signup input{font-size:16px}.herolinks{margin:6px 0 0;font-size:15px}
+@media (max-width:560px){.hero{padding:22px 0 12px;display:flex;flex-direction:column}.hero>.kicker{order:-3}.hero>h1{order:-2}.hero>.capture{order:-1;margin:0 0 14px}h1{margin:8px 0 10px}.sub{font-size:16px;line-height:1.5}.meta{margin:12px 0 14px}.signup input,.signup .btn{flex:1 1 100%;min-width:0}}
 .pill{display:inline-block;background:rgba(146,190,43,.12);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 /* Long source links and stat text wrap on phones instead of making the page scroll sideways (sitecheck Dec 16). */
 a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min-width:0}
@@ -233,7 +239,9 @@ function racePage(r0, all) {
 <h1>${esc(c.title)}</h1>
 <p class="sub">${esc(c.intro)}</p>
 <div class="meta"><span class="chip">${esc(dateLabel(r))}</span><span class="chip">${esc(place(r))}</span>${f.distance_label ? `<span class="chip">${esc(f.distance_label)}</span>` : ""}${f.elevation_gain_ft ? `<span class="chip">${num(f.elevation_gain_ft)} ft gain</span>` : ""}</div>
-<a class="btn" href="#plan">See the race plan</a> <a class="btn ghost" href="#pacing">Free pace calculator</a>
+<div class="capture noprint"><p><b>Free printable pace chart:</b> your arrival time at every aid station for three finish goals, with your cutoff buffers. Sent to your inbox.</p>
+${signupBox(r.slug, "Email me the pace chart")}</div>
+<p class="herolinks noprint"><a href="#plan">See the race plan</a> · <a href="#pacing">Pace calculator</a></p>
 </section>
 
 <h2>${esc(r.name)} at a glance</h2>
@@ -320,7 +328,8 @@ function cardHtml(r) {
 function listPage({ path, title, h1, intro, items, extra = "" }) {
   const byMonth = new Map();
   for (const r of items) { const k = r.edition_date ? monthKey(r.edition_date) : "Date to be announced"; if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(r); }
-  const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div><h1>${esc(h1)}</h1><p class="sub">${esc(intro)}</p></section>
+  const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div><h1>${esc(h1)}</h1><p class="sub">${esc(intro)}</p>
+<div class="capture noprint"><p><b>New race guides every week.</b> Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates")}</div></section>
 ${extra}
 ${[...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards list">${rs.map(cardHtml).join("")}</div>`).join("")}
 <h2>New race guides every week</h2><p>Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates")}
