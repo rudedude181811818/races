@@ -150,6 +150,24 @@ function signupBox(slug, text) {
 <p class="note" data-signup-msg></p>`;
 }
 
+// Guide-specific signup hook, built from races.facts with a template (no AI) so every promise matches what races-mail sends:
+// the pace email tables every aid row with cutoff buffers; dated races also get the taper/fueling/drop-bag countdown (job 173, Dec 17).
+function signupHook(r, rows) {
+  const f = r.facts || {}, name = esc(r.name);
+  const dist = Number(f.distance_mi || r.distance_mi) || 0;
+  const aids = rows.filter((a) => !/^finish$/i.test(a.name) && !(dist && a.mile >= dist - 0.3));
+  const cuts = rows.filter((a) => a.cutoff && !/h limit$/i.test(a.cutoff)).length;
+  const limit = f.time_limit_hours ? ` against the ${esc(f.time_limit_hours)}-hour limit` : "";
+  let what;
+  if (aids.length >= 2 && !f.aid_list_note) what = `your arrival time at ${aids.length === 2 ? "both" : `all ${aids.length}`} aid stations for three finish goals${cuts ? `, with your buffer on ${cuts === 1 ? "the cutoff" : `each of the ${cuts} cutoffs`}` : limit}`;
+  else if (rows.length) what = `your arrival time at ${aids.length === 1 ? "the published checkpoint" : `the ${aids.length} published checkpoints`} and the finish for three finish goals${limit}`;
+  const upcoming = r.edition_date && !r.date_estimated && r.edition_date > buildTime.slice(0, 10);
+  const then = upcoming ? ` Then taper, fueling and race-week reminders counted back from the ${esc(fmtDate(r.edition_date))} start.` : "";
+  // No published aid list: the pace email can only point at the live calculator, so don't promise a chart.
+  if (!rows.length) return `<b>Get the ${name} race-prep emails:</b> ${(r.content?.key_challenges || []).length ? "the things that decide this race and " : ""}a link to the live pace calculator.${then} Free.`;
+  return `<b>Get the ${name} pace chart by email:</b> ${what}.${then} Free.`;
+}
+
 function offerBlock(r) {
   const plan = buyLink("plan", r.slug), kit = buyLink("kit", r.slug);
   if (!plan && !kit) {
@@ -204,6 +222,8 @@ function racePage(r0, all) {
   const f = r.facts, c = r.content, st = c.stats || {}, w = r.weather;
   const path = `${BASE}/${r.slug}/`;
   const rows = aidRows(r);
+  const hook = signupHook(r, rows);
+  const hookBtn = rows.length ? "Email me the pace chart" : "Send me the race emails";
   const stats = [
     ["Distance", f.distance_label || (f.distance_mi ? `${f.distance_mi} mi` : null)],
     ["Elevation gain", f.elevation_gain_ft ? `${num(f.elevation_gain_ft)} ft` : null],
@@ -239,8 +259,8 @@ function racePage(r0, all) {
 <h1>${esc(c.title)}</h1>
 <p class="sub">${esc(c.intro)}</p>
 <div class="meta"><span class="chip">${esc(dateLabel(r))}</span><span class="chip">${esc(place(r))}</span>${f.distance_label ? `<span class="chip">${esc(f.distance_label)}</span>` : ""}${f.elevation_gain_ft ? `<span class="chip">${num(f.elevation_gain_ft)} ft gain</span>` : ""}</div>
-<div class="capture noprint"><p><b>Free printable pace chart:</b> your arrival time at every aid station for three finish goals, with your cutoff buffers. Sent to your inbox.</p>
-${signupBox(r.slug, "Email me the pace chart")}</div>
+<div class="capture noprint"><p>${hook}</p>
+${signupBox(r.slug, hookBtn)}</div>
 <p class="herolinks noprint"><a href="#plan">See the race plan</a> · <a href="#pacing">Pace calculator</a></p>
 </section>
 
@@ -267,9 +287,9 @@ ${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td><td cl
 <div id="calc-out"></div>
 <script type="application/json" id="calc-data">${JSON.stringify(calcData).replace(/</g, "\\u003c")}</script>
 <p class="note">Even-effort estimate: it splits your time by distance only, so real splits will be slower on climbs and faster on descents. Use it to see where cutoffs get tight.</p>
-<div class="card" style="margin-top:16px"><h3>Get the printable ${esc(r.name)} pace chart</h3>
-<p>Arrival times at every aid station for three finish goals, with your buffer on each cutoff, sent to your inbox. Free.</p>
-${signupBox(r.slug, "Email me the pace chart")}</div>
+<div class="card" style="margin-top:16px"><h3>${rows.length ? `Get the printable ${esc(r.name)} pace chart` : `Get the ${esc(r.name)} race-prep emails`}</h3>
+<p>${hook.replace(/^<b>.*?<\/b> /, "").replace(/^./, (x) => x.toUpperCase())}</p>
+${signupBox(r.slug, hookBtn)}</div>
 <p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${PLAN50K_URL}">Get the free dated 12-week 50K plan</a>.</p>
 
 ${w ? `<h2>Race-day weather history</h2>
@@ -299,6 +319,9 @@ ${offerBlock(r)}
 
 <h2>${esc(r.name)} FAQ</h2>
 ${(c.faq || []).map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("")}
+
+<div class="card capture noprint" id="signup-end" style="margin-top:20px"><p>${hook}</p>
+${signupBox(r.slug, hookBtn)}</div>
 
 <h2>Sources</h2>
 <p class="note">Official website: <a href="${esc(r.website)}" rel="nofollow noopener">${esc(r.website)}</a></p>
