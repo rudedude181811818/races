@@ -13,8 +13,8 @@ const QUALIFIER = /qualifier for the 100|qualifier is required|you need a|entran
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
-export function first100Page(races, h) {
-  const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows } = h;
+// Scores every published 100-miler for a first attempt; also used by the post-lottery page (open100.mjs).
+export function rankFirst100(races, aidRows) {
   const pool = races.filter((r) => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110; });
 
   const scored = pool.map((r) => {
@@ -65,6 +65,12 @@ export function first100Page(races, h) {
 
   const ranked = scored.filter((s) => !s.blocked).sort((a, b) => b.score - a.score || (a.gpm ?? 999) - (b.gpm ?? 999) || (b.tl || 0) - (a.tl || 0));
   const blocked = scored.filter((s) => s.blocked);
+  return { pool, scored, ranked, blocked };
+}
+
+export function first100Page(races, h) {
+  const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows } = h;
+  const { pool, scored, ranked, blocked } = rankFirst100(races, aidRows);
   const tier = (s) => s.score >= 5 ? "Great first 100" : s.score >= 2.5 ? "Good with the right training" : "Better as a second 100";
   const top = ranked.slice(0, 10);
 
@@ -138,7 +144,7 @@ ${blocked.length ? `<h3 style="margin-top:22px">Not open to first-timers</h3><p 
 ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("\n")}
 
 <div class="card capture noprint" style="margin-top:20px"><p><b>Found your race?</b> Every guide has a free pace calculator with your buffer on each cutoff. Leave your email for registration reminders and new guides.</p>${signupBox("", "Send me race updates")}</div>
-<p class="noprint" style="margin-top:14px"><a href="${BASE}/registration-2027/">2027 registration and lottery dates</a> · <a href="${BASE}/distance/100-mile/">All 100-mile guides</a></p>
+<p class="noprint" style="margin-top:14px"><a href="${BASE}/100-mile-races-still-open-2027/">100-mile races still open for 2027</a> · <a href="${BASE}/registration-2027/">2027 registration and lottery dates</a> · <a href="${BASE}/distance/100-mile/">All 100-mile guides</a></p>
 <style>.f100 ul{padding-left:18px;margin:10px 0 12px;font-size:14px}.f100 li{margin:3px 0}.f100 .ok-li::marker{color:var(--accent)}.f100 .warn-li{color:#f5d08a}.f100 .warn-li::marker{color:#f5b041}.f100t td{white-space:nowrap}.f100t td:nth-child(2){white-space:normal;min-width:170px}</style>
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
 

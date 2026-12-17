@@ -83,6 +83,7 @@ ${list.map(row).join("\n")}
 <h1>2027 ultra registration and lottery dates</h1>
 <p class="sub">How to get into ${rows.length} trail races and ultras in 2027: which ones are lotteries, which are open now, which are full, and when registration opens. Updated ${esc(updated)}.</p>
 <div class="capture noprint"><p><b>Don't miss a lottery window.</b> Get an email when we add races and when registration news changes for the races we cover.</p>${signupBox("", "Remind me")}</div></section>
+<p class="noprint"><b>Missed a lottery?</b> <a href="${BASE}/100-mile-races-still-open-2027/">See the 100-mile races still open for 2027</a>.</p>
 <p class="meta"><a class="chip" href="#lottery">Lotteries (${counts.lottery})</a><a class="chip" href="#notyet">Not open yet (${counts.notyet})</a><a class="chip" href="#open">Open now (${counts.open})</a><a class="chip" href="#full">Full (${counts.full})</a></p>
 <p class="noprint"><label for="regdist">Distance: </label><select id="regdist"><option value="">All distances</option>${dists.map((g) => `<option value="${esc(g.slug)}">${esc(g.label)}</option>`).join("")}</select></p>
 ${sections}
