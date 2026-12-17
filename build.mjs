@@ -77,6 +77,8 @@ const stateName = (s) => STATES[s] || s;
 const buyLink = (tier, slug) => offers[tier]?.link ? `${offers[tier].link}${offers[tier].link.includes("?") ? "&" : "?"}client_reference_id=${encodeURIComponent(slug)}` : "";
 
 // ---------- layout ----------
+// Speed: fonts load without blocking render (system font shows first); CSS is inlined so pages need no extra blocking request.
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap";
 const CSS = `
 :root{--bg:#0a0a0a;--panel:#141414;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#92be2b;--accent-ink:#0a0a0a}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -135,6 +137,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;colo
 a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min-width:0}
 @media print{header.top,footer,.noprint{display:none}body{background:#fff;color:#000}.week,.card,details{background:#fff;border-color:#ccc}a{color:#000}}
 `;
+const CSS_MIN = CSS.replace(/\s*\n\s*/g, "");
 
 // Search snippets (job 241, Dec 17): Google cuts titles past ~60 chars and descriptions past ~160, so long titles drop the
 // brand suffix and descriptions end on a whole sentence or word. Every page gets an og:image (the race's pin, else the site pin).
@@ -161,8 +164,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta name="generator" content="100ms-races">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1000"><meta property="og:image:height" content="1500"><meta property="og:site_name" content="100 Mile Supply"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${BASE}/assets/site.css?v=${buildTime.slice(0, 10)}">
+<link rel="preload" as="style" href="${FONT_CSS}"><link href="${FONT_CSS}" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="${FONT_CSS}" rel="stylesheet"></noscript>
+<style>${CSS_MIN}</style>
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 ${extraHead}
 </head><body>
