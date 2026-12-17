@@ -269,6 +269,7 @@ ${signupBox(r.slug, hookBtn)}</div>
 ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
 ${f.entry ? `<p class="note" style="margin-top:12px"><b>Entry:</b> ${esc(f.entry)}</p>` : ""}
+${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a></p>` : ""}
 ${f.date_note ? `<p class="note"><b>Date:</b> ${esc(f.date_note)}</p>` : ""}
 
 <h2>The course</h2>

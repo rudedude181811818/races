@@ -16,6 +16,10 @@ export function regType(r) {
     if (/lottery|application|invit|qualif.*apply/.test(t)) return "lottery";
     if (/sold|full|wait/.test(t)) return "full";
     if (/not.?open|closed|tba|unknown/.test(t)) return "notyet";
+    // AI Max jobs 175/176 write type first-come|qualifier plus status open|upcoming|full|closed|not_announced.
+    const st = String(reg.status || "").toLowerCase();
+    if (/full|sold|wait|closed/.test(st)) return "full";
+    if (/upcoming|not.?announced|not.?open/.test(st)) return "notyet";
     return "open";
   }
   const e = String(r.facts?.entry || "");
@@ -38,7 +42,10 @@ export function entrySummary(r, max = 260) {
   for (const p of parts) { if ((out + p).length > max && out) break; out += p; }
   out = out.trim();
   if (out.length > max) out = out.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
-  const extra = reg && typeof reg === "object" && reg.opens && !out.includes(reg.opens) ? ` Opens ${reg.opens}.` : "";
+  const iso = reg && typeof reg === "object" && /^\d{4}-\d{2}-\d{2}$/.test(String(reg.opens || "")) ? reg.opens : "";
+  const nice = iso ? new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "";
+  const future = iso && iso > new Date().toISOString().slice(0, 10);
+  const extra = nice && !out.includes(nice) && !out.includes(iso) ? ` ${future ? "Opens" : "Opened"} ${nice}.` : "";
   return out + extra;
 }
 
