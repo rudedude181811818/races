@@ -136,8 +136,21 @@ a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min
 @media print{header.top,footer,.noprint{display:none}body{background:#fff;color:#000}.week,.card,details{background:#fff;border-color:#ccc}a{color:#000}}
 `;
 
-function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false }) {
+// Search snippets (job 241, Dec 17): Google cuts titles past ~60 chars and descriptions past ~160, so long titles drop the
+// brand suffix and descriptions end on a whole sentence or word. Every page gets an og:image (the race's pin, else the site pin).
+const BRAND_SUFFIX = " | 100 Mile Supply";
+function seoTitle(t) { return t.length > 60 && t.endsWith(BRAND_SUFFIX) ? t.slice(0, -BRAND_SUFFIX.length) : t; }
+function seoDesc(d) {
+  d = String(d || "").replace(/\s+/g, " ").trim();
+  if (d.length <= 160) return d;
+  const cut = d.slice(0, 160), stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  if (stop >= 90) return cut.slice(0, stop + 1);
+  return cut.slice(0, 157).replace(/[\s,;:.\-]+\S*$/, "") + "...";
+}
+function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false, image = "" }) {
   const canonical = `${ORIGIN}${path}`;
+  title = seoTitle(title); description = seoDesc(description);
+  const img = image || `${ORIGIN}${BASE}/pins/_races.png`;
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -146,7 +159,7 @@ function page({ title, description, path, body, jsonld = [], extraHead = "", noi
 <link rel="canonical" href="${canonical}">
 ${noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta name="generator" content="100ms-races">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1000"><meta property="og:image:height" content="1500"><meta property="og:site_name" content="100 Mile Supply"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${BASE}/assets/site.css?v=${buildTime.slice(0, 10)}">
@@ -423,7 +436,7 @@ ${appCta(r)}
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
   return page({
     title: /100 Mile Supply/i.test(c.title) ? c.title : c.title.length <= 60 ? `${c.title} | 100 Mile Supply` : c.title,
-    description: c.meta_description || c.intro.slice(0, 155), path, body,
+    description: c.meta_description || c.intro, path, body, image: `${ORIGIN}${BASE}/pins/${r.slug}.png`,
     jsonld: [faqLd, crumbs, ...eventLd],
   });
 }
@@ -467,7 +480,7 @@ ${[...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards l
 <h2>New race guides every week</h2><p>Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates")}
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
   const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: items.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}${BASE}/${r.slug}/`, name: r.name })) };
-  return page({ title, description: intro.slice(0, 155), path, body, jsonld: [ld] });
+  return page({ title, description: intro, path, body, jsonld: [ld] });
 }
 
 // ---------- pages ----------
@@ -601,5 +614,14 @@ ${bars ? `${bars}<text x="90" y="1240" font-family="DejaVu Sans, Arial, sans-ser
 <text x="500" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#0a0a0a">100milesupply.com/races</text>
 </svg>`);
 }
+// Site-wide share image for hub pages (job 241); CI turns pins/*.svg into PNG.
+write(`${BASE}/pins/_races.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+<rect width="1000" height="1500" fill="#0a0a0a"/>
+<text x="90" y="170" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="bold" fill="#92be2b" letter-spacing="4">FREE RACE GUIDES</text>
+${["Ultra and", "trail race", "guides"].map((l, i) => `<text x="90" y="${330 + i * 118}" font-family="DejaVu Sans, Arial, sans-serif" font-size="92" font-weight="bold" fill="#ffffff">${l}</text>`).join("")}
+${["Course and aid stations", "Cutoffs and pacing", "Training plans", "2027 registration dates"].map((t, i) => `<text x="90" y="${780 + i * 80}" font-family="DejaVu Sans, Arial, sans-serif" font-size="50" fill="#a3a3a3">${t}</text>`).join("")}
+<rect x="90" y="1320" width="820" height="100" rx="18" fill="#92be2b"/>
+<text x="500" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#0a0a0a">100milesupply.com/races</text>
+</svg>`);
 writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, races: races.map((r) => ({ slug: r.slug, name: r.name, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
 console.log(`built ${races.length} race pages, ${urls.length} urls`);

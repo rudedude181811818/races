@@ -142,7 +142,7 @@ ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></det
 <script src="${BASE}/assets/race.js?v=${today}" defer></script>`;
 
   return page({
-    title: isU ? "Missed the UTMB Lottery? US 100-Mile Races You Can Still Enter for 2027" : "Didn't Get Into Western States? 100-Mile Races Still Open for 2027",
+    title: isU ? "Missed the UTMB Lottery? US 100-Milers Open for 2027" : "Missed Western States? 100-Mile Races Still Open for 2027",
     description: isU ? `UTMB 2027 lottery results land ${fmtDate(U.results)}. ${open.length} US 100-milers open now for 2027, lotteries still taking entries, and the best open first-100 picks, from official sites.` : `${n0(L.entrants)} runners entered for ${L.starters} spots. ${open.length} US 100-milers you can still enter for 2027, lotteries still open, and the best open first-100 picks, from official sites.`,
     path: `${BASE}${PATH}`, body, jsonld: [faqLd, listLd, crumbs],
   });
