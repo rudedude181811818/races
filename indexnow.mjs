@@ -1,6 +1,6 @@
 // Tells Bing/IndexNow about race pages published or updated in the last 26 hours (the "every 3h"
 // cron really fires every ~16-20h, so a 6h window missed most edits), plus the hub pages that list them,
-// plus the 2027 registration calendar and the first-100 ranking (they list every race), but only once 100milesupply.com/races is actually serving this site (proxy live).
+// plus the 2027 registration calendar and the first-100 / first-50K rankings (they list every race), but only once 100milesupply.com/races is actually serving this site (proxy live).
 const EXPORT_URL = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const HOST = "100milesupply.com";
 const live = await fetch(`https://${HOST}/races/`).then((r) => r.text()).catch(() => "");
@@ -15,7 +15,7 @@ try {
   const { readFileSync } = await import("node:fs");
   hubs = [...readFileSync(`${process.env.OUT || "out"}/sitemap.xml`, "utf8").matchAll(/<loc>([^<]+\/races\/(?:distance|state)\/[^<]+)<\/loc>/g)].map((m) => m[1]);
 } catch { /* sitemap not found: send the race pages only */ }
-const urlList = [...new Set([`https://${HOST}/races/`, `https://${HOST}/races/registration-2027/`, `https://${HOST}/races/first-100-mile-races/`, `https://${HOST}/races/first-50-mile-races/`, ...fresh.map((r) => `https://${HOST}/races/${r.slug}/`), ...hubs])];
+const urlList = [...new Set([`https://${HOST}/races/`, `https://${HOST}/races/registration-2027/`, `https://${HOST}/races/first-100-mile-races/`, `https://${HOST}/races/first-50-mile-races/`, `https://${HOST}/races/first-50k-races/`, ...fresh.map((r) => `https://${HOST}/races/${r.slug}/`), ...hubs])];
 const res = await fetch("https://api.indexnow.org/indexnow", {
   method: "POST", headers: { "content-type": "application/json; charset=utf-8" },
   body: JSON.stringify({ host: HOST, key: data.indexnow_key, keyLocation: `https://${HOST}/races/${data.indexnow_key}.txt`, urlList }),

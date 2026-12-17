@@ -5,6 +5,7 @@ import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
 import { first100Page } from "./first100.mjs";
 import { first50Page } from "./first50.mjs";
+import { first50kPage } from "./first50k.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
@@ -274,6 +275,7 @@ ${f.entry ? `<p class="note" style="margin-top:12px"><b>Entry:</b> ${esc(f.entry
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a></p>` : ""}
 ${distGroup(r).slug === "100-mile" ? `<p class="note noprint"><a href="${BASE}/first-100-mile-races/">Planning your first 100? See the best first 100-mile races, ranked</a></p>` : ""}
 ${["50-mile", "100k"].includes(distGroup(r).slug) ? `<p class="note noprint"><a href="${BASE}/first-50-mile-races/">Planning your first 50 or 100K? See the best first 50-mile races, ranked</a></p>` : ""}
+${distGroup(r).slug === "50k" ? `<p class="note noprint"><a href="${BASE}/first-50k-races/">Picking a first ultra? See the best first 50K races, ranked</a></p>` : ""}
 ${f.date_note ? `<p class="note"><b>Date:</b> ${esc(f.date_note)}</p>` : ""}
 
 <h2>The course</h2>
@@ -377,7 +379,8 @@ const hubLinks = `<div class="meta">${[...groups.values()].filter((g) => g.items
 ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("")}
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
-<a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a></div>`;
+<a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a>
+<a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a></div>`;
 
 write(`${BASE}/index.html`, listPage({
   path: `${BASE}/`, title: "Race Training Plans & Course Guides | 100 Mile Supply",
@@ -413,6 +416,9 @@ urls.push(`${ORIGIN}${BASE}/first-100-mile-races/`);
 // "Best first 50-mile races" ranking hub, with 100Ks as the next step (first50.mjs).
 writeDir(`${BASE}/first-50-mile-races`, first50Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows }));
 urls.push(`${ORIGIN}${BASE}/first-50-mile-races/`);
+// "Best first 50K races" ranking hub (first50k.mjs), same facts-only pattern for the 50K pool.
+const first50k = first50kPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup });
+if (first50k) { writeDir(`${BASE}/first-50k-races`, first50k); urls.push(`${ORIGIN}${BASE}/first-50k-races/`); }
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
 const MOVED = { "mohican-trail-run": "mohican-100", "superior-fall-trail-race": "superior-100" };
