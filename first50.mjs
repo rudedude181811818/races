@@ -118,7 +118,7 @@ ${list.map(row).join("\n")}
   const body = `<section class="hero"><div class="kicker"><a href="${BASE}/" style="color:inherit;text-decoration:none">Race guides</a> · 50 milers</div>
 <h1>Best first 50-mile races in the US for ${year}</h1>
 <p class="sub">We scored all ${n} US 50-mile races in our guides by how kind they are to a first-timer: the pace the time limit asks for, climbing per mile, course format, aid station spacing, altitude and how hard it is to get in. Every number comes from the race's published information. Updated ${esc(fmtDate(buildTime.slice(0, 10)))}.</p>
-<div class="capture noprint"><p><b>Picking your first 50?</b> Get an email when we add races and when registration news changes for the races we cover. Free.</p>${signupBox("", "Send me race updates")}</div></section>
+<div class="capture noprint"><p><b>Picking your first 50?</b> Get an email when we add races and when registration news changes for the races we cover. Free.</p>${signupBox("", "Send me race updates", "hub:first50:top")}</div></section>
 
 <h2>The top ${top.length} for a first 50</h2>
 <div class="cards">${top.map(card).join("")}</div>
@@ -145,7 +145,7 @@ ${blocked.length ? `<h3 style="margin-top:22px">Not open to first-timers</h3><p 
 <h2>Questions</h2>
 ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("\n")}
 
-<div class="card capture noprint" style="margin-top:20px"><p><b>Found your race?</b> Every guide has a free pace calculator with your buffer on each cutoff. Leave your email for registration reminders and new guides.</p>${signupBox("", "Send me race updates")}</div>
+<div class="card capture noprint" style="margin-top:20px"><p><b>Found your race?</b> Every guide has a free pace calculator with your buffer on each cutoff. Leave your email for registration reminders and new guides.</p>${signupBox("", "Send me race updates", "hub:first50:end")}</div>
 <p class="noprint" style="margin-top:14px"><a href="${BASE}/registration-2027/">2027 registration and lottery dates</a> · <a href="${BASE}/distance/50-mile/">All 50-mile guides</a> · <a href="${BASE}/distance/100k/">All 100K guides</a> · <a href="${BASE}/first-100-mile-races/">Best first 100-milers</a></p>
 <style>.f100 ul{padding-left:18px;margin:10px 0 12px;font-size:14px}.f100 li{margin:3px 0}.f100 .ok-li::marker{color:var(--accent)}.f100 .warn-li{color:#f5d08a}.f100 .warn-li::marker{color:#f5b041}.f100t td{white-space:nowrap}.f100t td:nth-child(2){white-space:normal;min-width:170px}</style>
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;

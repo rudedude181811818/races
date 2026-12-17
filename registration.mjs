@@ -82,14 +82,14 @@ ${list.map(row).join("\n")}
   const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div>
 <h1>2027 ultra registration and lottery dates</h1>
 <p class="sub">How to get into ${rows.length} trail races and ultras in 2027: which ones are lotteries, which are open now, which are full, and when registration opens. Updated ${esc(updated)}.</p>
-<div class="capture noprint"><p><b>Don't miss a lottery window.</b> Get an email when we add races and when registration news changes for the races we cover.</p>${signupBox("", "Remind me")}</div></section>
+<div class="capture noprint"><p><b>Don't miss a lottery window.</b> Get an email when we add races and when registration news changes for the races we cover.</p>${signupBox("", "Remind me", "hub:registration:top")}</div></section>
 <p class="noprint"><b>Missed a lottery?</b> <a href="${BASE}/100-mile-races-still-open-2027/">See the 100-mile races still open for 2027</a>.</p>
 <p class="meta"><a class="chip" href="#lottery">Lotteries (${counts.lottery})</a><a class="chip" href="#notyet">Not open yet (${counts.notyet})</a><a class="chip" href="#open">Open now (${counts.open})</a><a class="chip" href="#full">Full (${counts.full})</a></p>
 <p class="noprint"><label for="regdist">Distance: </label><select id="regdist"><option value="">All distances</option>${dists.map((g) => `<option value="${esc(g.slug)}">${esc(g.label)}</option>`).join("")}</select></p>
 ${sections}
 <h2>Questions</h2>
 ${faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n")}
-<div class="card capture noprint" style="margin-top:20px"><p><b>Training for one of these?</b> Each guide has the course, cutoffs, aid station gaps and a pace chart. Leave your email and we'll send registration reminders and new guides.</p>${signupBox("", "Remind me")}</div>
+<div class="card capture noprint" style="margin-top:20px"><p><b>Training for one of these?</b> Each guide has the course, cutoffs, aid station gaps and a pace chart. Leave your email and we'll send registration reminders and new guides.</p>${signupBox("", "Remind me", "hub:registration:end")}</div>
 <p class="note">We're independent and not affiliated with any race. Details can change; the official race website always takes priority.</p>
 <style>.regtable td{vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}.regtable th{text-align:left;padding:8px;color:var(--muted);font-weight:600}.regtable td:first-child{min-width:150px}.regtable td:nth-child(2),.regtable td:nth-child(3){white-space:nowrap}@media (max-width:560px){.regtable thead{display:none}.regtable tr{display:block;border-top:1px solid var(--line);padding:8px 0}.regtable td{display:block;border:0;padding:3px 0;white-space:normal!important}}</style>
 <script>(function(){var s=document.getElementById("regdist");if(!s)return;s.addEventListener("change",function(){var v=s.value;document.querySelectorAll(".regtable tbody tr").forEach(function(tr){tr.style.display=!v||tr.dataset.dist===v?"":"none"});if(window.axEv)window.axEv("filter","reg:"+(v||"all"))})})();</script>

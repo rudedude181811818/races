@@ -181,8 +181,8 @@ ${TRACK_TAG}
 </body></html>`;
 }
 
-function signupBox(slug, text) {
-  return `<form class="signup noprint" data-signup data-slug="${esc(slug || "")}">
+function signupBox(slug, text, src) {
+  return `<form class="signup noprint" data-signup data-slug="${esc(slug || "")}"${src ? ` data-src="${esc(src)}"` : ""}>
 <input type="email" name="email" required placeholder="you@email.com" aria-label="Email">
 <button class="btn" type="submit">${esc(text)}</button></form>
 <p class="note" data-signup-msg></p>`;
@@ -479,10 +479,10 @@ function listPage({ path, title, h1, intro, items, extra = "" }) {
   const byMonth = new Map();
   for (const r of items) { const k = r.edition_date ? monthKey(r.edition_date) : "Date to be announced"; if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(r); }
   const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div><h1>${esc(h1)}</h1><p class="sub">${esc(intro)}</p>
-<div class="capture noprint"><p><b>New race guides every week.</b> Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates")}</div></section>
+<div class="capture noprint"><p><b>New race guides every week.</b> Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:top")}</div></section>
 ${extra}
 ${[...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards list">${rs.map(cardHtml).join("")}</div>`).join("")}
-<h2>New race guides every week</h2><p>Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates")}
+<h2>New race guides every week</h2><p>Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:end")}
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
   const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: items.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}${BASE}/${r.slug}/`, name: r.name })) };
   return page({ title, description: intro, path, body, jsonld: [ld] });
