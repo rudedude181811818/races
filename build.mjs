@@ -320,7 +320,7 @@ function racePage(r0, all) {
   // Registration not open yet: the hero box leads with a reminder offer. races-regmail emails guide subscribers 1-3 days before facts.registration.opens.
   const reg = f.registration || {};
   const regSoon = /^\d{4}-\d{2}-\d{2}$/.test(reg.opens || "") && reg.opens > buildTime.slice(0, 10) && !["sold_out", "full", "closed"].includes(reg.status);
-  const heroHook = regSoon ? `<b>${reg.type === "lottery" ? "The lottery" : "Registration"} opens ${fmtDate(reg.opens)}.</b> We'll email you a reminder a few days before it opens. ${hook.replace(/^<b>.*?<\/b> /, "").replace(/^./, (x) => x.toUpperCase())}` : hook;
+  const heroHook = regSoon ? `<b>${reg.type === "lottery" ? "The lottery" : "Registration"} opens ${fmtDate(reg.opens)}.</b> We'll email you a reminder a few days before it opens. You also get ${rows.length ? "the pace chart" : "the race-prep emails"} now: ${hook.replace(/^<b>.*?<\/b> /, "")}` : hook;
   const heroBtn = regSoon ? "Remind me" : hookBtn;
   const stats = [
     ["Distance", f.distance_label || (f.distance_mi ? `${f.distance_mi} mi` : null)],
