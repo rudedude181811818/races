@@ -2,6 +2,7 @@
 // Data comes from the races-engine edge function (Supabase). No dependencies: node build.mjs
 import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
+import { registrationPage } from "./registration.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
@@ -368,7 +369,8 @@ for (const r of races) {
   if (r.state) { if (!states.has(r.state)) states.set(r.state, []); states.get(r.state).push(r); }
 }
 const hubLinks = `<div class="meta">${[...groups.values()].filter((g) => g.items.length >= 2).map((g) => `<a class="chip" href="${BASE}/distance/${g.slug}/">${esc(g.label)}</a>`).join("")}
-${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("")}</div>`;
+${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("")}
+<a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a></div>`;
 
 write(`${BASE}/index.html`, listPage({
   path: `${BASE}/`, title: "Race Training Plans & Course Guides | 100 Mile Supply",
@@ -392,6 +394,10 @@ for (const [s, items] of states) {
   urls.push(`${ORIGIN}${p}`);
 }
 for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
+
+// 2027 registration and lottery calendar (registration.mjs)
+writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page }));
+urls.push(`${ORIGIN}${BASE}/registration-2027/`);
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
 const MOVED = { "mohican-trail-run": "mohican-100", "superior-fall-trail-race": "superior-100" };
