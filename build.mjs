@@ -8,6 +8,7 @@ import { first50Page } from "./first50.mjs";
 import { first50kPage } from "./first50k.mjs";
 import { open100Page, OPEN100_PATH, UTMB100_PATH } from "./open100.mjs";
 import { sharePage } from "./share.mjs";
+import { wsqPage, WSQ_PATH, WSQ_WINDOW, isWsQualifier } from "./wsq.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
@@ -367,6 +368,7 @@ ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
 ${f.entry ? `<p class="note" style="margin-top:12px"><b>Entry:</b> ${esc(f.entry)}</p>` : ""}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a></p>` : ""}
+${isWsQualifier(r.slug) ? `<p class="note noprint"><a href="${BASE}${WSQ_PATH}">${r.slug === "western-states-100" ? "Need a qualifier? See every Western States qualifying race we cover" : `A Western States qualifier: see all ${WSQ_WINDOW.lottery} qualifying races, time limits and dates`}</a></p>` : ""}
 ${distGroup(r).slug === "100-mile" ? `<p class="note noprint"><a href="${BASE}/first-100-mile-races/">Planning your first 100? See the best first 100-mile races, ranked</a></p>` : ""}
 ${["50-mile", "100k"].includes(distGroup(r).slug) ? `<p class="note noprint"><a href="${BASE}/first-50-mile-races/">Planning your first 50 or 100K? See the best first 50-mile races, ranked</a></p>` : ""}
 ${distGroup(r).slug === "50k" ? `<p class="note noprint"><a href="${BASE}/first-50k-races/">Picking a first ultra? See the best first 50K races, ranked</a></p>` : ""}
@@ -499,6 +501,7 @@ ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class=
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100s still open for 2027</b></a>
+<a class="chip" href="${BASE}${WSQ_PATH}"><b>Western States qualifiers</b></a>
 <a class="chip" href="${BASE}/missed-utmb-lottery-2027/"><b>Missed the UTMB lottery?</b></a>
 <a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a>
 <a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a>
@@ -548,6 +551,9 @@ urls.push(`${ORIGIN}${BASE}/first-50-mile-races/`);
 // "Best first 50K races" ranking hub (first50k.mjs), same facts-only pattern for the 50K pool.
 const first50k = first50kPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup, plan: { start: planStart, url: planUrl, fits: planFits, nyRace: PLAN_NY_RACE, nyUntil: PLAN_NY_UNTIL } });
 if (first50k) { writeDir(`${BASE}/first-50k-races`, first50k); urls.push(`${ORIGIN}${BASE}/first-50k-races/`); }
+// Western States qualifying races hub (wsq.mjs, job 307): official qualifier list x our guides.
+const wsq = wsqPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page });
+if (wsq) { writeDir(`${BASE}${WSQ_PATH.slice(0, -1)}`, wsq); urls.push(`${ORIGIN}${BASE}${WSQ_PATH}`); }
 // "Share your race" report form (share.mjs): faceless runner spotlights, posts to ms-club route=spotlight.
 writeDir(`${BASE}/share-your-race`, sharePage(races, { BASE, esc, shortName, page }));
 urls.push(`${ORIGIN}${BASE}/share-your-race/`);
