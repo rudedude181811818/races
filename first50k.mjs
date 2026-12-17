@@ -16,7 +16,7 @@ const ROAD = /^(the course is )?(entirely|all|fully) paved|paved road course|roa
 const r1 = (n) => Math.round(n * 10) / 10;
 
 export function first50kPage(races, h) {
-  const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup } = h;
+  const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup, plan } = h;
   const pool = races.filter((r) => distGroup(r).slug === "50k");
   if (pool.length < 3) return null;
 
@@ -113,11 +113,21 @@ export function first50kPage(races, h) {
   const names = (list) => list.map((s) => shortName(s.r)).join(", ").replace(/, ([^,]*)$/, " and $1");
   const slowest = [...timed].sort((a, b) => b.pace - a.pace)[0], fastest = [...timed].sort((a, b) => a.pace - b.pace)[0];
 
+  // Free dated 12-week plan box (job 207): a "Start Jan 4" call-to-action until Jan 4 2027, then a plain dated-plan box.
+  // Lists each 50K in our guides whose confirmed date is still a full plan away, with its own week-1 date.
+  const today = buildTime.slice(0, 10), ny = plan && today < plan.nyUntil;
+  const fits = plan ? pool.filter((r) => plan.fits(r, today)).sort((a, b) => a.edition_date.localeCompare(b.edition_date)) : [];
+  const fitsTxt = fits.map((r) => `<a href="${esc(plan.url("hub_race", r.edition_date, shortName(r)))}">${esc(shortName(r))}</a> (${esc(fmtDate(r.edition_date))}${/sold|full/.test(r.facts?.registration?.status || "") ? ", sold out" : ""}): start ${esc(fmtDate(plan.start(r.edition_date)))}`).join(" · ");
+  const planBox = !plan ? "" : `<div class="card nyplan noprint" id="plan"><h2 style="margin-top:0">${ny ? "New Year start: Monday, January 4" : "Free 12-week plan, dated to your race"}</h2>
+<p>Our free first-50K plan puts every run on a real date, with easy weeks, a taper and a calendar file for your phone. ${ny ? "Start on the first Monday of 2027 and you are ready for a 50K on Saturday, March 27 or Sunday, March 28. Racing later? Start one week later for each week your race is later." : "Pick your race day and week 1 is counted back from it."}</p>
+<a class="btn" href="${esc(ny ? plan.url("hub_newyear", plan.nyRace) : plan.url("hub_plan"))}">${ny ? "Start Jan 4: get the free plan" : "Get the free dated plan"}</a>
+${fits.length ? `<p class="note" style="margin-top:12px"><b>Plan start dates for 50Ks in our guides:</b> ${fitsTxt}</p>` : ""}</div>`;
   const faq = [
     { q: "What is the best first 50K in the US?", a: `Of the ${n} US 50K races in our guides, the friendliest for a first ultra by our scoring are ${names(ranked.slice(0, 3))}. ${shortName(ranked[0].r)} scores best: ${ranked[0].pros.slice(0, 2).join("; ").toLowerCase()}.` },
     { q: "Which 50K races are the flattest?", a: `By climbing per mile: ${flattest.map((s) => `${shortName(s.r)} (${s.gpm} ft per mile)`).join(", ")}. The steepest we cover are ${steepest.map((s) => `${shortName(s.r)} (${s.gpm} ft per mile)`).join(", ")}: those are mountain races where most runners hike a lot of the course.` },
     ...(timed.length >= 2 ? [{ q: "How long do you get to finish a 50K?", a: `Across the ${timed.length} races here with a published limit, you get ${Math.min(...timed.map((s) => s.tl))} to ${Math.max(...timed.map((s) => s.tl))} hours. What matters for a first ultra is the pace that limit needs: ${shortName(fastest.r)} needs about ${Math.round(fastest.pace)} minutes per mile, while ${shortName(slowest.r)} allows about ${Math.round(slowest.pace)}${slowest.gpm > (fastest.gpm || 0) + 50 ? " (it has far more climbing)" : ""}. Each guide has a free pace calculator against every cutoff.` }] : []),
     ...(openNow.length ? [{ q: "Which first 50Ks can I sign up for right now?", a: `Open now with no lottery and no qualifier, from our list: ${names(openNow)}. Each guide links to the official registration page. Popular races can sell out, so check the race site.` }] : []),
+    ...(plan ? [{ q: "When should I start training for a first 50K?", a: `About 12 weeks before race day if you already run around 20 miles a week. ${ny ? "Starting on Monday, January 4, 2027 has you ready for a 50K on March 27 or 28. " : ""}${fits.length ? `For the 50Ks in our guides: ${fits.slice(0, 4).map((r) => `${shortName(r)} (${fmtDate(r.edition_date)}) means starting ${fmtDate(plan.start(r.edition_date))}`).join("; ")}. ` : ""}Our free dated plan counts every week back from your race day.` }] : []),
     { q: "Is a 50K a good first ultramarathon?", a: "A 50K is 31 miles, about 5 miles longer than a marathon, which makes it the most common first ultra. On trail, time on your feet matters more than distance: a steep mountain 50K can take twice as long as a flat one, so climbing per mile and the time limit tell you more than the distance does." },
     { q: "Do I need a qualifier to run a 50K?", a: `${scored.filter((s) => s.qualifier).length ? `${scored.filter((s) => s.qualifier).length} of the ${n} races we cover ask for a qualifying finish.` : `None of the ${n} 50Ks we cover ask for a qualifying race.`} Most 50Ks take anyone who registers; some set a minimum age. Each guide's entry section has the exact rule.` },
   ];
@@ -132,6 +142,7 @@ export function first50kPage(races, h) {
 <h1>Best first 50K races in the US for ${year}</h1>
 <p class="sub">We scored all ${n} US 50K races in our guides by how kind they are to a first ultra: the pace the time limit needs, climbing per mile, course format, aid spacing, altitude, race-week heat and how hard it is to get in. ${also.length ? `Below that, ${also.length} more races we cover that also hold a 50K. ` : ""}Every number comes from the race's published information. Updated ${esc(fmtDate(buildTime.slice(0, 10)))}.</p>
 <div class="capture noprint"><p><b>Picking your first 50K?</b> Get an email when we add races and when registration news changes for the races we cover. Free.</p>${signupBox("", "Send me race updates")}</div></section>
+${planBox}
 
 <h2>${top.length < 10 ? `All ${top.length}, ranked for a first ultra` : "The top 10 for a first 50K"}</h2>
 <div class="cards">${top.map(card).join("")}</div>
@@ -165,12 +176,12 @@ ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></det
 
 <div class="card capture noprint" style="margin-top:20px"><p><b>Found your race?</b> Every guide has a free pace calculator with your buffer on each cutoff. Leave your email for registration reminders and new guides.</p>${signupBox("", "Send me race updates")}</div>
 <p class="noprint" style="margin-top:14px"><a href="${BASE}/distance/50k/">All 50K guides</a> · <a href="${BASE}/registration-2027/">2027 registration and lottery dates</a> · <a href="${BASE}/first-50-mile-races/">Next step: best first 50-mile races</a> · <a href="${BASE}/first-100-mile-races/">Best first 100-mile races</a></p>
-<style>.f100 ul{padding-left:18px;margin:10px 0 12px;font-size:14px}.f100 li{margin:3px 0}.f100 .ok-li::marker{color:var(--accent)}.f100 .warn-li{color:#f5d08a}.f100 .warn-li::marker{color:#f5b041}.f100t td{white-space:nowrap}.f100t td:nth-child(2){white-space:normal;min-width:170px}.f50a td:first-child{white-space:normal;min-width:170px}.f50a td:nth-child(4){white-space:normal;min-width:200px}</style>
+<style>.f100 ul{padding-left:18px;margin:10px 0 12px;font-size:14px}.f100 li{margin:3px 0}.f100 .ok-li::marker{color:var(--accent)}.f100 .warn-li{color:#f5d08a}.f100 .warn-li::marker{color:#f5b041}.f100t td{white-space:nowrap}.f100t td:nth-child(2){white-space:normal;min-width:170px}.f50a td:first-child{white-space:normal;min-width:170px}.f50a td:nth-child(4){white-space:normal;min-width:200px}.nyplan{margin-top:18px;border-left:5px solid var(--accent)}.nyplan .note a{white-space:nowrap}</style>
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
 
   return page({
     title: `Best First 50K Races in the US (${year}) | 100 Mile Supply`,
-    description: `${n} US 50K races ranked for a first ultra by time limit pace, climbing per mile, course format, aid spacing, altitude, heat and entry rules. All from official race data.`,
+    description: `${n} US 50K races ranked for a first ultra by time limit pace, climbing per mile, course format, aid spacing, altitude, heat and entry rules${ny ? ", plus a free 12-week plan that starts Jan 4" : ""}. All from official race data.`,
     path: `${BASE}/first-50k-races/`, body, jsonld: [faqLd, listLd, crumbs],
   });
 }

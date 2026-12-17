@@ -17,6 +17,14 @@ const OUT = process.env.OUT || "out";
 const APP_URL = "https://apps.apple.com/app/id6773119878";
 const STORE_URL = "https://100milesupply.com/";
 const PLAN50K_URL = "https://100mile.ai-systems.cc/?utm_source=guides&utm_medium=race_guide&utm_content=pace_chart";
+// Free dated 12-week 50K plan (100mile.ai-systems.cc, test 72). Week 1 starts on the Monday 11 weeks before race week
+// (same maths as the plan site's plan.js), so a 50K on Sat Mar 27 / Sun Mar 28 2027 starts on Mon Jan 4 (New Year push, job 207).
+// The plan site reads ?race=YYYY-MM-DD (and ?for=<race name>) and ignores a date that is under 12 weeks away.
+const PLAN_NY_RACE = "2027-03-27", PLAN_NY_UNTIL = "2027-01-05";
+const planStart = (iso) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) - 77); return d.toISOString().slice(0, 10); };
+const planUrl = (content, race, name) => `https://100mile.ai-systems.cc/?${race ? `race=${race}&` : ""}${name ? `for=${encodeURIComponent(name)}&` : ""}utm_source=guides&utm_medium=race_guide&utm_content=${content}`;
+// A guide's own date works for the plan only when it is a confirmed date at least a full plan away.
+const planFits = (r, today) => !!(r.edition_date && !r.date_estimated && planStart(r.edition_date) >= today);
 // Race reports form on our own domain (share.mjs, job 191); guides pass ?race=<slug> so the race name is filled in.
 const STORY_URL = `${BASE}/share-your-race/`;
 // Free embeddable pace calculator for race websites (100mile.ai-systems.cc, test 157, job 203).
@@ -269,6 +277,12 @@ function gapChart(rows) {
 <figcaption class="note">Miles between aid stations. Longest stretch (green): ${longest.gap} mi, arriving at ${esc(longest.name)}.</figcaption></figure>`;
 }
 
+const planLine = (r) => {
+  const today = buildTime.slice(0, 10);
+  if (distGroup(r).slug === "50k" && planFits(r, today)) return `<p class="note noprint" style="margin-top:12px"><b>Training for ${esc(shortName(r))}?</b> <a href="${esc(planUrl("guide_dated", r.edition_date, shortName(r)))}">Get the free 12-week 50K plan dated to race day</a>: week 1 starts Monday, ${esc(fmtDate(planStart(r.edition_date)))}.</p>`;
+  if (today < PLAN_NY_UNTIL) return `<p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${esc(planUrl("guide_newyear", PLAN_NY_RACE))}">Start the free 12-week 50K plan on Monday, January 4</a>, ready for a 50K on March 27 or 28.</p>`;
+  return `<p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${PLAN50K_URL}">Get the free dated 12-week 50K plan</a>.</p>`;
+};
 const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Training Guide|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+\(?20\d\d\)?$/, "").trim() || r.name;
 function racePage(r0, all) {
   const r = { ...r0, name: shortName(r0) };
@@ -349,7 +363,7 @@ ${crewSheetNote(r, rows)}
 <p>${hook.replace(/^<b>.*?<\/b> /, "").replace(/^./, (x) => x.toUpperCase())}</p>
 ${signupBox(r.slug, hookBtn)}</div>
 ${RD_KEYS[r.slug] ? `<p class="note noprint" style="margin-top:12px"><b>Help run the ${esc(r.name)}?</b> <a href="${RD_URL}?race=${RD_KEYS[r.slug]}&amp;utm_source=races&amp;utm_medium=guide&amp;utm_content=${esc(r.slug)}">Put a free pace and cutoff calculator for this race on its website</a>, with its aid stations already filled in.</p>` : ""}
-<p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${PLAN50K_URL}">Get the free dated 12-week 50K plan</a>.</p>
+${planLine(r)}
 
 ${w ? `<h2>Race-day weather history</h2>
 <div class="grid">
@@ -474,7 +488,7 @@ if (open100) { writeDir(`${BASE}${OPEN100_PATH.slice(0, -1)}`, open100); urls.pu
 writeDir(`${BASE}/first-50-mile-races`, first50Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows }));
 urls.push(`${ORIGIN}${BASE}/first-50-mile-races/`);
 // "Best first 50K races" ranking hub (first50k.mjs), same facts-only pattern for the 50K pool.
-const first50k = first50kPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup });
+const first50k = first50kPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup, plan: { start: planStart, url: planUrl, fits: planFits, nyRace: PLAN_NY_RACE, nyUntil: PLAN_NY_UNTIL } });
 if (first50k) { writeDir(`${BASE}/first-50k-races`, first50k); urls.push(`${ORIGIN}${BASE}/first-50k-races/`); }
 // "Share your race" report form (share.mjs): faceless runner spotlights, posts to ms-club route=spotlight.
 writeDir(`${BASE}/share-your-race`, sharePage(races, { BASE, esc, shortName, page }));
