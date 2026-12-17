@@ -117,6 +117,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .offer ul{padding-left:18px;color:#d4d4d4;margin:12px 0 20px}.offer .best{border-color:var(--accent)}
 .week{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px}
 .week ol{margin:8px 0 0;padding-left:0;list-style:none}.week li{padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}.week li:last-child{border:0}
+/* Speed: the page has no <img> tags (aid chart is inline SVG), so lazy-render below-the-fold plan weeks and charts instead of loading="lazy". */
+.week,figure{content-visibility:auto;contain-intrinsic-size:auto 320px}
+@media print{.week,figure{content-visibility:visible}}
 details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px}
 summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:#d4d4d4}
 .calc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
