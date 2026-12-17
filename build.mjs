@@ -225,20 +225,22 @@ function crewSheetLink(r, rows) {
   if (key) return { url: `${CREW_URL}?race=${key}&${crewUtm("crew_sheet")}`, prefilled: true };
   const f = r.facts, d = Number(f.distance_mi || r.distance_mi || 0), clock = startClock(f.start_time);
   const aids = rows.filter((a) => a.mile > 0 && a.mile < d && a.name && a.name !== "Finish");
-  if (f.aid_list_note || aids.length < 2 || !clock || !r.edition_date || !d) return { url: `${CREW_URL}?${crewUtm("crew_sheet_blank")}`, prefilled: false };
-  const lim = Number(f.time_limit_hours) || 0;
-  const o = { r: "own", g: lim ? Math.min(120, Math.max(3, Math.round(lim - 2))) : 30, f: "l", on: r.name.slice(0, 50), od: d,
-    ol: aids.slice(0, 40).map((a) => `${String(a.name).replace(/[\r\n,]+/g, " ").trim().slice(0, 40)}, ${a.mile}`).join("\n"),
-    os: `${r.edition_date}T${clock}`, ox: Math.min(120, lim) };
+  if (!clock || !r.edition_date || !d || d > 300) return { url: `${CREW_URL}?${crewUtm("crew_sheet_blank")}`, prefilled: false };
+  // No full aid list: still open "Another race" with the name, start and limit filled in, so only the stations are left to type.
+  // The sheet caps hours at 120, so a longer limit (Cocodona 125) is left blank rather than shown wrong.
+  const full = !f.aid_list_note && aids.length >= 2, lim0 = Number(f.time_limit_hours) || 0, lim = lim0 <= 120 ? lim0 : 0;
+  const o = { r: "own", g: lim ? Math.max(3, Math.round(lim - 2)) : lim0 ? 118 : 30, f: "l", on: r.name.slice(0, 50), od: d,
+    ol: full ? aids.slice(0, 40).map((a) => `${String(a.name).replace(/[\r\n,]+/g, " ").trim().slice(0, 40)}, ${a.mile}`).join("\n") : "",
+    os: `${r.edition_date}T${clock}`, ox: lim };
   const hash = Buffer.from(JSON.stringify(o), "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  return { url: `${CREW_URL}?${crewUtm("crew_sheet")}#${hash}`, prefilled: true };
+  return { url: `${CREW_URL}?${crewUtm(full ? "crew_sheet" : "crew_sheet_own")}#${hash}`, prefilled: full };
 }
 function crewSheetNote(r, rows) {
   if (!["100-mile", "200-plus"].includes(distGroup(r).slug)) return "";
   const { url, prefilled } = crewSheetLink(r, rows);
   return prefilled
     ? `<p class="note noprint"><b>Crewing or pacing ${esc(r.name)}?</b> <a href="${url}">Make a free crew sheet</a> with the runner's arrival time at each aid station for their goal. Print it, or text your crew a link they can update on race day.</p>`
-    : `<p class="note noprint"><b>Crewing or pacing ${esc(r.name)}?</b> <a href="${url}">Make a free crew sheet</a>: type in the aid stations once and get the runner's arrival time at each one, a printable page and a link for your crew.</p>`;
+    : `<p class="note noprint"><b>Crewing or pacing ${esc(r.name)}?</b> <a href="${url}">Make a free crew sheet</a>: type in the aid stations from the runner's manual and get the runner's arrival time at each one, a printable page and a link for your crew.</p>`;
 }
 
 // ---------- race page ----------
