@@ -15,6 +15,10 @@ const ORIGIN = "https://100milesupply.com";
 const BASE = "/races";
 const OUT = process.env.OUT || "out";
 const APP_URL = "https://apps.apple.com/app/id6773119878";
+// App Store campaign links (job 237): pt = App Store Connect provider id, ct = campaign (max 40 chars), so App Analytics
+// > Acquisition > Campaigns shows page views and installs per guide ("g-<slug>") and for the nav link ("races-nav").
+const APP_PT = "128939698";
+const appUrl = (ct) => `${APP_URL}?pt=${APP_PT}&ct=${encodeURIComponent(String(ct).slice(0, 40))}&mt=8`;
 const STORE_URL = "https://100milesupply.com/";
 const PLAN50K_URL = "https://100mile.ai-systems.cc/?utm_source=guides&utm_medium=race_guide&utm_content=pace_chart";
 // Free dated 12-week 50K plan (100mile.ai-systems.cc, test 72). Week 1 starts on the Monday 11 weeks before race week
@@ -151,7 +155,7 @@ ${extraHead}
 </head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="${STORE_URL}">100 MILE <span>SUPPLY</span></a>
-<nav class="links"><a href="${BASE}/">Race guides</a><a href="${STORE_URL}">Store</a><a href="${APP_URL}">App</a></nav>
+<nav class="links"><a href="${BASE}/">Race guides</a><a href="${STORE_URL}">Store</a><a href="${esc(appUrl("races-nav"))}">App</a></nav>
 </div></header>
 <main class="wrap">${body}</main>
 <footer><div class="wrap">
@@ -284,6 +288,15 @@ const planLine = (r) => {
   return `<p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${PLAN50K_URL}">Get the free dated 12-week 50K plan</a>.</p>`;
 };
 const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Training Guide|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+\(?20\d\d\)?$/, "").trim() || r.name;
+// Race-specific 100 Mile Coach app box (job 237). Links carry ct=g-<slug> (App Analytics) and data-ax-app (click tracker label).
+function appCta(r) {
+  const n = shortName(r), d = r.facts?.distance_label;
+  const when = r.edition_date && !r.date_estimated ? fmtDate(r.edition_date) : null;
+  const info = [d, when].filter(Boolean).join(", ");
+  return `<div class="card noprint" id="app" style="margin-top:28px"><h2 style="margin-top:0">Build your ${esc(n)} training plan in the 100 Mile Coach app</h2>
+<p>Set ${esc(n)}${info ? ` (${esc(info)})` : ""} as your goal race. 100 Mile Coach builds a week-by-week plan from your current running and the days you can train, then adjusts it when you miss a run or feel great. Free to start on iPhone.</p>
+<p style="margin:14px 0 0"><a class="btn" data-ax-app="${esc(r.slug)}" href="${esc(appUrl(`g-${r.slug}`))}" rel="noopener">Get the free app for ${esc(n)}</a></p></div>`;
+}
 function racePage(r0, all) {
   const r = { ...r0, name: shortName(r0) };
   const f = r.facts, c = r.content, st = c.stats || {}, w = r.weather;
@@ -406,8 +419,7 @@ ${related.length ? `<h2>Similar races</h2><div class="cards list">${related.map(
 <h2>Ran ${esc(r.name)}?</h2>
 <p>Finished or DNF, tell the next runner how it went: the hardest moment, one tip, and what you ate. <a href="${STORY_URL}?race=${encodeURIComponent(r.slug)}">Share your race report</a>.</p>
 
-<h2>Training for a race? Try 100 Mile Coach</h2>
-<p>Our app builds and adapts your training around your real runs. <a href="${APP_URL}">Get 100 Mile Coach on the App Store</a>.</p>
+${appCta(r)}
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
   return page({
     title: /100 Mile Supply/i.test(c.title) ? c.title : c.title.length <= 60 ? `${c.title} | 100 Mile Supply` : c.title,
