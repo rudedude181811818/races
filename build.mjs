@@ -6,6 +6,7 @@ import { registrationPage } from "./registration.mjs";
 import { first100Page } from "./first100.mjs";
 import { first50Page } from "./first50.mjs";
 import { first50kPage } from "./first50k.mjs";
+import { sharePage } from "./share.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
@@ -15,7 +16,8 @@ const OUT = process.env.OUT || "out";
 const APP_URL = "https://apps.apple.com/app/id6773119878";
 const STORE_URL = "https://100milesupply.com/";
 const PLAN50K_URL = "https://100mile.ai-systems.cc/?utm_source=guides&utm_medium=race_guide&utm_content=pace_chart";
-const STORY_URL = "https://100mile.ai-systems.cc/run-your-story/?utm_source=guides&utm_medium=race_guide&utm_content=bottom";
+// Race reports form on our own domain (share.mjs, job 191); guides pass ?race=<slug> so the race name is filled in.
+const STORY_URL = `${BASE}/share-your-race/`;
 // AI Max analytics (same tracker as every AI Max site): views, scroll, clicks.
 const TRACK_TAG = '<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script>';
 
@@ -141,7 +143,7 @@ ${extraHead}
 <footer><div class="wrap">
 <p>100 Mile Supply race guides are independent and not affiliated with or endorsed by any race. Race details come from each race's published information and can change; always confirm with the official race website and participant guide.</p>
 <p>Training plans are general guidance, not medical advice. Check with a doctor before starting a new training program.</p>
-<p><a href="${BASE}/">All race guides</a> · <a href="${BASE}/legal/">Terms, refunds &amp; privacy</a> · <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>
+<p><a href="${BASE}/">All race guides</a> · <a href="${STORY_URL}">Share your race</a> · <a href="${BASE}/legal/">Terms, refunds &amp; privacy</a> · <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>
 </div></footer>
 ${TRACK_TAG}
 </body></html>`;
@@ -339,7 +341,7 @@ ${signupBox(r.slug, hookBtn)}</div>
 ${related.length ? `<h2>Similar races</h2><div class="cards list">${related.map(cardHtml).join("")}</div>` : ""}
 
 <h2>Ran ${esc(r.name)}?</h2>
-<p>Tell other runners how it went. <a href="${STORY_URL}">Share your race story</a>.</p>
+<p>Finished or DNF, tell the next runner how it went: the hardest moment, one tip, and what you ate. <a href="${STORY_URL}?race=${encodeURIComponent(r.slug)}">Share your race report</a>.</p>
 
 <h2>Training for a race? Try 100 Mile Coach</h2>
 <p>Our app builds and adapts your training around your real runs. <a href="${APP_URL}">Get 100 Mile Coach on the App Store</a>.</p>
@@ -380,7 +382,8 @@ ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class=
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a>
-<a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a></div>`;
+<a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a>
+<a class="chip" href="${STORY_URL}">Share your race report</a></div>`;
 
 write(`${BASE}/index.html`, listPage({
   path: `${BASE}/`, title: "Race Training Plans & Course Guides | 100 Mile Supply",
@@ -419,6 +422,9 @@ urls.push(`${ORIGIN}${BASE}/first-50-mile-races/`);
 // "Best first 50K races" ranking hub (first50k.mjs), same facts-only pattern for the 50K pool.
 const first50k = first50kPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup });
 if (first50k) { writeDir(`${BASE}/first-50k-races`, first50k); urls.push(`${ORIGIN}${BASE}/first-50k-races/`); }
+// "Share your race" report form (share.mjs): faceless runner spotlights, posts to ms-club route=spotlight.
+writeDir(`${BASE}/share-your-race`, sharePage(races, { BASE, esc, shortName, page }));
+urls.push(`${ORIGIN}${BASE}/share-your-race/`);
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
 const MOVED = { "mohican-trail-run": "mohican-100", "superior-fall-trail-race": "superior-100" };
