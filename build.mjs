@@ -6,7 +6,7 @@ import { registrationPage } from "./registration.mjs";
 import { first100Page } from "./first100.mjs";
 import { first50Page } from "./first50.mjs";
 import { first50kPage } from "./first50k.mjs";
-import { open100Page, OPEN100_PATH } from "./open100.mjs";
+import { open100Page, OPEN100_PATH, UTMB100_PATH } from "./open100.mjs";
 import { sharePage } from "./share.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
@@ -445,6 +445,7 @@ ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class=
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100s still open for 2027</b></a>
+<a class="chip" href="${BASE}/missed-utmb-lottery-2027/"><b>Missed the UTMB lottery?</b></a>
 <a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a>
 <a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a>
 <a class="chip" href="${STORY_URL}">Share your race report</a></div>`;
@@ -483,6 +484,9 @@ urls.push(`${ORIGIN}${BASE}/first-100-mile-races/`);
 // "Didn't get into Western States?" post-lottery hub: 100-milers still open for 2027 (open100.mjs, test 151).
 const open100 = open100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows });
 if (open100) { writeDir(`${BASE}${OPEN100_PATH.slice(0, -1)}`, open100); urls.push(`${ORIGIN}${BASE}${OPEN100_PATH}`); }
+// Same page for runners in the UTMB 2027 lottery (results Feb 2 2027): open100.mjs "utmb" variant, test 165.
+const utmb100 = open100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewUrl: CREW_URL, planUrl: (c) => planUrl(c) }, "utmb");
+if (utmb100) { writeDir(`${BASE}${UTMB100_PATH.slice(0, -1)}`, utmb100); urls.push(`${ORIGIN}${BASE}${UTMB100_PATH}`); }
 
 // "Best first 50-mile races" ranking hub, with 100Ks as the next step (first50.mjs).
 writeDir(`${BASE}/first-50-mile-races`, first50Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows }));
