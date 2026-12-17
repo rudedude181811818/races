@@ -197,6 +197,44 @@ ${kit ? `<div class="card"><h3>${esc(short)} Race Day Kit</h3><div class="price"
 <p class="note">Delivered instantly after checkout. 30-day no-questions refund: email support@100milesupply.com.</p>`;
 }
 
+// ---------- crew sheet (test 112, job 208) ----------
+// Free crew sheet maker on the 100 Mile Coach site. 10 races are built in (cutoffs and crew rules); any other guide
+// with a published aid list opens it prefilled as "Another race" through the same #hash format crew.js reads.
+const CREW_URL = "https://100mile.ai-systems.cc/crew-sheet/";
+const CREW_KEYS = { "western-states-100": "ws", "hardrock-100": "hr", "bear-100": "bear", "wasatch-100": "was", "superior-100": "sup", "bighorn-100": "big", "leadville-100": "lead", "javelina-jundred": "jav", "vermont-100": "ver", "eastern-states-100": "eas" };
+const crewUtm = (content) => `utm_source=guides&utm_medium=race_guide&utm_content=${content}`;
+// First clock time in a free-text start ("6:00 AM CST, Saturday", "16:00", "12:00 p.m."), as "HH:MM"; null if unclear.
+function startClock(s) {
+  if (!s || /wave/i.test(s)) return null;
+  const m = String(s).match(/\b(\d{1,2}):(\d{2})\s*([ap])?\.?\s*m?\.?/i);
+  if (!m) return null;
+  let h = +m[1]; const min = +m[2], ap = (m[3] || "").toLowerCase();
+  if (min > 59 || h > 23 || (ap && (h < 1 || h > 12))) return null;
+  if (ap === "p" && h < 12) h += 12;
+  if (ap === "a" && h === 12) h = 0;
+  return `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
+}
+function crewSheetLink(r, rows) {
+  const key = CREW_KEYS[r.slug];
+  if (key) return { url: `${CREW_URL}?race=${key}&${crewUtm("crew_sheet")}`, prefilled: true };
+  const f = r.facts, d = Number(f.distance_mi || r.distance_mi || 0), clock = startClock(f.start_time);
+  const aids = rows.filter((a) => a.mile > 0 && a.mile < d && a.name && a.name !== "Finish");
+  if (f.aid_list_note || aids.length < 2 || !clock || !r.edition_date || !d) return { url: `${CREW_URL}?${crewUtm("crew_sheet_blank")}`, prefilled: false };
+  const lim = Number(f.time_limit_hours) || 0;
+  const o = { r: "own", g: lim ? Math.min(120, Math.max(3, Math.round(lim - 2))) : 30, f: "l", on: r.name.slice(0, 50), od: d,
+    ol: aids.slice(0, 40).map((a) => `${String(a.name).replace(/[\r\n,]+/g, " ").trim().slice(0, 40)}, ${a.mile}`).join("\n"),
+    os: `${r.edition_date}T${clock}`, ox: Math.min(120, lim) };
+  const hash = Buffer.from(JSON.stringify(o), "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return { url: `${CREW_URL}?${crewUtm("crew_sheet")}#${hash}`, prefilled: true };
+}
+function crewSheetNote(r, rows) {
+  if (!["100-mile", "200-plus"].includes(distGroup(r).slug)) return "";
+  const { url, prefilled } = crewSheetLink(r, rows);
+  return prefilled
+    ? `<p class="note noprint"><b>Crewing or pacing ${esc(r.name)}?</b> <a href="${url}">Make a free crew sheet</a> with the runner's arrival time at each aid station for their goal. Print it, or text your crew a link they can update on race day.</p>`
+    : `<p class="note noprint"><b>Crewing or pacing ${esc(r.name)}?</b> <a href="${url}">Make a free crew sheet</a>: type in the aid stations once and get the runner's arrival time at each one, a printable page and a link for your crew.</p>`;
+}
+
 // ---------- race page ----------
 function aidRows(r) {
   const f = r.facts, aids = (f.aid_stations || []).filter((a) => typeof a.mile === "number").sort((a, b) => a.mile - b.mile);
@@ -291,6 +329,7 @@ ${rows.length ? `<div class="scroll"><table><thead><tr><th>Aid station</th><th c
 ${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td><td class="n">${a.gap}</td><td>${esc(a.cutoff || "—")}</td></tr>`).join("")}
 </tbody></table></div>` : ""}
 <p class="note">As published by the race. Cutoffs and mileages can change; confirm them in the official participant guide before race day.</p>` : ""}
+${crewSheetNote(r, rows)}
 
 <h2 id="pacing">Free ${esc(r.name)} pace calculator</h2>
 <p>Enter a goal finish time to see when you'd reach each aid station at an even effort, and how much buffer you'd have on each cutoff.</p>
@@ -415,7 +454,7 @@ writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, es
 urls.push(`${ORIGIN}${BASE}/registration-2027/`);
 
 // "Best first 100-mile races" ranking hub (first100.mjs), built from the same facts so it stays in sync.
-writeDir(`${BASE}/first-100-mile-races`, first100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows }));
+writeDir(`${BASE}/first-100-mile-races`, first100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewHubUrl: `${CREW_URL}?utm_source=guides&utm_medium=hub&utm_content=first100_crew_sheet` }));
 urls.push(`${ORIGIN}${BASE}/first-100-mile-races/`);
 
 // "Didn't get into Western States?" post-lottery hub: 100-milers still open for 2027 (open100.mjs, test 151).

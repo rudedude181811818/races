@@ -69,7 +69,7 @@ export function rankFirst100(races, aidRows) {
 }
 
 export function first100Page(races, h) {
-  const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows } = h;
+  const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewHubUrl } = h;
   const { pool, scored, ranked, blocked } = rankFirst100(races, aidRows);
   const tier = (s) => s.score >= 5 ? "Great first 100" : s.score >= 2.5 ? "Good with the right training" : "Better as a second 100";
   const top = ranked.slice(0, 10);
@@ -128,6 +128,8 @@ export function first100Page(races, h) {
 ${ranked.map(row).join("\n")}
 </tbody></table></div>
 ${blocked.length ? `<h3 style="margin-top:22px">Not open to first-timers</h3><p class="note">${blocked.map((s) => `<a href="${BASE}/${esc(s.r.slug)}/">${esc(shortName(s.r))}</a>`).join(", ")}: entry is by invitation or needs a finish in the race's own qualifying races, so they are left out of the ranking.</p>` : ""}
+
+${crewHubUrl ? `<p class="note noprint"><b>Bringing a crew or a pacer?</b> Most first-timers do. <a href="${crewHubUrl}">Make a free crew sheet</a> with your arrival time at each aid station for your goal, a printable page and a link your crew can update on race day.</p>` : ""}
 
 <h2>How we score</h2>
 <div class="cards">
