@@ -121,7 +121,7 @@ summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:#d4d4d4}
 input,select{background:#0f0f0f;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:15px}
 .ok{color:var(--accent)}.warn{color:#f5b041}.bad{color:#ef5350}
 .list a{display:block;text-decoration:none;color:var(--text)}.list .card:hover{border-color:#3a3a3a}
-.list .card small{color:var(--muted)}
+.list .card small{color:var(--muted)}.card .why{margin-top:6px;font-size:13px;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;color:var(--muted);font-size:13px}
 .signup{display:flex;gap:8px;flex-wrap:wrap}.signup input{flex:1;min-width:220px}
 /* Email capture in the hero: visible on a phone without scrolling (job 126, Dec 16). */
@@ -318,7 +318,7 @@ function racePage(r0, all) {
     ["Field size", f.field_size ? num(f.field_size) : null],
     ["Course", f.course_type],
   ].filter(([, v]) => v != null && v !== "");
-  const related = all.filter((x) => x.slug !== r.slug && (x.state === r.state || distGroup(x).slug === distGroup(r).slug)).slice(0, 6);
+  const related = similarRaces(r, all);
   const calcData = {
     distance: Number(f.distance_mi || 0), start: f.start_time || null, date: r.edition_date, limit: f.time_limit_hours || null,
     aids: rows.map((a) => ({ name: a.name, mile: a.mile, cutoff: a.cutoff || null })),
@@ -414,7 +414,7 @@ ${signupBox(r.slug, hookBtn)}</div>
 <ul class="note">${[...new Map((f.sources || []).filter((s) => /^https?:/.test(s.url || "")).map((s) => [s.url, s])).values()].slice(0, 12).map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>${s.fields ? ` — ${esc(String(s.fields).slice(0, 80))}` : ""}</li>`).join("")}</ul>
 <p class="note">Last checked ${esc(fmtDate((r.updated_at || buildTime).slice(0, 10)))}.</p>
 
-${related.length ? `<h2>Similar races</h2><div class="cards list">${related.map(cardHtml).join("")}</div>` : ""}
+${related.length ? `<h2>Similar races</h2><p class="note">Picked from our guides by distance, then by how close the start line and race month are.</p><div class="cards list">${related.map(({ race, why }) => cardHtml(race, why)).join("")}</div>` : ""}
 
 <h2>Ran ${esc(r.name)}?</h2>
 <p>Finished or DNF, tell the next runner how it went: the hardest moment, one tip, and what you ate. <a href="${STORY_URL}?race=${encodeURIComponent(r.slug)}">Share your race report</a>.</p>
@@ -428,9 +428,33 @@ ${appCta(r)}
   });
 }
 
-function cardHtml(r) {
+function cardHtml(r, why = "") {
   return `<a href="${BASE}/${r.slug}/"><div class="card"><h3>${esc(shortName(r))}</h3><small>${esc(r.edition_date ? (r.date_estimated ? `~${fmtDate(r.edition_date)}` : fmtDate(r.edition_date)) : "Date TBA")} · ${esc(place(r))}</small>
-<p style="margin-top:8px">${esc([r.facts?.distance_label, r.facts?.elevation_gain_ft ? `${num(r.facts.elevation_gain_ft)} ft gain` : null, r.facts?.time_limit_hours ? `${r.facts.time_limit_hours} h limit` : null].filter(Boolean).join(" · "))}</p></div></a>`;
+<p style="margin-top:8px">${esc([r.facts?.distance_label, r.facts?.elevation_gain_ft ? `${num(r.facts.elevation_gain_ft)} ft gain` : null, r.facts?.time_limit_hours ? `${r.facts.time_limit_hours} h limit` : null].filter(Boolean).join(" · "))}</p>${typeof why === "string" && why ? `<p class="why">${esc(why)}</p>` : ""}</div></a>`;
+}
+
+// "Similar races" on each guide: data-built, no AI text. Same distance class first, then the nearest start line
+// (lat/lon) and race month, so every guide links to 6 related guides (crawl depth + pages per visit).
+const DIST_ONE = { "half-and-shorter": "half marathon or shorter", marathon: "marathon", "50k": "50K", "50-mile": "50 miler", "100k": "100K-class race", "100-mile": "100 miler", "200-plus": "200+ miler" };
+const DIST_ORDER = ["half-and-shorter", "marathon", "50k", "50-mile", "100k", "100-mile", "200-plus"];
+function milesApart(a, b) {
+  if (a.lat == null || a.lon == null || b.lat == null || b.lon == null) return null;
+  const rad = (d) => (Number(d) * Math.PI) / 180, dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 3958.8 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+const monthOf = (r) => (r.edition_date ? Number(r.edition_date.slice(5, 7)) : null);
+function similarRaces(r, all, n = 6) {
+  const g = DIST_ORDER.indexOf(distGroup(r).slug), m = monthOf(r);
+  return all.filter((x) => x.slug !== r.slug).map((x) => {
+    const gap = Math.abs(DIST_ORDER.indexOf(distGroup(x).slug) - g), mi = milesApart(r, x), mx = monthOf(x);
+    const mGap = m && mx ? Math.min(Math.abs(m - mx), 12 - Math.abs(m - mx)) : 3;
+    const score = gap * 2000 + (mi == null ? (x.state && x.state === r.state ? 150 : 1500) : mi) + mGap * 150;
+    const why = [gap === 0 ? `Also a ${distGroup(x).slug === "100-mile" && Number(x.distance_mi) >= 110 ? "100+ mile race" : DIST_ONE[distGroup(x).slug]}` : null,
+      x.state && x.state === r.state ? `also in ${stateName(r.state)}` : mi != null ? `${num(Math.round(mi / 10) * 10 || 10)} mi away` : null,
+      mGap === 0 ? "same month" : null].filter(Boolean).join(", ");
+    return { race: x, why: why ? why[0].toUpperCase() + why.slice(1) : "", score };
+  }).sort((a, b) => a.score - b.score).slice(0, n);
 }
 
 function listPage({ path, title, h1, intro, items, extra = "" }) {
