@@ -19,7 +19,7 @@ const LOTTERY = {
 // Plain factual mentions only: no logo, no implied link with the race (trademark lesson Dec 16).
 const UTMB = {
   preregOpen: "2027-01-19", preregClose: "2027-01-28", results: "2027-02-02", raceStart: "2027-08-25",
-  prereg2026: "nearly 10,400",
+  prereg2026: "Nearly 10,400",
   official: "https://montblanc.utmb.world/races/utmb", officialName: "official race page",
   dataSource: "https://run247.com/running-news/trail/utmb-chamonix-draws-2026-data-findings", dataName: "RUN247, citing UTMB's figures",
 };
@@ -76,7 +76,7 @@ ${list.map((r) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(
   const faq = [
     ...(isU ? [
       { q: "When are the UTMB 2027 lottery results?", a: `Pre-registration for the 2027 UTMB lottery runs ${fmtDate(U.preregOpen)} to ${fmtDate(U.preregClose)}, and results are announced ${fmtDate(U.results)} at 11:00 CET, per the official race page. The race starts ${fmtDate(U.raceStart)} in Chamonix.` },
-      { q: "How many people enter the UTMB lottery?", a: `For the 2026 race, ${U.prereg2026} runners pre-registered for the UTMB itself, up 16% on the year before, and the number of bibs has stayed the same since 2006 (${U.dataName}). Most entrants hear no.` },
+      { q: "How many people enter the UTMB lottery?", a: `For the 2026 race, ${U.prereg2026.toLowerCase()} runners pre-registered for the UTMB itself, up 16% on the year before, and the number of bibs has stayed the same since 2006 (${U.dataName}). Most entrants hear no.` },
     ] : [{ q: "What were the odds in the 2027 Western States lottery?", a: `${n0(L.entrants)} runners entered the 2027 lottery with ${n0(L.tickets)} tickets between them, a record. The race starts ${L.starters} runners in all, and last year's draw filled ${L.drawnLastYear} places, so a first-time entrant with one ticket had about a ${L.odds} chance (${L.sourceName}'s estimate). The draw was ${fmtDate(L.drawDate)}.` }]),
     { q: isU ? "Which US 100-mile races can I enter in 2027 if I miss the UTMB lottery?" : "Which 100-mile races can I still sign up for in 2027 without a lottery?", a: `Open now, first come, with no lottery and no qualifying race needed, from the races we cover: ${names(openFree)}. Each row above links to the official registration page.` },
     ...(lotteries.length ? [{ q: "Which 100-mile lotteries are still open for 2027?", a: `Still taking entries: ${lotteries.map((r) => `${shortName(r)} (${reg(r).opens > today ? `opens ${fmtDate(reg(r).opens)}, ` : ""}closes ${fmtDate(reg(r).closes)})`).join(", ")}. Several also ask for a qualifying finish; check each row.` }] : []),
