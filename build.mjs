@@ -19,6 +19,11 @@ const STORE_URL = "https://100milesupply.com/";
 const PLAN50K_URL = "https://100mile.ai-systems.cc/?utm_source=guides&utm_medium=race_guide&utm_content=pace_chart";
 // Race reports form on our own domain (share.mjs, job 191); guides pass ?race=<slug> so the race name is filled in.
 const STORY_URL = `${BASE}/share-your-race/`;
+// Free embeddable pace calculator for race websites (100mile.ai-systems.cc, test 157, job 203).
+const RD_URL = "https://100mile.ai-systems.cc/for-race-directors/";
+// Guides whose race is preloaded in 100mile.ai-systems.cc/race-data.js (slug -> key). These guides already have their own
+// pace calculator, so they link the race director page preset to that race instead of embedding a second calculator.
+const RD_KEYS = { "western-states-100": "ws", "hardrock-100": "hr", "bear-100": "bear", "wasatch-100": "was", "superior-100": "sup", "bighorn-100": "big", "leadville-100": "lead", "javelina-jundred": "jav", "vermont-100": "ver", "eastern-states-100": "eas", "waldo-100k": "wal" };
 // AI Max analytics (same tracker as every AI Max site): views, scroll, clicks.
 const TRACK_TAG = '<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script>';
 
@@ -144,6 +149,7 @@ ${extraHead}
 <footer><div class="wrap">
 <p>100 Mile Supply race guides are independent and not affiliated with or endorsed by any race. Race details come from each race's published information and can change; always confirm with the official race website and participant guide.</p>
 <p>Training plans are general guidance, not medical advice. Check with a doctor before starting a new training program.</p>
+<p class="noprint">Run a race? <a href="${RD_URL}?utm_source=races&amp;utm_medium=footer">Put our free pace calculator on your site</a>. Runners pick a goal time and see every aid station and cutoff.</p>
 <p><a href="${BASE}/">All race guides</a> · <a href="${STORY_URL}">Share your race</a> · <a href="${BASE}/legal/">Terms, refunds &amp; privacy</a> · <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>
 </div></footer>
 ${TRACK_TAG}
@@ -340,6 +346,7 @@ ${crewSheetNote(r, rows)}
 <div class="card" style="margin-top:16px"><h3>${rows.length ? `Get the printable ${esc(r.name)} pace chart` : `Get the ${esc(r.name)} race-prep emails`}</h3>
 <p>${hook.replace(/^<b>.*?<\/b> /, "").replace(/^./, (x) => x.toUpperCase())}</p>
 ${signupBox(r.slug, hookBtn)}</div>
+${RD_KEYS[r.slug] ? `<p class="note noprint" style="margin-top:12px"><b>Help run the ${esc(r.name)}?</b> <a href="${RD_URL}?race=${RD_KEYS[r.slug]}&amp;utm_source=races&amp;utm_medium=guide&amp;utm_content=${esc(r.slug)}">Put a free pace and cutoff calculator for this race on its website</a>, with its aid stations already filled in.</p>` : ""}
 <p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${PLAN50K_URL}">Get the free dated 12-week 50K plan</a>.</p>
 
 ${w ? `<h2>Race-day weather history</h2>
