@@ -218,7 +218,7 @@ function gapChart(rows) {
 <figcaption class="note">Miles between aid stations. Longest stretch (green): ${longest.gap} mi, arriving at ${esc(longest.name)}.</figcaption></figure>`;
 }
 
-const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+20\d\d$/, "").trim() || r.name;
+const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Training Guide|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+20\d\d$/, "").trim() || r.name;
 function racePage(r0, all) {
   const r = { ...r0, name: shortName(r0) };
   const f = r.facts, c = r.content, st = c.stats || {}, w = r.weather;
