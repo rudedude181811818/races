@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node
 import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
 import { first100Page } from "./first100.mjs";
+import { first50Page } from "./first50.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
@@ -218,7 +219,7 @@ function gapChart(rows) {
 <figcaption class="note">Miles between aid stations. Longest stretch (green): ${longest.gap} mi, arriving at ${esc(longest.name)}.</figcaption></figure>`;
 }
 
-const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Training Guide|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+20\d\d$/, "").trim() || r.name;
+const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Training Guide|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+\(?20\d\d\)?$/, "").trim() || r.name;
 function racePage(r0, all) {
   const r = { ...r0, name: shortName(r0) };
   const f = r.facts, c = r.content, st = c.stats || {}, w = r.weather;
@@ -272,6 +273,7 @@ ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin
 ${f.entry ? `<p class="note" style="margin-top:12px"><b>Entry:</b> ${esc(f.entry)}</p>` : ""}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a></p>` : ""}
 ${distGroup(r).slug === "100-mile" ? `<p class="note noprint"><a href="${BASE}/first-100-mile-races/">Planning your first 100? See the best first 100-mile races, ranked</a></p>` : ""}
+${["50-mile", "100k"].includes(distGroup(r).slug) ? `<p class="note noprint"><a href="${BASE}/first-50-mile-races/">Planning your first 50 or 100K? See the best first 50-mile races, ranked</a></p>` : ""}
 ${f.date_note ? `<p class="note"><b>Date:</b> ${esc(f.date_note)}</p>` : ""}
 
 <h2>The course</h2>
@@ -374,7 +376,8 @@ for (const r of races) {
 const hubLinks = `<div class="meta">${[...groups.values()].filter((g) => g.items.length >= 2).map((g) => `<a class="chip" href="${BASE}/distance/${g.slug}/">${esc(g.label)}</a>`).join("")}
 ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("")}
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
-<a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a></div>`;
+<a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
+<a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a></div>`;
 
 write(`${BASE}/index.html`, listPage({
   path: `${BASE}/`, title: "Race Training Plans & Course Guides | 100 Mile Supply",
@@ -406,6 +409,10 @@ urls.push(`${ORIGIN}${BASE}/registration-2027/`);
 // "Best first 100-mile races" ranking hub (first100.mjs), built from the same facts so it stays in sync.
 writeDir(`${BASE}/first-100-mile-races`, first100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows }));
 urls.push(`${ORIGIN}${BASE}/first-100-mile-races/`);
+
+// "Best first 50-mile races" ranking hub, with 100Ks as the next step (first50.mjs).
+writeDir(`${BASE}/first-50-mile-races`, first50Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows }));
+urls.push(`${ORIGIN}${BASE}/first-50-mile-races/`);
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
 const MOVED = { "mohican-trail-run": "mohican-100", "superior-fall-trail-race": "superior-100" };
