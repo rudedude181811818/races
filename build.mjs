@@ -408,6 +408,8 @@ if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_k
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
+// Google Search Console ownership file for the https://100milesupply.com/races/ property (keep it: removing it un-verifies the property).
+write(`${BASE}/google2b041eb891db77ca.html`, "google-site-verification: google2b041eb891db77ca.html");
 write(`${BASE}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}${BASE}/sitemap.xml\n`);
 write(`/.nojekyll`, "");
 write(`${BASE}/unsubscribed/index.html`, page({ title: "Unsubscribed | 100 Mile Supply", description: "You're unsubscribed.", path: `${BASE}/unsubscribed/`, noindex: true, body: `<section class="hero"><h1>You're unsubscribed</h1><p class="sub">You won't get any more emails from 100 Mile Supply race guides. <a href="${BASE}/">Back to the race guides</a></p></section>` }));
