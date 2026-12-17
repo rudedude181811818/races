@@ -102,7 +102,7 @@ export function first50kPage(races, h) {
   const also = races.filter((r) => distGroup(r).slug !== "50k" && r.edition_date)
     .map((r) => ({ r, d: (r.facts?.other_distances || []).map(String).find((d) => alsoRe.test(d) && !notSolo.test(d)) }))
     .filter((x) => x.d).sort((a, b) => a.r.edition_date.localeCompare(b.r.edition_date));
-  const alsoDetail = (d) => { const m = d.match(/\((.*)\)/) || d.match(/^50 ?k,\s*(.*)$/i); return m ? m[1] : ""; };
+  const alsoDetail = (d) => { const m = d.match(/\((.*)\)/) || d.match(/^50 ?k,\s*(.*)$/i); return m ? m[1].replace(/,?\s*per [A-Z][\w .]*$/, "").trim() : ""; }; // drop "per <source>" notes
   const alsoRow = (x) => `<tr><td><a href="${BASE}/${esc(x.r.slug)}/"><b>${esc(shortName(x.r))}</b></a></td><td>${esc(date(x.r))}</td><td>${esc(x.r.state || "")}</td><td><small>${esc(alsoDetail(x.d) || "50K on the same race weekend")}</small></td></tr>`;
 
   const n = pool.length;
