@@ -9,6 +9,7 @@ import { first50kPage } from "./first50k.mjs";
 import { open100Page, OPEN100_PATH, UTMB100_PATH } from "./open100.mjs";
 import { sharePage } from "./share.mjs";
 import { wsqPage, WSQ_PATH, WSQ_WINDOW, isWsQualifier } from "./wsq.mjs";
+import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
@@ -134,7 +135,13 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;colo
 .pill{display:inline-block;background:rgba(146,190,43,.12);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 /* Long source links and stat text wrap on phones instead of making the page scroll sideways (sitecheck Dec 16). */
 a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min-width:0}
-@media print{header.top,footer,.noprint{display:none}body{background:#fff;color:#000}.week,.card,details{background:#fff;border-color:#ccc}a{color:#000}}
+/* Free 12-week plan box (lead magnet, Dec 18): on every indexable page. */
+.planbox{background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:16px;margin:28px 0}.planbox.top{margin:6px 0 22px}
+.planbox h3{font-size:18px;margin:0 0 4px}.planbox p{margin:0 0 10px;color:#d4d4d4;font-size:15px;line-height:1.45}
+.planbox form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.planbox label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+.planbox input[type=email]{flex:1 1 220px;min-width:0;font-size:16px}.planbox input,.planbox select{font-size:16px}.planbox .hp{position:absolute;left:-5000px}
+.planbox .note:empty{display:none}.planbox .note{margin:8px 0 0}@media (max-width:560px){.planbox label,.planbox .btn{flex:1 1 100%}}
+@media print{header.top,footer,.noprint,.planbox{display:none}body{background:#fff;color:#000}.week,.card,details{background:#fff;border-color:#ccc}a{color:#000}}
 `;
 
 // Search snippets (job 241, Dec 17): Google cuts titles past ~60 chars and descriptions past ~160, so long titles drop the
@@ -148,7 +155,7 @@ function seoDesc(d) {
   if (stop >= 90) return cut.slice(0, stop + 1);
   return cut.slice(0, 157).replace(/[\s,;:.\-]+\S*$/, "") + "...";
 }
-function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false, image = "" }) {
+function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false, image = "", plan = !noindex }) {
   const canonical = `${ORIGIN}${path}`;
   title = seoTitle(title); description = seoDesc(description);
   const img = image || `${ORIGIN}${BASE}/pins/_races.png`;
@@ -169,9 +176,9 @@ ${extraHead}
 </head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="${STORE_URL}">100 MILE <span>SUPPLY</span></a>
-<nav class="links"><a href="${BASE}/">Race guides</a><a href="${STORE_URL}">Store</a><a href="${esc(appUrl("races-nav"))}">App</a></nav>
+<nav class="links"><a href="${BASE}/">Races</a><a href="${BASE}${GUIDES_PATH}">Guides</a><a href="${STORE_URL}">Store</a><a href="${esc(appUrl("races-nav"))}">App</a></nav>
 </div></header>
-<main class="wrap">${body}</main>
+<main class="wrap">${body}${plan ? planBox(`footer:${path}`) : ""}</main>
 <footer><div class="wrap">
 <p>100 Mile Supply race guides are independent and not affiliated with or endorsed by any race. Race details come from each race's published information and can change; always confirm with the official race website and participant guide.</p>
 <p>Training plans are general guidance, not medical advice. Check with a doctor before starting a new training program.</p>
@@ -179,7 +186,19 @@ ${extraHead}
 <p><a href="${BASE}/">All race guides</a> · <a href="${STORY_URL}">Share your race</a> · <a href="${BASE}/legal/">Terms, refunds &amp; privacy</a> · <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>
 </div></footer>
 ${TRACK_TAG}
+${body.includes("data-plan") || plan ? `<script src="${BASE}/assets/planbox.js?v=${buildTime.slice(0, 10)}" defer></script>` : ""}
 </body></html>`;
+}
+
+// Free 12-week plan signup (ms-club route=plan): emails a dated first-50K plan, 3 training emails, then The Long Run weekly.
+function planBox(src, top = false) {
+  return `<div class="planbox noprint${top ? " top" : ""}"><h3>Free 12-week training plan${top ? "" : ", dated to your race"}</h3>
+<p>${top ? "Get a free 12-week first 50K plan by email, with real dates and a calendar file. Then The Long Run, our weekly email: one tip and one race worth knowing." : "Pick your race day and your weekly miles now. We email all 12 weeks with dates and a calendar file, then The Long Run every week: one training tip and one race worth knowing. Unsubscribe anytime."}</p>
+<form data-plan data-src="${esc(src)}"><input type="email" name="email" required placeholder="you@email.com" aria-label="Email">
+<label>Race day<input type="date" name="race" required></label>
+<label>Miles a week now<select name="base"><option value="20">About 20</option><option value="25" selected>About 25</option><option value="30">About 30</option><option value="35">35+</option></select></label>
+<input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Email me the plan</button></form><p class="note" data-plan-msg></p></div>`;
 }
 
 function signupBox(slug, text, src) {
@@ -505,6 +524,7 @@ ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class=
 <a class="chip" href="${BASE}/missed-utmb-lottery-2027/"><b>Missed the UTMB lottery?</b></a>
 <a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a>
 <a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a>
+<a class="chip" href="${BASE}${GUIDES_PATH}"><b>Free ultra guides &amp; checklists</b></a>
 <a class="chip" href="${STORY_URL}">Share your race report</a></div>`;
 
 write(`${BASE}/index.html`, listPage({
@@ -558,6 +578,9 @@ if (wsq) { writeDir(`${BASE}${WSQ_PATH.slice(0, -1)}`, wsq); urls.push(`${ORIGIN
 writeDir(`${BASE}/share-your-race`, sharePage(races, { BASE, esc, shortName, page }));
 urls.push(`${ORIGIN}${BASE}/share-your-race/`);
 
+// Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.
+for (const gp of guidesPages(loadGuides(), { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); }
+
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
 const MOVED = { "mohican-trail-run": "mohican-100", "superior-fall-trail-race": "superior-100" };
 for (const [from, to] of Object.entries(MOVED)) {
@@ -596,6 +619,7 @@ if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_k
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
+write(`${BASE}/assets/planbox.js`, readFileSync(new URL("./assets/planbox.js", import.meta.url), "utf8"));
 // Google Search Console ownership file for the https://100milesupply.com/races/ property (keep it: removing it un-verifies the property).
 write(`${BASE}/google2b041eb891db77ca.html`, "google-site-verification: google2b041eb891db77ca.html");
 write(`${BASE}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}${BASE}/sitemap.xml\n`);

@@ -1,0 +1,121 @@
+// Evergreen ultrarunning guides at /races/guides/ (Dec 18 2026, thread "Grow 100 Mile Supply audience").
+// Source: guides/<slug>.md (front matter: title, category, description, source = draft file name in project files 100ms/).
+// No AI text at build time: the markdown is rendered as written. Every guide carries the free 12-week plan signup (planBox).
+import { readdirSync, readFileSync } from "node:fs";
+
+export const GUIDES_PATH = "/guides/";
+const DIR = new URL("./guides/", import.meta.url);
+export const CATS = [
+  ["start", "Getting started"], ["training", "Training"], ["race", "Race day"], ["fuel", "Fueling and hydration"],
+  ["body", "Feet, injuries and recovery"], ["gear", "Gear and printable checklists"], ["crew", "Crew, pacers and volunteers"],
+];
+
+export function loadGuides() {
+  let files = [];
+  try { files = readdirSync(DIR).filter((f) => f.endsWith(".md")); } catch { return []; }
+  return files.map((f) => {
+    const raw = readFileSync(new URL(f, DIR), "utf8").replace(/\r/g, "");
+    const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    const meta = {};
+    if (m) for (const line of m[1].split("\n")) { const i = line.indexOf(":"); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
+    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", md: m ? m[2] : raw };
+  }).sort((a, b) => a.title.localeCompare(b.title));
+}
+
+// Small markdown renderer for the shapes these guides use: ## headings, paragraphs, - / 1. lists, ☐ / [ ] checkboxes,
+// | tables |, > notes, --- rules, **bold**, *italic*, [links](url).
+function inline(s, esc) {
+  let out = esc(s);
+  out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
+    const ext = /^https?:/.test(u) && !u.startsWith("https://100milesupply.com");
+    return `<a href="${u}"${ext ? ' rel="noopener" target="_blank"' : ""}>${t}</a>`;
+  });
+  out = out.replace(/(^|[\s(])(https?:\/\/[^\s<)]+[^\s<).,;])/g, (_, p, u) => `${p}<a href="${u}" rel="noopener" target="_blank">${u.replace(/^https?:\/\//, "").slice(0, 60)}${u.length > 68 ? "…" : ""}</a>`);
+  out = out.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, "$1<i>$2</i>");
+  out = out.replace(/\[ \]|☐/g, '<span class="box"></span>');
+  return out;
+}
+export function renderMd(md, esc) {
+  const lines = md.split("\n"), html = [];
+  let i = 0;
+  const isBlockStart = (l) => /^(#{1,4} |[-*] |\d+\. |\||> |---\s*$)/.test(l);
+  while (i < lines.length) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,4}) (.*)$/))) { const n = Math.max(2, m[1].length); html.push(`<h${n}>${inline(m[2], esc)}</h${n}>`); i++; continue; }
+    if (/^---\s*$/.test(l)) { html.push("<hr>"); i++; continue; }
+    if (l.startsWith("> ")) { const b = []; while (i < lines.length && lines[i].startsWith(">")) b.push(lines[i++].replace(/^>\s?/, "")); html.push(`<div class="note-box">${inline(b.join(" "), esc)}</div>`); continue; }
+    if (l.startsWith("|")) {
+      const rows = []; while (i < lines.length && lines[i].startsWith("|")) rows.push(lines[i++]);
+      const cells = (r) => r.replace(/^\||\|\s*$/g, "").split("|").map((c) => c.trim());
+      const body = rows.filter((r) => !/^\|[\s:|-]+\|?\s*$/.test(r));
+      const head = rows.length > 1 && /^\|[\s:|-]+\|?\s*$/.test(rows[1]) ? cells(body.shift()) : null;
+      const hasHead = head && head.some((c) => c);
+      html.push(`<div class="tbl"><table>${hasHead ? `<thead><tr>${head.map((c) => `<th>${inline(c, esc)}</th>`).join("")}</tr></thead>` : ""}<tbody>${body.map((r) => `<tr>${cells(r).map((c) => `<td>${inline(c, esc)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      continue;
+    }
+    if (/^([-*]|\d+\.) /.test(l)) {
+      const ordered = /^\d+\. /.test(l), items = [];
+      while (i < lines.length && (/^([-*]|\d+\.) /.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && items.length))) {
+        const t = lines[i++];
+        if (/^\s{2,}\S/.test(t)) items[items.length - 1] += " " + t.trim(); else items.push(t.replace(/^([-*]|\d+\.) /, ""));
+      }
+      const check = items.every((t) => /^(\[ \]|☐)/.test(t));
+      html.push(`<${ordered ? "ol" : "ul"}${check ? ' class="checks"' : ""}>${items.map((t) => `<li>${inline(t, esc)}</li>`).join("")}</${ordered ? "ol" : "ul"}>`);
+      continue;
+    }
+    const p = []; while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i])) p.push(lines[i++]);
+    html.push(`<p>${p.map((x) => inline(x, esc)).join("<br>")}</p>`);
+  }
+  return html.join("\n");
+}
+
+const isPrintable = (g) => /checklist|log\b|first aid kit/i.test(g.title) || /printable/i.test(g.md.slice(0, 300));
+const GUIDE_CSS = `<style>
+.guide h2{margin-top:30px}.guide p,.guide li{line-height:1.65}.guide ul,.guide ol{padding-left:22px}.guide li{margin:5px 0}
+.guide ul.checks{list-style:none;padding-left:0}.guide .box{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.guide .tbl{overflow-x:auto;margin:14px 0}.guide table{border-collapse:collapse;width:100%;font-size:15px}.guide th,.guide td{border:1px solid #333;padding:7px 9px;text-align:left;vertical-align:top}
+.guide .note-box{border-left:4px solid #92be2b;padding:10px 14px;margin:14px 0;background:rgba(146,190,43,.08)}
+.guide hr{border:0;border-top:1px solid #333;margin:24px 0}.guide a{word-break:break-word}
+.planlink{margin:-6px 0 18px;font-weight:700}.glist{columns:2 280px;column-gap:28px;padding-left:18px}.glist li{margin:6px 0;break-inside:avoid}
+@media print{.guide th,.guide td{border-color:#999}.guide .note-box{background:none}}
+</style>`;
+
+export function guidesPages(guides, h) {
+  const { BASE, ORIGIN, esc, page, planBox } = h;
+  if (!guides.length) return [];
+  const out = [];
+  const url = (g) => `${BASE}${GUIDES_PATH}${g.slug}/`;
+  const catName = Object.fromEntries(CATS);
+  for (const g of guides) {
+    const related = guides.filter((x) => x.category === g.category && x.slug !== g.slug).slice(0, 6);
+    const printable = isPrintable(g);
+    const body = `<p class="note noprint"><a href="${BASE}${GUIDES_PATH}">Ultra guides</a> › ${esc(catName[g.category] || "Guides")}</p>
+<section class="hero"><div class="kicker">${esc(catName[g.category] || "Guide")}</div><h1>${esc(g.title)}</h1>
+${printable ? `<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print this page</button></p>` : ""}</section>
+<p class="planlink noprint"><a href="#plan">Free 12-week training plan, dated to your race &darr;</a></p>
+<article class="guide">${renderMd(g.md, esc)}</article>
+<div id="plan">${planBox(`guide:${g.slug}:end`)}</div>
+${related.length ? `<h2 class="noprint">More ${esc((catName[g.category] || "guides").toLowerCase())}</h2><ul class="glist noprint">${related.map((x) => `<li><a href="${url(x)}">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
+<p class="noprint"><a href="${BASE}${GUIDES_PATH}">All ultra guides</a> · <a href="${BASE}/">Race-by-race course guides</a></p>`;
+    out.push({ path: url(g), html: page({
+      title: `${g.title} | 100 Mile Supply`, description: g.description, path: url(g), extraHead: GUIDE_CSS,
+      jsonld: [{ "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, url: `${ORIGIN}${url(g)}`,
+        author: { "@type": "Organization", name: "100 Mile Supply" }, publisher: { "@type": "Organization", name: "100 Mile Supply" } },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Ultra guides", item: `${ORIGIN}${BASE}${GUIDES_PATH}` },
+        { "@type": "ListItem", position: 2, name: g.title, item: `${ORIGIN}${url(g)}` }] }],
+      body,
+    }) });
+  }
+  const index = `<section class="hero"><div class="kicker">Free ultra guides</div><h1>Ultrarunning guides, from your first 50K to your first 100</h1>
+<p class="sub">Training, pacing, fueling, feet, night running, crewing and printable checklists. Plain advice, with the research cited where there is some.</p></section>
+${planBox("guides:index:top", true)}
+${CATS.map(([k, name]) => { const list = guides.filter((g) => g.category === k); return list.length ? `<h2>${esc(name)}</h2><ul class="glist">${list.map((g) => `<li><a href="${url(g)}">${esc(g.title)}</a></li>`).join("")}</ul>` : ""; }).join("\n")}
+<p>Looking for a specific race? <a href="${BASE}/">See the race-by-race course guides</a>.</p>`;
+  out.push({ path: `${BASE}${GUIDES_PATH}`, html: page({ title: "Free Ultrarunning Guides: Training, Pacing, Fueling | 100 Mile Supply",
+    description: "Free ultrarunning guides: first 50K to first 100-miler training, pacing, fueling, blisters, night running, crewing and printable race checklists.",
+    path: `${BASE}${GUIDES_PATH}`, extraHead: GUIDE_CSS, body: index }) });
+  return out;
+}
