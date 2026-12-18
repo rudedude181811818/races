@@ -288,6 +288,25 @@ function crewSheetNote(r, rows) {
     : `<p class="note noprint"><b>Crewing or pacing ${esc(r.name)}?</b> <a href="${url}">Make a free crew sheet</a>: type in the aid stations from the runner's manual and get the runner's arrival time at each one, a printable page and a link for your crew.</p>`;
 }
 
+// Required gear from the race's own rules (facts.gear, sourced; Dec 18 2026, sprint job 305).
+// facts.gear = { required:[str], conditional:[{when, items:[str]}], recommended:[str], none_note, source_url, source_label, checked }
+function gearSection(r) {
+  const f = r.facts || {}, g = f.gear;
+  const list = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const more = `<p class="note noprint">Packing for it? Use our free <a href="/races/guides/100-mile-gear-checklist/">ultra gear checklist</a>, <a href="/races/guides/100-mile-drop-bag-checklist/">drop bag checklist</a> and <a href="/races/guides/headlamps-and-night-gear/">night gear guide</a>.</p>`;
+  if (!g && typeof f.mandatory_gear === "string" && f.mandatory_gear) return `<h2 id="gear">Required gear</h2>\n<p>${esc(f.mandatory_gear)}</p>\n<p class="note">From the official runner handbook. Gear rules can change each year; the current handbook always wins.</p>\n${more}`;
+  if (!g) return "";
+  const req = g.required || [], cond = g.conditional || [], rec = g.recommended || [];
+  const src = g.source_url ? `<a href="${esc(g.source_url)}" rel="noopener" target="_blank">${esc(g.source_label || "official race rules")}</a>` : esc(g.source_label || "the official race rules");
+  return `<h2 id="gear">Required gear</h2>
+${req.length ? `<p>${esc(r.name)} requires you to carry:</p>${list(req)}` : `<p>${esc(g.none_note || `${r.name} does not publish a mandatory gear list.`)}</p>`}
+${cond.map((c) => `<h3>${esc(c.when)}</h3>${list(c.items || [])}`).join("")}
+${g.extra_note ? `<p>${esc(g.extra_note)}</p>` : ""}
+${rec.length ? `<h3>${req.length ? "Recommended (not required)" : "What the race recommends"}</h3>${list(rec)}` : ""}
+<p class="note">Source: ${src}${g.checked ? `, checked ${esc(g.checked)}` : ""}. Gear rules can change each year and gear checks can be strict; the current official list always wins.</p>
+${more}`;
+}
+
 // ---------- race page ----------
 function aidRows(r) {
   const f = r.facts, aids = (f.aid_stations || []).filter((a) => typeof a.mile === "number").sort((a, b) => a.mile - b.mile);
@@ -404,6 +423,7 @@ ${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td><td cl
 </tbody></table></div>` : ""}
 <p class="note">As published by the race. Cutoffs and mileages can change; confirm them in the official participant guide before race day.</p>` : ""}
 ${crewSheetNote(r, rows)}
+${gearSection(r)}
 
 <h2 id="pacing">Free ${esc(r.name)} pace calculator</h2>
 <p>Enter a goal finish time to see when you'd reach each aid station at an even effort, and how much buffer you'd have on each cutoff.</p>
