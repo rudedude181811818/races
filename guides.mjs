@@ -18,7 +18,7 @@ export function loadGuides() {
     const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     const meta = {};
     if (m) for (const line of m[1].split("\n")) { const i = line.indexOf(":"); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
-    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", md: m ? m[2] : raw };
+    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", race: meta.race || "", md: m ? m[2] : raw };
   }).sort((a, b) => a.title.localeCompare(b.title));
 }
 

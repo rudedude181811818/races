@@ -361,6 +361,12 @@ function appCta(r) {
 <p>Set ${esc(n)}${info ? ` (${esc(info)})` : ""} as your goal race. 100 Mile Coach builds a week-by-week plan from your current running and the days you can train, then adjusts it when you miss a run or feel great. Free to start on iPhone.</p>
 <p style="margin:14px 0 0"><a class="btn" data-ax-app="${esc(r.slug)}" href="${esc(appUrl(`g-${r.slug}`))}" rel="noopener">Get the free app for ${esc(n)}</a></p></div>`;
 }
+// Free race-week kits (guides/*.md with front matter race: <slug>), linked from that race's guide (booster job 419, Dec 19 2026).
+const RACE_KITS = new Map(loadGuides().filter((g) => g.race).map((g) => [g.race, g]));
+function raceKitNote(r) {
+  const k = RACE_KITS.get(r.slug);
+  return k ? `<p class="note noprint"><b>Racing ${esc(r.name)} this year?</b> <a href="${BASE}${GUIDES_PATH}${k.slug}/">Free ${esc(r.name)} race week kit</a>: pace chart with the cutoffs, drop bag plan, crew access and a day-by-day countdown.</p>` : "";
+}
 function racePage(r0, all) {
   const r = { ...r0, name: shortName(r0) };
   const f = r.facts, c = r.content, st = c.stats || {}, w = r.weather;
@@ -436,6 +442,7 @@ ${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td><td cl
 </tbody></table></div>` : ""}
 <p class="note">As published by the race. Cutoffs and mileages can change; confirm them in the official participant guide before race day.</p>` : ""}
 ${crewSheetNote(r, rows)}
+${raceKitNote(r)}
 ${gearSection(r)}
 
 <h2 id="pacing">Free ${esc(r.name)} pace calculator</h2>
