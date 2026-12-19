@@ -1,0 +1,112 @@
+// Buyer plan page: /races/plan/?sid=cs_...
+(function () {
+  var API = window.RACES_API;
+  var sid = new URLSearchParams(location.search).get("sid") || "";
+  var root = document.getElementById("plan-root");
+  var title = document.getElementById("plan-title"), sub = document.getElementById("plan-sub");
+  var tries = 0, state = null;
+
+  function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function list(arr) { return arr && arr.length ? "<ul>" + arr.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : ""; }
+  function addDays(iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function nice(iso) { var d = new Date(iso + "T12:00:00Z"); return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
+
+  if (!/^cs_/.test(sid)) {
+    title.textContent = "We couldn't find your plan";
+    sub.innerHTML = 'This link is missing its order code. Use the link from your checkout, or email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> with your receipt and we\'ll send it.';
+    return;
+  }
+
+  function poll() {
+    fetch(API + "?route=plan&sid=" + encodeURIComponent(sid)).then(function (r) { return r.json(); }).then(function (j) {
+      state = j;
+      if (j.status === "ready" && j.plan) return render();
+      tries++;
+      if (j.status === "failed" && tries > 30) {
+        title.textContent = "Your plan is taking longer than usual";
+        sub.innerHTML = 'Your payment went through. Leave this page open or come back to this link in a few minutes; we retry automatically. If it still isn\'t here, email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.';
+      } else if (j.status === "pending" && tries > 24) {
+        sub.innerHTML = 'We\'re waiting for the payment confirmation from Stripe. This page keeps checking. Bookmark it to come back later.';
+      }
+      setTimeout(poll, tries < 40 ? 5000 : 15000);
+    }).catch(function () { setTimeout(poll, 8000); });
+  }
+
+  function render() {
+    var p = state.plan, r = state.race || {};
+    title.textContent = (r.name || "Your race") + (state.tier === "kit" ? " Race Day Kit" : " Race Plan");
+    sub.innerHTML = esc(p.summary || "") + '<br><span class="note">Bookmark this page: it\'s your plan. You can print it or save it as a PDF.</span>';
+    var html = "";
+    var weeks = p.weeks || [];
+    if (weeks.length) {
+      var raceDate = r.edition_date || addDays(new Date().toISOString().slice(0, 10), weeks.length * 7);
+      html += '<div class="calc noprint"><label>Race date <input type="date" id="race-date" value="' + esc(raceDate) + '"></label>' +
+        '<button class="btn" id="ics" type="button">Add to my calendar (.ics)</button>' +
+        '<button class="btn ghost" type="button" onclick="window.print()">Print / save PDF</button></div>' +
+        (r.date_estimated ? '<p class="note">The race hasn\'t confirmed its date yet, so we used the expected date. Change it above and every week moves with it.</p>' : "") +
+        '<div id="weeks"></div>';
+    }
+    var k = p.kit || {};
+    html += "<h2>Race Day Kit</h2>";
+    [["Pacing", k.pacing], ["Fueling and hydration", k.fueling], ["Drop bags", k.drop_bags], ["Gear", k.gear], ["Crew", k.crew], ["Running at night", k.night]].forEach(function (s) {
+      if (s[1] && s[1].length) html += '<div class="card" style="margin-bottom:10px"><h3>' + s[0] + "</h3>" + list(s[1]) + "</div>";
+    });
+    if (r.aid_stations && r.aid_stations.length) {
+      html += '<h2>Aid stations</h2><div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th>Cutoff</th></tr></thead><tbody>' +
+        r.aid_stations.map(function (a) { return "<tr><td>" + esc(a.name) + '</td><td class="n">' + esc(a.mile) + "</td><td>" + esc(a.cutoff || "—") + "</td></tr>"; }).join("") +
+        '</tbody></table></div><p class="note">As published by the race; always check the official participant guide before race day.</p>';
+    }
+    if (state.app && state.app.code) {
+      html = '<div class="card best noprint" style="margin-bottom:24px"><h3>Your bonus: 3 months of 100 Mile Coach premium, free</h3>' +
+        '<p>100 Mile Coach is our iPhone app: it adapts your training as you go and has a coach you can ask anything. Tap below on your iPhone to claim it (one use).</p>' +
+        '<p style="margin:12px 0"><a class="btn" href="' + esc(state.app.url) + '">Redeem 3 months free</a></p>' +
+        '<p class="note">Or open the App Store, tap your photo, then "Redeem Gift Card or Code" and enter <b>' + esc(state.app.code) + '</b>. After 3 months it renews at the normal yearly price unless you cancel in Settings.</p></div>' + html;
+    }
+    html += '<h2 class="noprint">Keep training with 100 Mile Coach</h2><p class="noprint">Want the plan to adapt as you train? <a href="https://apps.apple.com/app/id6773119878">Get 100 Mile Coach</a>.</p>' +
+      '<p class="note">Training guidance, not medical advice. Questions or a refund: <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>';
+    root.innerHTML = html;
+    if (weeks.length) {
+      var input = document.getElementById("race-date");
+      var draw = function () { document.getElementById("weeks").innerHTML = weekHtml(weeks, input.value); };
+      input.addEventListener("change", draw); draw();
+      document.getElementById("ics").addEventListener("click", function () { ics(weeks, input.value, r.name || "Race"); });
+    }
+  }
+
+  function weekStart(weeks, raceDate, n) {
+    // race week starts on the Monday on/before race day
+    var d = new Date(raceDate + "T12:00:00Z"), dow = (d.getUTCDay() + 6) % 7;
+    var raceMonday = addDays(raceDate, -dow);
+    return addDays(raceMonday, -(weeks.length - n) * 7);
+  }
+  function weekHtml(weeks, raceDate) {
+    return weeks.map(function (w, i) {
+      var n = w.n || i + 1, start = weekStart(weeks, raceDate, n);
+      return '<div class="week"><h3>Week ' + n + " · " + nice(start) + " – " + nice(addDays(start, 6)) + ' <span class="pill">' + esc(w.phase || "") + "</span></h3>" +
+        '<p class="note" style="margin:4px 0">' + esc(w.focus || "") + (w.hours ? " · about " + esc(w.hours) + " h" : "") + (w.vert_ft ? " · " + Number(w.vert_ft).toLocaleString("en-US") + " ft climbing" : "") + "</p>" +
+        "<ol>" + (w.days || []).map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ol></div>";
+    }).join("");
+  }
+  function ics(weeks, raceDate, name) {
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//100 Mile Supply//Race Plan//EN", "CALSCALE:GREGORIAN"];
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    var clean = function (s) { return String(s).replace(/\\/g, "\\\\").replace(/[,;]/g, function (c) { return "\\" + c; }).replace(/\n/g, "\\n"); };
+    weeks.forEach(function (w, i) {
+      var n = w.n || i + 1, start = weekStart(weeks, raceDate, n);
+      (w.days || []).forEach(function (d, j) {
+        var date = addDays(start, j).replace(/-/g, ""), next = addDays(start, j + 1).replace(/-/g, "");
+        var text = String(d).replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*:\s*/i, "");
+        if (/^rest\b/i.test(text)) return;
+        lines.push("BEGIN:VEVENT", "UID:" + sid + "-" + n + "-" + j + "@100milesupply.com", "DTSTAMP:" + stamp,
+          "DTSTART;VALUE=DATE:" + date, "DTEND;VALUE=DATE:" + next,
+          "SUMMARY:" + clean(text.slice(0, 70)), "DESCRIPTION:" + clean(name + " plan, week " + n + ": " + (w.focus || "")), "END:VEVENT");
+      });
+    });
+    lines.push("BEGIN:VEVENT", "UID:" + sid + "-race@100milesupply.com", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + raceDate.replace(/-/g, ""),
+      "DTEND;VALUE=DATE:" + addDays(raceDate, 1).replace(/-/g, ""), "SUMMARY:" + clean("RACE DAY: " + name), "END:VEVENT", "END:VCALENDAR");
+    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "race-plan.ics"; a.click();
+  }
+
+  poll();
+})();

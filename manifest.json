@@ -1,0 +1,1108 @@
+{
+ "built": "2026-12-19T13:40:22.266Z",
+ "races": [
+  {
+   "slug": "sean-obrien-100k",
+   "name": "Sean O'Brien Trail Runs (Sean O'Brien 100K/50M/50K/26.2/30K)",
+   "url": "https://100milesupply.com/races/sean-obrien-100k/",
+   "pin": "/races/pins/sean-obrien-100k.png",
+   "pin_title": "Sean O'Brien 100K Guide, Calabasas CA",
+   "pin_description": "Course guide for the Sean O'Brien 100K: 61.7 miles, 13,179 ft of gain, 17-hour limit, Saturday January 30, 2027. Cutoffs, aid stations, crew rules and race-day logistics in one place."
+  },
+  {
+   "slug": "rocky-raccoon-100",
+   "name": "Rocky Raccoon 100 Endurance Trail Race (Rocky Raccoon 100 by USWE)",
+   "url": "https://100milesupply.com/races/rocky-raccoon-100/",
+   "pin": "/races/pins/rocky-raccoon-100.png",
+   "pin_title": "Rocky Raccoon 100 guide: course, cutoffs, training",
+   "pin_description": "Five 20-mile laps at Huntsville State Park, 6,250 ft of gain, Feb 6 2027 start at 6:00 AM CST. Waitlist open as of Dec 16 2026. Course notes, cutoffs and a training build."
+  },
+  {
+   "slug": "black-canyon-100k",
+   "name": "Black Canyon Ultras 100K",
+   "url": "https://100milesupply.com/races/black-canyon-100k/",
+   "pin": "/races/pins/black-canyon-100k.png",
+   "pin_title": "Black Canyon 100K: Feb 13, 2027 Race Guide",
+   "pin_description": "Course, gain, aid stations, cutoffs and training focus for the Black Canyon 100K on Feb 13, 2027. The 100K is sold out, with a free waitlist open on UltraSignup."
+  },
+  {
+   "slug": "way-too-cool-50k",
+   "name": "Way Too Cool 50K Endurance Run",
+   "url": "https://100milesupply.com/races/way-too-cool-50k/",
+   "pin": "/races/pins/way-too-cool-50k.png",
+   "pin_title": "Way Too Cool 50K 2027 Race Guide",
+   "pin_description": "Course profile, absolute cutoffs, the 7.5-mile gap between Quarry and ALT, and a 20-week training build for the March 6, 2027 Way Too Cool 50K in Cool, CA."
+  },
+  {
+   "slug": "lake-martin-50",
+   "name": "Lake Martin 50/50",
+   "url": "https://100milesupply.com/races/lake-martin-50/",
+   "pin": "/races/pins/lake-martin-50.png",
+   "pin_title": "Lake Martin 50 Mile 2027 guide",
+   "pin_description": "Course, training, race-day tips and FAQ for the Lake Martin 50/50 50 Mile on March 6, 2027. Registration on UltraSignup closes March 3 to be safe. Two laps of a 25.09-mile loop at Lake Martin."
+  },
+  {
+   "slug": "chuckanut-50k",
+   "name": "Chuckanut 50K",
+   "url": "https://100milesupply.com/races/chuckanut-50k/",
+   "pin": "/races/pins/chuckanut-50k.png",
+   "pin_title": "Chuckanut 50K 2027 Race Guide",
+   "pin_description": "Chuckanut 50K, Sat March 20, 2027, Bellingham WA. Flat 10K Interurban start and finish, ridge climb in the middle, 8-hour limit, and a 4-hour trail-work or volunteer requirement to race."
+  },
+  {
+   "slug": "georgia-death-race",
+   "name": "The Georgia Death Race",
+   "url": "https://100milesupply.com/races/georgia-death-race/",
+   "pin": "/races/pins/georgia-death-race.png",
+   "pin_title": "Georgia Death Race 2027: Guide and Course Info",
+   "pin_description": "74 miles, 16,000 ft gain, 25-hour limit. Race starts March 27, 2027 at 5:00 AM in Blairsville. Course breakdown, cutoffs, training focus and race-day tips from 100 Mile Supply."
+  },
+  {
+   "slug": "american-river-50",
+   "name": "American River 50 Mile Endurance Run",
+   "url": "https://100milesupply.com/races/american-river-50/",
+   "pin": "/races/pins/american-river-50.png",
+   "pin_title": "AR50 2027 Course Guide: Folsom to Auburn",
+   "pin_description": "The 2027 American River 50 Mile runs 50.8 miles from Folsom Point to Auburn Dam Overlook. Read the course profile, aid cutoffs, terrain notes and race-day rules before you train."
+  },
+  {
+   "slug": "umstead-100",
+   "name": "Umstead 100 Mile Endurance Run",
+   "url": "https://100milesupply.com/races/umstead-100/",
+   "pin": "/races/pins/umstead-100.png",
+   "pin_title": "Umstead 100 race guide: course, training, race day",
+   "pin_description": "Eight 12.5-mile loops, about 8,000 ft of climb, a 30-hour limit and a soft cutoff at mile 87.5. Read the course summary, training focus and race-day cutoffs, aid and drop bag rules."
+  },
+  {
+   "slug": "zumbro-100",
+   "name": "Zumbro Endurance Run (100 Mile)",
+   "url": "https://100milesupply.com/races/zumbro-100/",
+   "pin": "/races/pins/zumbro-100.png",
+   "pin_title": "Zumbro Endurance Run 100 Mile Guide",
+   "pin_description": "Six hilly trail loops near Theilman, MN, with 13,500 ft of gain and a 34-hour limit. Read the course, cutoffs, and 2027 registration details."
+  },
+  {
+   "slug": "zion-100",
+   "name": "Zion Ultras (100 Mile)",
+   "url": "https://100milesupply.com/races/zion-100/",
+   "pin": "/races/pins/zion-100.png",
+   "pin_title": "Zion Ultras 100 Mile: Course, Costs and Prep Guide",
+   "pin_description": "Course profile, entry costs, aid stations, crew and pacer rules, training focus and race-day tips for the 96.9-mile Zion Ultras 100 Mile in Apple Valley, UT."
+  },
+  {
+   "slug": "lake-sonoma-50",
+   "name": "Lake Sonoma 100K, 50K & Trail Sisters Half Marathon (flagship: Lake Sonoma 100K)",
+   "url": "https://100milesupply.com/races/lake-sonoma-50/",
+   "pin": "/races/pins/lake-sonoma-50.png",
+   "pin_title": "Lake Sonoma 100K guide: cutoffs, climbs, training",
+   "pin_description": "Course facts for the Lake Sonoma 100K on April 10, 2027: 62.1 miles, about 15,000 ft of climbing, 13 aid stations, cutoffs from 12:30 PM to 10:00 PM, a midnight finish, and a two-week training start."
+  },
+  {
+   "slug": "hyner-trail-challenge-50k",
+   "name": "Hyner View Trail Challenge 50K",
+   "url": "https://100milesupply.com/races/hyner-trail-challenge-50k/",
+   "pin": "/races/pins/hyner-trail-challenge-50k.png",
+   "pin_title": "Hyner View Trail Challenge 50K Guide",
+   "pin_description": "31.1-mile single loop, about 6,500 ft of climbing, 8:00 AM start on April 17, 2027. Published cutoffs, training ideas and race-day notes. Waitlist only as both distances are sold out."
+  },
+  {
+   "slug": "gorge-waterfalls-100k",
+   "name": "Gorge Waterfalls 100K",
+   "url": "https://100milesupply.com/races/gorge-waterfalls-100k/",
+   "pin": "/races/pins/gorge-waterfalls-100k.png",
+   "pin_title": "Gorge Waterfalls 100K guide: Cascade Locks, April 17, 2027",
+   "pin_description": "Course profile, aid station cutoffs, the 10.1-mile gap, weather at the start, and a 20-week training build for the 62-mile Gorge Waterfalls 100K on April 17, 2027."
+  },
+  {
+   "slug": "canyons-100",
+   "name": "Canyons Endurance Runs by UTMB",
+   "url": "https://100milesupply.com/races/canyons-100/",
+   "pin": "/races/pins/canyons-100.png",
+   "pin_title": "Canyons 100M: 2027 Race Guide",
+   "pin_description": "Course, aid stations, cutoffs, Auburn weather history and a 20-week training build for the Canyons 100M, starting April 23, 2027 at China Wall."
+  },
+  {
+   "slug": "salt-flats-100",
+   "name": "Salt Flats Endurance Runs (100 Miler)",
+   "url": "https://100milesupply.com/races/salt-flats-100/",
+   "pin": "/races/pins/salt-flats-100.png",
+   "pin_title": "Salt Flats 100 Miler Guide 2027, Wendover UT",
+   "pin_description": "Course notes, the 36-hour cutoff, Friday aid cutoffs, the 10.4 mile longest gap, Nevada terrain, and an 8-hour-a-week training build for the April 30, 2027 start."
+  },
+  {
+   "slug": "san-diego-100",
+   "name": "San Diego 100 (The Official San Diego 100 Mile Endurance Run)",
+   "url": "https://100milesupply.com/races/san-diego-100/",
+   "pin": "/races/pins/san-diego-100.png",
+   "pin_title": "San Diego 100 Guide: 100 Miles, Lake Cuyamaca, April 2027",
+   "pin_description": "Course details, training focus, a two-week build preview, and race-day notes for the San Diego 100 on April 30, 2027. Registration opens January 1, 2027."
+  },
+  {
+   "slug": "collegiate-peaks-50",
+   "name": "Collegiate Peaks Trail Run (CPTR)",
+   "url": "https://100milesupply.com/races/collegiate-peaks-50/",
+   "pin": "/races/pins/collegiate-peaks-50.png",
+   "pin_title": "CPTR 50-Mile Guide: Buena Vista, May 1, 2027",
+   "pin_description": "Course layout, cutoffs, elevation and training notes for the Collegiate Peaks Trail Run 50-mile race. Registration opened Nov 1, 2026 through the official site."
+  },
+  {
+   "slug": "miwok-100k-trail-race",
+   "name": "Miwok 100K Trail Race presented by The North Face",
+   "url": "https://100milesupply.com/races/miwok-100k-trail-race/",
+   "pin": "/races/pins/miwok-100k-trail-race.png",
+   "pin_title": "Miwok 100K Guide: Course, Training, Race Day",
+   "pin_description": "Stinson Beach 100K guide: 62.2 miles, about 11,800 ft of climbing, 5:00 AM start on May 1, 2027, aid station cutoffs, training focus and race-day planning notes."
+  },
+  {
+   "slug": "cocodona-250",
+   "name": "Cocodona 250",
+   "url": "https://100milesupply.com/races/cocodona-250/",
+   "pin": "/races/pins/cocodona-250.png",
+   "pin_title": "Cocodona 250 2027 Race Guide",
+   "pin_description": "Course facts, training focus, a two-week build preview and race-day notes for Cocodona 250. Starts Sunday May 2, 2027 at 5:00 AM. Entry lottery is closed."
+  },
+  {
+   "slug": "quicksilver-100k",
+   "name": "Quicksilver Endurance Runs (100K & 50K)",
+   "url": "https://100milesupply.com/races/quicksilver-100k/",
+   "pin": "/races/pins/quicksilver-100k.png",
+   "pin_title": "Quicksilver 100K: May 8, 2027 Guide",
+   "pin_description": "Course profile, key challenges, training start, and race-day tips for the Quicksilver Endurance Runs 100K in San Jose. Start 4:30 AM, 62.1 miles, 17-hour limit."
+  },
+  {
+   "slug": "ice-age-trail-50",
+   "name": "Ice Age Trail 50",
+   "url": "https://100milesupply.com/races/ice-age-trail-50/",
+   "pin": "/races/pins/ice-age-trail-50.png",
+   "pin_title": "Ice Age Trail 50: Race Guide and Cutoffs",
+   "pin_description": "Course summary, the AS 8 2:00 PM cutoff, race-day weather at the start, and an 8-hour-a-week build for Ice Age Trail 50 on May 8, 2027. Registration opens Dec 13, 2026."
+  },
+  {
+   "slug": "quad-rock-50",
+   "name": "Quad Rock 50",
+   "url": "https://100milesupply.com/races/quad-rock-50/",
+   "pin": "/races/pins/quad-rock-50.png",
+   "pin_title": "Quad Rock 50: Course, Cutoffs and Training",
+   "pin_description": "Quad Rock 50 in Fort Collins, CO: 11,000 ft of gain, a 14-hour limit, cutoff times, aid stations, 2026 finish rate and a 2-week training preview."
+  },
+  {
+   "slug": "cruel-jewel-100",
+   "name": "Cruel Jewel 100",
+   "url": "https://100milesupply.com/races/cruel-jewel-100/",
+   "pin": "/races/pins/cruel-jewel-100.png",
+   "pin_title": "Cruel Jewel 100 Race Guide",
+   "pin_description": "103.9-mile out-and-back in Blue Ridge, GA, with about 33,000 ft of climbing. Start: noon Friday, May 14, 2027. 48-hour limit. Course, training, and race-day notes."
+  },
+  {
+   "slug": "massanutten-mountain-trails-100-mile-run-mmt-100",
+   "name": "Massanutten Mountain Trails 100 Mile Run (MMT 100)",
+   "url": "https://100milesupply.com/races/massanutten-mountain-trails-100-mile-run-mmt-100/",
+   "pin": "/races/pins/massanutten-mountain-trails-100-mile-run-mmt-100.png",
+   "pin_title": "MMT 100 guide: May 15, 2027, Fort Valley VA",
+   "pin_description": "Course profile, 15 aid stations, Saturday and Sunday cutoffs, entry details, and a training plan for the 100.6-mile Massanutten Mountain Trails 100 in Fort Valley, VA."
+  },
+  {
+   "slug": "berryman-50",
+   "name": "Berryman 50 Mile and Marathon Trail Races",
+   "url": "https://100milesupply.com/races/berryman-50/",
+   "pin": "/races/pins/berryman-50.png",
+   "pin_title": "Berryman 50 Mile and Marathon Race Guide",
+   "pin_description": "Race guide for the Berryman 50 Mile and Marathon, May 15, 2027 in Potosi, MO. Course details, training build, race-day cutoffs, and FAQs from published race facts."
+  },
+  {
+   "slug": "highball-to-thurmond-ultra-and-relay",
+   "name": "Highball to Thurmond Ultra & Relay",
+   "url": "https://100milesupply.com/races/highball-to-thurmond-ultra-and-relay/",
+   "pin": "/races/pins/highball-to-thurmond-ultra-and-relay.png",
+   "pin_title": "Highball to Thurmond 50 Mile Guide",
+   "pin_description": "Course details, the 14-hour limit, train timing, elevation range, training focus, and race-day tips for the 50 Mile starting May 16, 2027 in Montgomery, WV."
+  },
+  {
+   "slug": "scout-mountain-ultras-100-mile",
+   "name": "Scout Mountain Ultras 100 Mile",
+   "url": "https://100milesupply.com/races/scout-mountain-ultras-100-mile/",
+   "pin": "/races/pins/scout-mountain-ultras-100-mile.png",
+   "pin_title": "Scout Mountain Ultras 100 Mile, June 4-5, 2027",
+   "pin_description": "Course profile, aid station cutoffs, entry status and a 20-week training start for the Scout Mountain Ultras 100 Mile in Pocatello, Idaho. Starts Friday June 4, 2027 at 10:00 AM."
+  },
+  {
+   "slug": "rabid-raccoon-100",
+   "name": "Rabid Raccoon 100",
+   "url": "https://100milesupply.com/races/rabid-raccoon-100/",
+   "pin": "/races/pins/rabid-raccoon-100.png",
+   "pin_title": "Rabid Raccoon 100 2027: Course and Cutoffs",
+   "pin_description": "Guide to the June 5, 2027 Rabid Raccoon 100 in Beaver Falls, PA. Eight 12.5-mile loops, about 15,200 ft of gain, 23 aid stops, a 36-hour limit and published cutoffs."
+  },
+  {
+   "slug": "mohican-100",
+   "name": "Mohican Trail Run (Mohican 100 Trail Run / MO 100)",
+   "url": "https://100milesupply.com/races/mohican-100/",
+   "pin": "/races/pins/mohican-100.png",
+   "pin_title": "Mohican 100 Trail Run: Guide and Training Plan",
+   "pin_description": "Mohican 100, Loudonville, Ohio, June 5, 2027. Multi-loop single track, 32-hour limit, Western States qualifier. Course notes, training focus and race-day tips."
+  },
+  {
+   "slug": "old-dominion-100",
+   "name": "Old Dominion 100 Mile Endurance Run (49th Annual 100 Mile One Day Endurance Run)",
+   "url": "https://100milesupply.com/races/old-dominion-100/",
+   "pin": "/races/pins/old-dominion-100.png",
+   "pin_title": "Old Dominion 100 Mile: Race Guide for 2027",
+   "pin_description": "Old Dominion 100 in Woodstock, VA: June 5, 2027, 4:00 AM start, 28-hour limit, 14,000 ft of gain, qualifier required, plus training focus and race-day tips."
+  },
+  {
+   "slug": "cayuga-trails-50",
+   "name": "Cayuga Trails 50",
+   "url": "https://100milesupply.com/races/cayuga-trails-50/",
+   "pin": "/races/pins/cayuga-trails-50.png",
+   "pin_title": "Cayuga Trails 50: Course Guide and Cutoffs",
+   "pin_description": "Course profile, 10,203 ft of gain, cutoffs, aid stations and training focus for the Cayuga Trails 50 in Ithaca, NY. Start 6:00 AM Saturday, June 5, 2027."
+  },
+  {
+   "slug": "deadwood-mickelson-trail-marathon",
+   "name": "Deadwood Mickelson Trail Marathon",
+   "url": "https://100milesupply.com/races/deadwood-mickelson-trail-marathon/",
+   "pin": "/races/pins/deadwood-mickelson-trail-marathon.png",
+   "pin_title": "Deadwood Mickelson Trail Marathon 2027 Guide",
+   "pin_description": "Course profile, training focus, and race-day notes for the June 6, 2027 Deadwood Mickelson Trail Marathon. Point-to-point rail-trail course with an 8 AM start and a 7-hour limit."
+  },
+  {
+   "slug": "steamboat-marathon",
+   "name": "The Steamboat Marathon",
+   "url": "https://100milesupply.com/races/steamboat-marathon/",
+   "pin": "/races/pins/steamboat-marathon.png",
+   "pin_title": "Steamboat Marathon 2027: Course and Training Guide",
+   "pin_description": "Point-to-point, net downhill marathon from Hahns Peak Village to downtown Steamboat Springs on June 6, 2027. Cutoffs, weather history and what to train for."
+  },
+  {
+   "slug": "laurel-highlands-ultra",
+   "name": "Laurel Highlands Ultra",
+   "url": "https://100milesupply.com/races/laurel-highlands-ultra/",
+   "pin": "/races/pins/laurel-highlands-ultra.png",
+   "pin_title": "Laurel Highlands Ultra 70.5 Mile Guide",
+   "pin_description": "Course summary, training focus, 2027 start times, historical start-town weather and race-day notes for the 70.5-mile Laurel Highlands Ultra, Ohiopyle to Seward, PA."
+  },
+  {
+   "slug": "kettle-moraine-100",
+   "name": "Kettle Moraine 100 Endurance Races",
+   "url": "https://100milesupply.com/races/kettle-moraine-100/",
+   "pin": "/races/pins/kettle-moraine-100.png",
+   "pin_title": "Kettle Moraine 100: Course, Entry and Cutoffs",
+   "pin_description": "A plain guide to the Kettle Moraine 100 in La Grange, WI: lottery dates, 30-hour limit, 8,801 ft of rolling gain, Ice Age Trail terrain and race-day tips."
+  },
+  {
+   "slug": "bighorn-100",
+   "name": "Bighorn Trail Run (Bighorn 100)",
+   "url": "https://100milesupply.com/races/bighorn-100/",
+   "pin": "/races/pins/bighorn-100.png",
+   "pin_title": "Bighorn 100 Guide: Course, Cutoffs & Training",
+   "pin_description": "Bighorn 100, Dayton WY, June 18-19, 2027: 20,500 ft of gain, 35-hour limit, aid station cutoffs, start-town weather history and a training preview."
+  },
+  {
+   "slug": "grandmas-marathon",
+   "name": "Grandma's Marathon",
+   "url": "https://100milesupply.com/races/grandmas-marathon/",
+   "pin": "/races/pins/grandmas-marathon.png",
+   "pin_title": "Grandma's Marathon 2027: course and training guide",
+   "pin_description": "Grandma's Marathon, June 19, 2027: rolling point-to-point course along Lake Superior, Lemon Drop Hill at mile 22, 7-hour limit, aid stations and a two-week training preview."
+  },
+  {
+   "slug": "broken-arrow-skyrace",
+   "name": "The Broken Arrow Skyrace – 46K",
+   "url": "https://100milesupply.com/races/broken-arrow-skyrace/",
+   "pin": "/races/pins/broken-arrow-skyrace.png",
+   "pin_title": "Broken Arrow Skyrace 46K: Course & Training Guide",
+   "pin_description": "Two technical loops, 9,000 ft of gain, a 12-hour limit and a start at Palisades Tahoe. Course notes, training focus, a 2-week preview and race-day tips."
+  },
+  {
+   "slug": "san-juan-solstice-50",
+   "name": "San Juan Solstice 50 Mile Run",
+   "url": "https://100milesupply.com/races/san-juan-solstice-50/",
+   "pin": "/races/pins/san-juan-solstice-50.png",
+   "pin_title": "San Juan Solstice 50: 12,000 ft+ of Colorado alpine",
+   "pin_description": "Lake City, CO. One 50-mile loop up to 13,334 ft on the Continental Divide, a 16-hour limit and lottery entry. Course notes, cutoffs and training focus."
+  },
+  {
+   "slug": "manitous-revenge",
+   "name": "Manitou's Revenge Ultra",
+   "url": "https://100milesupply.com/races/manitous-revenge/",
+   "pin": "/races/pins/manitous-revenge.png",
+   "pin_title": "Manitou's Revenge Ultra: 53-Mile Race Guide",
+   "pin_description": "Course profile, 15,000 ft of climbing, cutoffs, aid gaps, entry rules and a 20-week training build for the June 19, 2027 point-to-point race in the Catskills."
+  },
+  {
+   "slug": "tahoe-200",
+   "name": "Tahoe 200 Endurance Run",
+   "url": "https://100milesupply.com/races/tahoe-200/",
+   "pin": "/races/pins/tahoe-200.png",
+   "pin_title": "Tahoe 200: 200.4 Miles, 32,093 ft of Gain Around the Lake",
+   "pin_description": "A single loop around Lake Tahoe, mostly on the Tahoe Rim Trail, with a 105-hour limit. See the course, key challenges, training focus and race-day tips."
+  },
+  {
+   "slug": "black-hills-100",
+   "name": "Black Hills 100",
+   "url": "https://100milesupply.com/races/black-hills-100/",
+   "pin": "/races/pins/black-hills-100.png",
+   "pin_title": "Black Hills 100: Course, Cutoffs, Training Plan",
+   "pin_description": "Sturgis, SD out-and-back with a 34-hour limit and about 105 miles by the race's own table. Course notes, aid station gaps and a 2-week training start."
+  },
+  {
+   "slug": "leadville-trail-marathon",
+   "name": "Life Time Leadville Trail Marathon presented by La Sportiva",
+   "url": "https://100milesupply.com/races/leadville-trail-marathon/",
+   "pin": "/races/pins/leadville-trail-marathon.png",
+   "pin_title": "Leadville Trail Marathon 2027: Course and Training",
+   "pin_description": "26.4 miles, 6,167 ft of gain and Mosquito Pass at 13,185 ft. Course notes, training focus, a 2-week plan preview and race-day tips for June 26, 2027."
+  },
+  {
+   "slug": "western-states-100",
+   "name": "Western States 100-Mile Endurance Run",
+   "url": "https://100milesupply.com/races/western-states-100/",
+   "pin": "/races/pins/western-states-100.png",
+   "pin_title": "Western States 100 Course Guide & Training Focus",
+   "pin_description": "100.2 miles, 18,090 ft of gain, 22,970 ft of loss and a 30-hour limit. Course breakdown, key challenges, cutoffs and training focus for Western States."
+  },
+  {
+   "slug": "running-with-the-devil",
+   "name": "Running with the Devil 50K",
+   "url": "https://100milesupply.com/races/running-with-the-devil/",
+   "pin": "/races/pins/running-with-the-devil.png",
+   "pin_title": "Running with the Devil 50K Race Guide",
+   "pin_description": "Course notes, heat planning and training focus for the Running with the Devil 50K on paved Lovell Canyon Road, Las Vegas. Race is June 26, 2027, 7:00 AM start, 9-hour limit."
+  },
+  {
+   "slug": "missoula-marathon",
+   "name": "Missoula Marathon",
+   "url": "https://100milesupply.com/races/missoula-marathon/",
+   "pin": "/races/pins/missoula-marathon.png",
+   "pin_title": "Missoula Marathon 2027: Mostly Flat, One Hill at Halfway",
+   "pin_description": "Point-to-point from Frenchtown to downtown Missoula on June 27, 2027. USATF-certified, Boston qualifier, 15 aid stations, 7.5-hour limit. Training guide inside."
+  },
+  {
+   "slug": "brink-100",
+   "name": "The Brink 100 (Siskiyou Out Back Trail Running Festival)",
+   "url": "https://100milesupply.com/races/brink-100/",
+   "pin": "/races/pins/brink-100.png",
+   "pin_title": "Brink 100 guide: Ashland to Mt. Ashland",
+   "pin_description": "100.2 miles, about 22,800 ft of gain, 17 aid stations plus the finish, two 5,000-ft climbs. Start Friday July 9, 2027 at 4:20 PM in Ashland. Time limit 38h40m. Read the full course, cutoffs and crew points."
+  },
+  {
+   "slug": "silverheels-100-mile",
+   "name": "Silverheels 100 Mile Endurance Run (Silverheels Trail Runs, Human Potential Running Series)",
+   "url": "https://100milesupply.com/races/silverheels-100-mile/",
+   "pin": "/races/pins/silverheels-100-mile.png",
+   "pin_title": "Silverheels 100 Mile Guide",
+   "pin_description": "Start time, cutoffs, aid stations, start-town weather and training notes for the 2027 Silverheels 100 in Grant, Colorado. Starts Friday, July 9 at 4:00 AM with a 40-hour limit."
+  },
+  {
+   "slug": "hardrock-100",
+   "name": "Hardrock Hundred Mile Endurance Run (Hardrock 100)",
+   "url": "https://100milesupply.com/races/hardrock-100/",
+   "pin": "/races/pins/hardrock-100.png",
+   "pin_title": "Hardrock 100: Course, Entry and Training Guide",
+   "pin_description": "101.8 miles, 33,441 ft of gain, 13 passes over 12,000 ft and a 48-hour limit. A plain guide to Hardrock 100: the lottery, the course and a 2-week training preview."
+  },
+  {
+   "slug": "mount-hood-50",
+   "name": "Mt. Hood 50 (Mt Hood Trail Runs)",
+   "url": "https://100milesupply.com/races/mount-hood-50/",
+   "pin": "/races/pins/mount-hood-50.png",
+   "pin_title": "Mt. Hood 50: Course, Cutoffs and Training Preview",
+   "pin_description": "A guide to the Mt. Hood 50 on July 10, 2027: Pacific Crest Trail course, about 5,400 ft of gain, cutoffs, crew rules and the first two weeks of a training build."
+  },
+  {
+   "slug": "silver-rush-50",
+   "name": "Life Time Leadville Silver Rush 50 Run",
+   "url": "https://100milesupply.com/races/silver-rush-50/",
+   "pin": "/races/pins/silver-rush-50.png",
+   "pin_title": "Silver Rush 50 Run: Leadville Course and Prep Guide",
+   "pin_description": "Out-and-back dirt roads in Leadville, CO, with about 150 to 160 ft of climbing per mile. Cutoffs, aid gaps, start-town weather and a two-week training preview."
+  },
+  {
+   "slug": "cascade-crest-100",
+   "name": "Cascade Crest 100 Mile Endurance Run",
+   "url": "https://100milesupply.com/races/cascade-crest-100/",
+   "pin": "/races/pins/cascade-crest-100.png",
+   "pin_title": "Cascade Crest 100: Course and Training Guide",
+   "pin_description": "Cascade Crest 100, July 16, 2027: 34-hour limit, 23,000+ ft on the standard loop, a 2.3 to 2.5 mile tunnel, lottery dates and a 2-week training preview."
+  },
+  {
+   "slug": "high-lonesome-100",
+   "name": "High Lonesome 100",
+   "url": "https://100milesupply.com/races/high-lonesome-100/",
+   "pin": "/races/pins/high-lonesome-100.png",
+   "pin_title": "High Lonesome 100 2027: course and lottery guide",
+   "pin_description": "Guide to the 100-mile loop near Nathrop, CO (July 16-17, 2027): course profile, key challenges, training outline, race-day cutoffs and lottery dates. Check the official site for current details."
+  },
+  {
+   "slug": "vermont-100",
+   "name": "Vermont 100 Endurance Race",
+   "url": "https://100milesupply.com/races/vermont-100/",
+   "pin": "/races/pins/vermont-100.png",
+   "pin_title": "Vermont 100: 17,000 ft Gain, 30-Hour Limit",
+   "pin_description": "Vermont 100 guide: 4am July 17, 2027 start, about 17,000 ft of gain, dirt road and horse trail, lottery dates, race-day tips and a 2-week training preview."
+  },
+  {
+   "slug": "tahoe-rim-trail-100",
+   "name": "Tahoe Rim Trail 100",
+   "url": "https://100milesupply.com/races/tahoe-rim-trail-100/",
+   "pin": "/races/pins/tahoe-rim-trail-100.png",
+   "pin_title": "TRT 100 Mile 2027 Race Guide",
+   "pin_description": "Start time, 36-hour limit, aid stations and cutoffs, the longest aid gap, entry deadline June 30, 2027 and crew rules for the Tahoe Rim Trail 100 Mile in Carson City."
+  },
+  {
+   "slug": "badwater-135",
+   "name": "Badwater 135 (Mount to Coast Badwater 135 Ultramarathon, hosted by AdventureCORPS)",
+   "url": "https://100milesupply.com/races/badwater-135/",
+   "pin": "/races/pins/badwater-135.png",
+   "pin_title": "Badwater 135 Guide: July 19-21, 2027",
+   "pin_description": "Badwater 135 runs 135 paved miles from Badwater Basin, 282 feet below sea level, to Whitney Portal. Applications open January 2-20, 2027 at 5:00 PM Pacific. The time limit is 45 hours and the field is about 100 athletes. Read the full guide."
+  },
+  {
+   "slug": "speedgoat-50k",
+   "name": "Speedgoat Mountain Races by UTMB – 50K",
+   "url": "https://100milesupply.com/races/speedgoat-50k/",
+   "pin": "/races/pins/speedgoat-50k.png",
+   "pin_title": "Speedgoat 50K Guide: Course, Cutoffs, Training",
+   "pin_description": "Plan for Speedgoat 50K in Snowbird, Utah: 31.1 miles, about 11,400 ft of gain, cutoffs from 10:10 AM to 5:15 PM, and a 20-week build starting point."
+  },
+  {
+   "slug": "minnesota-voyageur-trail-ultramarathon",
+   "name": "Minnesota Voyageur Trail Ultramarathon",
+   "url": "https://100milesupply.com/races/minnesota-voyageur-trail-ultramarathon/",
+   "pin": "/races/pins/minnesota-voyageur-trail-ultramarathon.png",
+   "pin_title": "Voyageur 50 2027 Race Guide",
+   "pin_description": "Course, aid stations, cutoffs and weather at the start for the 50-mile Minnesota Voyageur on July 24, 2027, plus a 20-week training outline."
+  },
+  {
+   "slug": "lean-horse-100",
+   "name": "Lean Horse Ultra Marathon (Lean Horse 100 Mile)",
+   "url": "https://100milesupply.com/races/lean-horse-100/",
+   "pin": "/races/pins/lean-horse-100.png",
+   "pin_title": "Lean Horse 100: Course, Cutoffs and Training Tips",
+   "pin_description": "Out-and-back on a crushed limestone rail trail, 7,162 ft of gain, 32-hour limit. A plain guide to the Lean Horse 100 in Custer, SD, July 30, 2027."
+  },
+  {
+   "slug": "burning-river-100",
+   "name": "Burning River Endurance Run & Relay – 100 Mile (Burning River 100)",
+   "url": "https://100milesupply.com/races/burning-river-100/",
+   "pin": "/races/pins/burning-river-100.png",
+   "pin_title": "Burning River 100: Course and Training Guide",
+   "pin_description": "Cuyahoga Falls, OH, July 31, 2027. 8,000 ft of gain, 30-hour cutoff, Western States qualifier. Course notes, training focus and a 2-week plan preview."
+  },
+  {
+   "slug": "never-summer-100k",
+   "name": "Never Summer 100km & 60km",
+   "url": "https://100milesupply.com/races/never-summer-100k/",
+   "pin": "/races/pins/never-summer-100k.png",
+   "pin_title": "Never Summer 100K: Gould, CO course guide",
+   "pin_description": "65.7 miles, about 14,500 ft of gain, 24-hour limit, 5:30 a.m. Saturday start in Gould, CO. Course profile, race-day details, a 20-week training preview, and FAQ."
+  },
+  {
+   "slug": "white-river-50-mile-endurance-run",
+   "name": "White River 50M/50K/25K",
+   "url": "https://100milesupply.com/races/white-river-50-mile-endurance-run/",
+   "pin": "/races/pins/white-river-50-mile-endurance-run.png",
+   "pin_title": "White River 50 Mile: Course, Cutoffs, Training",
+   "pin_description": "Course profile, 14.5 hour cutoffs, crew rules and a 20-week training build for the White River 50 Mile. The 2027 date is estimated and not yet confirmed by the race."
+  },
+  {
+   "slug": "waldo-100k",
+   "name": "Waldo 100K Ultramarathon",
+   "url": "https://100milesupply.com/races/waldo-100k/",
+   "pin": "/races/pins/waldo-100k.png",
+   "pin_title": "Waldo 100K: 62.5 Miles, 11,000 ft, 18-Hour Limit",
+   "pin_description": "Planning Waldo 100K in Oregon? Course, cutoffs, lottery dates, race-day weather at the start and a 20-week training preview for August 7, 2027."
+  },
+  {
+   "slug": "loopy-looper-100-mile",
+   "name": "Loopy Looper",
+   "url": "https://100milesupply.com/races/loopy-looper-100-mile/",
+   "pin": "/races/pins/loopy-looper-100-mile.png",
+   "pin_title": "Loopy Looper 100 Miler: Aug 7, 2027 Guide",
+   "pin_description": "Guide to the Loopy Looper 100 Miler, 27 laps of a 3.75-mile paved loop in Pennsauken NJ. Cutoffs, aid, heat history, night rules and training focus."
+  },
+  {
+   "slug": "bigfoot-200",
+   "name": "Bigfoot 200 Endurance Run (2027 BIGFOOT 200)",
+   "url": "https://100milesupply.com/races/bigfoot-200/",
+   "pin": "/races/pins/bigfoot-200.png",
+   "pin_title": "Bigfoot 200 2027: Course and Race Guide",
+   "pin_description": "Guide to the 200.1-mile Bigfoot 200: course terrain, 44,082 ft of climbing, cutoffs, the 25.2-mile aid gap, training focus and race-day planning."
+  },
+  {
+   "slug": "eastern-states-100",
+   "name": "Eastern States 100",
+   "url": "https://100milesupply.com/races/eastern-states-100/",
+   "pin": "/races/pins/eastern-states-100.png",
+   "pin_title": "Eastern States 100: Course, Cutoffs and Training Guide",
+   "pin_description": "103 miles around Pennsylvania's Pine Creek watershed, 20,000+ ft of climbing and a 36-hour limit. Course notes, cutoffs, entry rules and a training approach."
+  },
+  {
+   "slug": "twisted-branch-100k",
+   "name": "Twisted Branch 100K (Twisted Branch Trail Run)",
+   "url": "https://100milesupply.com/races/twisted-branch-100k/",
+   "pin": "/races/pins/twisted-branch-100k.png",
+   "pin_title": "Twisted Branch 100K 2027 guide: course, training, FAQ",
+   "pin_description": "Guide to Twisted Branch 100K on Aug 21, 2027: Naples to Hammondsport course, terrain, training focus, two-week build preview, race-day tips, and UltraSignup entry from Jan 3, 2027."
+  },
+  {
+   "slug": "leadville-100",
+   "name": "Life Time Leadville Trail 100 Run presented by La Sportiva",
+   "url": "https://100milesupply.com/races/leadville-100/",
+   "pin": "/races/pins/leadville-100.png",
+   "pin_title": "Leadville Trail 100 Run 2027 Guide",
+   "pin_description": "99.7 miles, 15,492 ft of gain, high point 12,526 ft and a 30-hour limit. Course notes, lottery dates and a 2-week training preview."
+  },
+  {
+   "slug": "marquette-marathon",
+   "name": "Marquette Marathon (powered by Northern Michigan University)",
+   "url": "https://100milesupply.com/races/marquette-marathon/",
+   "pin": "/races/pins/marquette-marathon.png",
+   "pin_title": "Marquette Marathon Course Guide",
+   "pin_description": "Point-to-point Ishpeming to Marquette, Sept 4, 2027. Trail and Lake Superior shoreline, 6-hour limit, and a 20-week training build. Full guide inside."
+  },
+  {
+   "slug": "superior-100",
+   "name": "Superior Fall Trail Race 100 Mile (Superior 100)",
+   "url": "https://100milesupply.com/races/superior-100/",
+   "pin": "/races/pins/superior-100.png",
+   "pin_title": "Superior 100 Mile: course, cutoffs and training",
+   "pin_description": "101 miles on the Superior Hiking Trail, 17,350 ft of gain, a 38-hour limit and a lottery entry. Course notes, cutoffs and a two-week training preview."
+  },
+  {
+   "slug": "wasatch-100",
+   "name": "Wasatch Front 100 Mile Endurance Run (Wasatch 100)",
+   "url": "https://100milesupply.com/races/wasatch-100/",
+   "pin": "/races/pins/wasatch-100.png",
+   "pin_title": "Wasatch 100: 100 Miles, 24,000 ft of Climbing",
+   "pin_description": "Course profile, aid station cutoffs, lottery entry and training focus for the Wasatch Front 100, a 100-mile point-to-point from Kaysville to Midway, Utah."
+  },
+  {
+   "slug": "mogollon-monster-100",
+   "name": "Mogollon Monster 100",
+   "url": "https://100milesupply.com/races/mogollon-monster-100/",
+   "pin": "/races/pins/mogollon-monster-100.png",
+   "pin_title": "Mogollon Monster 100: 15,900 ft of Rim climbing",
+   "pin_description": "100.9 miles point-to-point on the Mogollon Rim with 15,900 ft of gain and a 38-hour limit. Course notes, cutoffs and a training starting point."
+  },
+  {
+   "slug": "pine-creek-challenge",
+   "name": "Pine Creek Challenge",
+   "url": "https://100milesupply.com/races/pine-creek-challenge/",
+   "pin": "/races/pins/pine-creek-challenge.png",
+   "pin_title": "Pine Creek Challenge 100 Miler Guide",
+   "pin_description": "Start at Asaph, 6:00 AM Sat Sep 11, 2027. Out-and-back rail trail, 4 canyon passes, 30 hour limit. Course, aid stations, training focus and FAQ."
+  },
+  {
+   "slug": "the-rut-mountain-runs",
+   "name": "The Rut 50K (The Rut Mountain Runs)",
+   "url": "https://100milesupply.com/races/the-rut-mountain-runs/",
+   "pin": "/races/pins/the-rut-mountain-runs.png",
+   "pin_title": "The Rut 50K course guide: Big Sky, MT",
+   "pin_description": "Course guide for The Rut 50K: about 31 miles, 10,500 ft of climbing, Lone Peak at 11,166 ft. Entry opens January 12, 2027 at 8 AM MT. Cutoffs, gear rules and training notes inside."
+  },
+  {
+   "slug": "run-rabbit-run-100",
+   "name": "Run Rabbit Run 100 Mile Race (15th Annual, Hares & Tortoises)",
+   "url": "https://100milesupply.com/races/run-rabbit-run-100/",
+   "pin": "/races/pins/run-rabbit-run-100.png",
+   "pin_title": "Run Rabbit Run 100: Steamboat Course and Training Guide",
+   "pin_description": "Run Rabbit Run 100, Sept 17, 2027. Hares and Tortoises, about 20,000+ ft of climbing, a 10,557 ft nominal high point, plus a training guide."
+  },
+  {
+   "slug": "mountain-lakes-100",
+   "name": "Mountain Lakes 100",
+   "url": "https://100milesupply.com/races/mountain-lakes-100/",
+   "pin": "/races/pins/mountain-lakes-100.png",
+   "pin_title": "Mountain Lakes 100 guide: Olallie Lake, OR",
+   "pin_description": "101.3-mile PCT lollipop from Olallie Lake, Oregon. Start 8:00 AM Sept 18, 2027. Course profile, cutoffs, crew and pacer rules, entry details and a 2-week training preview."
+  },
+  {
+   "slug": "imtuf-100",
+   "name": "IMTUF 100 - Idaho Mountain Trail Ultra Festival",
+   "url": "https://100milesupply.com/races/imtuf-100/",
+   "pin": "/races/pins/imtuf-100.png",
+   "pin_title": "IMTUF 100 guide: McCall, Idaho",
+   "pin_description": "Race guide for the IMTUF 100: 101 miles, about 22,000 ft of climbing, a 6:00 AM Saturday start from Jug Mountain Ranch, and a 36-hour limit. Course, training and race-day notes."
+  },
+  {
+   "slug": "pikes-peak-ascent",
+   "name": "Pikes Peak Ascent",
+   "url": "https://100milesupply.com/races/pikes-peak-ascent/",
+   "pin": "/races/pins/pikes-peak-ascent.png",
+   "pin_title": "Pikes Peak Ascent: 13.32 miles, 7,815 ft of climbing",
+   "pin_description": "A race guide to the Pikes Peak Ascent, Sept 18, 2027: Barr Trail from Manitou Springs, 6:30 cutoff, aid stations, entry fees and a sample training start."
+  },
+  {
+   "slug": "plain-100-endurance-runs",
+   "name": "Plain 100",
+   "url": "https://100milesupply.com/races/plain-100-endurance-runs/",
+   "pin": "/races/pins/plain-100-endurance-runs.png",
+   "pin_title": "Plain 100 Miler 2027: Race Guide",
+   "pin_description": "Plain 100 Miler, September 18-19, 2027. Fully self-supported course with about 21,000 ft of gain, a 36-hour limit, one resupply at Deep Creek, and training tips for the terrain."
+  },
+  {
+   "slug": "bryce-canyon-100",
+   "name": "Bryce Canyon Ultras (100 Mile)",
+   "url": "https://100milesupply.com/races/bryce-canyon-100/",
+   "pin": "/races/pins/bryce-canyon-100.png",
+   "pin_title": "Bryce Canyon 100 Mile: 14,002 ft at Altitude",
+   "pin_description": "Bryce Canyon Ultras 100 Mile in Hatch, Utah: two loops, 14,002 ft of gain, 7,000 to 9,000 ft elevation and a 36-hour limit. Course notes and a training preview."
+  },
+  {
+   "slug": "pikes-peak-marathon",
+   "name": "Pikes Peak Marathon",
+   "url": "https://100milesupply.com/races/pikes-peak-marathon/",
+   "pin": "/races/pins/pikes-peak-marathon.png",
+   "pin_title": "Pikes Peak Marathon 2027: Course and Training Guide",
+   "pin_description": "26.21 miles, 7,815 ft of gain, a 14,115 ft summit and a 10-hour limit. Course notes, cutoffs and a 2-week training preview for Sept 19, 2027."
+  },
+  {
+   "slug": "bear-100",
+   "name": "The Bear 100",
+   "url": "https://100milesupply.com/races/bear-100/",
+   "pin": "/races/pins/bear-100.png",
+   "pin_title": "Bear 100 Guide: Course, Lottery and Training",
+   "pin_description": "Bear 100 from Logan to Garden City: a 4,730 ft first climb, a lottery entry, a 36-hour limit and a 2-week training preview. Plan your 2027 build."
+  },
+  {
+   "slug": "grindstone-100",
+   "name": "Grindstone Trail Running Festival by UTMB (100M)",
+   "url": "https://100milesupply.com/races/grindstone-100/",
+   "pin": "/races/pins/grindstone-100.png",
+   "pin_title": "Grindstone 100: course, cutoffs and training",
+   "pin_description": "104 miles, about 21,000 ft of climbing, a night start and a 36-hour limit. Cutoffs, aid station gaps, start-town weather history and a 2-week training preview."
+  },
+  {
+   "slug": "yeti-100",
+   "name": "The Yeti 100 Mile Endurance Run (OG Yeti 100 Mile Endurance Run)",
+   "url": "https://100milesupply.com/races/yeti-100/",
+   "pin": "/races/pins/yeti-100.png",
+   "pin_title": "Yeti 100 Mile 2027 Race Guide",
+   "pin_description": "Course, 30-hour cutoff, qualifier details, weather at the start in Abingdon, and a first two-week training preview for The Yeti 100 Mile on Sep 24, 2027."
+  },
+  {
+   "slug": "mammoth-trailfest-50k",
+   "name": "Mammoth Trailfest 50K",
+   "url": "https://100milesupply.com/races/mammoth-trailfest-50k/",
+   "pin": "/races/pins/mammoth-trailfest-50k.png",
+   "pin_title": "Mammoth Trailfest 50K: Course and Training Guide",
+   "pin_description": "32 miles, 7,000 ft of gain and a single loop from Mammoth Lakes' Village Plaza. Read the course, cutoffs, aid stations and training focus before 2027 registration opens."
+  },
+  {
+   "slug": "sangre-de-cristo-100-mile",
+   "name": "Sangre de Cristo Trail Festival (Sangre de Cristo 100 Mile)",
+   "url": "https://100milesupply.com/races/sangre-de-cristo-100-mile/",
+   "pin": "/races/pins/sangre-de-cristo-100-mile.png",
+   "pin_title": "2027 Sangre de Cristo 100 Mile guide",
+   "pin_description": "Course, cutoffs, aid stations, entry dates and a 20-week training start for the 100-mile run from Music Meadows Ranch on Sept 25, 2027."
+  },
+  {
+   "slug": "vermont-50-ultra-run",
+   "name": "Vermont 50 Ultra Run",
+   "url": "https://100milesupply.com/races/vermont-50-ultra-run/",
+   "pin": "/races/pins/vermont-50-ultra-run.png",
+   "pin_title": "Vermont 50 Course Guide and Race-Day Tips",
+   "pin_description": "Course details, 8,900 ft of climbing, aid stations, the 12-hour cutoff, registration dates (May 25, 7 PM ET), fees, and a sample first two weeks of training for the Vermont 50 in Brownsville, VT."
+  },
+  {
+   "slug": "quad-cities-marathon",
+   "name": "TBK Bank Quad Cities Marathon",
+   "url": "https://100milesupply.com/races/quad-cities-marathon/",
+   "pin": "/races/pins/quad-cities-marathon.png",
+   "pin_title": "Quad Cities Marathon 2027: Course and Training Guide",
+   "pin_description": "A flat, fast, BQ-eligible river course through 4 cities and 2 states, finishing in Moline. Course notes, race-day tips and a 2-week training preview."
+  },
+  {
+   "slug": "hennepin-hundred",
+   "name": "The Hennepin Hundred",
+   "url": "https://100milesupply.com/races/hennepin-hundred/",
+   "pin": "/races/pins/hennepin-hundred.png",
+   "pin_title": "The Hennepin Hundred 2027 Guide",
+   "pin_description": "Course, aid stations, cutoffs and training notes for The Hennepin Hundred, Oct 2-3, 2027. Sterling to Colona, Illinois. Flat, all-trail, 30 hour limit."
+  },
+  {
+   "slug": "arkansas-traveller-100",
+   "name": "Arkansas Traveller 100",
+   "url": "https://100milesupply.com/races/arkansas-traveller-100/",
+   "pin": "/races/pins/arkansas-traveller-100.png",
+   "pin_title": "Arkansas Traveller 100: Course and Race Guide",
+   "pin_description": "Perryville, AR 100-miler: 17-mile loop plus 83-mile out-and-back, 12,000 feet of climb, 23 aid stations, 30-hour limit, and a Western States qualifier. Course details and race-day tips."
+  },
+  {
+   "slug": "angeles-crest-100-mile-endurance-run-ac100",
+   "name": "Angeles Crest 100",
+   "url": "https://100milesupply.com/races/angeles-crest-100-mile-endurance-run-ac100/",
+   "pin": "/races/pins/angeles-crest-100-mile-endurance-run-ac100.png",
+   "pin_title": "AC100 2027: Loop Course, Cutoffs, Race Guide",
+   "pin_description": "Guide to the 2027 Angeles Crest 100 on October 2: 100.8-mile loop from Loma Alta Park, about 20,000 ft of gain, cutoffs, drop bags, and a sample 20-week build."
+  },
+  {
+   "slug": "guthrie-wineglass-marathon",
+   "name": "Guthrie Wineglass Marathon",
+   "url": "https://100milesupply.com/races/guthrie-wineglass-marathon/",
+   "pin": "/races/pins/guthrie-wineglass-marathon.png",
+   "pin_title": "Guthrie Wineglass Marathon: 2027 Race Guide",
+   "pin_description": "Point-to-point marathon from Bath to Corning, NY, on Sunday, October 3, 2027, with an 8:15 am start and a 6.5-hour time limit. Bus-only start access, Boston qualifier. Course, training and race-day notes."
+  },
+  {
+   "slug": "kodiak-100",
+   "name": "HOKA Kodiak Ultra Marathons by UTMB - 100M (Kodiak 100 Mile)",
+   "url": "https://100milesupply.com/races/kodiak-100/",
+   "pin": "/races/pins/kodiak-100.png",
+   "pin_title": "Kodiak 100 Mile: 2027 race guide",
+   "pin_description": "Guide to the 100M on October 8, 2027 in Big Bear Lake: course, climbing, aid cutoffs, a training block and race-day tips. Registration closes October 3, 2027."
+  },
+  {
+   "slug": "moab-240",
+   "name": "Moab 240 Endurance Run",
+   "url": "https://100milesupply.com/races/moab-240/",
+   "pin": "/races/pins/moab-240.png",
+   "pin_title": "Moab 240 2027 Race Guide",
+   "pin_description": "Course facts, 131 ft per mile of climbing, the 24.4-mile aid gap, cutoffs, drop bags and a starter training plan for the October 2027 Moab 240."
+  },
+  {
+   "slug": "oil-creek-100-trail-runs",
+   "name": "Oil Creek 100 Trail Runs",
+   "url": "https://100milesupply.com/races/oil-creek-100-trail-runs/",
+   "pin": "/races/pins/oil-creek-100-trail-runs.png",
+   "pin_title": "Oil Creek 100 Trail Runs: Course and Race Guide",
+   "pin_description": "Titusville, PA 100-mile trail race on the Gerard Hiking Trail. 32-hour limit, about 17,785 ft of gain. 2027 date not announced yet."
+  },
+  {
+   "slug": "indiana-trail-100",
+   "name": "Indiana Trail 100",
+   "url": "https://100milesupply.com/races/indiana-trail-100/",
+   "pin": "/races/pins/indiana-trail-100.png",
+   "pin_title": "Indiana Trail 100 race guide: loops, training, race day",
+   "pin_description": "Five wooded loops in Chain O'Lakes State Park, about 6,000 ft of gain and a 30-hour limit. Course summary, training focus, aid, crew and pacer rules."
+  },
+  {
+   "slug": "midstate-massive-ultra-trail-100-mile",
+   "name": "Midstate Massive Ultra Trail",
+   "url": "https://100milesupply.com/races/midstate-massive-ultra-trail-100-mile/",
+   "pin": "/races/pins/midstate-massive-ultra-trail-100-mile.png",
+   "pin_title": "Midstate Massive 100 Miler: 2027 Race Guide",
+   "pin_description": "Point-to-point 100-miler from New Ipswich, NH to Douglas State Forest, MA on Oct 9, 2027. 100.3 miles, 13,615 ft of gain, 34-hour limit. Course, cutoffs, gear and training build inside."
+  },
+  {
+   "slug": "lake-liberty-trail-runs",
+   "name": "Lake Liberty Trail Runs",
+   "url": "https://100milesupply.com/races/lake-liberty-trail-runs/",
+   "pin": "/races/pins/lake-liberty-trail-runs.png",
+   "pin_title": "Lake Liberty 100K: Guthrie, OK, Oct 9, 2027",
+   "pin_description": "Lake Liberty Trail Runs 100K in Guthrie, OK on Oct 9, 2027. 62.1 miles of 10-mile singletrack loops, 7:00 AM start, 5 PM cutoff. Read the course, aid and training guide."
+  },
+  {
+   "slug": "mines-of-spain-100",
+   "name": "Mines of Spain 100",
+   "url": "https://100milesupply.com/races/mines-of-spain-100/",
+   "pin": "/races/pins/mines-of-spain-100.png",
+   "pin_title": "Mines of Spain 100 Race Guide",
+   "pin_description": "Course breakdown for the 100-mile (five ~20-mile loops, ~14,000 ft gain), cutoffs, training focus and race-day tips for the October 2027 race near Dubuque, IA."
+  },
+  {
+   "slug": "twin-cities-marathon",
+   "name": "Medtronic Twin Cities Marathon",
+   "url": "https://100milesupply.com/races/twin-cities-marathon/",
+   "pin": "/races/pins/twin-cities-marathon.png",
+   "pin_title": "Twin Cities Marathon 2027: Course and Training Guide",
+   "pin_description": "Oct 17, 2027 point-to-point course, Summit Avenue climb at miles 20-23, 6:30 limit, start-town weather and a 2-week training preview."
+  },
+  {
+   "slug": "des-moines-marathon",
+   "name": "IMT Des Moines Marathon",
+   "url": "https://100milesupply.com/races/des-moines-marathon/",
+   "pin": "/races/pins/des-moines-marathon.png",
+   "pin_title": "IMT Des Moines Marathon 2027: Course and Training Guide",
+   "pin_description": "Des Moines Marathon, Oct 17, 2027: 8:00 AM start, 7-hour limit, mile 15 cut-off, Boston qualifier. Course notes, race-day tips and a 2-week training preview."
+  },
+  {
+   "slug": "mount-desert-island-marathon",
+   "name": "Mount Desert Island Marathon (MDI Marathon)",
+   "url": "https://100milesupply.com/races/mount-desert-island-marathon/",
+   "pin": "/races/pins/mount-desert-island-marathon.png",
+   "pin_title": "MDI Marathon Guide: Bar Harbor to Southwest Harbor",
+   "pin_description": "Hilly point-to-point road marathon past Somes Sound and Acadia. Course profile, 6.5-hour limit, entry cap, start-town weather and training focus for Oct 17, 2027."
+  },
+  {
+   "slug": "cactus-rose-100-mile",
+   "name": "Cactus Rose 100 Mile",
+   "url": "https://100milesupply.com/races/cactus-rose-100-mile/",
+   "pin": "/races/pins/cactus-rose-100-mile.png",
+   "pin_title": "Cactus Rose 100 Mile Race Guide",
+   "pin_description": "Four laps of rocky Hill Country trail, with direction reversing each lap. Start Friday 4:00 PM CDT, a 44-hour limit, cutoffs from mile 50, and pacers after lap 2. Read the full guide."
+  },
+  {
+   "slug": "door-county-fall-50",
+   "name": "Door County Fall 50",
+   "url": "https://100milesupply.com/races/door-county-fall-50/",
+   "pin": "/races/pins/door-county-fall-50.png",
+   "pin_title": "Door County Fall 50: 2027 Race Guide",
+   "pin_description": "Door County Fall 50, Sat Oct 23, 2027: 50.7 miles point-to-point, Gills Rock to Sturgeon Bay. 6:30 AM start, 12-hour solo limit (about 14:12 per mile). Course, training, race-day notes."
+  },
+  {
+   "slug": "tussey-mountainback-50-mile-relay-and-ultramarathon",
+   "name": "Tussey Mountainback 50 Mile Relay and Ultramarathon",
+   "url": "https://100milesupply.com/races/tussey-mountainback-50-mile-relay-and-ultramarathon/",
+   "pin": "/races/pins/tussey-mountainback-50-mile-relay-and-ultramarathon.png",
+   "pin_title": "Tussey Mountainback 50 Mile Guide",
+   "pin_description": "Course profile, 2026 cutoffs, 11 aid stations, weather at the start in Boalsburg, and a training starting point for the Tussey Mountainback 50 Mile in PA."
+  },
+  {
+   "slug": "chicago-lakefront-50",
+   "name": "Chicago Lakefront 50 Mile (Chicago Lakefront Ultras, Fall Edition)",
+   "url": "https://100milesupply.com/races/chicago-lakefront-50/",
+   "pin": "/races/pins/chicago-lakefront-50.png",
+   "pin_title": "Chicago Lakefront 50 Mile Guide",
+   "pin_description": "Flat 50-mile Chicago Lakefront Trail race: four 12.5-mile out-and-back loops from Foster Beach, 7:00 AM start, 11-hour limit. Fall 2027 date tentative. Course, aid, weather history and a 20-week build."
+  },
+  {
+   "slug": "javelina-jundred",
+   "name": "Javelina Jundred",
+   "url": "https://100milesupply.com/races/javelina-jundred/",
+   "pin": "/races/pins/javelina-jundred.png",
+   "pin_title": "Javelina Jundred 100 Mile: Course & Training Guide",
+   "pin_description": "Five loops of Sonoran Desert single-track on Halloween weekend. Course notes, 30-hour limit, cutoffs, start-town weather and a 2-week training preview."
+  },
+  {
+   "slug": "rio-del-lago-100",
+   "name": "Rio Del Lago 100 Mile Endurance Run",
+   "url": "https://100milesupply.com/races/rio-del-lago-100/",
+   "pin": "/races/pins/rio-del-lago-100.png",
+   "pin_title": "Rio del Lago 100: course and training guide",
+   "pin_description": "Guide to the Rio del Lago 100 from Beals Point: 100 miles, about 13,500 ft of gain, 17 aid stops, a 30-hour limit, official cutoffs and a 20-week training build."
+  },
+  {
+   "slug": "pinhoti-100",
+   "name": "Pinhoti 100",
+   "url": "https://100milesupply.com/races/pinhoti-100/",
+   "pin": "/races/pins/pinhoti-100.png",
+   "pin_title": "Pinhoti 100 Guide: Nov 6, 2027",
+   "pin_description": "Pinhoti 100, Nov 6, 2027: 100.38 miles through the Talladega National Forest, about 14,000 ft of climbing, Cheaha Mountain at mile 43, 17 aid stations and a 32-hour limit. Full course, training and race-day guide."
+  },
+  {
+   "slug": "tunnel-hill-100",
+   "name": "Tunnel Hill 100",
+   "url": "https://100milesupply.com/races/tunnel-hill-100/",
+   "pin": "/races/pins/tunnel-hill-100.png",
+   "pin_title": "Tunnel Hill 100: Nov 13, 2027 Race Guide",
+   "pin_description": "Course layout, cutoffs, start-town weather, key challenges, training focus and a 20-week build outline for the Tunnel Hill 100 in Vienna, IL. Entry closes Nov 11, 2027 at 11:59 PM."
+  },
+  {
+   "slug": "jfk-50",
+   "name": "JFK 50 Mile",
+   "url": "https://100milesupply.com/races/jfk-50/",
+   "pin": "/races/pins/jfk-50.png",
+   "pin_title": "JFK 50 Mile: Course, Cutoffs and Training Guide",
+   "pin_description": "America's oldest ultra: 50.2 miles from Boonsboro to Williamsport. Cutoffs, terrain, entry rules and a 20-week training preview. 2027 date estimated."
+  },
+  {
+   "slug": "brazos-bend-100",
+   "name": "Brazos Bend 100",
+   "url": "https://100milesupply.com/races/brazos-bend-100/",
+   "pin": "/races/pins/brazos-bend-100.png",
+   "pin_title": "Brazos Bend 100 guide: flat, multi-loop, Texas",
+   "pin_description": "Course, aid stations, weather at the start in Needville, pacer join points and race-day tips for the Brazos Bend 100 in Brazos Bend State Park. 2027 date is an estimate."
+  }
+ ],
+ "urls": [
+  "https://100milesupply.com/races/",
+  "https://100milesupply.com/races/distance/100k/",
+  "https://100milesupply.com/races/distance/100-mile/",
+  "https://100milesupply.com/races/distance/50k/",
+  "https://100milesupply.com/races/distance/50-mile/",
+  "https://100milesupply.com/races/distance/200-plus/",
+  "https://100milesupply.com/races/distance/marathon/",
+  "https://100milesupply.com/races/state/ca/",
+  "https://100milesupply.com/races/state/tx/",
+  "https://100milesupply.com/races/state/az/",
+  "https://100milesupply.com/races/state/al/",
+  "https://100milesupply.com/races/state/wa/",
+  "https://100milesupply.com/races/state/ga/",
+  "https://100milesupply.com/races/state/mn/",
+  "https://100milesupply.com/races/state/ut/",
+  "https://100milesupply.com/races/state/pa/",
+  "https://100milesupply.com/races/state/or/",
+  "https://100milesupply.com/races/state/co/",
+  "https://100milesupply.com/races/state/wi/",
+  "https://100milesupply.com/races/state/va/",
+  "https://100milesupply.com/races/state/id/",
+  "https://100milesupply.com/races/state/oh/",
+  "https://100milesupply.com/races/state/ny/",
+  "https://100milesupply.com/races/state/sd/",
+  "https://100milesupply.com/races/state/nv/",
+  "https://100milesupply.com/races/state/mt/",
+  "https://100milesupply.com/races/state/vt/",
+  "https://100milesupply.com/races/state/il/",
+  "https://100milesupply.com/races/state/ia/",
+  "https://100milesupply.com/races/sean-obrien-100k/",
+  "https://100milesupply.com/races/rocky-raccoon-100/",
+  "https://100milesupply.com/races/black-canyon-100k/",
+  "https://100milesupply.com/races/way-too-cool-50k/",
+  "https://100milesupply.com/races/lake-martin-50/",
+  "https://100milesupply.com/races/chuckanut-50k/",
+  "https://100milesupply.com/races/georgia-death-race/",
+  "https://100milesupply.com/races/american-river-50/",
+  "https://100milesupply.com/races/umstead-100/",
+  "https://100milesupply.com/races/zumbro-100/",
+  "https://100milesupply.com/races/zion-100/",
+  "https://100milesupply.com/races/lake-sonoma-50/",
+  "https://100milesupply.com/races/hyner-trail-challenge-50k/",
+  "https://100milesupply.com/races/gorge-waterfalls-100k/",
+  "https://100milesupply.com/races/canyons-100/",
+  "https://100milesupply.com/races/salt-flats-100/",
+  "https://100milesupply.com/races/san-diego-100/",
+  "https://100milesupply.com/races/collegiate-peaks-50/",
+  "https://100milesupply.com/races/miwok-100k-trail-race/",
+  "https://100milesupply.com/races/cocodona-250/",
+  "https://100milesupply.com/races/quicksilver-100k/",
+  "https://100milesupply.com/races/ice-age-trail-50/",
+  "https://100milesupply.com/races/quad-rock-50/",
+  "https://100milesupply.com/races/cruel-jewel-100/",
+  "https://100milesupply.com/races/massanutten-mountain-trails-100-mile-run-mmt-100/",
+  "https://100milesupply.com/races/berryman-50/",
+  "https://100milesupply.com/races/highball-to-thurmond-ultra-and-relay/",
+  "https://100milesupply.com/races/scout-mountain-ultras-100-mile/",
+  "https://100milesupply.com/races/rabid-raccoon-100/",
+  "https://100milesupply.com/races/mohican-100/",
+  "https://100milesupply.com/races/old-dominion-100/",
+  "https://100milesupply.com/races/cayuga-trails-50/",
+  "https://100milesupply.com/races/deadwood-mickelson-trail-marathon/",
+  "https://100milesupply.com/races/steamboat-marathon/",
+  "https://100milesupply.com/races/laurel-highlands-ultra/",
+  "https://100milesupply.com/races/kettle-moraine-100/",
+  "https://100milesupply.com/races/bighorn-100/",
+  "https://100milesupply.com/races/grandmas-marathon/",
+  "https://100milesupply.com/races/broken-arrow-skyrace/",
+  "https://100milesupply.com/races/san-juan-solstice-50/",
+  "https://100milesupply.com/races/manitous-revenge/",
+  "https://100milesupply.com/races/tahoe-200/",
+  "https://100milesupply.com/races/black-hills-100/",
+  "https://100milesupply.com/races/leadville-trail-marathon/",
+  "https://100milesupply.com/races/western-states-100/",
+  "https://100milesupply.com/races/running-with-the-devil/",
+  "https://100milesupply.com/races/missoula-marathon/",
+  "https://100milesupply.com/races/brink-100/",
+  "https://100milesupply.com/races/silverheels-100-mile/",
+  "https://100milesupply.com/races/hardrock-100/",
+  "https://100milesupply.com/races/mount-hood-50/",
+  "https://100milesupply.com/races/silver-rush-50/",
+  "https://100milesupply.com/races/cascade-crest-100/",
+  "https://100milesupply.com/races/high-lonesome-100/",
+  "https://100milesupply.com/races/vermont-100/",
+  "https://100milesupply.com/races/tahoe-rim-trail-100/",
+  "https://100milesupply.com/races/badwater-135/",
+  "https://100milesupply.com/races/speedgoat-50k/",
+  "https://100milesupply.com/races/minnesota-voyageur-trail-ultramarathon/",
+  "https://100milesupply.com/races/lean-horse-100/",
+  "https://100milesupply.com/races/burning-river-100/",
+  "https://100milesupply.com/races/never-summer-100k/",
+  "https://100milesupply.com/races/white-river-50-mile-endurance-run/",
+  "https://100milesupply.com/races/waldo-100k/",
+  "https://100milesupply.com/races/loopy-looper-100-mile/",
+  "https://100milesupply.com/races/bigfoot-200/",
+  "https://100milesupply.com/races/eastern-states-100/",
+  "https://100milesupply.com/races/twisted-branch-100k/",
+  "https://100milesupply.com/races/leadville-100/",
+  "https://100milesupply.com/races/marquette-marathon/",
+  "https://100milesupply.com/races/superior-100/",
+  "https://100milesupply.com/races/wasatch-100/",
+  "https://100milesupply.com/races/mogollon-monster-100/",
+  "https://100milesupply.com/races/pine-creek-challenge/",
+  "https://100milesupply.com/races/the-rut-mountain-runs/",
+  "https://100milesupply.com/races/run-rabbit-run-100/",
+  "https://100milesupply.com/races/mountain-lakes-100/",
+  "https://100milesupply.com/races/imtuf-100/",
+  "https://100milesupply.com/races/pikes-peak-ascent/",
+  "https://100milesupply.com/races/plain-100-endurance-runs/",
+  "https://100milesupply.com/races/bryce-canyon-100/",
+  "https://100milesupply.com/races/pikes-peak-marathon/",
+  "https://100milesupply.com/races/bear-100/",
+  "https://100milesupply.com/races/grindstone-100/",
+  "https://100milesupply.com/races/yeti-100/",
+  "https://100milesupply.com/races/mammoth-trailfest-50k/",
+  "https://100milesupply.com/races/sangre-de-cristo-100-mile/",
+  "https://100milesupply.com/races/vermont-50-ultra-run/",
+  "https://100milesupply.com/races/quad-cities-marathon/",
+  "https://100milesupply.com/races/hennepin-hundred/",
+  "https://100milesupply.com/races/arkansas-traveller-100/",
+  "https://100milesupply.com/races/angeles-crest-100-mile-endurance-run-ac100/",
+  "https://100milesupply.com/races/guthrie-wineglass-marathon/",
+  "https://100milesupply.com/races/kodiak-100/",
+  "https://100milesupply.com/races/moab-240/",
+  "https://100milesupply.com/races/oil-creek-100-trail-runs/",
+  "https://100milesupply.com/races/indiana-trail-100/",
+  "https://100milesupply.com/races/midstate-massive-ultra-trail-100-mile/",
+  "https://100milesupply.com/races/lake-liberty-trail-runs/",
+  "https://100milesupply.com/races/mines-of-spain-100/",
+  "https://100milesupply.com/races/twin-cities-marathon/",
+  "https://100milesupply.com/races/des-moines-marathon/",
+  "https://100milesupply.com/races/mount-desert-island-marathon/",
+  "https://100milesupply.com/races/cactus-rose-100-mile/",
+  "https://100milesupply.com/races/door-county-fall-50/",
+  "https://100milesupply.com/races/tussey-mountainback-50-mile-relay-and-ultramarathon/",
+  "https://100milesupply.com/races/chicago-lakefront-50/",
+  "https://100milesupply.com/races/javelina-jundred/",
+  "https://100milesupply.com/races/rio-del-lago-100/",
+  "https://100milesupply.com/races/pinhoti-100/",
+  "https://100milesupply.com/races/tunnel-hill-100/",
+  "https://100milesupply.com/races/jfk-50/",
+  "https://100milesupply.com/races/brazos-bend-100/",
+  "https://100milesupply.com/races/registration-2027/",
+  "https://100milesupply.com/races/first-100-mile-races/",
+  "https://100milesupply.com/races/100-mile-races-still-open-2027/",
+  "https://100milesupply.com/races/missed-utmb-lottery-2027/",
+  "https://100milesupply.com/races/first-50-mile-races/",
+  "https://100milesupply.com/races/first-50k-races/",
+  "https://100milesupply.com/races/western-states-qualifiers/",
+  "https://100milesupply.com/races/share-your-race/",
+  "https://100milesupply.com/races/guides/100-mile-drop-bag-strategy/",
+  "https://100milesupply.com/races/guides/first-time-crew-guide/",
+  "https://100milesupply.com/races/guides/blisters-in-a-100-miler/",
+  "https://100milesupply.com/races/guides/common-ultra-injuries/",
+  "https://100milesupply.com/races/guides/first-ultra-faq/",
+  "https://100milesupply.com/races/guides/foot-care-for-ultras/",
+  "https://100milesupply.com/races/guides/headlamps-and-night-gear/",
+  "https://100milesupply.com/races/guides/heat-training-for-ultras/",
+  "https://100milesupply.com/races/guides/hill-and-power-hiking-training/",
+  "https://100milesupply.com/races/guides/how-to-choose-trail-shoes-for-ultras/",
+  "https://100milesupply.com/races/guides/fix-nausea-and-stomach-problems-in-an-ultra/",
+  "https://100milesupply.com/races/guides/how-to-fuel-a-100-mile-race/",
+  "https://100milesupply.com/races/guides/sleep-deprivation-in-a-100-mile-race/",
+  "https://100milesupply.com/races/guides/how-to-move-fast-through-aid-stations/",
+  "https://100milesupply.com/races/guides/how-to-pace-a-100-mile-race/",
+  "https://100milesupply.com/races/guides/how-to-pick-your-first-100-mile-race/",
+  "https://100milesupply.com/races/guides/how-to-prevent-chafing-in-an-ultra/",
+  "https://100milesupply.com/races/guides/recovering-after-a-100-mile-race/",
+  "https://100milesupply.com/races/guides/how-to-run-downhill-in-an-ultra/",
+  "https://100milesupply.com/races/guides/running-through-the-night-in-a-100/",
+  "https://100milesupply.com/races/guides/how-to-run-your-first-50-miler/",
+  "https://100milesupply.com/races/guides/how-to-run-your-first-50k/",
+  "https://100milesupply.com/races/guides/how-to-taper-for-a-100-mile-race/",
+  "https://100milesupply.com/races/guides/how-to-volunteer-at-an-aid-station/",
+  "https://100milesupply.com/races/guides/hydration-and-sodium-for-a-100/",
+  "https://100milesupply.com/races/guides/mental-toughness-for-a-100-mile-race/",
+  "https://100milesupply.com/races/guides/how-to-pace-a-runner-in-a-100/",
+  "https://100milesupply.com/races/guides/pacing-an-ultra-with-a-gps-watch/",
+  "https://100milesupply.com/races/guides/ultra-fueling-schedule-by-the-hour/",
+  "https://100milesupply.com/races/guides/running-ultras-in-rain-and-mud/",
+  "https://100milesupply.com/races/guides/running-ultras-in-the-cold/",
+  "https://100milesupply.com/races/guides/strength-training-for-ultrarunners/",
+  "https://100milesupply.com/races/guides/100-mile-drop-bag-checklist/",
+  "https://100milesupply.com/races/guides/100-mile-gear-checklist/",
+  "https://100milesupply.com/races/guides/100-mile-post-race-recovery-checklist/",
+  "https://100milesupply.com/races/guides/100-mile-race-morning-checklist/",
+  "https://100milesupply.com/races/guides/crew-car-checklist/",
+  "https://100milesupply.com/races/guides/the-mental-game-in-a-100-miler/",
+  "https://100milesupply.com/races/guides/weekly-ultra-training-log/",
+  "https://100milesupply.com/races/guides/treadmill-training-for-ultras/",
+  "https://100milesupply.com/races/guides/first-100-mile-training-plan/",
+  "https://100milesupply.com/races/guides/trekking-poles-for-a-100-mile-race/",
+  "https://100milesupply.com/races/guides/ultra-first-aid-kit-checklist/",
+  "https://100milesupply.com/races/guides/ultra-lotteries-and-qualifiers/",
+  "https://100milesupply.com/races/guides/ultrarunning-glossary/",
+  "https://100milesupply.com/races/guides/when-to-drop-or-push-on/",
+  "https://100milesupply.com/races/guides/"
+ ]
+}

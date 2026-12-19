@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+<rect width="1000" height="1500" fill="#0a0a0a"/>
+<text x="90" y="170" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="bold" fill="#92be2b" letter-spacing="4">TRAINING PLAN + COURSE GUIDE</text>
+<text x="90" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="76" font-weight="bold" fill="#ffffff">Deadwood</text><text x="90" y="418" font-family="DejaVu Sans, Arial, sans-serif" font-size="76" font-weight="bold" fill="#ffffff">Mickelson</text><text x="90" y="536" font-family="DejaVu Sans, Arial, sans-serif" font-size="76" font-weight="bold" fill="#ffffff">Trail</text><text x="90" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="76" font-weight="bold" fill="#ffffff">Marathon</text>
+<text x="90" y="802" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#a3a3a3">June 6, 2027</text>
+<text x="90" y="872" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#a3a3a3">Deadwood, SD</text>
+<text x="90" y="1032" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">26.2 miles</text><text x="90" y="1102" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">1,159 ft gain</text><text x="90" y="1172" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">7 h cutoff</text>
+
+<rect x="90" y="1320" width="820" height="100" rx="18" fill="#92be2b"/>
+<text x="500" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#0a0a0a">100milesupply.com/races</text>
+</svg>
