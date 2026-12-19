@@ -15,6 +15,21 @@
     });
   });
 
+  // ---- race-dates calendar subscribe links (test 240): one token per browser so returning calendars can be counted ----
+  (function () {
+    var sub = document.getElementById("calsub"), gc = document.getElementById("calg");
+    if (!sub && !gc) return;
+    var t = "";
+    try { t = localStorage.getItem("ms_cal_s") || ""; if (!/^[a-z0-9]{14}$/.test(t)) { t = ""; for (var i = 0; i < 14; i++) t += "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)]; localStorage.setItem("ms_cal_s", t); } } catch (e) { t = ""; }
+    [sub, gc].forEach(function (a) {
+      if (!a) return;
+      var base = a.getAttribute("data-cal");
+      var url = "webcal://" + base + (t ? "&s=" + t : "");
+      a.href = a === gc ? "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(url) : url;
+      a.addEventListener("click", function () { if (window.axEv) window.axEv("cal_sub", (a === gc ? "google:" : "ical:") + (base.split("src=")[1] || "")); });
+    });
+  })();
+
   // ---- pace calculator ----
   var dataEl = document.getElementById("calc-data");
   if (!dataEl) return;

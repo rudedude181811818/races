@@ -3,6 +3,17 @@
 import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
+// Live race-dates calendar feed (edge function races-cal, test 240). race.js adds a per-browser &s= token to these hrefs.
+const CAL_HOST = "qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal";
+export function calLinks(src, lead) {
+  const base = `${CAL_HOST}?src=${src}`;
+  const web = `webcal://${base}`;
+  return `<p class="calsub noprint">${lead} <a id="calsub" data-cal="${base}" href="${web}">iPhone, Mac or Outlook</a> · <a id="calg" data-cal="${base}" href="https://calendar.google.com/calendar/render?cid=${encodeURIComponent(web)}" target="_blank" rel="noopener">Google Calendar</a></p>`;
+}
+function calFuture(reg, buildTime) {
+  const today = buildTime.slice(0, 10), d = /^\d{4}-\d{2}-\d{2}$/;
+  return [reg?.opens, reg?.closes].some((x) => d.test(x || "") && x > today);
+}
 import { first100Page } from "./first100.mjs";
 import { first50Page } from "./first50.mjs";
 import { first50kPage } from "./first50k.mjs";
@@ -127,6 +138,7 @@ input,select{background:#0f0f0f;border:1px solid var(--line);color:var(--text);b
 footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;color:var(--muted);font-size:13px}
 .signup{display:flex;gap:8px;flex-wrap:wrap}.signup input{flex:1;min-width:220px}
 /* Email capture in the hero: visible on a phone without scrolling (job 126, Dec 16). */
+.calsub{font-size:14px;margin:8px 0 12px}.calsub a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:700}
 .capture{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:4px 0 10px;max-width:640px}
 .capture p{margin:0 0 10px;font-size:15px;line-height:1.45}.capture .note{margin:8px 0 0;font-size:13px}.capture .note:empty{display:none}
 .brand,nav.links a{white-space:nowrap;overflow-wrap:normal}@media (max-width:400px){header.top .wrap{gap:12px}nav.links{gap:12px;font-size:13px}}@media (max-width:350px){.brand{font-size:12px;letter-spacing:.04em}nav.links{gap:9px;font-size:12px}}
@@ -406,6 +418,7 @@ ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
 ${f.entry ? `<p class="note" style="margin-top:12px"><b>Entry:</b> ${esc(f.entry)}</p>` : ""}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a></p>` : ""}
+${calFuture(reg, buildTime) ? calLinks("guide", "<b>Follow the 2027 entry dates in your calendar.</b> It updates itself when we re-check a race:") : ""}
 ${isWsQualifier(r.slug) ? `<p class="note noprint"><a href="${BASE}${WSQ_PATH}">${r.slug === "western-states-100" ? "Need a qualifier? See every Western States qualifying race we cover" : `A Western States qualifier: see all ${WSQ_WINDOW.lottery} qualifying races, time limits and dates`}</a></p>` : ""}
 ${distGroup(r).slug === "100-mile" ? `<p class="note noprint"><a href="${BASE}/first-100-mile-races/">Planning your first 100? See the best first 100-mile races, ranked</a></p>` : ""}
 ${["50-mile", "100k"].includes(distGroup(r).slug) ? `<p class="note noprint"><a href="${BASE}/first-50-mile-races/">Planning your first 50 or 100K? See the best first 50-mile races, ranked</a></p>` : ""}
@@ -571,7 +584,7 @@ for (const [s, items] of states) {
 for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
 
 // 2027 registration and lottery calendar (registration.mjs)
-writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page }));
+writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks }));
 urls.push(`${ORIGIN}${BASE}/registration-2027/`);
 
 // "Best first 100-mile races" ranking hub (first100.mjs), built from the same facts so it stays in sync.

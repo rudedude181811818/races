@@ -44,7 +44,7 @@ export function entrySummary(r, max = 260) {
 }
 
 export function registrationPage(races, h) {
-  const { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page } = h;
+  const { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks } = h;
   const rows = races.filter((r) => r.facts?.entry || r.facts?.registration);
   const byType = new Map(Object.keys(TYPES).map((k) => [k, []]));
   for (const r of rows) byType.get(regType(r)).push(r);
@@ -82,7 +82,8 @@ ${list.map(row).join("\n")}
   const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div>
 <h1>2027 ultra registration and lottery dates</h1>
 <p class="sub">How to get into ${rows.length} trail races and ultras in 2027: which ones are lotteries, which are open now, which are full, and when registration opens. Updated ${esc(updated)}.</p>
-<div class="capture noprint"><p><b>Don't miss a lottery window.</b> Get an email when we add races and when registration news changes for the races we cover.</p>${signupBox("", "Remind me", "hub:registration:top")}</div></section>
+<div class="capture noprint"><p><b>Don't miss a lottery window.</b> Get an email when we add races and when registration news changes for the races we cover.</p>${signupBox("", "Remind me", "hub:registration:top")}</div>
+${calLinks("reg", "<b>Follow these dates in your calendar.</b> It updates itself when we re-check a race:")}</section>
 <p class="noprint"><b>Missed a lottery?</b> <a href="${BASE}/100-mile-races-still-open-2027/">See the 100-mile races still open for 2027</a>.</p>
 <p class="meta"><a class="chip" href="#lottery">Lotteries (${counts.lottery})</a><a class="chip" href="#notyet">Not open yet (${counts.notyet})</a><a class="chip" href="#open">Open now (${counts.open})</a><a class="chip" href="#full">Full (${counts.full})</a></p>
 <p class="noprint"><label for="regdist">Distance: </label><select id="regdist"><option value="">All distances</option>${dists.map((g) => `<option value="${esc(g.slug)}">${esc(g.label)}</option>`).join("")}</select></p>
