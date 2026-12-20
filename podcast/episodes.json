@@ -1,14 +1,17 @@
 [
   {
     "n": 1,
-    "title": "Count hours, not miles + Quad Rock 50",
-    "summary": "Why your long run is about time on your feet, the Quad Rock 50 near Fort Collins (May 8, 2027; the fee goes up Jan 1), and why a comfortable headlamp beats a bright one.",
-    "file": "001.mp3",
+    "title": "The Long Run #1: Count hours, not miles, plus Quad Rock 50",
+    "summary": "A first-issue roundup for trail and ultra runners: a training tip on counting time instead of miles, a look at the Quad Rock 50 in Colorado, headlamp advice, and how the 100 Mile Coach app adapts your plan. Voiced by AI.",
+    "file": "001-r5.mp3",
     "transcript": "001.txt",
     "pub": "2026-12-20T15:37:00Z",
-    "duration_s": 164,
-    "bytes": 1974747,
+    "duration_s": 413,
+    "bytes": 3304219,
     "race_slug": "quad-rock-50",
+    "kind": "weekly",
+    "db_id": 5,
+    "hosts": "Jess and Mike (AI voices)",
     "newsletter_issue": 1
   },
   {
