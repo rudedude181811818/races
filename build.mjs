@@ -46,6 +46,8 @@ const planFits = (r, today) => !!(r.edition_date && !r.date_estimated && planSta
 const STORY_URL = `${BASE}/share-your-race/`;
 // Free embeddable pace calculator for race websites (100mile.ai-systems.cc, test 157, job 203).
 const RD_URL = "https://100mile.ai-systems.cc/for-race-directors/";
+// General 100-mile pace calculator with slowdown levels, cutoff buffer and headlamp hours (test 272, booster Dec 20).
+const PACE100_URL = (content) => `https://100mile.ai-systems.cc/100-mile-pace-calculator/?utm_source=guides&amp;utm_medium=races&amp;utm_content=${content}`;
 // Guides whose race is preloaded in 100mile.ai-systems.cc/race-data.js (slug -> key). These guides already have their own
 // pace calculator, so they link the race director page preset to that race instead of embedding a second calculator.
 const RD_KEYS = { "western-states-100": "ws", "hardrock-100": "hr", "bear-100": "bear", "wasatch-100": "was", "superior-100": "sup", "bighorn-100": "big", "leadville-100": "lead", "javelina-jundred": "jav", "vermont-100": "ver", "eastern-states-100": "eas", "waldo-100k": "wal" };
@@ -449,6 +451,7 @@ ${gearSection(r)}
 <p>Enter a goal finish time to see when you'd reach each aid station at an even effort, and how much buffer you'd have on each cutoff.</p>
 <div class="calc noprint"><label>Goal finish time <input id="goal" placeholder="e.g. 28:30" size="8"></label><button class="btn" id="calc" type="button">Calculate</button></div>
 <div id="calc-out"></div>
+${(() => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110 ? `<p class="note noprint">Want to plan for a slowdown? The <a href="${PACE100_URL(`guide_${esc(r.slug)}`)}">100-mile pace calculator</a> adds realistic late-race slowdown, section paces and how many hours you'll need a headlamp.</p>` : ""; })()}
 <script type="application/json" id="calc-data">${JSON.stringify(calcData).replace(/</g, "\\u003c")}</script>
 <p class="note">Even-effort estimate: it splits your time by distance only, so real splits will be slower on climbs and faster on descents. Use it to see where cutoffs get tight.</p>
 <div class="card" style="margin-top:16px"><h3>${rows.length ? `Get the printable ${esc(r.name)} pace chart` : `Get the ${esc(r.name)} race-prep emails`}</h3>
@@ -559,6 +562,7 @@ const hubLinks = `<div class="meta">${[...groups.values()].filter((g) => g.items
 ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("")}
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
+<a class="chip" href="${PACE100_URL("hub_chip")}"><b>100-mile pace calculator</b></a>
 <a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100s still open for 2027</b></a>
 <a class="chip" href="${BASE}${WSQ_PATH}"><b>Western States qualifiers</b></a>
 <a class="chip" href="${BASE}/missed-utmb-lottery-2027/"><b>Missed the UTMB lottery?</b></a>
