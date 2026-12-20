@@ -1,0 +1,90 @@
+// The Long Run podcast (AI Max idea #87): each weekly newsletter issue as a short AI-voiced audio episode.
+// Static files only: podcast/episodes.json + podcast/episodes/NNN.mp3 + NNN.txt (transcript) + podcast/cover.jpg.
+// Builds /races/podcast/ (episode list with players + transcripts) and /races/podcast/feed.xml (Apple/Spotify RSS).
+// Apple requires synthetic-voice disclosure: every episode opens with "This episode is voiced by AI" and the
+// show + episode descriptions say so. Voice: Piper TTS with the LibriTTS model (CC BY 4.0), credited in the notes.
+import { readFileSync, copyFileSync, mkdirSync, existsSync } from "node:fs";
+
+export const PODCAST_PATH = "/podcast/";
+const SHOW = {
+  title: "The Long Run: ultra running tips, races and gear",
+  short: "The Long Run",
+  author: "100 Mile Supply",
+  email: "support@100milesupply.com",
+  desc: "A short weekly show for trail and ultra runners from 100 Mile Supply: one training tip, one race worth knowing about, one piece of gear, in about four minutes. Each episode is the audio version of our free weekly newsletter, The Long Run. This show is voiced by AI (a synthetic voice); the content is written and fact-checked from official race information.",
+  credit: "Voice: Piper text-to-speech with the LibriTTS voice model (CC BY 4.0).",
+};
+
+const rfc822 = (iso) => new Date(iso).toUTCString().replace("GMT", "+0000");
+const hms = (s) => `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+const cdata = (s) => `<![CDATA[${String(s).replace(/]]>/g, "]]]]><![CDATA[>")}]]>`;
+
+export function buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fmtDate }) {
+  const dir = new URL("./podcast/", import.meta.url);
+  const all = JSON.parse(readFileSync(new URL("episodes.json", dir), "utf8"));
+  const now = Date.now();
+  const eps = all.filter((e) => Date.parse(e.pub) <= now && existsSync(new URL(`episodes/${e.file}`, dir))).sort((a, b) => b.n - a.n);
+  const root = `${BASE}${PODCAST_PATH}`, url = `${ORIGIN}${root}`;
+  const outDir = `${OUT}${PODCAST_PATH}`;
+  mkdirSync(`${outDir}episodes`, { recursive: true });
+  copyFileSync(new URL("cover.jpg", dir), `${outDir}cover.jpg`);
+  for (const e of eps) copyFileSync(new URL(`episodes/${e.file}`, dir), `${outDir}episodes/${e.file}`);
+  const tx = (e) => e.transcript && existsSync(new URL(`episodes/${e.transcript}`, dir)) ? readFileSync(new URL(`episodes/${e.transcript}`, dir), "utf8").trim() : "";
+  const notes = (e) => `${e.summary}\n\nThis episode is voiced by AI. ${e.race_slug ? `Race guide: ${ORIGIN}${BASE}/${e.race_slug}/\n` : ""}Free race guides and a free 12-week 50K plan: ${ORIGIN}${BASE}/\n\n${SHOW.credit}`;
+
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${esc(SHOW.title)}</title>
+<link>${url}</link>
+<atom:link href="${url}feed.xml" rel="self" type="application/rss+xml"/>
+<language>en-us</language>
+<copyright>© ${new Date().getUTCFullYear()} 100 Mile Supply</copyright>
+<description>${cdata(`${SHOW.desc} ${SHOW.credit}`)}</description>
+<itunes:summary>${cdata(SHOW.desc)}</itunes:summary>
+<itunes:author>${esc(SHOW.author)}</itunes:author>
+<itunes:owner><itunes:name>${esc(SHOW.author)}</itunes:name><itunes:email>${SHOW.email}</itunes:email></itunes:owner>
+<itunes:image href="${url}cover.jpg"/>
+<image><url>${url}cover.jpg</url><title>${esc(SHOW.title)}</title><link>${url}</link></image>
+<itunes:category text="Sports"><itunes:category text="Running"/></itunes:category>
+<itunes:category text="Health &amp; Fitness"><itunes:category text="Fitness"/></itunes:category>
+<itunes:explicit>false</itunes:explicit>
+<itunes:type>episodic</itunes:type>
+${eps.map((e) => `<item>
+<title>${esc(e.title)}</title>
+<description>${cdata(notes(e))}</description>
+<content:encoded>${cdata(`<p>${esc(e.summary)}</p><p>This episode is voiced by AI.</p>${e.race_slug ? `<p><a href="${ORIGIN}${BASE}/${e.race_slug}/">Race guide</a></p>` : ""}<p><a href="${ORIGIN}${BASE}/">Free race guides and a free 12-week 50K plan</a></p><p>${esc(SHOW.credit)}</p>`)}</content:encoded>
+<enclosure url="${url}episodes/${e.file}" length="${e.bytes}" type="audio/mpeg"/>
+<guid isPermaLink="false">100ms-longrun-ep-${e.n}</guid>
+<pubDate>${rfc822(e.pub)}</pubDate>
+<itunes:duration>${e.duration_s}</itunes:duration>
+<itunes:episode>${e.n}</itunes:episode>
+<itunes:episodeType>full</itunes:episodeType>
+<itunes:explicit>false</itunes:explicit>
+<link>${url}#ep-${e.n}</link>
+</item>`).join("\n")}
+</channel>
+</rss>
+`;
+  write(`${root}feed.xml`, feed);
+
+  const list = eps.map((e) => `<section class="ep" id="ep-${e.n}"><h2>Episode ${e.n}: ${esc(e.title)}</h2>
+<p class="note">${esc(fmtDate(e.pub.slice(0, 10)))} · ${Math.round(e.duration_s / 60)} min · voiced by AI</p>
+<p>${esc(e.summary)}</p>
+<audio controls preload="none" src="${root}episodes/${e.file}" style="width:100%"></audio>
+${e.race_slug ? `<p><a href="${BASE}/${e.race_slug}/">Read the race guide</a></p>` : ""}
+${tx(e) ? `<details><summary>Transcript</summary>${tx(e).split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("")}</details>` : ""}</section>`).join("\n");
+  writeDir(root.slice(0, -1), page({
+    title: "The Long Run podcast: short weekly ultra running tips | 100 Mile Supply",
+    description: "A four-minute weekly show for trail and ultra runners: one training tip, one race worth knowing, one piece of gear. Free, with transcripts.",
+    path: root,
+    extraHead: `<link rel="alternate" type="application/rss+xml" title="${esc(SHOW.short)}" href="${url}feed.xml">`,
+    jsonld: [{ "@context": "https://schema.org", "@type": "PodcastSeries", name: SHOW.title, url, webFeed: `${url}feed.xml`, image: `${url}cover.jpg`, author: { "@type": "Organization", name: SHOW.author } }],
+    body: `<section class="hero"><h1>The Long Run podcast</h1><p class="sub">One training tip, one race worth knowing about, one piece of gear. About four minutes a week, the audio version of our free newsletter.</p>
+<p class="note">Voiced by AI: a synthetic voice reads each episode. The content is written from official race information and checked before it goes out.</p>
+<p><a class="btn" href="${url}feed.xml">RSS feed</a></p></section>
+${list || "<p>The first episode is on its way.</p>"}
+<p class="note">${esc(SHOW.credit)}</p>`,
+  }));
+  return { url, count: eps.length };
+}

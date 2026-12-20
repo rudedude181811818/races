@@ -21,6 +21,7 @@ import { open100Page, OPEN100_PATH, UTMB100_PATH } from "./open100.mjs";
 import { sharePage } from "./share.mjs";
 import { wsqPage, WSQ_PATH, WSQ_WINDOW, isWsQualifier } from "./wsq.mjs";
 import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
+import { buildPodcast, PODCAST_PATH } from "./podcast.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
@@ -653,6 +654,9 @@ writeDir(`${BASE}/legal`, page({
 <h2>Privacy</h2><p>At checkout, Stripe processes your payment; we receive your email address, the race you chose and your training answers so we can build your plan. We email you a link to your plan so you can always get back to it. If you ask for a pace chart, we store your email address to send it, and every email has a link to stop further emails; you can also ask us to delete your address at any time. Emails are sent through our email provider, Resend. We don't sell your information.</p>
 <h2>Contact</h2><p><a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>`,
 }));
+
+// The Long Run podcast (podcast.mjs, idea #87): /races/podcast/ + feed.xml
+if (buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fmtDate }).count) urls.push(`${ORIGIN}${BASE}${PODCAST_PATH}`);
 
 // sitemap + indexnow key + assets
 write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => {
