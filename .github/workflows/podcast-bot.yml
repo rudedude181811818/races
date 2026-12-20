@@ -93,3 +93,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/build.yml/dispatches -f ref=main
+      - name: Check for the next script
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/podcast-bot.yml/dispatches -f ref=main
