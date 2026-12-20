@@ -1,0 +1,47 @@
+name: tts-samples
+# One-off: render the same podcast script with free open-source voices so Max can compare (branch tts-samples only).
+on:
+  push:
+    branches: [tts-samples]
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: chatterbox-default
+            cmd: python tts/chatter.py out/chatterbox-default.wav - 99
+            pkg: chatterbox-tts
+          - name: chatterbox-male
+            cmd: python tts/chatter.py out/chatterbox-male.wav tts/ref_male.wav 99
+            pkg: chatterbox-tts
+          - name: chatterbox-female2
+            cmd: python tts/chatter.py out/chatterbox-female2.wav tts/ref_female.wav 99
+            pkg: chatterbox-tts
+          - name: qwen3-ryan
+            cmd: python tts/qwen.py out/qwen3-ryan.wav Ryan 8 Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+            pkg: qwen-tts
+          - name: qwen3-aiden
+            cmd: python tts/qwen.py out/qwen3-aiden.wav Aiden 8 Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+            pkg: qwen-tts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          sudo apt-get install -y -qq ffmpeg sox >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q ${{ matrix.pkg }} soundfile
+      - name: Render
+        run: mkdir -p out && ${{ matrix.cmd }}
+      - name: MP3
+        run: for f in out/*.wav; do ffmpeg -y -v error -i "$f" -af "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100" -ac 1 -b:a 96k "${f%.wav}.mp3"; done; ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: out/*.mp3
