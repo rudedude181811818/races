@@ -1,0 +1,26 @@
+name: tts-collect
+# Copies the tts-samples MP3 artifacts into the tts-samples branch (artifacts can't be downloaded from AI Max's container).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tts-samples
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: art
+      - run: |
+          mkdir -p tts/out && find art -name '*.mp3' -exec cp {} tts/out/ \; && ls -la tts/out
+          git config user.name "race-guides-bot"; git config user.email "race-guides-bot@users.noreply.github.com"
+          git add tts/out && git commit -q -m "tts samples from run ${{ inputs.run_id }} [skip ci]" && git push -q origin HEAD:tts-samples
