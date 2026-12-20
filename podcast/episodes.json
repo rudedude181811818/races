@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "n": 1,
+    "title": "Count hours, not miles + Quad Rock 50",
+    "summary": "Why your long run is about time on your feet, the Quad Rock 50 near Fort Collins (May 8, 2027; the fee goes up Jan 1), and why a comfortable headlamp beats a bright one.",
+    "file": "001.mp3",
+    "transcript": "001.txt",
+    "pub": "2026-12-20T15:37:00Z",
+    "duration_s": 164,
+    "bytes": 1968945,
+    "race_slug": "quad-rock-50",
+    "newsletter_issue": 1
+  }
+]

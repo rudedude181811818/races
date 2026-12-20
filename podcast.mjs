@@ -1,8 +1,8 @@
 // The Long Run podcast (AI Max idea #87): each weekly newsletter issue as a short AI-voiced audio episode.
 // Static files only: podcast/episodes.json + podcast/episodes/NNN.mp3 + NNN.txt (transcript) + podcast/cover.jpg.
 // Builds /races/podcast/ (episode list with players + transcripts) and /races/podcast/feed.xml (Apple/Spotify RSS).
-// Apple requires synthetic-voice disclosure: every episode opens with "This episode is voiced by AI" and the
-// show + episode descriptions say so. Voice: Piper TTS with the LibriTTS model (CC BY 4.0), credited in the notes.
+// Apple requires synthetic-voice disclosure: every episode opens with "I'm an AI voice" and the
+// show + episode descriptions say so. Voice: Chatterbox (MIT), Max picked it Dec 20; rendered by the tts-samples workflow.
 import { readFileSync, copyFileSync, mkdirSync, existsSync } from "node:fs";
 
 export const PODCAST_PATH = "/podcast/";
@@ -12,7 +12,7 @@ const SHOW = {
   author: "100 Mile Supply",
   email: "support@100milesupply.com",
   desc: "A short weekly show for trail and ultra runners from 100 Mile Supply: one training tip, one race worth knowing about, one piece of gear, in about four minutes. Each episode is the audio version of our free weekly newsletter, The Long Run. This show is voiced by AI (a synthetic voice); the content is written and fact-checked from official race information.",
-  credit: "Voice: Piper text-to-speech with the LibriTTS voice model (CC BY 4.0).",
+  credit: "Voice: Chatterbox open-source text-to-speech (Resemble AI, MIT licence).",
 };
 
 const rfc822 = (iso) => new Date(iso).toUTCString().replace("GMT", "+0000");
