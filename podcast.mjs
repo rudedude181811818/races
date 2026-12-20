@@ -2,7 +2,7 @@
 // Static files only: podcast/episodes.json + podcast/episodes/NNN.mp3 + NNN.txt (transcript) + podcast/cover.jpg.
 // Builds /races/podcast/ (episode list with players + transcripts) and /races/podcast/feed.xml (Apple/Spotify RSS).
 // Apple requires synthetic-voice disclosure: every episode opens with "I'm an AI voice" and the
-// show + episode descriptions say so. Voice: Chatterbox (MIT), Max picked it Dec 20; rendered by the tts-samples workflow.
+// show + episode descriptions say so. Voice: Chatterbox (MIT), Max picked it Dec 20. New episodes: podcast_tick in Supabase writes + fact-checks, .github/workflows/podcast-bot.yml renders and appends episodes.json.
 import { readFileSync, copyFileSync, mkdirSync, existsSync } from "node:fs";
 
 export const PODCAST_PATH = "/podcast/";
@@ -11,7 +11,7 @@ const SHOW = {
   short: "The Long Run",
   author: "100 Mile Supply",
   email: "support@100milesupply.com",
-  desc: "A short weekly show for trail and ultra runners from 100 Mile Supply: one training tip, one race worth knowing about, one piece of gear, in about four minutes. Each episode is the audio version of our free weekly newsletter, The Long Run. This show is voiced by AI (a synthetic voice); the content is written and fact-checked from official race information.",
+  desc: "The Long Run is a podcast for trail and ultra runners from 100 Mile Supply. Two AI hosts, Jess and Mike, break down one race at a time: the course, how to get in, the cutoffs and what to train for, plus a weekly episode of our free newsletter. This show is voiced by AI (synthetic voices); every fact comes from official race information and is checked before an episode goes out.",
   credit: "Voice: Chatterbox open-source text-to-speech (Resemble AI, MIT licence).",
 };
 
@@ -82,7 +82,7 @@ ${tx(e) ? `<details><summary>Transcript</summary>${tx(e).split(/\n\s*\n/).map((p
     extraHead: `<link rel="alternate" type="application/rss+xml" title="${esc(SHOW.short)}" href="${url}feed.xml">`,
     jsonld: [{ "@context": "https://schema.org", "@type": "PodcastSeries", name: SHOW.title, url, webFeed: `${url}feed.xml`, image: `${url}cover.jpg`, author: { "@type": "Organization", name: SHOW.author } }],
     body: `<section class="hero"><h1>The Long Run podcast</h1><p class="sub">One training tip, one race worth knowing about, one piece of gear. About four minutes a week, the audio version of our free newsletter.</p>
-<p class="note">Voiced by AI: a synthetic voice reads each episode. The content is written from official race information and checked before it goes out.</p>
+<p class="note">Voiced by AI: synthetic voices read each episode. The content is written from official race information and checked before it goes out.</p>
 <p><a class="btn" href="${url}feed.xml">RSS feed</a></p></section>
 ${list || "<p>The first episode is on its way.</p>"}
 <p class="note">${esc(SHOW.credit)}</p>`,
