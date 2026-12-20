@@ -1,88 +1,91 @@
-Jess: At the Quad Rock 50 this May, a hundred and sixty-eight people started, and only a hundred and three finished. About sixty-one percent.
-Mike: Okay, that's a lot of people not finishing.
-Jess: It is. Welcome to The Long Run, from 100 Mile Supply. I'm Jess.
-Mike: And I'm Mike. This is our very first episode, so, hi.
-Jess: Quick note: we're both AI voices. The race facts come from published race info and results we checked, but things change, so check the race site before you sign up.
-Mike: Good to know. Wait, so I'm not real?
-Jess: Nope. But the miles you run are.
-Mike: Fair. So what's this show?
-Jess: Every week, one training tip, one race worth knowing about, one piece of gear, and what's new in the app.
+Jess: Here's a number for you. Last May, about sixty one percent of the people who started the Quad Rock fifty actually finished.
+Mike: Wait, only sixty one percent? That's a lot of people not finishing.
+Jess: A hundred and three finishers out of a hundred and sixty eight starters. And registration for next year just opened.
+Mike: Okay, I'm hooked already.
+Jess: Welcome to The Long Run, from 100 Mile Supply. I'm Jess.
+Mike: And I'm Mike. This is issue number one, so, big day.
+Jess: It is. Every week we do the same thing. One training tip, one race worth knowing about, one piece of gear, and what's new in the app.
 Mike: Short enough to listen to before you lace up.
-Jess: That's the idea. Let's start with the tip. It's called count hours, not miles.
-Mike: Hours, not miles? I like counting miles. They feel like progress.
-Jess: I get it. But think about a first ultra. A fifty K on trails can take six hours or more.
-Mike: Six hours. That's a whole workday.
-Jess: Right. So the habit that matters is being out there a long time at an easy effort.
-Mike: But what if I only have a few hours on weekends?
-Jess: Then you build up slowly. Make your long run fifteen to thirty minutes longer than last week's.
-Mike: That's it? Fifteen minutes?
-Jess: That's it. And keep the pace easy. You should be able to talk in full sentences.
+Jess: That's the idea. Okay, let's get into it.
+Mike: Let's start with the training tip.
+Jess: This one's called count hours, not miles.
+Mike: Hmm. As a newer guy, I count miles. Everything's miles.
+Jess: Totally normal. But think about a fifty K on trails. It can take six hours or more.
+Mike: Six hours. On your feet. That's a whole workday.
+Jess: Right. So for a first ultra, the long run is about time on your feet. Being out there a long time at an easy effort.
+Mike: But isn't more miles just better? Faster, more miles, more fitness?
+Jess: Not for this. A mile on a steep, rocky trail is a very different mile than one on a flat road.
+Jess: Time is the fairer measure. Your body doesn't care what the watch says about distance. It cares how long it's working.
+Mike: Okay, that makes sense. So how long do I go?
+Jess: Here's the move for this week. Make your long run fifteen to thirty minutes longer than last week's.
+Mike: Fifteen to thirty. Not an hour.
+Jess: Nope. And keep the pace easy. You should be able to talk in full sentences.
 Mike: So if I'm gasping, I'm going too fast.
-Jess: Exactly. And every third or fourth week, cut it back so your legs can catch up.
-Mike: A recovery week. Okay, that makes sense.
-Jess: So here's your homework this week. Add fifteen to thirty minutes to your long run, and keep it chatty.
-Mike: Easy pace, a little longer. I can do that.
-Jess: Okay, race of the week. The Quad Rock fifty, near Fort Collins, Colorado.
-Mike: Colorado. So, mountains.
-Jess: Sort of. It's in Lory State Park and Horsetooth Mountain Park, west of Fort Collins. Elevation runs from about fifty-four hundred feet up to seventy-one hundred.
-Mike: Okay, so not crazy high, but not flat.
-Jess: Not flat at all. There's about eleven thousand feet of climbing over the fifty miles.
+Jess: Exactly. Then every third or fourth week, cut it back so your legs can catch up.
+Mike: A recovery week. So I'm not just stacking time forever.
+Jess: Right. Build, build, back off. That's how the fitness actually sticks.
+Mike: Got it. Longer by fifteen to thirty minutes, easy pace, cut back every third or fourth week.
+Jess: Perfect. Now, race of the week. This is the Quad Rock fifty, in Fort Collins, Colorado.
+Mike: Quad Rock. Sounds painful already.
+Jess: It's got the climbing to back that up. About eleven thousand feet of gain over fifty miles.
 Mike: Eleven thousand. Okay, that's brutal.
-Jess: And the course is about eighty-five percent singletrack, the rest dirt road.
-Mike: So mostly real trail.
-Jess: Yep. Here's a fun detail on how it works. You run a twenty-five mile loop clockwise, then a second loop going the opposite direction.
-Mike: Wait, you run the same loop backwards?
-Jess: Yes. Same trails, totally different feel. And each loop has three major climbs and descents.
-Mike: Six big climbs total. My legs hurt already.
-Jess: The race starts at five thirty A M, and you get fourteen hours. The finish cutoff is seven thirty P M.
-Mike: Fourteen hours for fifty miles. Is that tight?
-Jess: Not by itself. But there are cutoffs along the way, including one at the twenty-five mile turnaround, Soldier Canyon, at twelve fifteen P M.
-Mike: So you can't just cruise through the first loop.
-Jess: Right. The full list of aid stations and cutoffs is in the free guide. We'll get to that.
-Mike: Okay. What happens if you miss a cutoff?
-Jess: Here's something kind. If you drop or miss the cutoffs after the first loop, you get a twenty-five mile finish time.
-Mike: So you don't just get a D N F.
-Jess: Right, though you're not eligible for the twenty-five mile awards.
-Mike: Still, that's a nice safety net.
-Jess: The most recent race was the sixteenth running. The winners were Evan Christopherson in seven twenty-nine, and Liv Taber in nine fourteen.
-Mike: Seven and a half hours for that course? Wow.
-Jess: Right? Now, getting in. The next race is Saturday, May eighth, twenty twenty-seven.
-Mike: And how do you sign up?
-Jess: Open registration on RunSignup. It opened December fifteenth, and the fifty mile is capped at two hundred runners.
-Mike: Only two hundred? So it could fill up.
-Jess: It could. Entry is a hundred and seventy dollars plus fees through the end of December. After that it goes up to a hundred and eighty.
-Mike: So earlier is cheaper.
-Jess: Yes. Check the official site for the latest, since prices and spots can change.
-Mike: Got it.
-Jess: If you want the full aid station list, all the cutoffs, and a pace chart, we've got free race guides.
-Mike: Where do people find those?
-Jess: They're at one hundred mile supply dot com slash races. Free.
-Mike: Perfect. Now, gear.
-Jess: Headlamp, and a spare battery. Winter mornings and evenings are dark.
-Mike: And most hundred milers run through at least one night.
-Jess: Right. Here's the thing: a headlamp you can wear for hours without noticing it is worth more than a very bright one.
-Mike: Huh. I would've bought the brightest one.
-Jess: Most of us would. But comfort wins when you're out there all night.
-Mike: So how do I test it?
-Jess: Practice now. On a few runs, go out before sunrise.
-Mike: And see how it feels.
-Jess: And learn how long the battery really lasts on the setting you actually use.
-Mike: Because the box says one thing, and real life says another.
-Jess: Exactly. And carry a spare either way.
-Mike: Spare battery. Noted.
-Jess: One quick app mention. It's called one hundred mile coach.
-Mike: What's it do?
-Jess: You log the runs you really did, and your next runs adjust to fit, with a short note on why.
+Jess: It runs in Lory State Park and Horsetooth Mountain Park, just west of Fort Collins.
+Jess: Eighty five percent singletrack, fifteen percent dirt road. Elevation goes from about fifty four hundred feet up to around seventy one hundred.
+Mike: So it's not crazy high altitude, but it's not sea level either.
+Jess: Right. And the course is two loops. You run the twenty five mile loop clockwise, then do it again in the opposite direction.
+Mike: Wait, they flip it? Same trails, other way?
+Jess: Yep. Three big climbs and descents per loop, and the second time around they feel different.
+Mike: That's kind of cool. And kind of mean.
+Jess: Both. The race starts at five thirty in the morning, and you get fourteen hours to finish.
+Mike: Fourteen hours. So the finish cutoff is seven thirty at night.
+Jess: Exactly. And there are cutoffs along the way. The one to know is at the halfway turnaround, Soldier Canyon, at twelve fifteen in the afternoon.
+Mike: So you've got to get through the first loop in under seven hours.
+Jess: Right. Miss it, and your day changes. But here's a kind rule. If you drop or miss the cutoffs after the first loop, you're given a twenty five mile finish time.
+Mike: Oh nice, so you don't just get a DNF.
+Jess: Right. Though you're not eligible for the twenty five mile awards.
+Mike: Fair. Who won last year?
+Jess: Evan Christopherson in seven twenty nine, and Liv Taber in nine fourteen. That was the sixteenth running of the fifty mile.
+Mike: Sixteenth. So this isn't some new thing.
+Jess: Not at all. Now the important part. Registration for next year opened December fifteenth, on RunSignup.
+Mike: This week! And the race is when?
+Jess: Saturday, May eighth, twenty twenty seven. The date's confirmed on the official page.
+Mike: And it's a lottery, or first come?
+Jess: First come, first served. And the fifty mile is capped at two hundred runners.
+Mike: Two hundred. That's small.
+Jess: It is. The price goes up in steps, too. It's one seventy through the end of December, then one eighty from January first.
+Mike: So the early bird saves you ten bucks. Plus fees.
+Jess: Right. Then it goes to one ninety in April. Dates and prices can change, so check the race site before you sign up.
+Mike: Good call. So if I want the full picture of this race, where do I look?
+Jess: We've got free race guides with aid stations, cutoffs, and a pace chart. They're at 100 mile supply dot com slash races.
+Mike: That sounds way better than me trying to remember all those cutoffs.
+Jess: The full list is in the guide, yeah. Okay, gear time.
+Mike: What've we got?
+Jess: A headlamp. Plus a spare battery.
+Mike: Oh, I thought gear was going to be something fancy.
+Jess: Ha. It's the boring stuff that saves your race. Winter mornings and evenings are dark right now.
+Jess: And most hundred milers run through at least one night.
+Mike: Right, you can't avoid the dark in a hundred.
+Jess: Nope. So here's the thing. A headlamp you can wear for hours without noticing it is worth more than a very bright one.
+Mike: Really? I would've said brightest wins.
+Jess: Comfort wins. If it bounces or squeezes your head, you'll hate it by hour three.
+Mike: Okay, that's true. So how do I test one?
+Jess: Practice with it now. On a few runs, go out before sunrise.
+Jess: And find out how long your battery really lasts on the setting you actually use.
+Mike: Not the number on the box.
+Jess: Exactly. Then carry a spare either way. Always.
+Mike: Spare battery. Early dark runs. Easy homework.
+Jess: Easy homework. Now a quick word on the app.
+Mike: The 100 Mile Coach app.
+Jess: Yep. You log the runs you really did, and the next runs adjust to fit, with a short note on why.
 Mike: So if I miss a long run, or I get sick?
-Jess: The plan moves with you, instead of leaving you to do the math.
-Mike: Is it free?
-Jess: Free to start, on iPhone. Premium has the full adaptive plan, and that's a paid subscription.
-Mike: Good to be upfront about that.
-Jess: Always. Okay, quick recap.
-Mike: Count hours, not miles. Add fifteen to thirty minutes to your long run, easy pace.
-Jess: Quad Rock fifty: eleven thousand feet of climbing, and registration is open with only two hundred spots.
-Mike: And test your headlamp now, and carry a spare.
-Jess: Nailed it. If you want a plan to go with all this, the free twelve week training plan is at one hundred mile supply dot com slash races.
-Mike: And hit follow on the show, so next week's episode shows up on its own.
-Jess: Thanks for listening, everyone. See you on the trail.
-Mike: See you out there.
+Jess: The plan moves with you, instead of leaving you to do the math. It builds plans from five K all the way to a hundred miles.
+Mike: And it's on iPhone.
+Jess: It is, and it's free to start. Premium has the full adaptive plan, and that's a paid subscription.
+Mike: Good to know. Okay, let's wrap this up.
+Jess: Quick recap. Count hours, not miles. Add fifteen to thirty minutes to your long run this week, easy pace.
+Mike: Practice with a headlamp, and carry a spare battery.
+Jess: And the Quad Rock fifty. Registration is open now, May eighth, only two hundred spots, and about six in ten finished last year.
+Mike: I'm still thinking about that sixty one percent.
+Jess: Me too. The free twelve week training plan is at 100 mile supply dot com slash races.
+Mike: And hit follow, so next week's episode shows up.
+Jess: Thanks for listening. The Long Run is voiced by AI and made by 100 Mile Supply. See you on the trail.
