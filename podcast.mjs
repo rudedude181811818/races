@@ -78,6 +78,7 @@ ${tx(e) ? `<details><summary>Transcript</summary>${tx(e).split(/\n\s*\n/).map((p
     title: "The Long Run podcast: short weekly ultra running tips | 100 Mile Supply",
     description: "A four-minute weekly show for trail and ultra runners: one training tip, one race worth knowing, one piece of gear. Free, with transcripts.",
     path: root,
+    noindex: !eps.length,
     extraHead: `<link rel="alternate" type="application/rss+xml" title="${esc(SHOW.short)}" href="${url}feed.xml">`,
     jsonld: [{ "@context": "https://schema.org", "@type": "PodcastSeries", name: SHOW.title, url, webFeed: `${url}feed.xml`, image: `${url}cover.jpg`, author: { "@type": "Organization", name: SHOW.author } }],
     body: `<section class="hero"><h1>The Long Run podcast</h1><p class="sub">One training tip, one race worth knowing about, one piece of gear. About four minutes a week, the audio version of our free newsletter.</p>
