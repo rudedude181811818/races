@@ -10,5 +10,19 @@
     "bytes": 1974747,
     "race_slug": "quad-rock-50",
     "newsletter_issue": 1
+  },
+  {
+    "n": 2,
+    "title": "Western States 100: getting in, the course and the cutoffs",
+    "summary": "A deep dive on the 2027 Western States 100: the course, the lottery, the cutoffs and the race-day basics, plus one training tip you can use this week. Voiced by AI hosts using the race's official info.",
+    "file": "002.mp3",
+    "transcript": "002.txt",
+    "pub": "2026-12-20T16:59:03Z",
+    "duration_s": 461,
+    "bytes": 3691667,
+    "race_slug": "western-states-100",
+    "kind": "race",
+    "db_id": 4,
+    "hosts": "Jess and Mike (AI voices)"
   }
 ]
