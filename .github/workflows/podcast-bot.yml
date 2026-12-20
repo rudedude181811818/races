@@ -86,7 +86,7 @@ jobs:
         run: |
           git config user.name "race-guides-bot"
           git config user.email "race-guides-bot@users.noreply.github.com"
-          git add podcast/episodes.json podcast/episodes/
+          git add -A podcast/episodes.json podcast/episodes/
           git commit -q -m "Podcast: $(node -e 'const e=require("./podcast/episodes.json");console.log(e[e.length-1].title)')"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: Rebuild site (feed)
