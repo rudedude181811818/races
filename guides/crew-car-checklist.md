@@ -167,3 +167,5 @@ Keep the driver's view clear and keep nothing loose on the floor near the pedals
 *Always check your race's official crew rules before race day. Crew access, pacer rules, and allowed gear are different at every race, and breaking a crew rule can get your runner disqualified.*
 
 *100 Mile Supply. Gear up. Go long.*
+
+**Crewing a specific race?** Free crew sheets with arrival times, crew access and pacer rules: [Western States 100](https://100milesupply.com/races/guides/western-states-100-crew-sheet/), [Leadville 100](https://100milesupply.com/races/guides/leadville-100-crew-sheet/), [Javelina Jundred](https://100milesupply.com/races/guides/javelina-jundred-crew-sheet/) and [Tunnel Hill 100](https://100milesupply.com/races/guides/tunnel-hill-100-crew-sheet/).

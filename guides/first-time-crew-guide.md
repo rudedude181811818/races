@@ -85,3 +85,5 @@ Help your runner get warm, dry, and fed. Have a jacket, a blanket, and an easy s
 - Watch food, fluids, and temperature
 - Know the warning signs for medical help
 - Rest and eat when you can
+
+**Crewing a specific race?** Free crew sheets with arrival times, crew access and pacer rules: [Western States 100](https://100milesupply.com/races/guides/western-states-100-crew-sheet/), [Leadville 100](https://100milesupply.com/races/guides/leadville-100-crew-sheet/), [Javelina Jundred](https://100milesupply.com/races/guides/javelina-jundred-crew-sheet/) and [Tunnel Hill 100](https://100milesupply.com/races/guides/tunnel-hill-100-crew-sheet/).
