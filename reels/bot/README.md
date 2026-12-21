@@ -29,4 +29,4 @@ another one, or whose time has passed, is saved as `hold` with the reason in `er
 
 ## What gets checked
 Text fits its card, size, length 15 to 45 s, loudness, the voice read back by speech recognition, and that no map is blank.
-It cannot judge taste: look at the contact sheet for a new map.
+The check cannot judge taste: look at the contact sheet for a new map.
