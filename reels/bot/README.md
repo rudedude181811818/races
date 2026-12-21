@@ -21,7 +21,8 @@ Start a render now: `gh api -X POST repos/rudedude181811818/races/actions/workfl
 - `maps`: only for places the kit does not have yet.
   `area` = [lat, lon, half width km, half height km, 14]. `path` = [[x, y] start, [x, y] end, height above ground at the
   start and end in metres, compass direction at the start and end, how much taller to draw the hills]. x and y are 0 to 1
-  from the top left of the map.
+  from the top left of the map. The card covers the horizon, so fly over the mountains, not towards them: the ground
+  under the card is what people see.
 
 ## post
 `status` (`queued` or `hold`), `scheduled_for`, `caption`, `hook`, `experiment`. A post that would land within 2 hours of
