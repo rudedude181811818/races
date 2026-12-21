@@ -1,0 +1,6 @@
+numpy
+numba
+pillow
+soundfile
+kokoro-onnx
+faster-whisper
