@@ -125,8 +125,8 @@ def words(s):
     return re.sub(r"[^a-z ]", " ", s.lower().replace("-", " ").replace("'", "")).split()
 
 
-def check(cfg, video):
-    """Returns (facts about the video, list of problems)."""
+def check(cfg, video, times, flat_check=True):
+    """Returns (facts about the video, list of problems, contact sheet)."""
     import numpy as np
     import soundfile as sf
     from faster_whisper import WhisperModel
@@ -152,7 +152,6 @@ def check(cfg, video):
     if match < 0.75:
         bad.append(f"speech read-back only {match:.0%} like the script")
     # Contact sheet: the middle of every scene, with a white-out / black-out check on the picture itself.
-    times = json.loads((RUN / "build/r2_job_t.json").read_text())
     shots = []
     for i, (a, b) in enumerate(times):
         f = ROOT / f"shot{i}.png"
@@ -160,7 +159,7 @@ def check(cfg, video):
         im = Image.open(f).convert("RGB")
         shots.append(im)
         land = np.asarray(im.convert("L"))[470:600]
-        if land.std() < 7:
+        if flat_check and land.std() < 7:
             bad.append(f"scene {i}: the map is almost blank")
     sheet = Image.new("RGB", (432 * 4, 768 * ((len(shots) + 3) // 4)))
     for i, im in enumerate(shots):
@@ -176,6 +175,18 @@ def main():
         return
     cfg, result = job["config"], {"id": job["id"], "name": job["name"], "ok": False}
     try:
+        video = OUT / f"{job['id']}.mp4"
+        if cfg.get("style") == "3d":
+            import run3d
+            times, bad = [], run3d.problems_in(cfg)
+            if not bad:
+                times, bad = run3d.render(cfg, video)
+            if not bad:
+                facts, bad, sheet = check(cfg, video, times, flat_check=False)
+                sheet.save(OUT / f"{job['id']}.jpg", quality=85)
+                result.update(facts, bytes=video.stat().st_size)
+            result.update(ok=not bad, problems=bad)
+            return
         bad = problems_in(cfg)
         if not bad:
             setup(cfg)
@@ -185,16 +196,16 @@ def main():
         if not bad:
             kit("tiles.py", *sorted({s["map"] for s in cfg["scenes"]}))
             kit("reel2.py", "job", "tts", "audio", "video")
-            video = OUT / f"{job['id']}.mp4"
             shutil.copy(RUN / "build/r2_job.mp4", video)
-            facts, bad, sheet = check(cfg, video)
+            facts, bad, sheet = check(cfg, video, json.loads((RUN / "build/r2_job_t.json").read_text()))
             sheet.save(OUT / f"{job['id']}.jpg", quality=85)
             result.update(facts, bytes=video.stat().st_size)
         result.update(ok=not bad, problems=bad)
     except Exception as e:  # the job must always get an answer, or reel_tick() would wait for it forever
         result["problems"] = [f"{type(e).__name__}: {e}"[:400]]
-    (OUT / f"{job['id']}.json").write_text(json.dumps(result, indent=1))
-    print(json.dumps(result, indent=1))
+    finally:
+        (OUT / f"{job['id']}.json").write_text(json.dumps(result, indent=1))
+        print(json.dumps(result, indent=1))
 
 
 if __name__ == "__main__":

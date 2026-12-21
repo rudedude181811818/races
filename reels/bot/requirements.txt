@@ -4,3 +4,6 @@ pillow
 soundfile
 kokoro-onnx
 faster-whisper
+scipy
+scikit-image
+opencv-python-headless

@@ -10,7 +10,12 @@ Turns one row of the Supabase table `reel_jobs` into a finished 1080x1920 Reel. 
 
 Start a render now: `gh api -X POST repos/rudedude181811818/races/actions/workflows/race-reel.yml/dispatches -f ref=main`
 
-## config
+## Two styles
+- 3D race film, for one race: `config` = a race.json with `"style": "3d"`. This is the default look. Format: ../kit3d/README.md
+  (about 20 minutes to render). Save it with post `status` `hold`, look at the contact sheet and map, then set the post to `queued`.
+- Flyover, for lists of several races: the config below.
+
+## config (flyover)
 - `bed`: ad-1-glitter-pop, ad-2-glitter-nights, ad-3-throwback or tip-4-tokyo-dreams.
 - `scenes`: 3 to 8. The first is a `hook`, the last is an `end`. Each has `map`, `kind`, `text`, `say` (the voice-over,
   which also sets the length) and `part` (which stretch of the flight to show, 0 to 1).
@@ -29,5 +34,5 @@ Start a render now: `gh api -X POST repos/rudedude181811818/races/actions/workfl
 another one, or whose time has passed, is saved as `hold` with the reason in `error`.
 
 ## What gets checked
-Text fits its card, size, length 15 to 45 s, loudness, the voice read back by speech recognition, and that no map is blank.
+For 3D: every stop's elevation and the length of each leg against the official miles. For both: text fits its card, size, length 15 to 45 s, loudness, the voice read back by speech recognition, and that no map is blank.
 The check cannot judge taste: look at the contact sheet for a new map.
