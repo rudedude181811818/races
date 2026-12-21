@@ -13,7 +13,7 @@ if (!fresh.length) { console.log("nothing new"); process.exit(0); }
 let hubs = [];
 try {
   const { readFileSync } = await import("node:fs");
-  hubs = [...readFileSync(`${process.env.OUT || "out"}/sitemap.xml`, "utf8").matchAll(/<loc>([^<]+\/races\/(?:distance|state)\/[^<]+)<\/loc>/g)].map((m) => m[1]);
+  hubs = [...readFileSync(`${process.env.OUT || "out"}/sitemap.xml`, "utf8").matchAll(/<loc>([^<]+\/races\/(?:distance\/|state\/|ultramarathon)[^<]+)<\/loc>/g)].map((m) => m[1]);
 } catch { /* sitemap not found: send the race pages only */ }
 const urlList = [...new Set([`https://${HOST}/races/`, `https://${HOST}/races/registration-2027/`, `https://${HOST}/races/first-100-mile-races/`, `https://${HOST}/races/first-50-mile-races/`, `https://${HOST}/races/first-50k-races/`, `https://${HOST}/races/western-states-qualifiers/`, `https://${HOST}/races/guides/`, ...fresh.map((r) => `https://${HOST}/races/${r.slug}/`), ...hubs])];
 const res = await fetch("https://api.indexnow.org/indexnow", {

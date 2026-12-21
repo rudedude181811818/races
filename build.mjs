@@ -17,6 +17,7 @@ function calFuture(reg, buildTime) {
 import { first100Page } from "./first100.mjs";
 import { first50Page } from "./first50.mjs";
 import { first50kPage } from "./first50k.mjs";
+import { monthPages, CALENDAR_PATH } from "./months.mjs";
 import { open100Page, OPEN100_PATH, UTMB100_PATH } from "./open100.mjs";
 import { sharePage } from "./share.mjs";
 import { wsqPage, WSQ_PATH, WSQ_WINDOW, isWsQualifier } from "./wsq.mjs";
@@ -427,7 +428,7 @@ ${signupBox(r.slug, heroBtn)}</div>
 ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
 ${f.entry ? `<p class="note" style="margin-top:12px"><b>Entry:</b> ${esc(f.entry)}</p>` : ""}
-${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a></p>` : ""}
+${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a>${months.linkFor(r) ? ` · <a href="${months.linkFor(r).href}">${months.linkFor(r).text}</a>` : ""}</p>` : ""}
 ${calFuture(reg, buildTime) ? calLinks("guide", "<b>Follow the 2027 entry dates in your calendar.</b> It updates itself when we re-check a race:") : ""}
 ${isWsQualifier(r.slug) ? `<p class="note noprint"><a href="${BASE}${WSQ_PATH}">${r.slug === "western-states-100" ? "Need a qualifier? See every Western States qualifying race we cover" : `A Western States qualifier: see all ${WSQ_WINDOW.lottery} qualifying races, time limits and dates`}</a></p>` : ""}
 ${distGroup(r).slug === "100-mile" ? `<p class="note noprint"><a href="${BASE}/first-100-mile-races/">Planning your first 100? See the best first 100-mile races, ranked</a></p>` : ""}
@@ -563,6 +564,7 @@ for (const r of races) {
 const hubLinks = `<div class="meta">${[...groups.values()].filter((g) => g.items.length >= 2).map((g) => `<a class="chip" href="${BASE}/distance/${g.slug}/">${esc(g.label)}</a>`).join("")}
 ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("")}
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
+<a class="chip" href="${BASE}${CALENDAR_PATH}"><b>2027 calendar by month</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${PACE100_URL("hub_chip")}"><b>100-mile pace calculator</b></a>
 <a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100s still open for 2027</b></a>
@@ -594,6 +596,8 @@ for (const [s, items] of states) {
     intro: `Course stats, cutoffs, weather history and race-specific training plans for ${items.length} races in ${stateName(s)}.`, items, extra: hubLinks }));
   urls.push(`${ORIGIN}${p}`);
 }
+// 2027 ultra calendar plus one page per busy month (months.mjs, job 311). Thin months redirect to the calendar.
+const months = monthPages(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, stateName, signupBox, buildTime, page, planUrl, planFits });
 for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
 
 // 2027 registration and lottery calendar (registration.mjs)
@@ -620,6 +624,9 @@ if (first50k) { writeDir(`${BASE}/first-50k-races`, first50k); urls.push(`${ORIG
 // Western States qualifying races hub (wsq.mjs, job 307): official qualifier list x our guides.
 const wsq = wsqPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page });
 if (wsq) { writeDir(`${BASE}${WSQ_PATH.slice(0, -1)}`, wsq); urls.push(`${ORIGIN}${BASE}${WSQ_PATH}`); }
+// Calendar and month pages (months.mjs, built above so the guides can link to them).
+for (const p of months.pages) { writeDir(`${BASE}${p.path.slice(0, -1)}`, p.html); urls.push(`${ORIGIN}${BASE}${p.path}`); }
+if (months.pages.length) for (const { from, to } of months.redirects) { const stub = slashStub(`${BASE}${to.slice(0, -1)}`); write(`${BASE}${from}index.html`, stub); write(`${BASE}${from.slice(0, -1)}.html`, stub); }
 // "Share your race" report form (share.mjs): faceless runner spotlights, posts to ms-club route=spotlight.
 writeDir(`${BASE}/share-your-race`, sharePage(races, { BASE, esc, shortName, page }));
 urls.push(`${ORIGIN}${BASE}/share-your-race/`);
