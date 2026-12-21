@@ -1,0 +1,290 @@
+{
+ "style": "3d",
+ "name": "Leadville 100",
+ "bounds": [
+  39.4,
+  38.88,
+  -106.62,
+  -106.16
+ ],
+ "zoom": 14,
+ "route_step": 3,
+ "snap_m": 1000,
+ "out_and_back": true,
+ "high_point_ft": 12526,
+ "waypoints": [
+  [
+   "Leadville",
+   39.2486,
+   -106.2923,
+   10158,
+   "x",
+   0
+  ],
+  [
+   "Tabor",
+   39.279,
+   -106.356,
+   9900,
+   "a",
+   null
+  ],
+  [
+   "May Queen",
+   39.279,
+   -106.43,
+   9900,
+   "a",
+   12.6
+  ],
+  [
+   "Sugarloaf",
+   39.256,
+   -106.423,
+   11070,
+   "p",
+   null
+  ],
+  [
+   "Outward Bound",
+   39.223,
+   -106.369,
+   9600,
+   "a",
+   23.5
+  ],
+  [
+   "Half Pipe",
+   39.164,
+   -106.379,
+   9900,
+   "a",
+   29.3
+  ],
+  [
+   "Mt Elbert TH",
+   39.115,
+   -106.39,
+   10500,
+   "a",
+   null
+  ],
+  [
+   "Twin Lakes",
+   39.082,
+   -106.382,
+   9200,
+   "a",
+   37.9
+  ],
+  [
+   "Hope Pass",
+   39.031,
+   -106.405,
+   12526,
+   "p",
+   43.5
+  ],
+  [
+   "Winfield",
+   38.985,
+   -106.44,
+   10240,
+   "a",
+   50
+  ]
+ ],
+ "start_hour": 4,
+ "look": {
+  "treeline_ft": 11800,
+  "snow": 0.15,
+  "fall": 0,
+  "dry": 0.35,
+  "sun_declination": 12
+ },
+ "over": {
+  "yaw": 180,
+  "dist": 44000,
+  "up": 33000,
+  "fog": 0.018
+ },
+ "towns": [
+  [
+   "Leadville",
+   900,
+   170
+  ],
+  [
+   "Twin Lakes",
+   300,
+   25
+  ]
+ ],
+ "music": "tip-4-tokyo-dreams",
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "This hundred-mile race never drops below nine thousand feet.",
+   "lines": [
+    [
+     "This 100-mile race",
+     100
+    ],
+    [
+     "never drops below",
+     100
+    ],
+    [
+     "9,000 feet",
+     134,
+     1
+    ]
+   ],
+   "count": {
+    "to": 15492,
+    "unit": "ft up"
+   },
+   "from": "Twin Lakes",
+   "to": "Hope Pass",
+   "yaw": [
+    205,
+    170
+   ],
+   "hour": [
+    6.6,
+    7.6
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "It's the Leadville Trail One Hundred, in Colorado. You run out to Winfield, and then all the way back.",
+   "lines": [
+    [
+     "Leadville 100",
+     150
+    ]
+   ],
+   "sub": "Colorado, August 21, 2027",
+   "yaw": [
+    205,
+    182
+   ],
+   "hour": [
+    6.9,
+    8.3
+   ],
+   "start_label": "Leadville",
+   "finish_label": "Winfield"
+  },
+  {
+   "type": "peak",
+   "say": "The high point is Hope Pass, above twelve thousand five hundred feet. And you cross it twice.",
+   "at": "Hope Pass",
+   "label": "Hope Pass",
+   "lines": [
+    [
+     "Hope Pass",
+     100
+    ],
+    [
+     "12,526 ft, twice",
+     130,
+     1
+    ]
+   ],
+   "yaw": [
+    150,
+    205
+   ],
+   "hour": [
+    16.6,
+    17.8
+   ]
+  },
+  {
+   "type": "clock",
+   "say": "You get thirty hours. The race starts at four in the morning.",
+   "hours": 30,
+   "nights": 1,
+   "yaw": [
+    182,
+    189
+   ]
+  },
+  {
+   "type": "field",
+   "say": "In twenty twenty-six, six hundred and fifty-six people started. Three hundred and eighty-seven finished in time.",
+   "start": 656,
+   "finish": 387,
+   "started": "started in 2026",
+   "finished": "finished in 2026",
+   "yaw": [
+    187,
+    191
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "Finish in under twenty-five hours, and you get the big buckle.",
+   "lines": [
+    [
+     "Under 25 hours?",
+     112
+    ],
+    [
+     "Big buckle.",
+     134,
+     1
+    ]
+   ],
+   "label": "Leadville",
+   "yaw": [
+    232,
+    262
+   ],
+   "hour": [
+    5.7,
+    7.0
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Lottery results come out January sixth. Did you enter?",
+   "lines": [
+    [
+     "Lottery results",
+     130
+    ],
+    [
+     "January 6",
+     150,
+     1
+    ]
+   ],
+   "fine_print": [
+    "Not affiliated with the race. Facts: leadvilleraceseries.com.",
+    "Classic course shown. 2027 course details aren't out yet.",
+    "Real elevation data, hills 1.2x taller. Line is approximate."
+   ],
+   "hold": 0.35
+  },
+  {
+   "type": "app",
+   "say": "See how ready you are. Search One Hundred Mile Coach, on the App Store.",
+   "lines": [
+    [
+     "How ready",
+     124
+    ],
+    [
+     "are you?",
+     124,
+     1
+    ]
+   ],
+   "search": "100 Mile Coach",
+   "type_at": 1.5,
+   "hold": 1.5
+  }
+ ]
+}
