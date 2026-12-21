@@ -94,7 +94,7 @@ export function guidesPages(guides, h) {
     const body = `<p class="note noprint"><a href="${BASE}${GUIDES_PATH}">Ultra guides</a> › ${esc(catName[g.category] || "Guides")}</p>
 <section class="hero"><div class="kicker">${esc(catName[g.category] || "Guide")}</div><h1>${esc(g.title)}</h1>
 ${printable ? `<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print this page</button></p>` : ""}</section>
-<p class="planlink noprint"><a href="#plan">Free 12-week training plan, dated to your race &darr;</a></p>
+<p class="planlink noprint"><a href="#plan">Free 12-week plan for your first 50K &darr;</a></p>
 <article class="guide">${renderMd(g.md, esc)}</article>
 <div id="plan">${planBox(`guide:${g.slug}:end`)}</div>
 ${related.length ? `<h2 class="noprint">More ${esc((catName[g.category] || "guides").toLowerCase())}</h2><ul class="glist noprint">${related.map((x) => `<li><a href="${url(x)}">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
@@ -111,7 +111,7 @@ ${related.length ? `<h2 class="noprint">More ${esc((catName[g.category] || "guid
   }
   const index = `<section class="hero"><div class="kicker">Free ultra guides</div><h1>Ultrarunning guides, from your first 50K to your first 100</h1>
 <p class="sub">Training, pacing, fueling, feet, night running, crewing and printable checklists. Plain advice, with the research cited where there is some.</p></section>
-${planBox("guides:index:top", true)}
+${planBox("guides:index:top", { top: true })}
 ${CATS.map(([k, name]) => { const list = guides.filter((g) => g.category === k); return list.length ? `<h2>${esc(name)}</h2><ul class="glist">${list.map((g) => `<li><a href="${url(g)}">${esc(g.title)}</a></li>`).join("")}</ul>` : ""; }).join("\n")}
 <p>Looking for a specific race? <a href="${BASE}/">See the race-by-race course guides</a>.</p>`;
   out.push({ path: `${BASE}${GUIDES_PATH}`, html: page({ title: "Free Ultrarunning Guides: Training, Pacing, Fueling | 100 Mile Supply",
