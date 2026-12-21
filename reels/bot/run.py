@@ -92,7 +92,10 @@ def patch(name, before, extra):
 
 
 def kit(*args):
-    subprocess.run([sys.executable, *args], cwd=RUN, check=True)
+    r = subprocess.run([sys.executable, *args], cwd=RUN, stderr=subprocess.PIPE, text=True)
+    if r.returncode:
+        print(r.stderr, file=sys.stderr)
+        raise RuntimeError(f"{' '.join(args)}: {r.stderr.strip().splitlines()[-1]}")
 
 
 # Prints the text lines that would run off their card, using the kit's own fonts.
