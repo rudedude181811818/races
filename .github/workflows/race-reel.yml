@@ -43,11 +43,10 @@ jobs:
       - if: steps.next.outputs.work == 'true'
         name: Render and check
         run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null
+          sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          sudo curl -sSfL --create-dirs -o /usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf
           pip install -q -r reels/bot/requirements.txt
           python reels/bot/run.py job.json
-          sed -n 1,45p work/run/compose.py  # TEMP
-          grep -n 'fonts' work/run/*.py  # TEMP
       - if: steps.next.outputs.work == 'true'
         name: Publish
         run: |
