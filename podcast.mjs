@@ -17,6 +17,9 @@ const SHOW = {
 
 const rfc822 = (iso) => new Date(iso).toUTCString().replace("GMT", "+0000");
 const hms = (s) => `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+// Enclosures go through the AI Max download counter (302 to the same MP3 under /races/podcast/episodes/), so listens land in Supabase
+// public.podcast_downloads. Undo: set the enclosure back to `${url}episodes/${e.file}`.
+const POD_TRACK = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=pod&amp;f=";
 const cdata = (s) => `<![CDATA[${String(s).replace(/]]>/g, "]]]]><![CDATA[>")}]]>`;
 
 export function buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fmtDate }) {
@@ -54,7 +57,7 @@ ${eps.map((e) => `<item>
 <title>${esc(e.title)}</title>
 <description>${cdata(notes(e))}</description>
 <content:encoded>${cdata(`<p>${esc(e.summary)}</p><p>This episode is voiced by AI.</p>${e.race_slug ? `<p><a href="${ORIGIN}${BASE}/${e.race_slug}/">Race guide</a></p>` : ""}<p><a href="${ORIGIN}${BASE}/">Free race guides and a free 12-week 50K plan</a></p><p>${esc(SHOW.credit)}</p>`)}</content:encoded>
-<enclosure url="${url}episodes/${e.file}" length="${e.bytes}" type="audio/mpeg"/>
+<enclosure url="${POD_TRACK}${encodeURIComponent(e.file)}" length="${e.bytes}" type="audio/mpeg"/>
 <guid isPermaLink="false">100ms-longrun-ep-${e.n}</guid>
 <pubDate>${rfc822(e.pub)}</pubDate>
 <itunes:duration>${e.duration_s}</itunes:duration>
