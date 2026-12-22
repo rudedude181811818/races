@@ -67,7 +67,22 @@ const RD_KEYS = { "western-states-100": "ws", "hardrock-100": "hr", "bear-100": 
 // AI Max analytics (same tracker as every AI Max site): views, scroll, clicks.
 const TRACK_TAG = '<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script>';
 
-const data = await (await fetch(EXPORT_URL)).json();
+// The database can be busy for a few minutes. Try again instead of failing the build, and never publish a site with no races.
+async function loadExport(tries = Number(process.env.EXPORT_TRIES || 6), waitMs = Number(process.env.EXPORT_WAIT_MS || 45000)) {
+  for (let i = 1; ; i++) {
+    let why;
+    try {
+      const res = await fetch(EXPORT_URL, { signal: AbortSignal.timeout(90000) });
+      const j = await res.json();
+      if (res.ok && Array.isArray(j.races) && j.races.length) return j;
+      why = `HTTP ${res.status}, ${Array.isArray(j.races) ? j.races.length : "no"} races`;
+    } catch (e) { why = String(e.message || e).slice(0, 200); }
+    if (i >= tries) throw new Error(`race export failed ${tries} times: ${why}`);
+    console.log(`race export try ${i}: ${why}; trying again`);
+    await new Promise((r) => setTimeout(r, waitMs));
+  }
+}
+const data = await loadExport();
 const races = (data.races || []).filter((r) => r.content && r.facts);
 const offers = data.offers || {};
 
