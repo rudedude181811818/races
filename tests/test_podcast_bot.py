@@ -38,6 +38,12 @@ class Robot(unittest.TestCase):
         shutil.copytree(ROOT / "podcast", seed / "podcast", ignore=shutil.ignore_patterns("__pycache__"))
         for f in ("podcast.mjs", "readdb.mjs", ".gitignore"):
             shutil.copy(ROOT / f, seed / f)
+        # The robot adds a real episode every week. The tests start from the first two, so the next number is always 3.
+        kept = [e for e in json.loads((seed / "podcast/episodes.json").read_text()) if e["n"] <= 2]
+        (seed / "podcast/episodes.json").write_text(json.dumps(kept, indent=2, ensure_ascii=False) + "\n")
+        for f in (seed / "podcast/episodes").iterdir():
+            if f.name not in {name for e in kept for name in (e["file"], e["transcript"])}:
+                f.unlink()
         sh("git", "init", "-q", "-b", "main", cwd=seed)
         cls.save(seed, "start")
         sh("git", "clone", "-q", "--bare", str(seed), str(cls.all / "github"))

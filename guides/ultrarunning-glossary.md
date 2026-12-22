@@ -4,6 +4,7 @@ category: start
 description: New to ultras? Here are the words you'll hear at the start line, in race rules, and around the aid station table.
 source: ultra-glossary-draft.md
 published: 2026-12-18
+updated: 2026-12-22
 ---
 New to ultras? Here are the words you'll hear at the start line, in race rules, and around the aid station table.
 
@@ -19,7 +20,7 @@ New to ultras? Here are the words you'll hear at the start line, in race rules, 
 
 **Cutoff:** The latest time you can leave an aid station or reach a point on the course and still continue. Miss it and your race is over.
 
-**DNF:** Did Not Finish. Starting a race but not reaching the finish.
+**DNF:** Did Not Finish. Starting a race but not reaching the finish. About 37 percent of starters did not finish across [11 US 100-mile races in 2026](https://100mile.ai-systems.cc/100-mile-race-finish-rates/?utm_source=guide&utm_medium=races&utm_content=guide_glossary).
 
 **DNS:** Did Not Start. Registered but didn't start the race.
 

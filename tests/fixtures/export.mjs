@@ -72,5 +72,8 @@ export function crowd() {
     const r = structuredClone(f.races.find((x) => x.slug === from)), name = slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
     f.races.push({ ...r, slug, name, content: { ...r.content, title: `${name} Training Plan`, meta_description: `${name} made-up test guide.` }, facts: { ...r.facts, official_name: name } });
   }
+  // Finish rates: one race on the finish-rate page with its real 2026 starters, one with an entry cap as field size.
+  Object.assign(f.races.find((x) => x.slug === "western-states-100").facts, { finish_rate_pct: 87, field_size: 370 });
+  Object.assign(f.races.find((x) => x.slug === "cascade-crest-100").facts, { finish_rate_pct: 70, field_size: 180 });
   return f;
 }

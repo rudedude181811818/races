@@ -71,6 +71,10 @@ const STORY_URL = `${BASE}/share-your-race/`;
 const RD_URL = "https://100mile.ai-systems.cc/for-race-directors/";
 // General 100-mile pace calculator with slowdown levels, cutoff buffer and headlamp hours (test 272, booster Dec 20).
 const PACE100_URL = (content) => `https://100mile.ai-systems.cc/100-mile-pace-calculator/?utm_source=guides&amp;utm_medium=races&amp;utm_content=${content}`;
+// How many runners finish a 100 (100mile.ai-systems.cc, Dec 22 2026): 2026 starters and finishers of these 11 races, slug -> starters.
+// While a guide's field size is that same number it is a starter count, not an entry cap, so the guide says so.
+const FINISH_URL = (content) => `https://100mile.ai-systems.cc/100-mile-race-finish-rates/?utm_source=guide&amp;utm_medium=races&amp;utm_content=${content}`;
+const STARTERS_2026 = { "western-states-100": 370, "hardrock-100": 147, "burning-river-100": 254, "run-rabbit-run-100": 506, "canyons-100": 243, "wasatch-100": 396, "leadville-100": 656, "superior-100": 256, "massanutten-mountain-trails-100-mile-run-mmt-100": 182, "grindstone-100": 230, "eastern-states-100": 268 };
 // Guides whose race is preloaded in 100mile.ai-systems.cc/race-data.js (slug -> key). These guides already have their own
 // pace calculator, so they link the race director page preset to that race instead of embedding a second calculator.
 const RD_KEYS = { "western-states-100": "ws", "hardrock-100": "hr", "bear-100": "bear", "wasatch-100": "was", "superior-100": "sup", "bighorn-100": "big", "leadville-100": "lead", "javelina-jundred": "jav", "vermont-100": "ver", "eastern-states-100": "eas", "waldo-100k": "wal" };
@@ -493,7 +497,7 @@ function racePage(r0, all) {
     ["Aid stations", aidCount(r, rows)],
     ["Longest aid gap", Number(st.longest_gap?.miles) ? `${st.longest_gap.miles} mi` : null],
     ["Finish rate", f.finish_rate_pct ? `${f.finish_rate_pct}%` : null],
-    ["Field size", f.field_size ? num(f.field_size) : null],
+    [f.field_size && Number(f.field_size) === STARTERS_2026[r.slug] ? "Starters in 2026" : "Field size", f.field_size ? num(f.field_size) : null],
     ["Course", f.course_type],
   ].filter(([, v]) => v != null && v !== "");
   const related = similarRaces(r, all);
@@ -527,6 +531,7 @@ ${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
 <h2>${esc(r.name)} at a glance</h2>
 ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
+${f.finish_rate_pct && distGroup(r).slug === "100-mile" ? `<p class="note noprint" style="margin-top:12px"><a href="${FINISH_URL(`guide_${esc(r.slug)}`)}">${STARTERS_2026[r.slug] ? "Compare this finish rate with 10 other 100-mile races" : "Compare with the finish rates of 11 US 100-mile races"}</a></p>` : ""}
 ${f.registration ? `<p class="note" id="entry-status" data-status="${es.key}" style="margin-top:12px"><b>Entry status:</b> ${esc(es.long)}${es.source ? ` <a href="${esc(es.source)}" rel="nofollow noopener" target="_blank">Race page</a>` : ""}</p>` : ""}
 ${f.entry ? `<p class="note"${f.registration ? "" : ` style="margin-top:12px"`}><b>${f.registration ? "How entry works" : "Entry"}:</b> ${esc(f.entry)}</p>` : ""}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a>${months.linkFor(r) ? ` · <a href="${months.linkFor(r).href}">${months.linkFor(r).text}</a>` : ""}</p>` : ""}
@@ -721,6 +726,7 @@ ${withStates ? [...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) 
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
 ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free first week of training</b></a>\n` : ""}<a class="chip" href="${PACE100_URL("hub_chip")}"><b>100-mile pace calculator</b></a>
+<a class="chip" href="${FINISH_URL("hub_chip")}"><b>How many finish a 100?</b></a>
 <a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100-mile races still open for 2027</b></a>
 <a class="chip" href="${BASE}${WSQ_PATH}"><b>Western States qualifying races</b></a>
 <a class="chip" href="${BASE}${HRQ_PATH}"><b>Hardrock 100 qualifiers</b></a>
