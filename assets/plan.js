@@ -4,7 +4,16 @@
   var sid = new URLSearchParams(location.search).get("sid") || "";
   var root = document.getElementById("plan-root");
   var title = document.getElementById("plan-title"), sub = document.getElementById("plan-sub");
-  var tries = 0, state = null;
+  var tries = 0, state = null, KEEP = "ms_race_date:" + sid;
+  sub.setAttribute("role", "status");
+  // A race date the buyer changed is kept in this browser, so it is still there when they come back to the page.
+  function saved() { try { var d = localStorage.getItem(KEEP); return /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : ""; } catch (e) { return ""; } }
+  function save(d) { try { localStorage.setItem(KEEP, d); } catch (e) { /* private window: the date just isn't kept */ } }
+  function say(text) { if (sub.textContent !== text) sub.textContent = text; }
+  function lost() {
+    title.textContent = "We couldn't find your plan";
+    sub.innerHTML = 'This link is not complete. Use the button in your order email, or write to <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> with your receipt and we\'ll send it.';
+  }
 
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function list(arr) { return arr && arr.length ? "<ul>" + arr.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : ""; }
@@ -20,6 +29,7 @@
   function poll() {
     fetch(API + "?route=plan&sid=" + encodeURIComponent(sid)).then(function (r) { return r.json(); }).then(function (j) {
       state = j;
+      if (j.error === "bad id") return lost(); // a cut-off link: asking again won't help
       if (j.status === "ready" && j.plan) return render();
       tries++;
       if (j.status === "failed" && tries > 30) {
@@ -28,8 +38,13 @@
       } else if (j.status === "pending" && tries > 24) {
         sub.innerHTML = 'We\'re waiting for the payment confirmation from Stripe. This page keeps checking. Bookmark it to come back later.';
       }
+      else if (j.progress && j.status !== "failed") { // the server writes the kit first, then the plan a few weeks at a time
+        if (j.tier === "kit") title.textContent = "Building your race day kit…";
+        var done = j.progress.done, all = j.progress.total;
+        say((j.tier === "kit" ? "We're writing your kit." : all ? "Written so far: " + done + " of " + all + " weeks." : "We're reading the course and setting up your weeks.") + " This takes a few minutes. It updates on its own, and you'll get an email with the link, so you can also close this page.");
+      } else if (!j.status && tries > 12) sub.innerHTML = 'Your plan is taking longer to load than it should. This page keeps trying. If you paid, there is no need to pay again. Still nothing in 15 minutes? Email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.';
       setTimeout(poll, tries < 40 ? 5000 : 15000);
-    }).catch(function () { setTimeout(poll, 8000); });
+    }).catch(function () { if (++tries > 6 && !root.innerHTML) say("We can't reach the server right now. This page keeps trying. If you paid, there is no need to pay again."); setTimeout(poll, 8000); });
   }
 
   function render() {
@@ -39,7 +54,7 @@
     var html = "";
     var weeks = p.weeks || [];
     if (weeks.length) {
-      var raceDate = r.edition_date || addDays(new Date().toISOString().slice(0, 10), weeks.length * 7);
+      var raceDate = saved() || r.edition_date || addDays(new Date().toISOString().slice(0, 10), weeks.length * 7);
       html += '<h2>Week by week</h2><div class="calc noprint"><label>Race date <input type="date" id="race-date" value="' + esc(raceDate) + '"></label>' +
         '<button class="btn" id="ics" type="button">Add to my calendar (.ics)</button>' +
         '<button class="btn ghost" type="button" onclick="window.print()">Print / save PDF</button></div>' +
@@ -64,12 +79,14 @@
     }
     html += '<h2 class="noprint">Keep training with 100 Mile Coach</h2><p class="noprint">Want the plan to adapt as you train? <a href="https://apps.apple.com/app/id6773119878?pt=128939698&amp;ct=kit&amp;mt=8">Get 100 Mile Coach</a>.</p>' +
       '<p class="note">Training guidance, not medical advice. Questions or a refund: <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>';
+    if (!weeks.length) html = '<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print / save PDF</button></p>' + html;
     root.innerHTML = html;
     if (weeks.length) {
       var input = document.getElementById("race-date");
       var draw = function () { document.getElementById("weeks").innerHTML = weekHtml(weeks, input.value); };
-      input.addEventListener("change", draw); draw();
-      document.getElementById("ics").addEventListener("click", function () { ics(weeks, input.value, r.name || "Race"); });
+      var good = raceDate; // an emptied or half-typed date keeps the last good one
+      input.addEventListener("change", function () { if (!input.value) { input.value = good; return; } good = input.value; save(good); draw(); }); draw();
+      document.getElementById("ics").addEventListener("click", function () { ics(weeks, good, r.name || "Race"); });
     }
   }
 
@@ -80,7 +97,8 @@
     return addDays(raceMonday, -(weeks.length - n) * 7);
   }
   function weekHtml(weeks, raceDate) {
-    return weeks.map(function (w, i) {
+    var now = new Date(), today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10), begin = weekStart(weeks, raceDate, weeks[0].n || 1);
+    return (addDays(begin, 6) < today && raceDate >= today ? '<p class="note noprint">The first weeks of this plan are behind you. Start with this week. Don\'t squeeze in the ones you missed.</p>' : "") + weeks.map(function (w, i) {
       var n = w.n || i + 1, start = weekStart(weeks, raceDate, n);
       return '<div class="week"><h3>Week ' + n + " · " + nice(start) + " – " + nice(addDays(start, 6)) + ' <span class="pill">' + esc(w.phase || "") + "</span></h3>" +
         '<p class="note" style="margin:4px 0">' + esc(w.focus || "") + (w.hours ? " · about " + esc(w.hours) + " h" : "") + (w.vert_ft ? " · " + Number(w.vert_ft).toLocaleString("en-US") + " ft climbing" : "") + "</p>" +
@@ -89,6 +107,8 @@
   }
   function ics(weeks, raceDate, name) {
     var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//100 Mile Supply//Race Plan//EN", "CALSCALE:GREGORIAN"];
+    // Calendars get shared, and the order code opens the private page, so events carry a short number made from it instead.
+    var uid = 0; for (var c = 0; c < sid.length; c++) uid = (uid * 31 + sid.charCodeAt(c)) >>> 0;
     var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
     var clean = function (s) { return String(s).replace(/\\/g, "\\\\").replace(/[,;]/g, function (c) { return "\\" + c; }).replace(/\n/g, "\\n"); };
     weeks.forEach(function (w, i) {
@@ -97,12 +117,12 @@
         var date = addDays(start, j).replace(/-/g, ""), next = addDays(start, j + 1).replace(/-/g, "");
         var text = String(d).replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*:\s*/i, "");
         if (/^rest\b/i.test(text)) return;
-        lines.push("BEGIN:VEVENT", "UID:" + sid + "-" + n + "-" + j + "@100milesupply.com", "DTSTAMP:" + stamp,
+        lines.push("BEGIN:VEVENT", "UID:" + uid + "-" + n + "-" + j + "@100milesupply.com", "DTSTAMP:" + stamp,
           "DTSTART;VALUE=DATE:" + date, "DTEND;VALUE=DATE:" + next,
           "SUMMARY:" + clean(text.slice(0, 70)), "DESCRIPTION:" + clean(name + " plan, week " + n + ": " + (w.focus || "")), "END:VEVENT");
       });
     });
-    lines.push("BEGIN:VEVENT", "UID:" + sid + "-race@100milesupply.com", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + raceDate.replace(/-/g, ""),
+    lines.push("BEGIN:VEVENT", "UID:" + uid + "-race@100milesupply.com", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + raceDate.replace(/-/g, ""),
       "DTEND;VALUE=DATE:" + addDays(raceDate, 1).replace(/-/g, ""), "SUMMARY:" + clean("RACE DAY: " + name), "END:VEVENT", "END:VCALENDAR");
     var blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "race-plan.ics"; a.click();

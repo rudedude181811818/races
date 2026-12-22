@@ -58,7 +58,7 @@ async function open(size) {
 test("the site has every page type", () => {
   assert.ok(pages.length > 100, `${pages.length} pages`);
   for (const p of ["", "404.html", "bear-100/", "distance/50k/", "state/ut/", "registration-2027/", "first-100-mile-races/", "first-50-mile-races/", "first-50k-races/", "western-states-qualifiers/", "hardrock-100-qualifiers/", "100-mile-races-still-open-2027/",
-    "missed-utmb-lottery-2027/", "ultramarathon-calendar-2027/", "ultramarathons-august-2027/", "guides/", "podcast/", "share-your-race/", "legal/", "plan/", "planner/", "unsubscribed/"]) assert.ok(pages.includes(p), p);
+    "missed-utmb-lottery-2027/", "ultramarathon-calendar-2027/", "ultramarathons-august-2027/", "guides/", "podcast/", "share-your-race/", "legal/", "plan/", "planner/", "first-week/", "unsubscribed/"]) assert.ok(pages.includes(p), p);
 });
 for (const size of Object.keys(SIZES)) {
   test(`every page at ${SIZES[size].width} px: nothing sticks out, readable colors, thumb-sized taps, headings in order, everything named`, async () => {
@@ -123,4 +123,41 @@ for (const size of Object.keys(SIZES)) test(`the planner at ${SIZES[size].width}
   const paper = await page.innerText("body"); assert.match(paper, /crew sheet/); assert.match(paper, /Runner: Sam <Runner>/); assert.match(paper, /CREW/); assert.match(paper, /does not say which year/); assert.match(paper, /Crew phone/);
   assert.doesNotMatch(paper, /Lookout|How the slowdown works|Choose a race|first 50K|All race guides/); assert.doesNotMatch(page.url(), /Sam/);
   await t.close(); assert.deepEqual(bad, []);
+});
+
+for (const size of Object.keys(SIZES)) test(`the free first week at ${SIZES[size].width} px: from a guide, keyboard only, database down, printed`, async () => {
+  const t = await open(size), { page } = t, bad = [], look = async (when) => { for (const b of await t.look()) bad.push(`${when}: ${b}`); }, on = () => page.evaluate(() => document.activeElement.id);
+  await page.route(/supabase/, (r) => r.abort()); await page.clock.setFixedTime(new Date("2026-12-22T18:00:00Z"));
+  // A goal typed on the guide comes along.
+  await page.goto(`${origin}bear-100/`); await page.fill("#goal", "31:15"); await page.click("#calc"); await page.click("#week-link"); await page.waitForSelector("#fw-form");
+  assert.deepEqual([await page.inputValue("#fw-race"), await page.inputValue("#fw-h"), await page.inputValue("#fw-m")], ["bear-100", "31", "15"]); assert.equal(await page.isVisible("#fw-out"), false); await look("race only");
+  await page.focus("#fw-m"); await page.keyboard.press("Tab"); assert.equal(await on(), "fw-miles"); await page.keyboard.type("35"); await page.keyboard.press("Tab"); assert.equal(await on(), "fw-long"); await page.keyboard.type("14");
+  assert.equal(await page.locator("#fw-table tbody tr").count(), 7); assert.match(await page.innerText("#fw-out"), /no rush/); assert.match(await page.innerText("#fw-next"), /Not yet: the \$29 race plan/); await look("early");
+  for (const id of ["fw-days", "fw-print", "fw-ics"]) { await page.keyboard.press("Tab"); assert.equal(await on(), id); } assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), "solid", "the focus can be seen");
+  const [file] = await Promise.all([page.waitForEvent("download"), page.keyboard.press("Enter")]), ics = readFileSync(await file.path(), "utf8"); assert.equal(ics.match(/BEGIN:VEVENT/g).length, 6, "five runs and race day"); assert.ok(ics.split("\r\n").every((l) => l.length <= 75));
+  const was = await page.innerText("#fw-out"); await page.reload(); assert.equal(await page.innerText("#fw-out"), was, "the address brings the week back");
+  // Close enough to buy, a 50K with the free plan first, too soon (no plan sold, later races offered), not a number, no date.
+  await page.clock.setFixedTime(new Date("2027-04-10T12:00:00Z")); await page.reload(); assert.match(await page.getAttribute("#fw-next [data-ax-buy=plan]", "href"), /client_reference_id=bear-100&utm_source=races&utm_medium=first_week/); await look("plan offered");
+  await page.selectOption("#fw-race", "soon-50k"); assert.match(await page.innerText("#fw-next .card"), /^Free: all 12 weeks/); await look("free 50K plan");
+  await page.clock.setFixedTime(new Date("2027-06-20T12:00:00Z")); await page.goto(`${origin}first-week/?race=lap-test-100&miles=10`); assert.match(await page.innerText("#fw-out"), /too soon to train/); assert.equal(await page.locator("#fw-next [data-ax-buy]").count(), 0); await look("too soon");
+  await page.clock.setFixedTime(new Date("2027-08-20T12:00:00Z")); await page.reload(); assert.match(await page.innerText("#fw-out"), /too late to train/); assert.equal(await page.locator("#fw-next [data-ax-buy=plan]").count(), 0); assert.equal(await page.locator("#fw-next [data-ax-buy=kit]").count(), 1); await look("too late");
+  await page.fill("#fw-h", "3"); assert.match(await page.innerText("#fw-hint"), /faster than anyone/); assert.doesNotMatch(await page.innerText("#fw-out"), /a mile with stops/);
+  await page.fill("#fw-miles", "lots"); assert.match(await page.innerText("#fw-hint"), /as a number/); assert.equal(await page.isVisible("#fw-out"), false); await look("not a number");
+  await page.selectOption("#fw-race", "bare-marathon"); await page.fill("#fw-miles", "0"); assert.match(await page.innerText("#fw-out"), /no date yet/); await look("no date, not running yet");
+  // Paper: the week, no form and nothing for sale.
+  await page.emulateMedia({ media: "print" }); const paper = await page.innerText("body"); assert.match(paper, /first week/); assert.match(paper, /8 rounds/); assert.doesNotMatch(paper, /Choose a race|App Store|Print this|How we work it out|All race guides/);
+  await t.close(); assert.deepEqual(bad, []);
+});
+
+test("buyer's page: progress while it is written, a changed date is kept, an empty date breaks nothing, a cut-off link says so, a kit can be printed", async () => {
+  const t = await open("phone"), { page } = t, sid = "cs_test_madeup", root = "races-engine?route=plan", keep = REPLY[root], show = async (answer) => { REPLY[root] = answer; await page.goto(`${origin}plan/?sid=${sid}`); };
+  try {
+    await show({ status: "generating", tier: "plan", progress: { done: 7, total: 20, kit: true } }); await page.waitForFunction(() => /7 of 20 weeks/.test(document.getElementById("plan-sub").textContent));
+    await show({ error: "bad id" }); await page.waitForFunction(() => /couldn't find/.test(document.getElementById("plan-title").textContent));
+    await show(keep); await page.waitForSelector("#weeks .week"); await page.fill("#race-date", "2027-09-04"); await page.fill("#race-date", ""); assert.equal(await page.inputValue("#race-date"), "2027-09-04");
+    await page.reload(); await page.waitForSelector("#weeks .week"); assert.equal(await page.inputValue("#race-date"), "2027-09-04");
+    const [file] = await Promise.all([page.waitForEvent("download"), page.click("#ics")]); assert.doesNotMatch(readFileSync(await file.path(), "utf8"), /cs_test/, "the private order code stays out of shared calendars");
+    await show({ ...keep, tier: "kit", app: null, plan: { ...keep.plan, weeks: undefined } }); await page.waitForSelector("#plan-root .card"); assert.equal(await page.locator("#plan-root button", { hasText: "Print" }).count(), 1);
+    assert.deepEqual(await t.look(), []);
+  } finally { REPLY[root] = keep; await t.close(); }
 });

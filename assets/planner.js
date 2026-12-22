@@ -19,6 +19,7 @@
     var D = race(), g = goal(), out = el("out"); out.hidden = !D; if (!D) return keep();
     el("title").textContent = D.name;
     el("sub").innerHTML = esc([D.day, D.distance + " miles", D.limit ? D.limit + "-hour limit" : ""].filter(Boolean).join(" · ")) + ' · <a href="' + BASE + esc(el("race").value) + '/">Race guide</a>';
+    if (el("week")) el("week").href = BASE + "first-week/?race=" + encodeURIComponent(el("race").value) + "&from=planner" + (g ? "&goal=" + P.dur(g) : "");
     el("print").disabled = g == null;
     var fade = Number(el("fade").value), p = P.plan(D, { goal: g || 600, fade: fade, start: clock(el("start").value) }), notes = P.notes(D, p, true), clocks = p.start != null, any = Object.keys(crew).length > 0;
     el("notes").hidden = !notes.length; el("notes").innerHTML = "<ul>" + notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>"; // the warnings don't wait for a goal
