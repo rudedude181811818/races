@@ -1,6 +1,7 @@
 // "Western States qualifying races" hub (sprint job 307, Dec 17 2026): every race we have a guide for that is on the
 // official Western States qualifying list, with the 2027 race date, the qualifying time limit and registration status.
-// Hand facts are only the WSQ table below, copied from https://www.wser.org/qualifying-races/ on Dec 17 2026.
+// Hand facts are only the WSQ table below, copied from https://www.wser.org/qualifying-races/ on Dec 17 2026
+// and re-read in full on Dec 22 2026 (job 745).
 // Everything else (dates, registration, stats) comes from races.facts, so the page keeps itself current.
 import { regType, entrySummary } from "./registration.mjs";
 
@@ -11,7 +12,7 @@ export const WSQ_SOURCE = "https://www.wser.org/qualifying-races/";
 export const WSQ_WINDOW = { lottery: 2028, from: "2026-11-09", to: "2027-11-07", nextLottery: 2029 };
 
 // slug -> { d: distance class on the list, limit: qualifying time limit as listed, list: "2028" if seen on the 2028 list,
-// "2027" if checked only on the 2027 list (the 2028 list section after "North Downs Way" could not be read on Dec 17) }.
+// "2027" if checked only on the 2027 list (shows a "confirm" note) }.
 export const WSQ = {
   "angeles-crest-100-mile-endurance-run-ac100": { d: "100M", limit: "33 hours", list: "2028" },
   "arkansas-traveller-100": { d: "100M", limit: "30 hours", list: "2028" },
@@ -37,25 +38,35 @@ export const WSQ = {
   "mogollon-monster-100": { d: "100M", limit: "38 hours", list: "2028" },
   "mohican-100": { d: "100M", limit: "32 hours", list: "2028" },
   "mountain-lakes-100": { d: "100M", limit: "30 hours", list: "2028" },
-  "cruel-jewel-100": { d: "106M", limit: null, list: "2028" },
-  "cocodona-250": { d: "250M", limit: null, list: "2028" },
-  "moab-240": { d: "238M", limit: null, list: "2028" },
-  "bigfoot-200": { d: "206M", limit: null, list: "2028" },
+  "cruel-jewel-100": { d: "106M", limit: "48 hours", list: "2028" },
+  "cocodona-250": { d: "250M", limit: "125 hours", list: "2028" },
+  "moab-240": { d: "238M", limit: "108 hours", list: "2028" },
+  "bigfoot-200": { d: "206M", limit: "100 hours", list: "2028" },
   "black-canyon-100k": { d: "100K", limit: "17 hours", list: "2028" },
   "gorge-waterfalls-100k": { d: "100K", limit: "17 hours", list: "2028" },
   "miwok-100k-trail-race": { d: "100K", limit: "15:30:59", list: "2028" },
-  "pinhoti-100": { d: "100M", limit: "32 hours", list: "2027" },
-  "rio-del-lago-100": { d: "100M", limit: "30 hours", list: "2027" },
-  "rocky-raccoon-100": { d: "100M", limit: "30 hours", list: "2027" },
-  "run-rabbit-run-100": { d: "100M", limit: "38 hours", list: "2027" },
-  "superior-100": { d: "100M", limit: "38 hours", list: "2027" },
-  "tahoe-rim-trail-100": { d: "100M", limit: "36 hours", list: "2027" },
-  "umstead-100": { d: "100M", limit: "30 hours", list: "2027" },
-  "vermont-100": { d: "100M", limit: "30 hours", list: "2027" },
-  "wasatch-100": { d: "100M", limit: "36 hours", list: "2027" },
-  "zion-100": { d: "100M", limit: "36 hours", list: "2027" },
-  "sean-obrien-100k": { d: "100K", limit: "17 hours", list: "2027" },
-  "waldo-100k": { d: "100K", limit: "18 hours", list: "2027" },
+  "pinhoti-100": { d: "100M", limit: "32 hours", list: "2028" },
+  "rio-del-lago-100": { d: "100M", limit: "30 hours", list: "2028" },
+  "rocky-raccoon-100": { d: "100M", limit: "30 hours", list: "2028" },
+  "run-rabbit-run-100": { d: "100M", limit: "38 hours", list: "2028" },
+  "superior-100": { d: "100M", limit: "38 hours", list: "2028" },
+  "tahoe-rim-trail-100": { d: "100M", limit: "36 hours", list: "2028" },
+  "umstead-100": { d: "100M", limit: "30 hours", list: "2028" },
+  "vermont-100": { d: "100M", limit: "30 hours", list: "2028" },
+  "wasatch-100": { d: "100M", limit: "36 hours", list: "2028" },
+  "zion-100": { d: "100M", limit: "36 hours", list: "2028" },
+  "sean-obrien-100k": { d: "100K", limit: "17 hours", list: "2028" },
+  "waldo-100k": { d: "100K", limit: "18 hours", list: "2028" },
+  "canal-corridor-100": { d: "100M", limit: "30 hours", list: "2028" },
+  "rabid-raccoon-100": { d: "100M", limit: "36 hours", list: "2028" },
+  "san-diego-100": { d: "100M", limit: "32 hours", list: "2028", note: "The list still shows June; the 2027 race is April 30" },
+  "yeti-100": { d: "100M", limit: "30 hours", list: "2028" },
+  "lake-sonoma-50": { d: "100K", limit: "19 hours", list: "2028" },
+  "never-summer-100k": { d: "100K", limit: "24 hours", list: "2028" },
+  "quicksilver-100k": { d: "100K", limit: "17 hours", list: "2028" },
+  "twisted-branch-100k": { d: "100K", limit: "20 hours", list: "2028" },
+  "laurel-highlands-ultra": { d: "70.5M", limit: "22 hours", list: "2028" },
+  "tahoe-200": { d: "202M", limit: "100 hours", list: "2028" },
 };
 
 export const isWsQualifier = (slug) => Object.prototype.hasOwnProperty.call(WSQ, slug);
@@ -104,7 +115,7 @@ ${list.map(({ r, q }) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(sho
   const body = `<section class="hero"><div class="kicker"><a href="${BASE}/" style="color:inherit;text-decoration:none">Race guides</a> · 100 milers</div>
 <h1>Western States qualifying races for the ${W.lottery} lottery</h1>
 <p class="sub">To enter the Western States lottery you need a finish at a race on the official qualifying list, inside its time limit. For the ${W.lottery} lottery the window is ${esc(fmtDate(W.from))} to ${esc(fmtDate(W.to))}. Here are the ${counts.length} qualifiers we have full guides for that fall in that window, with the time you need, the race date and whether you can sign up today. Updated ${esc(fmtDate(today))}.</p>
-<p class="meta"><a class="chip" href="#q100">100-milers (${c100.length})</a>${c100k.length ? `<a class="chip" href="#q100k">100Ks (${c100k.length})</a>` : ""}${cLong.length ? `<a class="chip" href="#qlong">Longer races (${cLong.length})</a>` : ""}${later.length ? `<a class="chip" href="#later">Next window (${later.length})</a>` : ""}</p>
+<p class="meta"><a class="chip" href="#q100">100-milers (${c100.length})</a>${c100k.length ? `<a class="chip" href="#q100k">100Ks (${c100k.length})</a>` : ""}${cLong.length ? `<a class="chip" href="#qlong">Other distances (${cLong.length})</a>` : ""}${later.length ? `<a class="chip" href="#later">Next window (${later.length})</a>` : ""}</p>
 <div class="capture noprint"><p><b>Chasing a Western States ticket?</b> Get an email when registration opens, prices rise or lotteries close for the qualifiers we cover. Free.</p>${signupBox("", "Send me registration alerts", "hub:wsq:top")}</div></section>
 
 <div class="cards">
@@ -112,7 +123,7 @@ ${list.map(({ r, q }) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(sho
 <div class="card"><h3>Inside the listed limit</h3><p>Western States sets a time for each qualifier. Some are tighter than the race's own cutoff.</p></div>
 <div class="card"><h3>${openNow.length} open now</h3><p>Qualifiers in the window you can sign up for today, first come.</p></div>
 </div>
-<p class="note">Qualifier list and time limits: the ${srcA}, checked ${esc(fmtDate("2026-12-17"))}. The official list always wins. We're independent and not affiliated with Western States or any race.</p>
+<p class="note">Qualifier list and time limits: the ${srcA}, checked ${esc(fmtDate("2026-12-22"))}. The official list always wins. We're independent and not affiliated with Western States or any race.</p>
 
 <h2 id="q100">100-mile qualifiers (${c100.length})</h2>
 <p>Sorted by race date. The Finish within column is the Western States time limit, not always the race's own cutoff.</p>
@@ -122,8 +133,8 @@ ${c100k.length ? `<h2 id="q100k">100K qualifiers (${c100k.length})</h2>
 <p>A shorter way in: finish one of these 100Ks inside the listed time.</p>
 ${table(c100k)}` : ""}
 
-${cLong.length ? `<h2 id="qlong">Longer races that also qualify (${cLong.length})</h2>
-<p>These multi-day races are on the list too. Check the official list for the time limit.</p>
+${cLong.length ? `<h2 id="qlong">Other distances that also qualify (${cLong.length})</h2>
+<p>From 70 miles up to 250. These races are on the list too.</p>
 ${table(cLong)}` : ""}
 
 ${later.length ? `<h2 id="later">Run after ${esc(fmtDate(W.to))}: counts for ${W.nextLottery} (${later.length})</h2>
