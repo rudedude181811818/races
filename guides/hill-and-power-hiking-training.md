@@ -40,6 +40,8 @@ Simple leg and hip exercises like step-ups, lunges, squats, and calf raises, don
 
 Add one hill session a week during the build phase of your training, plus hiking practice on your long runs. As race day gets closer, make your hill work look more like your course: similar grades, similar length, and similar effort.
 
+If your race goes above about 8,000 feet, read [running ultras at altitude](/races/guides/running-ultras-at-altitude/) too.
+
 ## Quick checklist
 
 - Short steps, steady rhythm, hands on thighs when steep

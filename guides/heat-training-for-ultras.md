@@ -8,6 +8,8 @@ A hot race does not care how fit you are. Runners with great training blocks fal
 
 This guide covers what the research says, three ways to do it, and a schedule you can drop into the last weeks before your race.
 
+Racing in the desert? Pair this with our guide to [heat, water and navigation in desert ultras](/races/guides/desert-ultras-heat-water-navigation/).
+
 ## What heat training actually changes
 
 When you repeatedly raise your core temperature and sweat, your body adapts. Your blood plasma volume expands, your heart rate at a given pace drops, you start sweating sooner and more, and your core temperature runs lower at rest and during exercise. The same pace feels easier in the heat, and you can hold it longer.

@@ -87,7 +87,9 @@ Eat and drink soon after you finish, put on warm, dry clothes, and keep moving g
 
 ## What comes next
 
-Many runners finish their first 50K and start looking at 50-milers or even 100-milers. If that is you, give yourself time. Each step up takes more training, more practice with food, and more patience. But it starts right here, with 31 miles.
+Many runners finish their first 50K and start looking at 50-milers or even 100-milers. If that is you, give yourself time. Each step up takes more training, more practice with food, and more patience. But it starts right here, with 31 miles. When you are ready, here is [how to run your first 100K](/races/guides/how-to-run-your-first-100k/).
+
+Wondering about the money side? See [what a first ultra really costs](/races/guides/what-a-first-ultra-costs/). Working nights or long shifts? See [ultra training for shift workers](/races/guides/ultra-training-for-shift-workers/).
 
 ## Quick 50K checklist
 

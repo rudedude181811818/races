@@ -8,6 +8,8 @@ Cold races look easy on paper. No heat, no ice bandanas, fast times. Then the su
 
 This guide covers how cold actually gets you, how to dress, how to fuel, and what to do when things start going wrong.
 
+Racing on snow or ice, or carrying survival gear? Read [winter and snow ultras](/races/guides/winter-and-snow-ultras/) next.
+
 ## Wet and wind are the real problem
 
 A dry, still 25°F day is comfortable to run in. A 40°F day with rain and wind is where runners get into trouble. Wet clothing can pull heat from your body up to five times faster than dry clothing, according to the National Athletic Trainers' Association position statement on cold injuries ([Cappaert et al., 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2582557)). Wind strips away the thin layer of warm air next to your skin and does the same job from the outside.

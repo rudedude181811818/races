@@ -55,6 +55,8 @@ In a 50-miler you will eat a lot. Many runners aim for roughly 200 to 300 calori
 
 Eat, drink, and get warm right away. Expect a week or more of sore legs. Take at least one to two weeks of easy running or rest before training hard again. Then write down what worked and what didn't. Those notes are gold if you decide to try 100 miles. When you do, start with [how a first 100-mile plan fits together](/races/guides/first-100-mile-training-plan/).
 
+Not ready for 100 miles yet? A [first 100K](/races/guides/how-to-run-your-first-100k/) is a good step in between.
+
 ## Quick checklist
 
 - 16 to 20 weeks of training with a long run up to 5 to 7 hours
