@@ -451,8 +451,8 @@ function appCta(r) {
   const when = r.edition_date && !r.date_estimated ? fmtDate(r.edition_date) : null;
   const info = [d, when].filter(Boolean).join(", ");
   return `<div class="card noprint" id="app" style="margin-top:28px"><h2 style="margin-top:0">Build your ${esc(n)} training plan in the 100 Mile Coach app</h2>
-<p>Set ${esc(n)}${info ? ` (${esc(info)})` : ""} as your goal race. 100 Mile Coach builds a week-by-week plan from your current running and the days you can train, then adjusts it when you miss a run or feel great. Free to start on iPhone.</p>
-<p style="margin:14px 0 0"><a class="btn" data-ax-app="${esc(r.slug)}" href="${esc(appUrl("raceguide"))}" rel="noopener">Get the free app for ${esc(n)}</a></p></div>`;
+<p>Set ${esc(n)}${info ? ` (${esc(info)})` : ""} as your goal race. 100 Mile Coach builds a week-by-week plan from your current running and the days you can train, then adjusts it when you miss a run or feel great. The iPhone app is free to download. The full plan needs a paid subscription; the App Store shows the price before you pay.</p>
+<p style="margin:14px 0 0"><a class="btn" data-ax-app="${esc(r.slug)}" href="${esc(appUrl("raceguide"))}" rel="noopener">Get the app for ${esc(n)}</a></p></div>`;
 }
 // Free race-week kits (guides/*.md with front matter race: <slug>), linked from that race's guide (booster job 419, Dec 19 2026).
 const RACE_KITS = new Map(loadGuides().filter((g) => g.race).map((g) => [g.race, g]));

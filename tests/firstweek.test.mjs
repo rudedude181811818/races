@@ -46,6 +46,7 @@ test("built site: the page, its links, and no plan sold for a race under 4 weeks
   const late = read(s.out, "bear-100/index.html"), past = read(s.out, "full-50/index.html"), fine = read(s.out, "soon-50k/index.html");
   assert.doesNotMatch(late, /buy\.example\/plan/); assert.match(late, /buy\.example\/kit/); assert.match(words(late), /Too late for a training plan/);
   assert.doesNotMatch(past, /buy\.example/); assert.match(words(past), /already been run/);
+  assert.match(words(fine), /free to download\. The full plan needs a paid subscription/); assert.doesNotMatch(words(fine), /free app/i); // the app itself is not free to follow
   assert.match(fine, /buy\.example\/plan/); assert.match(words(fine), /20 weeks, ending on race day\. Week 1 starts Monday, April 12, 2027/);
   for (const [p, from] of [["soon-50k/index.html", "guide_goal"], ["planner/index.html", null]]) assert.match(read(s.out, p), from ? new RegExp(`first-week/\\?race=soon-50k&amp;from=${from}`) : /id="pl-week"/);
 });
