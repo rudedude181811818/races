@@ -6,6 +6,8 @@ source: pick-first-100-draft.md
 ---
 The race you choose matters almost as much as the training you do for it. A first 100-miler is hard on any course, but some races give a first-timer far more room for mistakes than others. Pick for the finish, not for the photos. The famous mountain race will still be there in two years, and you will enjoy it more with a buckle already on the shelf.
 
+Comparing 2027 races? See [how to pick a 2027 ultra by month, climb and cutoff](/races/guides/how-to-pick-a-2027-ultra/).
+
 ## The short version
 
 - Choose a course with little climbing and a low high point.

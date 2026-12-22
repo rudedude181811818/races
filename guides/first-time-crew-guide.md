@@ -75,6 +75,8 @@ Crewing is a long, tiring job. Eat real meals, drink water, dress warmly, and ta
 
 Help your runner get warm, dry, and fed. Have a jacket, a blanket, and an easy snack ready at the finish line. Keep them moving gently for a few minutes before they sit. Then drive carefully. Many finishers fall asleep in the car within minutes, and you have been up as long as they have.
 
+Never seen the course? Our guide to [crewing a race from afar](/races/guides/crewing-a-race-you-have-never-seen/) covers drive times, stop lists and staying awake.
+
 ## Quick crew checklist
 
 - Read the race rules and crew access maps

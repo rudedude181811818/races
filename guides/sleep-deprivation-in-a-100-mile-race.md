@@ -6,6 +6,8 @@ source: sleep-guide-draft.md
 ---
 At some point in a 100-miler, usually in the small hours of the first night, your brain will make a very convincing case for lying down in the dirt. In a 200-miler it will make that case several nights in a row. Sleepiness is not a sign that your race is over. It is a problem to manage, like blisters or a sour stomach. This guide covers what to expect, when to push through, when to nap, and how to stay safe.
 
+Going longer than 100 miles? Our [first 200 mile race guide](/races/guides/how-to-run-your-first-200-mile-race/) covers sleep stations, crew rules and drop bags.
+
 ## What sleep loss actually does to you
 
 Your legs can keep working without sleep far longer than your brain can. The first things to go are judgment, mood and coordination.
