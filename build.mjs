@@ -247,7 +247,7 @@ function signupBox(slug, text, src) {
 function signupHook(r, rows) {
   const f = r.facts || {}, name = esc(r.name);
   const dist = Number(f.distance_mi || r.distance_mi) || 0;
-  const aids = rows.filter((a) => !/^finish$/i.test(a.name) && !(dist && a.mile >= dist - 0.3));
+  const aids = rows.filter((a, i) => a.mile > 0 && !a.noAid && !(i === rows.length - 1 && (/\bfinish\b/i.test(a.name) || (dist && a.mile >= dist - 0.3))));
   const cuts = rows.filter((a) => a.cutoff && !/h limit$/i.test(a.cutoff)).length;
   const limit = f.time_limit_hours ? ` against the ${esc(f.time_limit_hours)}-hour limit` : "";
   let what;
@@ -351,7 +351,9 @@ function aidRows(r) {
     prev = a.mile; if (!noAid) lastAid = a.mile;
     return { ...a, gap, dry, noAid };
   });
-  if (f.distance_mi && aids.length && aids[aids.length - 1].mile < Number(f.distance_mi) - 0.3) rows.push({ name: "Finish", mile: Number(f.distance_mi), gap: Math.round((Number(f.distance_mi) - prev) * 10) / 10, dry: Math.round((Number(f.distance_mi) - lastAid) * 10) / 10, cutoff: f.time_limit_hours ? `${f.time_limit_hours} h limit` : null });
+  // A listed finish can sit just short of the nominal distance (Kodiak: 99.4 of 100), so don't add a second one. Same rule as races-engine aidPoints().
+  const end = aids[aids.length - 1], hasFinish = end && (end.mile >= Number(f.distance_mi) - 0.3 || (/\bfinish\b/i.test(end.name || "") && end.mile >= Number(f.distance_mi) * 0.95));
+  if (f.distance_mi && aids.length && !hasFinish) rows.push({ name: "Finish", mile: Number(f.distance_mi), gap: Math.round((Number(f.distance_mi) - prev) * 10) / 10, dry: Math.round((Number(f.distance_mi) - lastAid) * 10) / 10, cutoff: f.time_limit_hours ? `${f.time_limit_hours} h limit` : null });
   return rows;
 }
 function gapChart(rows) {
@@ -421,7 +423,7 @@ function racePage(r0, all) {
     ["Time limit", f.time_limit_hours ? `${f.time_limit_hours} hours` : null],
     ["Start time", f.start_time],
     ["Aid stations", st.aid_count || null],
-    ["Longest aid gap", st.longest_gap ? `${st.longest_gap.miles} mi` : null],
+    ["Longest aid gap", Number(st.longest_gap?.miles) ? `${st.longest_gap.miles} mi` : null],
     ["Finish rate", f.finish_rate_pct ? `${f.finish_rate_pct}%` : null],
     ["Field size", f.field_size ? num(f.field_size) : null],
     ["Course", f.course_type],
