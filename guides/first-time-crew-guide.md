@@ -3,6 +3,8 @@ title: A Guide for First-Time 100-Mile Crews
 category: crew
 description: Your runner asked you to crew their 100-mile race. That is a big deal. A good crew can save a race, and a calm face at mile 70 can mean more than any gel.
 source: first-time-crew-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 Your runner asked you to crew their 100-mile race. That is a big deal. A good crew can save a race, and a calm face at mile 70 can mean more than any gel. You do not need running experience to do this well. You need a plan, a full car, and patience. Here is how to get ready.
 

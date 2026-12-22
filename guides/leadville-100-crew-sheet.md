@@ -4,6 +4,7 @@ category: crew
 description: Free Leadville 100 crew sheet: the three crew stops on the 2026 course, arrival times by goal, cutoffs, the Twin Lakes shuttle, pacers, drop bags and what may change for 2027.
 source: leadville-100-crew-sheet.md
 race: leadville-100
+published: 2026-12-22
 ---
 *Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Leadville 100 course guide](https://100milesupply.com/races/leadville-100/). To print one with your own runner's goal time, use the free [crew sheet maker](https://100mile.ai-systems.cc/crew-sheet/).*
 

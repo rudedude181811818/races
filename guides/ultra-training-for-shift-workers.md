@@ -3,6 +3,7 @@ title: Ultra Training for Shift Workers and Trades: Sample Weeks That Fit Real J
 category: training
 description: Nights, 12s, rotating shifts or ten hours on a roof: how to train for an ultra around the job, with three sample schedules and sleep-first rules.
 source: shift-worker-training-guide-draft.md
+published: 2026-12-22
 ---
 Most ultra plans assume you sleep at night, sit most of the day and have every Saturday free. If you work nights, rotate shifts, pull 12s or spend ten hours on a roof, that plan breaks in the first week.
 

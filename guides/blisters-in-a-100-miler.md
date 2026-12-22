@@ -3,6 +3,8 @@ title: Ultramarathon Foot Care: How to Prevent and Fix Blisters
 category: body
 description: Foot care for ultras: shoes, socks and tape before the race, wet feet and hot spots during it, how to treat a blister at an aid station, and care after the finish.
 source: blister-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 *The medical points in this guide were checked against the sources listed at the end. Where a tip is common ultrarunning practice and not proven, we say so.*
 

@@ -4,6 +4,8 @@ category: race
 description: Free Cascade Crest 100 race week kit: official 2027 out-and-back cutoffs, pace bands, crew stops, pacer points, drop bags and a race week countdown.
 source: race-week-kits/cascade-crest-100.md
 race: cascade-crest-100
+published: 2026-12-19
+updated: 2026-12-22
 ---
 *Free race week kit from 100 Mile Supply. Course guide, pace calculator and training plan: [Cascade Crest 100 course guide](https://100milesupply.com/races/cascade-crest-100/).*
 

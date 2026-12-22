@@ -3,6 +3,7 @@ title: Desert Ultras: Heat, Water Carry and Navigation
 category: race
 description: How to plan water by the hour, handle the heat and stay on course in a desert ultra, with real rules from Javelina, Moab 240 and Cocodona.
 source: desert-ultras-guide-draft.md
+published: 2026-12-22
 ---
 A desert ultra can look easy on paper. Plenty of them have rolling trail, dry footing and not much climbing. Then the sun gets high, the next water is hours away, and a small mistake at the last aid station turns into a big one.
 

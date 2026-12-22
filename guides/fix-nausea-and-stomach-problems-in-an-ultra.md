@@ -3,6 +3,8 @@ title: How to Fix Nausea and Stomach Problems in an Ultra
 category: fuel
 description: Nausea and vomiting are a top reason runners drop from 100 milers. How to settle your stomach mid-race, and the signs that mean stop and get help.
 source: stomach-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 Nausea and vomiting were the top reason runners dropped out in [a survey of two big 100-milers](https://pubmed.ncbi.nlm.nih.gov/21487147/), Western States and Vermont. They were the main cause for 23 percent of those who did not finish. But 37 percent of the people who did finish had the same trouble, so a bad stomach does not have to end your race. The key is to catch it early and work the problem in order.
 

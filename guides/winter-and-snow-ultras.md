@@ -3,6 +3,7 @@ title: Winter and Snow Ultras: Gear, Traction and Staying Warm
 category: race
 description: What serious snow races like Arrowhead 135 and Susitna 100 make you carry, which spikes suit which ground, and the frostbite numbers worth knowing.
 source: winter-ultras-guide-draft.md
+published: 2026-12-22
 ---
 A winter ultra can mean two very different days. One is a 50K in February with frost on the grass, aid stations every few miles and a warm car at the finish. The other is 135 miles of snowmobile trail in northern Minnesota, pulling a sled with a sleeping bag in it because the rules say you have to.
 

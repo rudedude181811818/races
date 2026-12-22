@@ -3,6 +3,8 @@ title: How to Handle Sleep Deprivation in a 100-Mile Race (and Longer)
 category: race
 description: At some point in a 100-miler, usually in the small hours of the first night, your brain will make a very convincing case for lying down in the dirt.
 source: sleep-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 At some point in a 100-miler, usually in the small hours of the first night, your brain will make a very convincing case for lying down in the dirt. In a 200-miler it will make that case several nights in a row. Sleepiness is not a sign that your race is over. It is a problem to manage, like blisters or a sour stomach. This guide covers what to expect, when to push through, when to nap, and how to stay safe.
 

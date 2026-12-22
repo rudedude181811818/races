@@ -4,6 +4,7 @@ category: crew
 description: Free Cocodona 250 crew sheet for 2027: all 13 crew stops with miles and cutoffs, arrival times by goal, the Crown King parking pass, where pacers can run and where to park.
 source: cocodona-250-crew-heat-2027.md
 race: cocodona-250
+published: 2026-12-22
 ---
 *Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Cocodona 250 course guide](https://100milesupply.com/races/cocodona-250/).*
 

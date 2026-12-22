@@ -3,6 +3,7 @@ title: How to Crew an Ultra When You Have Never Seen the Course
 category: crew
 description: Most crews are not locals. How to plan the drives, learn the crew rules, choose which stops to skip and stay awake, with real examples from five big races.
 source: crew-from-afar-guide-draft.md
+published: 2026-12-22
 ---
 Most crews are not locals. They fly in on Thursday, meet the mountains for the first time on Friday, and by Saturday night they are looking for a dirt parking lot in the dark with no phone signal.
 

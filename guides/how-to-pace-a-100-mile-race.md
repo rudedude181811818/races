@@ -3,6 +3,8 @@ title: How to Pace a 100-Mile Race
 category: race
 description: Almost everyone slows down in a 100-miler. The runners who finish well are the ones who slow down the least.
 source: pacing-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 Almost everyone slows down in a 100-miler. The runners who finish well are the ones who slow down the least. Pacing 100 miles is less about hitting a number and more about protecting the second half of your race from the first half. Here is what the data shows and how to turn it into a plan.
 

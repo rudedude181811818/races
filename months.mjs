@@ -1,6 +1,7 @@
 // "Ultramarathons by month" (job 311): one calendar hub with every ultra we cover, plus a page per month that has enough races
 // to be worth its own page (MIN_RACES). Built only from fact-checked fields (dates, climb, limits, weather history, registration);
 // no AI text and no invented facts. A month that drops under MIN_RACES (or rolls to the next year) redirects to the calendar.
+import { listDesc } from "./search.mjs";
 import { entryStatus, entrySummary, DAY } from "./entrystatus.mjs";
 
 const YEAR = 2027, MIN_RACES = 6, ULTRA_MI = 27;
@@ -119,7 +120,7 @@ ${monthNav(m)}
 ${more}${style}${script}`;
     out.push({ path: monthPath(m), html: page({
       title: `Ultramarathons in ${M} ${YEAR}: Dates & Entry | 100 Mile Supply`,
-      description: `${n} US ultramarathons in ${M} ${YEAR} by date: distance, climb, time limit, usual weather and which are still open for entry.`,
+      description: listDesc(`${n} US ultramarathon${n === 1 ? "" : "s"} in ${M} ${YEAR}`, list.map(shortName), "Dates, climb, time limits, usual weather and entry status."),
       path: `${BASE}${monthPath(m)}`, body, jsonld: ld(faq, list, `Ultramarathons in ${M} ${YEAR}`, [{ name: `${YEAR} ultra calendar`, path: CALENDAR_PATH }, { name: M, path: monthPath(m) }]) }) });
   }
 

@@ -3,6 +3,8 @@ title: The Weekly Ultra Training Log
 category: training
 description: A training log is only useful if you can fill it in two minutes and read it back in ten seconds.
 source: training-log-template.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 *A printable log from 100 Mile Supply. Print one copy per week, fill in the plan on Sunday night, and write in each day right after the run while you still remember it.*
 

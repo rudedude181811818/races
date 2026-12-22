@@ -3,6 +3,8 @@ title: How to Volunteer at an Ultra Aid Station
 category: crew
 description: Volunteering at an aid station is the fastest way to learn how ultras really work.
 source: volunteer-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 Volunteering at an aid station is the fastest way to learn how ultras really work. You see every kind of runner at every kind of low point, and you learn what fixes them. It is also how races happen at all. Most ultras run on volunteers, and many 100 milers ask entrants to log volunteer hours before they race.
 

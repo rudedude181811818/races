@@ -3,6 +3,8 @@ title: The 100-Mile Race Morning Checklist
 category: gear
 description: Race morning is not the time to think. Every decision you make before the start costs a little energy you will want back at mile 80.
 source: race-morning-checklist.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 *A printable list from 100 Mile Supply. Print it, set it on top of your kit the night before, and check boxes as you go.*
 

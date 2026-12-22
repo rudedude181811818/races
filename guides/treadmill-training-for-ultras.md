@@ -3,6 +3,8 @@ title: Training for an Ultra on a Treadmill in Winter
 category: training
 description: How to train for an ultra on a treadmill in winter: the 1 percent rule, four workouts that matter, and what the belt cannot teach you.
 source: treadmill-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 Ice on the roads, dark at 5 PM, a wind chill below zero. Winter is when a spring or summer ultra gets built, and for a lot of runners the only safe place to build it is a treadmill. That is not a compromise. Done right, treadmill miles carry over to race day, and the belt lets you practice things the weather will not.
 

@@ -3,6 +3,8 @@ title: Race-Day Nutrition Timing: A Fueling Schedule by the Hour
 category: fuel
 description: What to eat and when in an ultra, hour by hour, with calorie and carb targets and what to switch to when sweet food stops working.
 source: race-day-fueling-schedule-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 At hour two you will not feel like eating because you feel great. At hour twelve you will not feel like eating because you feel awful. A schedule gets you through both. Here is a simple hour-by-hour plan to test and adjust in training.
 

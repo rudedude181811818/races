@@ -3,6 +3,8 @@ title: The 100-Mile Drop Bag Checklist
 category: gear
 description: A free printable 100-mile drop bag checklist: what to pack in every bag, how to label it, and a what-I-need-here card for each aid station.
 source: drop-bag-checklist.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 *Free printable from 100 Mile Supply. Pack it once, check it twice, then stop thinking about it.*
 

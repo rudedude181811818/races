@@ -3,6 +3,8 @@ title: Pacing a 100-Miler: What to Carry and How to Get Your Runner Through the 
 category: crew
 description: What a pacer should carry, what to ask your runner before race day, how to help in a low point, and the signs that mean get medical help.
 source: pacer-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 You are joining your runner when the race gets hard. By the time pacers are allowed on course, usually somewhere past the halfway point, your runner has been moving for many hours. Your fresh legs matter, but your clear head matters more. This guide covers what to carry and what to say when things get dark.
 

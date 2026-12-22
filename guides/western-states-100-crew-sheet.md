@@ -4,6 +4,7 @@ category: crew
 description: Free Western States 100 crew sheet for 2027: when your runner reaches every aid station at 24 and 30 hour pace, crew access, cutoffs, pacers and drop bags.
 source: western-states-100-crew-sheet.md
 race: western-states-100
+published: 2026-12-22
 ---
 *Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Western States 100 course guide](https://100milesupply.com/races/western-states-100/). To print one with your own runner's goal time, use the free [crew sheet maker](https://100mile.ai-systems.cc/crew-sheet/).*
 

@@ -3,6 +3,7 @@ title: UTMB Crew Guide: Where Crew Can Help, Cutoffs and Arrival Times
 category: crew
 description: UTMB crew guide: the four aid stations where crew can help, the one helper and 30 liter bag rule, cutoffs, arrival times for 30, 36 and 42 hours, and drop bag and pole rules.
 source: utmb-crew-sheet-pace-chart-draft.md
+published: 2026-12-22
 ---
 *Free crew guide from 100 Mile Supply.*
 

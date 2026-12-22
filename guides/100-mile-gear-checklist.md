@@ -3,6 +3,8 @@ title: The 100-Mile Gear Checklist: Mandatory and Recommended
 category: gear
 description: A free printable 100-mile gear checklist: the mandatory kit most races require, the recommended extras, and what to check on race week.
 source: gear-checklist-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 *Free printable from 100 Mile Supply. Print it, lay your gear out on the floor, and tick every box before it goes in the pack.*
 

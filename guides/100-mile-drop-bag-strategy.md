@@ -3,6 +3,8 @@ title: 100-Mile Drop Bag Strategy: Where, What, and How to Use Them
 category: race
 description: Drop bags are your personal aid stations. Done well, they let you carry less, fix problems fast, and get the right gear at the right time.
 source: drop-bag-strategy-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 Drop bags are your personal aid stations. Done well, they let you carry less, fix problems fast, and get the right gear at the right time. Done badly, they turn into a messy pile you dig through in the dark while the clock runs. This guide covers the strategy. For a full packing list, grab our printable [100-Mile Drop Bag Checklist](/races/guides/100-mile-drop-bag-checklist/).
 

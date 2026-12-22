@@ -8,6 +8,8 @@ import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
 import { refusal, usableRaces, skippedRaces, offerKeys, lastCount, lastOffers } from "./publishguard.mjs";
 import { readJson, stop } from "./readdb.mjs";
 import { cleanRace, sourceNote } from "./racetext.mjs";
+import { fitTitle, fitDesc, guideTitle, guideDesc, realFaq, compareBlock, listDesc } from "./search.mjs";
+import { entryTablePage, hasEntryTable, entryEmbed, entryCsv, TABLE_PATH, EMBED_PATH, CSV_PATH } from "./entrytable.mjs";
 // Live race-dates calendar feed (edge function races-cal, test 240). race.js adds a per-browser &s= token to these hrefs.
 const CAL_HOST = "qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal";
 export function calLinks(src, lead) {
@@ -115,6 +117,8 @@ function distGroup(r) {
   if (mi >= 25) return { slug: "marathon", label: "Marathons" };
   return { slug: "half-and-shorter", label: "Half marathons and shorter" };
 }
+const DIST_TITLES = { "200-plus": "200-Mile Races", "100-mile": "100-Mile Races", "100k": "100K Races", "50-mile": "50-Mile Races", "50k": "50K Races", marathon: "Marathons", "half-and-shorter": "Half Marathons and Shorter Races" };
+const distTitle = (g) => DIST_TITLES[g.slug] || g.label;
 const STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
 const stateName = (s) => STATES[s] || s;
 const buyLink = (tier, slug) => offers[tier]?.link ? `${offers[tier].link}${offers[tier].link.includes("?") ? "&" : "?"}client_reference_id=${encodeURIComponent(slug)}` : "";
@@ -206,14 +210,8 @@ table{font-size:9pt}th,td{padding:3px 6px}thead{display:table-header-group}.scro
 // Search snippets (job 241, Dec 17): Google cuts titles past ~60 chars and descriptions past ~160, so long titles drop the
 // brand suffix and descriptions end on a whole sentence or word. Every page gets an og:image (the race's pin, else the site pin).
 const BRAND_SUFFIX = " | 100 Mile Supply";
-function seoTitle(t) { return t.length > 60 && t.endsWith(BRAND_SUFFIX) ? t.slice(0, -BRAND_SUFFIX.length) : t; }
-function seoDesc(d) {
-  d = String(d || "").replace(/\s+/g, " ").trim();
-  if (d.length <= 160) return d;
-  const cut = d.slice(0, 160), stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
-  if (stop >= 90) return cut.slice(0, stop + 1);
-  return cut.slice(0, 157).replace(/[\s,;:.\-]+\S*$/, "") + "...";
-}
+const seoTitle = (t) => fitTitle(t.length > 60 && t.endsWith(BRAND_SUFFIX) ? t.slice(0, -BRAND_SUFFIX.length) : t);
+const seoDesc = (d) => fitDesc(d);
 // For every page, so a new hub gets it too: a line that holds nothing but links ("A · B · C") is marked, and phones give those links
 // a thumb-sized box; a table that can be wider than the screen gets a name and can be scrolled with the keyboard.
 const ONLY_LINKS = /<p((?: [^>]*)?)>((?:\s|·|<a [^>]*>(?:(?!<\/?(?:a|p)\b)[\s\S])*<\/a>)+)<\/p>/g;
@@ -489,8 +487,10 @@ function racePage(r0, all) {
     ["Course", f.course_type],
   ].filter(([, v]) => v != null && v !== "");
   const related = similarRaces(r, all);
-  const calcData = planData(r, rows);
-  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: (c.faq || []).map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };
+  const calcData = planData(r, rows), faq = realFaq(c.faq);
+  const dist = distGroup(r), distPath = groups.get(dist.slug)?.items.length >= 2 ? `${BASE}/distance/${dist.slug}/` : "", statePath = states.get(r.state)?.length >= 2 ? `${BASE}/state/${r.state.toLowerCase()}/` : "";
+  const up = (href, text) => (href ? `<a href="${href}" style="color:inherit;text-decoration:none">${esc(text)}</a>` : esc(text));
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };
   const eventLd = r.edition_date && !r.date_estimated ? [{
     "@context": "https://schema.org", "@type": "SportsEvent", name: f.official_name || r.name, startDate: r.edition_date, sport: "Running",
     eventStatus: "https://schema.org/EventScheduled", url: r.website,
@@ -498,11 +498,12 @@ function racePage(r0, all) {
   }] : [];
   const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Race guides", item: `${ORIGIN}${BASE}/` },
-    { "@type": "ListItem", position: 2, name: r.name, item: `${ORIGIN}${path}` }] };
+    ...(distPath ? [{ "@type": "ListItem", position: 2, name: distTitle(dist), item: `${ORIGIN}${distPath}` }] : []),
+    { "@type": "ListItem", position: distPath ? 3 : 2, name: r.name, item: `${ORIGIN}${path}` }] };
 
   const body = `
 <section class="hero">
-<div class="kicker"><a href="${BASE}/" style="color:inherit;text-decoration:none">Race guides</a> · ${esc(distGroup(r).label)} · ${esc(stateName(r.state))}</div>
+<div class="kicker"><a href="${BASE}/" style="color:inherit;text-decoration:none">Race guides</a> · ${up(distPath, dist.label)}${r.state ? ` · ${up(statePath, stateName(r.state))}` : ""}</div>
 <h1>${esc(c.title)}</h1>
 <p class="sub">${esc(c.intro)}</p>
 <div class="meta"><span class="chip">${esc(dateLabel(r))}</span><span class="chip">${esc(place(r))}</span>${f.distance_label ? `<span class="chip">${esc(f.distance_label)}</span>` : ""}${f.elevation_gain_ft ? `<span class="chip">${num(f.elevation_gain_ft)} ft gain</span>` : ""}</div>
@@ -583,7 +584,7 @@ ${offerBlock(r)}
 <ul>${(c.race_day || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
 
 <h2>${esc(r.name)} FAQ</h2>
-${(c.faq || []).map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("")}
+${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("")}
 
 <div class="card capture noprint" id="signup-end" style="margin-top:20px"><p>${hook}</p>
 ${signupBox(r.slug, hookBtn)}</div>
@@ -602,8 +603,7 @@ ${appCta(r)}
 <script src="${BASE}/assets/pace.js?v=${buildTime.slice(0, 10)}" defer></script>
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
   return page({
-    title: /100 Mile Supply/i.test(c.title) ? c.title : c.title.length <= 60 ? `${c.title} | 100 Mile Supply` : c.title,
-    description: c.meta_description || c.intro, path, body, image: `${ORIGIN}${BASE}/pins/${r.slug}.png`, plan: planBoxFor(r),
+    title: guideTitle(r0, r.name, rows), description: guideDesc(r0), path, body, image: `${ORIGIN}${BASE}/pins/${r.slug}.png`, plan: planBoxFor(r),
     jsonld: [faqLd, crumbs, ...eventLd],
   });
 }
@@ -677,20 +677,21 @@ function similarRaces(r, all) {
   return similarMap.get(r.slug) || [];
 }
 
-function listPage({ path, title, h1, intro, items, extra = "", noindex = false }) {
+function listPage({ path, title, h1, intro, description = intro, items, extra = "", noindex = false, compare = false }) {
   const byMonth = new Map();
   for (const r of items) { const k = r.edition_date ? monthKey(r.edition_date) : "Date to be announced"; if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(r); }
   const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div><h1>${esc(h1)}</h1><p class="sub">${esc(intro)}</p>
 <div class="capture noprint"><p><b>New race guides every week.</b> Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:top")}</div></section>
-${extra}
-${[...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards list">${rs.map(cardHtml).join("")}</div>`).join("")}
+${compare ? "" : extra}
+${compare ? `${compareBlock(items, { BASE, esc, shortName })}\n<h2>More lists and tools</h2>\n${extra}` : [...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards list">${rs.map(cardHtml).join("")}</div>`).join("")}
 <h2>New race guides every week</h2><p>Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:end")}
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
   const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: items.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}${BASE}/${r.slug}/`, name: r.name })) };
-  return page({ title, description: intro, path, body, jsonld: [ld], noindex });
+  return page({ title, description, path, body, jsonld: [ld], noindex });
 }
 
 // ---------- pages ----------
+const tableHelp = { BASE, ORIGIN, esc, fmtDate, distGroup, distTitle, shortName, page, buildTime }, TABLE_ON = hasEntryTable(races, tableHelp);
 const groups = new Map(), states = new Map();
 for (const r of races) {
   const g = distGroup(r); if (!groups.has(g.slug)) groups.set(g.slug, { ...g, items: [] }); groups.get(g.slug).items.push(r);
@@ -703,7 +704,7 @@ const stateIndexed = (items) => items.length >= STATE_MIN_INDEX;
 const hubChips = (withStates) => `<div class="meta">${[...groups.values()].filter((g) => g.items.length >= 2).map((g) => `<a class="chip" href="${BASE}/distance/${g.slug}/">${esc(g.label)}</a>`).join("")}
 ${withStates ? [...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("") : ""}
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
-<a class="chip" href="${BASE}${CALENDAR_PATH}"><b>2027 calendar by month</b></a>
+<a class="chip" href="${BASE}${CALENDAR_PATH}"><b>2027 calendar by month</b></a>${TABLE_ON ? `\n<a class="chip" href="${BASE}${TABLE_PATH}"><b>Entry dates table for your site</b></a>` : ""}
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
 ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free first week of training</b></a>\n` : ""}<a class="chip" href="${PACE100_URL("hub_chip")}"><b>100-mile pace calculator</b></a>
@@ -716,6 +717,7 @@ ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free firs
 <a class="chip" href="${BASE}${GUIDES_PATH}"><b>Free ultra guides &amp; checklists</b></a>
 ${EPISODES.length ? `<a class="chip" href="${BASE}${PODCAST_PATH}">The Long Run podcast</a>\n` : ""}<a class="chip" href="${STORY_URL}">Share your race report</a></div>`;
 const hubLinks = hubChips(true), listLinks = hubChips(false);
+const byNext = (items) => [...items].sort((a, b) => String(a.edition_date || "9999").localeCompare(String(b.edition_date || "9999"))).map(shortName);
 
 write(`${BASE}/index.html`, listPage({
   path: `${BASE}/`, title: "Ultra Race Guides 2027: Courses, Cutoffs, Pace Charts",
@@ -724,26 +726,32 @@ write(`${BASE}/index.html`, listPage({
   items: races, extra: hubLinks,
 }));
 const urls = [`${ORIGIN}${BASE}/`];
+const newest = new Map(); // page -> day its newest race changed, for the sitemap
+const listed = (p, items) => { urls.push(`${ORIGIN}${p}`); newest.set(`${ORIGIN}${p}`, items.map((r) => r.updated_at || "").sort().at(-1)); };
 for (const g of groups.values()) {
   if (g.items.length < 2) continue;
-  const p = `${BASE}/distance/${g.slug}/`;
-  writeDir(p.slice(0, -1), listPage({ path: p, title: `${g.label}: Training Plans & Course Guides | 100 Mile Supply`, h1: `${g.label}: training plans and course guides`,
-    intro: `Course stats, cutoffs, weather history and race-specific training plans for ${g.items.length} ${g.label.toLowerCase()}.`, items: g.items, extra: listLinks }));
-  urls.push(`${ORIGIN}${p}`);
+  const p = `${BASE}/distance/${g.slug}/`, name = distTitle(g), n = g.items.length, low = name.toLowerCase().replace(/(\d)k\b/g, "$1K"), mi = g.items.map((r) => Math.round(Number(r.distance_mi || 0))).sort((a, b) => a - b);
+  writeDir(p.slice(0, -1), listPage({ path: p, compare: true, title: `${name} in the US 2027: ${n} Compared`, h1: `${name.replace(/ Races$/, " races")} in 2027: ${n} compared`,
+    description: listDesc(`${n} US ${low} side by side`, byNext(g.items), "2027 dates, climb, time limits, weather and entry status."),
+    intro: `The ${n} US ${low} we have a full guide for${mi[0] !== mi.at(-1) ? `, from ${mi[0]} to ${mi.at(-1)} miles` : ""}, side by side: 2027 date, usual weather, climb, the pace each time limit asks for, and whether you can enter today.`, items: g.items, extra: listLinks }));
+  listed(p, g.items);
 }
 for (const [s, items] of states) {
   if (items.length < 2) continue;
-  const p = `${BASE}/state/${s.toLowerCase()}/`;
-  writeDir(p.slice(0, -1), listPage({ path: p, noindex: !stateIndexed(items), title: `${stateName(s)} Race Guides 2027: Ultras, Dates and Cutoffs`, h1: `${stateName(s)} race guides for 2027`,
-    intro: `Course stats, cutoffs, weather history and race-specific training plans for ${items.length} races in ${stateName(s)}.`, items, extra: listLinks }));
-  if (stateIndexed(items)) urls.push(`${ORIGIN}${p}`);
+  const p = `${BASE}/state/${s.toLowerCase()}/`, name = stateName(s), ultras = items.filter((r) => Number(r.distance_mi || 0) >= 27).length, other = items.length - ultras;
+  const what = ultras >= 4 ? "ultramarathons" : "trail races and ultras", count = ultras >= 4 ? `${ultras} ultra${ultras === 1 ? "" : "s"}${other ? ` and ${other} shorter race${other === 1 ? "" : "s"}` : ""}` : `${items.length} races`;
+  const head = `${name} ${what === "ultramarathons" ? "Ultramarathons" : "Races"} 2027`;
+  writeDir(p.slice(0, -1), listPage({ path: p, compare: true, noindex: !stateIndexed(items), title: `${head}: Dates, Climb, Limits, Entry`, h1: `${name} ${what} in 2027`,
+    description: listDesc(`${count} in ${name} for 2027`, byNext(items), "Dates, climb, time limits and entry status."),
+    intro: `The ${count} in ${name} we have a full guide for, side by side: 2027 date, usual weather, climb, the pace each time limit asks for, and whether you can enter today.`, items, extra: listLinks }));
+  if (stateIndexed(items)) listed(p, items);
 }
 // 2027 ultra calendar plus one page per busy month (months.mjs, job 311). Thin months redirect to the calendar.
 const months = monthPages(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, stateName, signupBox, buildTime, page, planUrl, planFits });
 for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); if (entrySoon(r)) write(`${BASE}/${r.slug}/entry-opens.ics`, ics(entryEvent(r, shortName(r), ORIGIN, BASE), buildTime)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
 
 // 2027 registration and lottery calendar (registration.mjs)
-writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks, entrySoon }));
+writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks, entrySoon, tablePath: TABLE_ON ? TABLE_PATH : "" }));
 urls.push(`${ORIGIN}${BASE}/registration-2027/`);
 
 // "Best first 100-mile races" ranking hub (first100.mjs), built from the same facts so it stays in sync.
@@ -782,8 +790,13 @@ if (week) { writeDir(`${BASE}${FIRST_WEEK_PATH.slice(0, -1)}`, week); urls.push(
 writeDir(`${BASE}/share-your-race`, sharePage(races, { BASE, esc, shortName, page }));
 urls.push(`${ORIGIN}${BASE}/share-your-race/`);
 
+// Entry dates other sites can copy, download or embed (entrytable.mjs). The embed is a bare page: no tracker, no fonts, no signup.
+if (TABLE_ON) { writeDir(`${BASE}${TABLE_PATH.slice(0, -1)}`, entryTablePage(races, tableHelp)); urls.push(`${ORIGIN}${BASE}${TABLE_PATH}`); }
+else { const stub = slashStub(`${BASE}/registration-2027`); write(`${BASE}${TABLE_PATH}index.html`, stub); write(`${BASE}${TABLE_PATH.slice(0, -1)}.html`, stub); }
+write(`${BASE}${EMBED_PATH}`, entryEmbed(races, tableHelp)); write(`${BASE}${CSV_PATH}`, entryCsv(races, tableHelp));
+
 // Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.
-for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox, appUrl })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); }
+for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox, appUrl })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); if (gp.updated) newest.set(`${ORIGIN}${gp.path}`, gp.updated); }
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
 // Guides joined into a fuller one (Dec 22 2026): both halves covered the same search.
@@ -836,7 +849,7 @@ if (buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fmtDate }).cou
 // sitemap + indexnow key + assets
 write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => {
   const r = races.find((x) => u.endsWith(`/${x.slug}/`));
-  return `<url><loc>${u}</loc><lastmod>${(r?.updated_at || buildTime).slice(0, 10)}</lastmod></url>`;
+  return `<url><loc>${u}</loc><lastmod>${(r?.updated_at || newest.get(u) || buildTime).slice(0, 10)}</lastmod></url>`;
 }).join("\n")}\n</urlset>\n`);
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
 write(`${BASE}/assets/site.css`, CSS);

@@ -3,6 +3,7 @@ title: Backyard Ultras: How They Work, How to Pace Each Lap and What to Bring
 category: race
 description: A backyard ultra is 4.1667 miles every hour until one runner is left. The official rules, a lap time table, the break routine and a packing list.
 source: backyard-ultra-guide-draft.md
+published: 2026-12-22
 ---
 A backyard ultra has the friendliest first hour in the sport. You run a little over four miles, you sit down, you eat a snack. Then a bell rings and you do it again. And again, every hour, until only one person is left.
 

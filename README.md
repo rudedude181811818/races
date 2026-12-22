@@ -37,6 +37,18 @@ The stations of all races are written into the page when it is built, so it need
 `/races/first-week/` (`firstweek.mjs`, `assets/firstweek.js` for the maths, `assets/firstweek-page.js`) turns a race, a goal and today's weekly miles into seven dated training days,
 says when a race is too soon, and offers only what fits. No email, no request. **Switch it off:** set `on: false` in `firstweek.mjs`; the page and every link to it go away.
 
+## What search results show
+
+`search.mjs` works out titles, descriptions and the tables on `/races/distance/` and `/races/state/` from the race data. A guide whose stored title only says "X Race Guide"
+gets what the page has (lottery, cutoffs, aid stations); every title gets the year while that edition is ahead. Questions answered only with "not published" are left out.
+State pages with under 4 races stay for visitors but out of the sitemap. A how-to guide needs `published: YYYY-MM-DD` in its front matter; add `updated:` when you change it.
+`/races/missed-utmb-lottery-2027/` is in test 165: its text comes from the shared `open100.mjs`, so compare that page before and after a change there.
+
+## Entry dates for other sites
+
+`/races/entry-dates-table/` (`entrytable.mjs`) offers the 2027 entry dates as an embed, a copy or a CSV. Other sites point at `/races/embed/entry-dates.html` and
+`/races/data/ultra-entry-dates-2027.csv`: never remove or rename those two. The embed must stay free of trackers, forms and requests to other servers.
+
 ## Tests
 
 `node --test entrystatus.test.mjs tests/*.test.mjs` builds the whole site from made-up races (`tests/fixtures/export.mjs`) and checks the pages.

@@ -3,6 +3,8 @@ title: Ultra First Aid Kit Checklist
 category: gear
 description: A small kit fixes most race-day problems before they end your race. Carry the pocket kit on you. Leave the full kit with your crew or in a drop bag.
 source: first-aid-kit.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 **100 Mile Supply** · Print it, pack it, tick it off.
 

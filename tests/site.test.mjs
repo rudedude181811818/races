@@ -235,7 +235,7 @@ everySite("every no-slash address sends the visitor to a real page on the same s
 everySite("lines of links are marked for bigger taps, wide tables have a name, page scripts are left alone", ({ pages }) => {
   const bad = [];
   for (const [f, s] of pages) {
-    if (!/<p class="taps"><a href="\/races\/">All race guides<\/a>/.test(s)) bad.push(`${f}: footer links`);
+    if (!f.startsWith("embed/") && !/<p class="taps"><a href="\/races\/">All race guides<\/a>/.test(s)) bad.push(`${f}: footer links`);
     if (/<div (?:class="(?:scroll|tbl|mt)"|style="overflow-x:auto")>/.test(s)) bad.push(`${f}: scrolling table without a name`);
     for (const [, js] of s.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new Function(js); } catch (e) { bad.push(`${f}: broken script, ${e.message}`); }
   }
