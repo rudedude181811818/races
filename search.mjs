@@ -87,7 +87,7 @@ export function compareBlock(items, { BASE, esc, shortName }) {
   const steep = top(climbed, perMile), flat = top(climbed, (r) => -perMile(r)), roomy = top(timed, need), tight = top(timed, (r) => -need(r)), hot = top(list.filter((r) => r.weather?.avg_high_f != null), (r) => r.weather.avg_high_f), icy = top(cold, (r) => -r.weather.avg_low_f);
   const facts = [
     ahead[0] ? `<b>Next on the calendar:</b> ${link(ahead[0])}, ${ahead[0].date_estimated ? "expected " : ""}${longDate(ahead[0].edition_date)}.` : "",
-    `<b>Open for entry today:</b> ${open.length ? `${open.length} of ${list.length}: ${joinNames(open.slice(0, 6).map(link))}${open.length > 6 ? ", and more below" : ""}.` : "none that we could confirm."}`,
+    `<b>Open for entry when we last checked:</b> ${open.length ? `${open.length} of ${list.length}: ${joinNames(open.slice(0, 6).map(link))}${open.length > 6 ? ", and more below" : ""}.` : "none that we could confirm."}`,
     steep && steep !== flat ? `<b>Most and least climbing:</b> ${link(steep)} has ${n0(Math.round(perMile(steep)))} ft a mile, ${link(flat)} has ${n0(Math.round(perMile(flat)))}.` : "",
     roomy && roomy !== tight ? `<b>Most and least time:</b> the limit at ${link(roomy)} works out to ${paceText(need(roomy))} with stops, at ${link(tight)} to ${paceText(need(tight))}.` : "",
     hot && icy && hot !== icy ? `<b>Warmest and coldest usual weather:</b> ${link(hot)} averages a high of ${hot.weather.avg_high_f}°F, ${link(icy)} a low of ${icy.weather.avg_low_f}°F, measured in the start town.` : "",

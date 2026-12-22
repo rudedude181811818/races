@@ -733,7 +733,7 @@ for (const g of groups.values()) {
   const p = `${BASE}/distance/${g.slug}/`, name = distTitle(g), n = g.items.length, low = name.toLowerCase().replace(/(\d)k\b/g, "$1K"), mi = g.items.map((r) => Math.round(Number(r.distance_mi || 0))).sort((a, b) => a - b);
   writeDir(p.slice(0, -1), listPage({ path: p, compare: true, title: `${name} in the US 2027: ${n} Compared`, h1: `${name.replace(/ Races$/, " races")} in 2027: ${n} compared`,
     description: listDesc(`${n} US ${low} side by side`, byNext(g.items), "2027 dates, climb, time limits, weather and entry status."),
-    intro: `The ${n} US ${low} we have a full guide for${mi[0] !== mi.at(-1) ? `, from ${mi[0]} to ${mi.at(-1)} miles` : ""}, side by side: 2027 date, usual weather, climb, the pace each time limit asks for, and whether you can enter today.`, items: g.items, extra: listLinks }));
+    intro: `The ${n} US ${low} we have a full guide for${mi[0] !== mi.at(-1) ? `, from ${mi[0]} to ${mi.at(-1)} miles` : ""}, side by side: 2027 date, usual weather, climb, the pace each time limit asks for, and the entry status from our last check.`, items: g.items, extra: listLinks }));
   listed(p, g.items);
 }
 for (const [s, items] of states) {
@@ -743,7 +743,7 @@ for (const [s, items] of states) {
   const head = `${name} ${what === "ultramarathons" ? "Ultramarathons" : "Races"} 2027`;
   writeDir(p.slice(0, -1), listPage({ path: p, compare: true, noindex: !stateIndexed(items), title: `${head}: Dates, Climb, Limits, Entry`, h1: `${name} ${what} in 2027`,
     description: listDesc(`${count} in ${name} for 2027`, byNext(items), "Dates, climb, time limits and entry status."),
-    intro: `The ${count} in ${name} we have a full guide for, side by side: 2027 date, usual weather, climb, the pace each time limit asks for, and whether you can enter today.`, items, extra: listLinks }));
+    intro: `The ${count} in ${name} we have a full guide for, side by side: 2027 date, usual weather, climb, the pace each time limit asks for, and the entry status from our last check.`, items, extra: listLinks }));
   if (stateIndexed(items)) listed(p, items);
 }
 // 2027 ultra calendar plus one page per busy month (months.mjs, job 311). Thin months redirect to the calendar.

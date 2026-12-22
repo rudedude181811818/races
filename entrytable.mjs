@@ -7,6 +7,7 @@ export const TABLE_PATH = "/entry-dates-table/";
 export const EMBED_PATH = "/embed/entry-dates.html";
 export const CSV_PATH = "/data/ultra-entry-dates-2027.csv";
 const YEAR = "2027";
+const NEXT = 40; // rows in "The next entry dates"
 
 /** One row per ultra (27 miles or more) of the year that is still ahead: races with the nearest entry date first, then by race date. */
 export function entryRows(races, { ORIGIN, BASE, distGroup, distTitle, shortName }) {
@@ -70,9 +71,9 @@ export function entryTablePage(races, h) {
 <iframe id="et-view" src="${BASE}${EMBED_PATH}?n=10" title="Preview: ${YEAR} ultra entry dates" width="100%" height="640" style="border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
 
 <h2 id="next">The next entry dates</h2>
-${ahead.length ? `<p>Every opening and closing day the ${dated.length} races with a date ahead have given, in order.</p>
+${ahead.length ? `<p>${ahead.length > NEXT ? `The next ${NEXT} of the ${ahead.length} opening and closing days` : "Every opening and closing day"} the ${dated.length} races with a date ahead have given, in order.${ahead.length > NEXT ? " The CSV has them all." : ""}</p>
 <div style="overflow-x:auto"><table class="ettable"><thead><tr><th>Day</th><th>What happens</th><th>Race day</th></tr></thead><tbody>
-${ahead.slice(0, 40).map(({ x, what, d }) => `<tr><td>${esc(fmtDate(d))}</td><td class="tap">${x.lottery ? "Lottery" : "Entry"} ${what}: <a href="${BASE}/${esc(x.slug)}/">${esc(x.name)}</a></td><td>${x.estimated ? "~" : ""}${esc(fmtDate(x.date))}</td></tr>`).join("\n")}
+${ahead.slice(0, NEXT).map(({ x, what, d }) => `<tr><td>${esc(fmtDate(d))}</td><td class="tap">${x.lottery ? "Lottery" : "Entry"} ${what}: <a href="${BASE}/${esc(x.slug)}/">${esc(x.name)}</a></td><td>${x.estimated ? "~" : ""}${esc(fmtDate(x.date))}</td></tr>`).join("\n")}
 </tbody></table></div>` : `<p>No race we cover has announced an entry date that is still ahead. The table fills up again when they do.</p>`}
 
 <h2>Where the dates come from</h2>
