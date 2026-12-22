@@ -13,7 +13,7 @@ Your legs can keep working without sleep far longer than your brain can. The fir
 - **You slow down without noticing.** A pace that feels steady can drift into a shuffle. Many runners lose more time to slow walking at 3 AM than they would to a short nap.
 - **You stop taking care of yourself.** Sleepy runners skip food, forget to drink and miss course markings.
 - **Your mood drops.** Everything feels pointless at 4 AM. That feeling usually lifts with sunrise.
-- **You may see things.** Rocks become animals and tree stumps become people. In one survey of runners in races over 100 miles, visual hallucinations were the most commonly reported effect of sleep loss, at about a quarter of responses [2]. They are usually harmless, but they are a sign your brain is running on empty.
+- **You may see things.** Rocks become animals and tree stumps become people. In one survey of runners in races over 100 miles, visual hallucinations were the most commonly reported effect of sleep loss, at about a quarter of responses [2]. They are a sign your brain is running on empty. Tell your pacer or crew, and slow down near drops, water and roads.
 - **You may sleepwalk.** Weaving, stumbling or "waking up" mid-stride is the real danger sign, especially near drop-offs, water or roads.
 
 ## Before the race: bank what you can
@@ -31,7 +31,7 @@ For most runners in a 100-miler with a finish time under about 30 hours, the bes
 
 - **Expect the dip.** Alertness tends to bottom out in the early morning hours before dawn. Decide ahead of time that you will not make any big decisions, including dropping, until the sun is up.
 - **Keep eating.** Low blood sugar feels a lot like sleepiness. If you are fading, eat first and judge again in 15 minutes.
-- **Use caffeine on purpose.** Many runners cut back in the days before the race and save caffeine for the night, when it does the most good. Take small, regular doses instead of one big hit, and test it in training, because caffeine can upset a tired stomach.
+- **Use caffeine on purpose.** Many runners cut back in the days before the race and save caffeine for the night, when they need it most. Take small, regular doses instead of one big hit, and test it in training, because caffeine can upset a tired stomach.
 - **Stay engaged.** Talk with your pacer, sing, count steps, play music if the race allows it. A quiet, bored brain falls asleep faster.
 - **Use the cold and the light.** A splash of cold water on the face, a bright headlamp, and a short faster effort can all buy you some time.
 
@@ -39,7 +39,7 @@ For most runners in a 100-miler with a finish time under about 30 hours, the bes
 
 If you are weaving, falling asleep on your feet, or moving so slowly that a nap would cost less time than the shuffle, sleep. A short nap is a tool, not a failure.
 
-- **Keep it short.** In a 100-miler, a trail nap of a few minutes up to 15 or 20 minutes is the usual tool for clearing hallucinations or the zombie shuffle [4]. Runners who do sleep in 100-mile races average only about 10 minutes per stop [2]. Longer stops cost time and leave you stiff.
+- **Keep it short.** In a 100-miler, a trail nap of a few minutes up to 15 or 20 minutes is the usual tool for clearing hallucinations or the zombie shuffle [4]. Do not feel behind if you skip it: averaged over everyone in one survey, including the three in four who never slept, runners in 100 to 149 mile races got only about 12 minutes of sleep in total [2]. Longer stops cost time and leave you stiff.
 - **Check the rules.** Some races limit sleep outside aid stations to 20 minutes or ban sleeping in a crew car [4].
 - **Nap somewhere safe.** An aid station or crew vehicle is best. If you must use a trail nap, get fully off the trail, in plain sight, away from edges and water.
 - **Stay warm.** Your body cools fast when you stop. Put on every layer and get under a blanket before you close your eyes.
@@ -61,13 +61,13 @@ In 200-milers and multi-day events, you cannot bluff your way through. Runners w
 
 A sleep-deprived runner is a bad judge of their own state. Give your crew permission ahead of time to make the call.
 
-- Weaving, slurred speech or not answering simple questions means it is time for a nap.
+- Weaving or nodding off in a runner who still answers clearly means it is time for a nap. Slurred speech, or not being able to answer simple questions, means it is time for the medical team.
 - A pacer should stay on the exposed side of the trail and keep the runner eating and talking.
-- Confusion that does not clear after food, warmth and a nap needs the medical team, because it can also point to low sodium, low blood sugar or hypothermia.
+- **Do not assume confusion is just tiredness.** Not knowing where they are, not making sense, repeated vomiting, a seizure or a runner you cannot wake properly is an emergency. It can be low blood sodium or heat stroke [5], low blood sugar or hypothermia. Get the medical team before you try a nap, and do not push water on them.
 
 ## After the finish
 
-Do not drive yourself home. Drowsy driving after an ultra is one of the most dangerous parts of the whole weekend. Have your crew drive, or sleep first. Expect your sleep to be odd for a few nights, and give yourself a full week of early bedtimes before you judge how recovered you are.
+Do not drive yourself home. Driving after a night without sleep can kill you or someone else. Have your crew drive, or sleep first. Expect your sleep to be odd for a few nights, and give yourself a full week of early bedtimes before you judge how recovered you are.
 
 ## The short version
 
@@ -79,5 +79,9 @@ Start rested. Expect the pre-dawn low and do not quit in the dark. Eat before yo
 2. "Running on Empty: Self-Reported Sleep/Wake Behaviour during Ultra-Marathon Events Exceeding 100 Miles," 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9316872/
 3. CTS, "Ultrarunning Overnight: Keys to Slaying the Sleep Monster." https://trainright.com/overnight-ultrarunning-slaying-sleep-monster/
 4. Trail Runner Magazine, "200 mile sleep strategies." https://www.trailrunnermag.com/training/200-mile-sleep-strategies/
+
+5. Arnold MJ. "Exercise-Associated Hyponatremia: Updated Guidelines from the Wilderness Medical Society." American Family Physician, 2021. https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html
+
+Sources 3 and 4 are coaching advice, not medical research. The nap lengths and caffeine tips are common practice among ultrarunners, so test them for yourself.
 
 *This guide is general information, not medical advice. If you have a health condition or take medication, talk to a doctor before a race of this length.*
