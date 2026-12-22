@@ -5,6 +5,8 @@ import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
 import { entryStatus, buildTime, DAY } from "./entrystatus.mjs";
 import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
+import { refusal, usableRaces, lastCount } from "./publishguard.mjs";
+import { cleanRace, sourceNote } from "./racetext.mjs";
 // Live race-dates calendar feed (edge function races-cal, test 240). race.js adds a per-browser &s= token to these hrefs.
 const CAL_HOST = "qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal";
 export function calLinks(src, lead) {
@@ -67,23 +69,25 @@ const RD_KEYS = { "western-states-100": "ws", "hardrock-100": "hr", "bear-100": 
 // AI Max analytics (same tracker as every AI Max site): views, scroll, clicks.
 const TRACK_TAG = '<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script>';
 
-// The database can be busy for a few minutes. Try again instead of failing the build, and never publish a site with no races.
+// The database can be busy for a few minutes, so a bad export is tried again. If it stays empty or much smaller than the live
+// site (publishguard.mjs), the build stops with an error before it writes anything, and the site that is up stays up.
+const LAST_COUNT = lastCount(process.env.LAST_MANIFEST), ALLOW_SMALLER = process.env.ALLOW_SMALLER === "true";
 async function loadExport(tries = Number(process.env.EXPORT_TRIES || 6), waitMs = Number(process.env.EXPORT_WAIT_MS || 45000)) {
   for (let i = 1; ; i++) {
     let why;
     try {
       const res = await fetch(EXPORT_URL, { signal: AbortSignal.timeout(90000) });
       const j = await res.json();
-      if (res.ok && Array.isArray(j.races) && j.races.length) return j;
-      why = `HTTP ${res.status}, ${Array.isArray(j.races) ? j.races.length : "no"} races`;
+      why = res.ok ? refusal(j, LAST_COUNT, ALLOW_SMALLER) : `HTTP ${res.status}`;
+      if (!why) return j;
     } catch (e) { why = String(e.message || e).slice(0, 200); }
-    if (i >= tries) throw new Error(`race export failed ${tries} times: ${why}`);
+    if (i >= tries) throw new Error(`Not publishing, the live site stays as it is. Race export failed ${tries} times: ${why}`);
     console.log(`race export try ${i}: ${why}; trying again`);
     await new Promise((r) => setTimeout(r, waitMs));
   }
 }
 const data = await loadExport();
-const races = (data.races || []).filter((r) => r.content && r.facts);
+const races = usableRaces(data).map(cleanRace);
 const offers = data.offers || {};
 
 rmSync(OUT, { recursive: true, force: true });
@@ -272,16 +276,28 @@ function signupBox(slug, text, src) {
 <p class="note" data-signup-msg></p>`;
 }
 
+// Places to get aid on the way: the finish (added by aidRows, or listed by the race, sometimes just short of the full distance),
+// a mile-0 start row and "no aid" checkpoints are not aid stations.
+const isFinishRow = (a, i, rows, dist) => i === rows.length - 1 && (/\bfinish\b/i.test(a.name || "") || !!(dist && a.mile >= dist - 0.3));
+function aidStops(r, rows) {
+  const dist = Number(r.facts?.distance_mi || r.distance_mi) || 0;
+  return rows.filter((a, i) => a.mile > 0 && !a.noAid && !isFinishRow(a, i, rows, dist));
+}
+// The stored station count sometimes includes the finish row. A lap race's count can be lower than its stops (5 stations, 19 stops); that is right.
+function aidCount(r, rows) {
+  const n = r.content?.stats?.aid_count || null, stops = aidStops(r, rows).length;
+  return n && !r.facts.aid_list_note && stops && n > stops && n <= rows.length ? stops : n;
+}
+
 // Guide-specific signup hook, built from races.facts with a template (no AI) so every promise matches what races-mail sends:
 // the pace email tables every aid row with cutoff buffers; dated races also get the taper/fueling/drop-bag countdown (job 173, Dec 17).
 function signupHook(r, rows) {
   const f = r.facts || {}, name = esc(r.name);
-  const dist = Number(f.distance_mi || r.distance_mi) || 0;
-  const aids = rows.filter((a, i) => a.mile > 0 && !a.noAid && !(i === rows.length - 1 && (/\bfinish\b/i.test(a.name) || (dist && a.mile >= dist - 0.3))));
+  const aids = aidStops(r, rows), stations = aidCount(r, rows);
   const cuts = rows.filter((a) => a.cutoff && !/h limit$/i.test(a.cutoff)).length;
   const limit = f.time_limit_hours ? ` against the ${esc(f.time_limit_hours)}-hour limit` : "";
   let what;
-  if (aids.length >= 2 && !f.aid_list_note) what = `your arrival time at ${aids.length === 2 ? "both" : `all ${aids.length}`} aid stations for three finish goals${cuts ? `, with your buffer on ${cuts === 1 ? "the cutoff" : `each of the ${cuts} cutoffs`}` : limit}`;
+  if (aids.length >= 2 && !f.aid_list_note) what = `your arrival time at ${aids.length === 2 ? "both" : `all ${aids.length}`} aid station${stations && stations < aids.length ? " stops" : "s"} for three finish goals${cuts ? `, with your buffer on ${cuts === 1 ? "the cutoff" : `each of the ${cuts} cutoffs`}` : limit}`;
   else if (rows.length) what = `your arrival time at ${aids.length === 1 ? "the published checkpoint" : `the ${aids.length} published checkpoints`} and the finish for three finish goals${limit}`;
   const upcoming = r.edition_date && !r.date_estimated && r.edition_date > buildTime.slice(0, 10);
   const then = upcoming ? ` Then taper, fueling and race-week reminders counted back from the ${esc(fmtDate(r.edition_date))} start.` : "";
@@ -333,7 +349,7 @@ function crewSheetLink(r, rows) {
   const key = CREW_KEYS[r.slug];
   if (key) return { url: `${CREW_URL}?race=${key}&${crewUtm("crew_sheet")}`, prefilled: true };
   const f = r.facts, d = Number(f.distance_mi || r.distance_mi || 0), clock = startClock(f.start_time);
-  const aids = rows.filter((a) => a.mile > 0 && a.mile < d && a.name && a.name !== "Finish");
+  const aids = rows.filter((a, i) => a.mile > 0 && a.mile < d && a.name && !isFinishRow(a, i, rows, d));
   if (!clock || !r.edition_date || !d || d > 300) return { url: `${CREW_URL}?${crewUtm("crew_sheet_blank")}`, prefilled: false };
   // No full aid list: still open "Another race" with the name, start and limit filled in, so only the stations are left to type.
   // The sheet caps hours at 120, so a longer limit (Cocodona 125) is left blank rather than shown wrong.
@@ -453,7 +469,7 @@ function racePage(r0, all) {
     ["High point", f.high_point_ft ? `${num(f.high_point_ft)} ft` : null],
     ["Time limit", f.time_limit_hours ? `${f.time_limit_hours} hours` : null],
     ["Start time", f.start_time],
-    ["Aid stations", st.aid_count || null],
+    ["Aid stations", aidCount(r, rows)],
     ["Longest aid gap", Number(st.longest_gap?.miles) ? `${st.longest_gap.miles} mi` : null],
     ["Finish rate", f.finish_rate_pct ? `${f.finish_rate_pct}%` : null],
     ["Field size", f.field_size ? num(f.field_size) : null],
@@ -560,7 +576,7 @@ ${signupBox(r.slug, hookBtn)}</div>
 
 <h2>Sources</h2>
 <p class="note">Official website: <a href="${esc(r.website)}" rel="nofollow noopener">${esc(r.website)}</a></p>
-<ul class="note">${[...new Map((f.sources || []).filter((s) => /^https?:/.test(s.url || "")).map((s) => [s.url, s])).values()].slice(0, 12).map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>${s.fields ? ` — ${esc(String(s.fields).slice(0, 80))}` : ""}</li>`).join("")}</ul>
+<ul class="note">${[...new Map((f.sources || []).filter((s) => /^https?:/.test(s.url || "")).map((s) => [s.url, s])).values()].slice(0, 12).map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>${sourceNote(s.fields) ? ` — ${esc(sourceNote(s.fields))}` : ""}</li>`).join("")}</ul>
 <p class="note">Last checked ${esc(fmtDate((r.updated_at || buildTime).slice(0, 10)))}.</p>
 
 ${related.length ? `<div class="noprint"><h2>Similar races</h2><p class="note">Picked from our guides by distance, then by how close the start line and race month are.</p><div class="cards list">${related.map(({ race, why }) => cardHtml(race, why)).join("")}</div></div>` : ""}
@@ -770,6 +786,15 @@ writeDir(`${BASE}/legal`, page({
 <h2>Privacy</h2><p>At checkout, Stripe processes your payment; we receive your email address, the race you chose and your training answers so we can build your plan. We email you a link to your plan so you can always get back to it. If you ask for a pace chart, we store your email address to send it, and every email has a link to stop further emails; you can also ask us to delete your address at any time. Emails are sent through our email provider, Resend. We don't sell your information.</p>
 <h2>Contact</h2><p><a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>`,
 }));
+urls.push(`${ORIGIN}${BASE}/legal/`);
+
+// Hub pages that are not built today (too few races, or no 100-miler left to enter) are still linked from other hubs, guides and
+// search results, so their address sends visitors to the closest page instead of a 404. Same idea as the thin months above.
+for (const [path, to] of [[OPEN100_PATH, "/registration-2027"], [UTMB100_PATH, "/registration-2027"], [WSQ_PATH, "/registration-2027"], [HRQ_PATH, "/registration-2027"], [CALENDAR_PATH, "/registration-2027"], ["/first-50k-races/", ""], ...DIST_ORDER.map((d) => [`/distance/${d}/`, ""])]) {
+  if (urls.includes(`${ORIGIN}${BASE}${path}`)) continue;
+  const stub = slashStub(`${BASE}${to}`);
+  write(`${BASE}${path}index.html`, stub); write(`${BASE}${path.slice(0, -1)}.html`, stub);
+}
 
 // The Long Run podcast (podcast.mjs, idea #87): /races/podcast/ + feed.xml
 if (buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fmtDate }).count) urls.push(`${ORIGIN}${BASE}${PODCAST_PATH}`);

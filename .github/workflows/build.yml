@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "25 */3 * * *"   # every 3 hours; GitHub schedules can lag, so this self-heals
   workflow_dispatch:
+    inputs:
+      allow_smaller:
+        description: "Publish even if far fewer races than the live site (an empty export is still refused)"
+        type: boolean
+        default: false
   push:
     branches: [main]
 permissions:
@@ -20,7 +25,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # Rule (publishguard.mjs): no races, or under 90% of the races that are live now, means the build fails here,
+      # nothing below runs and the site that is up stays up.
+      - name: Save the last published race list
+        id: last
+        env:
+          REPO: https://github.com/${{ github.repository }}.git
+        run: |
+          rc=0; git ls-remote --exit-code "$REPO" refs/heads/gh-pages >/dev/null || rc=$?
+          if [ "$rc" = 2 ]; then echo "manifest=none" >> "$GITHUB_OUTPUT"; echo "No gh-pages branch: first publish"; exit 0; fi
+          [ "$rc" = 0 ] || { echo "::error::Could not read gh-pages, so nothing is published"; exit 1; }
+          git clone -q --depth 1 --filter=blob:none --no-checkout --branch gh-pages "$REPO" "$RUNNER_TEMP/last"
+          git -C "$RUNNER_TEMP/last" show HEAD:manifest.json > "$RUNNER_TEMP/last-manifest.json"
+          echo "manifest=$RUNNER_TEMP/last-manifest.json" >> "$GITHUB_OUTPUT"
       - name: Build site
+        env:
+          LAST_MANIFEST: ${{ steps.last.outputs.manifest }}
+          ALLOW_SMALLER: ${{ inputs.allow_smaller || false }}
         run: node build.mjs
       - name: Pin images (SVG to PNG)
         run: |
