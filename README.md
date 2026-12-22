@@ -14,7 +14,14 @@ Static site for **https://100milesupply.com/races/**, rebuilt every 3 hours by G
 A build is refused, and the site that is up stays up, when the export has no usable races or under 90% of the races that are live now
 (`publishguard.mjs`). To publish a smaller site on purpose, run the workflow by hand with `allow_smaller` ticked. An empty export is never published.
 
+## Reading the database
+
+Each run reads the database once. `readdb.mjs` (and `get()` in `reels/bot/run.py`) asks a busy database again after 15, 30, 60, 120 and 240
+seconds, then stops with one clear error line. `indexnow.mjs` runs after publishing and reads nothing: it uses the `manifest.json` and
+`sitemap.xml` the build just wrote, and a problem there is a warning, not a failed run.
+
 ## Tests
 
 `node --test entrystatus.test.mjs tests/*.test.mjs` builds the whole site from made-up races (`tests/fixtures/export.mjs`) and checks the pages.
+`python3 tests/test_reels_read.py` checks how the Reel robot reads its job list.
 It never calls the live export: any request that leaves the computer stops the test. GitHub runs it on every pull request.

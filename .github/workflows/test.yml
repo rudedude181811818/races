@@ -16,3 +16,4 @@ jobs:
         with:
           node-version: 20
       - run: node --test entrystatus.test.mjs tests/*.test.mjs
+      - run: python3 tests/test_reels_read.py

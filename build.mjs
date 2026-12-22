@@ -6,6 +6,7 @@ import { registrationPage } from "./registration.mjs";
 import { entryStatus, buildTime, DAY } from "./entrystatus.mjs";
 import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
 import { refusal, usableRaces, lastCount } from "./publishguard.mjs";
+import { readJson, stop } from "./readdb.mjs";
 import { cleanRace, sourceNote } from "./racetext.mjs";
 // Live race-dates calendar feed (edge function races-cal, test 240). race.js adds a per-browser &s= token to these hrefs.
 const CAL_HOST = "qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal";
@@ -69,22 +70,14 @@ const RD_KEYS = { "western-states-100": "ws", "hardrock-100": "hr", "bear-100": 
 // AI Max analytics (same tracker as every AI Max site): views, scroll, clicks.
 const TRACK_TAG = '<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script>';
 
-// The database can be busy for a few minutes, so a bad export is tried again. If it stays empty or much smaller than the live
-// site (publishguard.mjs), the build stops with an error before it writes anything, and the site that is up stays up.
-const LAST_COUNT = lastCount(process.env.LAST_MANIFEST), ALLOW_SMALLER = process.env.ALLOW_SMALLER === "true";
-async function loadExport(tries = Number(process.env.EXPORT_TRIES || 6), waitMs = Number(process.env.EXPORT_WAIT_MS || 45000)) {
-  for (let i = 1; ; i++) {
-    let why;
-    try {
-      const res = await fetch(EXPORT_URL, { signal: AbortSignal.timeout(90000) });
-      const j = await res.json();
-      why = res.ok ? refusal(j, LAST_COUNT, ALLOW_SMALLER) : `HTTP ${res.status}`;
-      if (!why) return j;
-    } catch (e) { why = String(e.message || e).slice(0, 200); }
-    if (i >= tries) throw new Error(`Not publishing, the live site stays as it is. Race export failed ${tries} times: ${why}`);
-    console.log(`race export try ${i}: ${why}; trying again`);
-    await new Promise((r) => setTimeout(r, waitMs));
-  }
+// The export is read once per run (readdb.mjs tries again when the database is busy); indexnow.mjs reuses it through manifest.json.
+// If it stays empty or much smaller than the live site (publishguard.mjs), the build stops with an error before it writes
+// anything, and the site that is up stays up.
+async function loadExport() {
+  try {
+    const last = lastCount(process.env.LAST_MANIFEST), allowSmaller = process.env.ALLOW_SMALLER === "true";
+    return await readJson(EXPORT_URL, { what: "Race export", problem: (j) => refusal(j, last, allowSmaller), tries: Number(process.env.EXPORT_TRIES || 6), waitMs: Number(process.env.EXPORT_WAIT_MS || 15000) });
+  } catch (e) { stop(`Not publishing, the live site stays as it is. ${e.message}`); }
 }
 const data = await loadExport();
 const races = usableRaces(data).map(cleanRace);
@@ -848,5 +841,6 @@ ${["Course and aid stations", "Cutoffs and pacing", "Training plans", "2027 regi
 <rect x="90" y="1320" width="820" height="100" rx="18" fill="#92be2b"/>
 <text x="500" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#0a0a0a">100milesupply.com/races</text>
 </svg>`);
-writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, races: races.map((r) => ({ slug: r.slug, name: r.name, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
+// Also read by the next build (publishguard.mjs) and by indexnow.mjs right after publishing.
+writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, indexnow_key: data.indexnow_key || null, races: races.map((r) => ({ slug: r.slug, name: r.name, published_at: r.published_at, updated_at: r.updated_at, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
 console.log(`built ${races.length} race pages, ${urls.length} urls`);
