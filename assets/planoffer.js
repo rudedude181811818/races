@@ -22,6 +22,8 @@
       late: "<p><b>It is too late to train for this one.</b></p><p>With less than 4 weeks left, more miles make you tired, not fitter.</p>" + other,
       hurt: "<p><b>Get that looked at first.</b></p><p>Don't start a training plan on an injury. See a doctor or physical therapist, and come back when you can run easy without pain.</p>",
       few: "<p><b>Build a base first.</b></p><p>Run or walk three or four times a week until you run about " + F.size(D.race.distance).ready + " miles a week.</p>" + other,
+      base: "<p><b>Build a base first.</b></p><p>Our plan covers the last " + p.weeks.length + " weeks and starts from what you run now. From " + miles + " miles a week it would only reach about " + p.peak.miles + " miles a week, with a longest run of " + p.peak.long + ". That is not enough to run " + name + " safely, so we don't sell it to you. " + (miles < p.peak.ready ? "Come back when you run about " + p.peak.ready + " miles a week, or pick a shorter race." : "Pick a shorter race, or a later one and build up your long run first.") + "</p>" + other,
+      young: "<p><b>We don't make plans for runners under 18.</b></p><p>Growing bodies need a coach who can watch them. Ask your school or club coach, a parent and your doctor, and check the race's age limit.</p>",
       goal: "<p><b>Your goal is over the race's " + D.race.limit + "-hour limit.</b></p><p>Set a goal under it in the calculator above to see your weeks.</p>"
     }[p.why] || "<p>We can't make a plan for this race right now.</p>") + "</div>";
   }

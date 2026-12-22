@@ -12,7 +12,9 @@
     long: 1.10,      // one run against the longest of the 30 days before it. More went with more injuries: https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110
     climb: 1.15,     // a week's climbing against the biggest week so far
     share: 0.5,      // the long run against its week
-    older: 50, down: 4, downOlder: 3, // an easier week every 4th week, every 3rd from age 50
+    weekSenior: 1.05, // and from age 65
+    enough: 0.65, enough200: 0.8, // no plan is sold that would not reach this share of the usual biggest week and longest run for the distance
+    older: 50, senior: 65, adult: 18, down: 4, downOlder: 3, // an easier week every 4th week, every 3rd from age 50
     downhill: 14     // no hard downhill running in the last 14 days
   };
   var HOURS = { half: 3, marathon: 3.5, "50k": 5, "50-mile": 6, "100k": 7, "100-mile": 7.5, "200-plus": 8 }; // longest single run, by time
@@ -27,7 +29,7 @@
   // Anything odd is dropped rather than guessed, because these numbers arrive through a web address.
   function clean(r) {
     r = r || {};
-    return { miles: num(r.miles, 0, 150), longest: r.longest ? num(r.longest, 1, 60) : null, days: num(r.days, 3, 6) ? Math.round(r.days) : null, age: r.age ? num(r.age, 14, 99) : null,
+    return { miles: num(r.miles, 0, 150), longest: r.longest ? num(r.longest, 1, 60) : null, days: num(r.days, 3, 6) ? Math.round(r.days) : null, age: r.age ? num(r.age, 5, 110) : null,
       hills: String(r.hills) === "0" ? 0 : 1, hurt: String(r.hurt) === "1" ? 1 : 0, goal: r.goal ? num(r.goal, 60, 9000) : null };
   }
   // The runner's answers inside the one free-text code a Stripe payment link accepts: "bear-100_m35_l14_d5_a58_h0_g1980_w20".
@@ -49,21 +51,21 @@
     if (!race.date) return out.why = "nodate", out;
     if (race.date < today) return out.why = "past", out;
     if (R.miles == null) return out.why = "nomiles", out;
-    var older = R.age >= LIMITS.older, paid = F.paidPlan(today, race.date), left = F.count(today, race.date).weeks, status = F.status(race, today, R.miles);
+    var older = R.age >= LIMITS.older, senior = R.age >= LIMITS.senior, grow = senior ? LIMITS.weekSenior : older ? LIMITS.weekOlder : LIMITS.week, paid = F.paidPlan(today, race.date), left = F.count(today, race.date).weeks, status = F.status(race, today, R.miles);
     var N = paid.fits ? paid.weeks : left, asked = num(o.weeks, 1, 20), raceMon = F.add(race.date, -dow(race.date));
     if (asked && F.add(raceMon, -7 * (asked - 1)) >= F.add(today, -6)) N = Math.round(asked); // the length the buyer was shown, unless it has begun long ago
     if (N < 1) return out.why = "raceweek", out;
     var start = F.add(raceMon, -7 * (N - 1));
     out.status = status; out.need = F.needs(d, R.miles); out.start = start;
-    out.why = R.hurt ? "hurt" : !paid.fits ? "late" : status === "soon" ? "soon" : R.miles < 6 ? "few" : race.limit && R.goal > race.limit * 60 ? "goal" : "";
+    out.why = R.hurt ? "hurt" : R.age && R.age < LIMITS.adult ? "young" : !paid.fits ? "late" : status === "soon" ? "soon" : R.miles < 6 ? "few" : race.limit && R.goal > race.limit * 60 ? "goal" : "";
     out.ok = !out.why;
 
     var taper = N <= 3 ? N : N < 7 || (s.key === "50k" && status === "tight") ? 2 : s.taper;
     if (taper === 2 && N > 3 && dow(race.date) < 3) taper = 3; // a race on a Monday to Wednesday comes right after a weekend
-    var B = N - taper, step = older ? LIMITS.weekOlder : LIMITS.week, every = older ? LIMITS.downOlder : LIMITS.down;
+    var B = N - taper, step = grow, every = older ? LIMITS.downOlder : LIMITS.down;
     var rate = race.gain ? race.gain / d : 0, hilly = rate >= 70, n = R.days || (R.miles < 12 ? 3 : R.miles < 20 ? 4 : R.miles >= 60 && !older ? 6 : 5), when = WHEN[n];
     var pace = clamp((R.goal || (race.limit ? race.limit * 60 * 0.85 : d * (12 + rate / 40))) * 0.8 / d, 8.5, 18); // minutes a mile on the long run: quicker than race day, which has stops and a night
-    var target = R.miles >= s.peak[1] ? R.miles * 1.05 : Math.min(s.peak[1], Math.max(s.peak[0], R.miles * 1.6)), top = Math.min(s.long[1], HOURS[s.key] * 60 / pace);
+    var target = R.miles >= s.peak[1] ? R.miles * 1.05 : Math.min(s.peak[1], Math.max(s.peak[0], R.miles * (senior ? 1.4 : 1.6))), top = Math.min(s.long[1], HOURS[s.key] * 60 / pace);
     var known = Math.min(R.longest || R.miles * 0.33, 45), quick = Math.min(EASY, pace), longs = [known], high = R.miles, bigLong = 0, bigClimb = 0, base = 0, seen = R.miles; // seen = the biggest week really written down
     var longDay = race.goalNight || (R.goal || (race.limit || 0) * 60 * 0.85) >= 14 * 60, q = older ? (n === 4 || n === 3 ? 1 : 2) : 3;
 
@@ -73,14 +75,14 @@
     step = Math.min(step, Math.max(1.02, Math.pow(target / Math.max(1, R.miles), 1 / Math.max(1, ups * 0.75)))); // spread the climb over the build, not all of it in the first weeks
     for (var i = 0; i < N; i++) {
       var toRace = N - 1 - i, build = i < B, easy = isEasy(i), slot = (B - 1 - i) % every, wk = { n: i + 1, start: F.add(start, 7 * i) };
-      if (build) { if (i && !easy) high = Math.min(Math.max(target, high), high * step); base = Math.min(easy ? high * 0.75 : high, Math.max(seen * (older ? LIMITS.weekOlder : LIMITS.week), seen + 1)); }
+      if (build) { if (i && !easy) high = Math.min(Math.max(target, high), high * step); base = Math.min(easy ? high * 0.75 : high, Math.max(seen * grow, seen + 1)); }
       else base = high * (taper === 3 ? [0.65, 0.45, 0.2] : taper === 2 ? [0.6, 0.25] : [0.3])[i - B];
       var last = build && i === B - 1, b2b = build && !easy && !last && ultra && d >= 45 && n > 3 && i >= 4 && slot === 1, first = i < Math.max(2, Math.round(B * 0.3));
       var recent = Math.max.apply(null, longs.slice(-(i < 3 ? i + 1 : Math.min(4, i)))), L;
       if (build) L = Math.min(Math.max(recent * LIMITS.long, recent + 0.5), top, top * (b2b ? 0.65 : slot === 0 || ultra === false ? 1 : 0.8), base * (easy ? 0.35 : b2b ? 0.38 : ultra && !first ? LIMITS.share : n >= 6 ? 0.33 : 0.45), easy ? recent * 0.7 : Infinity);
       else L = toRace ? Math.min((bigLong || known) * (toRace === 2 ? 0.5 : 0.35), base * 0.4) : 0;
       L = Math.max(down5(L), toRace ? 1 : 0);
-      var sun = n > 3 && toRace ? down5(b2b ? Math.min(L * 0.65, base * 0.28) : Math.min(L * 0.5, (base - L) / (n - 1) * 1.1)) : 0, mids = when.filter(function (x) { return x < 5; });
+      var sun = n > 3 && toRace ? down5(b2b ? Math.min(L * (senior ? 0.5 : 0.65), base * 0.28) : Math.min(L * 0.5, (base - L) / (n - 1) * 1.1)) : 0, mids = when.filter(function (x) { return x < 5; });
       var each = down5(Math.min((base - L - sun) / mids.length, Math.max(L * 0.75, R.miles / n))), run = {};
       if (each < 1) each = 1;
       var spare = base - L - sun - each * mids.length; if (each + 0.5 > Math.max(L * 0.75, R.miles / n)) spare = 0;
@@ -116,7 +118,10 @@
       out.weeks.push(wk);
     }
     var bw = out.weeks.filter(function (w) { return w.phase !== "Taper" && w.phase !== "Race"; }), src = bw.length ? bw : out.weeks;
-    out.peak = { miles: Math.max.apply(null, src.map(function (w) { return w.miles; })), long: Math.max.apply(null, src.map(function (w) { return w.long; })), hours: Math.max.apply(null, src.map(function (w) { return w.hours; })), usualLong: s.long[0], usualMiles: s.peak[0] };
+    out.peak = { miles: Math.max.apply(null, src.map(function (w) { return w.miles; })), long: Math.max.apply(null, src.map(function (w) { return w.long; })), hours: Math.max.apply(null, src.map(function (w) { return w.hours; })), usualLong: s.long[0], usualMiles: s.peak[0], ready: s.ready };
+    // A few miles a week can't grow into a long race in 20 weeks, however far off it is. The plan starts from what they run now, so it would send them to the start line unprepared.
+    var enough = d >= 150 ? LIMITS.enough200 : LIMITS.enough;
+    if (!out.why && (out.peak.long < s.long[0] * enough || out.peak.miles < s.peak[0] * enough)) { out.why = "base"; out.ok = false; }
     notes();
     return out;
 
@@ -154,14 +159,16 @@
     }
     function notes() {
       var P = out.peak, add = function (t) { out.notes.push(t); };
+      if (out.why === "base") add("From " + R.miles + " miles a week this plan does not get you ready for this race. Use it to build a base, and race something shorter first.");
       if (status === "tight") add("You have less time than usual for this distance. Treat finishing as the goal, and don't make up missed days.");
       if (N > 3 && ultra && P.long < s.long[0] * 0.85) add("Your longest run here is " + P.long + " miles. First-timers' plans for this distance often reach " + s.long[0] + ". We stop lower because of " + (HOURS[s.key] * 60 / pace <= P.long + 1 ? "the hours it would take you" : "what you run now and the weeks left") + ", so walk early and often on race day.");
       if (!R.longest) add("You didn't give your longest recent run, so we assumed " + down5(known) + " miles. If it was shorter, make the first long runs shorter too.");
-      if (older) add("From age 50 we add miles more slowly, plan an easier week every third week, and keep two days between the hard session and the long run.");
+      if (older) add("From age 50 we add miles more slowly, plan an easier week every third week, and keep two days between the hard session and the long run." + (senior ? " From 65 the steps are smaller again. If you still feel a hard day two days later, take another easy one, and tell your doctor what you are training for." : ""));
       if (!R.hills && hilly) add("No hills near you: do the climbing on a treadmill (1 mile at 10% is 528 ft), a bridge or stairs. The part you can't copy there is the downhill. A few short sessions on any hill, or a treadmill that tilts down, 4 to 6 weeks before the race do the most.");
-      if (race.hot) add("This race is often hot. From about two and a half weeks out, add heat after your easy runs: 15 minutes in a sauna or hot bath, building to 25 or 30, or an easy run in the warm part of the day. Drink, never do it alone, stop if you feel dizzy or sick, and stop 3 days before the race. Ask a doctor first if you are pregnant, take medicine, or have heart, kidney or blood pressure trouble.");
+      if (race.hot) add("This race is often hot. From about two and a half weeks out, add heat after your easy runs: 15 minutes in a sauna or hot bath, building to 25 or 30, or an easy run in the warm part of the day. Drink, never do it alone, stop if you feel dizzy or sick, and stop 3 days before the race. Ask a doctor first if you are 65 or older or pregnant, take medicine, or have heart, kidney or blood pressure trouble.");
       if (rate >= 100) add("On steep trail, go by time: if a run takes much longer than the hours shown, stop there.");
-      if (d >= 95 && R.miles < s.peak[0]) add("If you have not finished a 50K and then a 50-miler or 100K yet, do those before a race this long.");
+      if (d >= 150) add("If you have not finished a 100-mile race yet, do that before one this long. Plan where and when you will sleep on the course.");
+      else if (d >= 95 && R.miles < s.peak[0]) add("If you have not finished a 50K and then a 50-miler or 100K yet, do those before a race this long.");
       add("Pain that changes how you run means stop, not push. A missed day is gone. After a missed week, put in what you run now and make the plan again.");
     }
   }
