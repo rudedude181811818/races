@@ -1,7 +1,7 @@
 ---
 title: Strength Training for Ultrarunners
 category: training
-description: Most ultrarunners would rather run than lift. That is fair, but two short strength sessions a week can make every mile cost less energy and help your legs...
+description: Two short strength sessions a week for ultrarunners: what the research says, the exercises that matter, a sample week and when to cut back.
 source: strength-guide-draft.md
 ---
 Most ultrarunners would rather run than lift. That is fair, but two short strength sessions a week can make every mile cost less energy and help your legs hold together late in a 100-miler. Here is what the research says and a simple way to fit it into a training week.
@@ -45,12 +45,12 @@ For plyometrics, start small: 2 to 3 sets of 8 to 10 low pogo hops or skipping-r
 - **Monday:** Rest or easy run.
 - **Tuesday:** Hard run (hills or intervals) in the morning. Strength session A later in the day.
 - **Wednesday:** Easy run.
-- **Thursday:** Moderate run.
-- **Friday:** Strength session B, plus a short easy run or rest.
+- **Thursday:** Moderate run, then strength session B later in the day.
+- **Friday:** Rest or a short easy run.
 - **Saturday:** Long run.
 - **Sunday:** Easy run or back-to-back long run.
 
-Putting strength on the same day as a hard run keeps your easy days truly easy. Leave at least a day between heavy lifting and your long run, so you do not start it on dead legs.
+Putting strength on the same days as your harder runs keeps your easy days truly easy. Leave at least a day between heavy lifting and your long run, so you do not start it on dead legs.
 
 ## How it changes through the year
 

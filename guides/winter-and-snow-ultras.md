@@ -131,7 +131,7 @@ This fits on top of a normal 50K build. If you do not have one, our [free 50K pl
 
 **Weeks 8 to 6.** One easy run a week on snow or the roughest ground you have. Wear your race shoes and traction. Learn how long it takes to put them on.
 
-**Weeks 5 to 4.** Move your long run to the coldest part of the day. Practice eating and drinking on a timer. Weigh yourself before and after, and note what froze.
+**Weeks 5 to 4.** Move your long run to the coldest part of the day. Practice eating on a timer and drinking from bottles that have been in the cold. Weigh yourself before and after, and note what froze.
 
 **Weeks 3 to 2.** One full dress rehearsal of three to five hours, in the dark, with everything you will carry. If your race needs a sled, pull it loaded. If it needs a sleeping bag and stove, stop halfway, set up and boil water with your gloves on. Do this near home or your car, and tell someone where you are.
 

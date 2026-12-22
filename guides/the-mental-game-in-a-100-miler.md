@@ -1,10 +1,10 @@
 ---
 title: The Mental Game in a 100-Miler
 category: race
-description: Your legs get you to mile 60. Your head gets you to the finish. Almost every runner who starts a 100-mile race has done enough training to cover a lot of...
+description: How to get through the low points of a 100-mile race: shrink the distance, check your body first, and pick your reasons and words early.
 source: mental-guide-draft.md
 ---
-Your legs get you to mile 60. Your head gets you to the finish. Almost every runner who starts a 100-mile race has done enough training to cover a lot of ground. What separates a finish from a long ride home is usually how you handle the hours when everything in you wants to stop. The good news is that the mental side is a skill, and you can practice it like any other.
+Your legs get you to mile 60. Your head gets you to the finish. Almost every runner who starts a 100-mile race has done enough training to cover a lot of ground. After that, much of it comes down to how you handle the hours when everything in you wants to stop. The mental side is a skill, and you can practice it like any other.
 
 ## Expect the low points
 

@@ -1,10 +1,10 @@
 ---
 title: Race-Day Nutrition Timing: A Fueling Schedule by the Hour
 category: fuel
-description: In an ultra, what you eat matters, but when you eat matters just as much. Small, steady fuel keeps your energy even and your stomach calm.
+description: What to eat and when in an ultra, hour by hour, with calorie and carb targets and what to switch to when sweet food stops working.
 source: race-day-fueling-schedule-draft.md
 ---
-In an ultra, what you eat matters, but when you eat matters just as much. Small, steady fuel keeps your energy even and your stomach calm. Waiting until you feel hungry usually means you are already behind. Here is a simple hour-by-hour framework you can adjust in training.
+At hour two you will not feel like eating because you feel great. At hour twelve you will not feel like eating because you feel awful. A schedule gets you through both. Here is a simple hour-by-hour plan to test and adjust in training.
 
 ## The basic targets
 

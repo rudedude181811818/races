@@ -142,7 +142,9 @@ Circle or mark anything that hurt, and rate it 0 to 10. A niggle you write down 
 | **Strength sessions** | | |
 | **Average sleep (hrs)** | | |
 
-**Change from last week's miles:** ______ % *(a jump of more than about 10% is worth a second look, and an easy week every third or fourth week is part of the plan, not a break from it)*
+**Change from last week's miles:** ______ % *(an easy week every third or fourth week is part of the plan, not a break from it)*
+
+**Longest run in the last 30 days:** ______ miles *(in [a study of about 5,200 runners](https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110), overuse injuries were more common when one run went more than 10% past this number. Weekly jumps showed no such link.)*
 
 **Overall week, 1 to 10:** ______
 

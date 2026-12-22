@@ -1,7 +1,7 @@
 ---
 title: Running Ultras in the Cold: How to Stay Warm, Fed, and Moving
 category: race
-description: Cold races look easy on paper. No heat, no ice bandanas, fast times. Then the sun drops, a wet wind picks up, and a runner who slowed to a walk at mile 70 is...
+description: How to dress, eat and drink in a cold ultra, what to put in your sunset drop bag, and the early signs of hypothermia and frostbite.
 source: cold-guide-draft.md
 ---
 Cold races look easy on paper. No heat, no ice bandanas, fast times. Then the sun drops, a wet wind picks up, and a runner who slowed to a walk at mile 70 is shivering in a chair with a finish slipping away. Cold rarely ends a race while you are running hard. It ends it when you slow down, get wet, or stop eating.
@@ -38,7 +38,7 @@ Aid stations are a trap in the cold. You stop moving, you stop making heat, and 
 
 ## Keep eating and drinking
 
-Your body needs fuel to make heat. The position statement notes that low calorie intake and low blood sugar directly reduce your heat production, and that thirst is blunted in the cold, so you should drink even when you do not feel thirsty.
+Your body needs fuel to make heat. The position statement notes that low calorie intake and low blood sugar directly reduce your heat production, and that thirst is blunted in the cold, so it tells athletes to drink even when they are not thirsty. Newer guidelines on [low blood sodium](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html) say to limit drinking to thirst, because overdrinking can be dangerous. A sensible middle path is to check in with your thirst every time you eat, take a few sips, and not force more than that. Bloating or puffy hands mean stop drinking.
 
 In practice:
 
@@ -60,7 +60,7 @@ Pacers and crew should watch for these signs, because a cold runner is often the
 - Stay dry. Vent early and change wet layers before dark.
 - Three layers: wicking base, warm middle, wind and water shell.
 - Pack for hiking pace, with a dry kit and a puffy in your sunset drop bag.
-- Eat on schedule, drink without waiting for thirst, and take the hot broth.
+- Eat on schedule, take a few sips when you eat, do not force fluids, and take the hot broth.
 - Keep aid station stops short and put a jacket on first.
 - Fumbling, stumbling, and mumbling mean stop and rewarm now.
 
@@ -68,3 +68,4 @@ Pacers and crew should watch for these signs, because a cold runner is often the
 
 1. Cappaert TA, et al. National Athletic Trainers' Association position statement: environmental cold injuries. 2008. https://pmc.ncbi.nlm.nih.gov/articles/PMC2582557
 2. National Weather Service. Wind chill chart. https://www.weather.gov/safety/cold-wind-chill-chart
+3. Arnold MJ. Exercise-Associated Hyponatremia: Updated Guidelines from the Wilderness Medical Society. American Family Physician, 2021. https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html
