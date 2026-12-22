@@ -105,7 +105,7 @@ test("IndexNow: nothing is sent when no race changed in 26 hours", () => {
 
 // ---------- the podcast robot ----------
 const SCRIPTS = "https://qgwbrwqyeyvrilwemtvy.supabase.co/rest/v1/podcast_episodes";
-const ready = [{ id: 999999, title: "Made-up episode", lines: Array(25).fill({ s: "a", t: "Hi." }) }];
+const ready = [{ id: 999999, title: "Made-up episode", summary: "Made up.", lines: Array(25).fill({ s: "A", t: "Twenty words and more, because a script that is too short to be an episode is refused before any voice is rendered." }) }];
 function podcast(answers) {
   const d = dir(), env = { EPISODE_FILE: join(d, "episode.json"), GITHUB_OUTPUT: join(d, "output") };
   const r = run("podcast/bot/next.mjs", { [SCRIPTS]: answers }, env);
