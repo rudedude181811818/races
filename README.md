@@ -14,6 +14,18 @@ Static site for **https://100milesupply.com/races/**, rebuilt every 3 hours by G
 A build is refused, and the site that is up stays up, when the export has no usable races or under 90% of the races that are live now
 (`publishguard.mjs`), or when it lost every buy link. To publish a smaller site on purpose, run the workflow by hand with `allow_smaller` ticked (also when the live `manifest.json` is broken). An empty export is never published.
 
+After the build, `sitecheck.mjs` compares the finished pages with the live ones and stops the run, so the live site stays, when:
+
+- `page`: an address that works today is gone (a page that became a redirect is fine)
+- `date`: a race day moved, vanished or lost its confirmation. It goes through by itself when the race's `date_note` names the new day: that is the reason
+- `price`: a plan or kit has another price or buy link, or is no longer sold
+- `link`: a link, picture or #anchor between our own pages leads nowhere (other sites are not asked)
+- `fault`: a page shows "undefined", "NaN" or template code, has no title or the title of another page, has broken search data (JSON-LD), lost the
+  visit counter, is over 400 KB, or is missing from the sitemap; or Google's ownership file is gone
+
+If the change is right, copy the names from the log into `allow` when starting the workflow by hand, such as `date:bear-100, page:state/ut/`. `allow_smaller`
+lets all lost pages go, but not links that still point to them. The first run after this check was added has no dates or prices to compare with yet.
+
 ## Joining builds
 
 Builds start at least 15 minutes apart (`joinbuilds.mjs`). A single change builds at once. When more changes follow, the next run waits and then

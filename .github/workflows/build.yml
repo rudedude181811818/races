@@ -10,6 +10,10 @@ on:
         description: "Publish even with far fewer races than the live site, without buy links, or when the live race list is broken (an empty export is still refused)"
         type: boolean
         default: false
+      allow:
+        description: "Changes the site check may let through, as its log names them: date:bear-100, page:state/ut/, price:plan"
+        type: string
+        default: ""
   push:
     branches: [main]
     # No page is made from these, so a change here needs no build (tests/joinbuilds.test.mjs checks that).
@@ -41,6 +45,8 @@ jobs:
           if [ "$rc" = 2 ]; then echo "manifest=none" >> "$GITHUB_OUTPUT"; echo "No gh-pages branch: first publish"; exit 0; fi
           [ "$rc" = 0 ] || { echo "::error::Could not read gh-pages, so nothing is published"; exit 1; }
           git clone -q --depth 1 --filter=blob:none --no-checkout --branch gh-pages "$REPO" "$RUNNER_TEMP/last"
+          git -C "$RUNNER_TEMP/last" ls-tree -r -z --name-only HEAD > "$RUNNER_TEMP/last-files"
+          echo "files=$RUNNER_TEMP/last-files" >> "$GITHUB_OUTPUT"
           if ! git -C "$RUNNER_TEMP/last" show HEAD:manifest.json > "$RUNNER_TEMP/last-manifest.json" || ! node -e 'if (!JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).races.length) throw 0' "$RUNNER_TEMP/last-manifest.json" 2>/dev/null; then
             if [ "$ALLOW_SMALLER" = true ]; then echo "manifest=none" >> "$GITHUB_OUTPUT"; echo "::warning::The live race list cannot be read; publishing anyway, as asked"; exit 0; fi
             echo "::error::The live race list (manifest.json on gh-pages) cannot be read, so nothing is published. Run this workflow by hand with allow_smaller ticked to repair it"; exit 1
@@ -67,6 +73,15 @@ jobs:
           LAST_MANIFEST: ${{ steps.last.outputs.manifest }}
           ALLOW_SMALLER: ${{ inputs.allow_smaller || false }}
         run: BUILD_SHA=$(git rev-parse HEAD) node build.mjs
+      # Rule (sitecheck.mjs): no page lost, no race day moved without a reason, no price changed, no dead link, no broken page. Otherwise the run ends here.
+      - name: Check the new site against the live one
+        if: steps.join.outputs.build == 'true'
+        env:
+          LAST_MANIFEST: ${{ steps.last.outputs.manifest }}
+          LAST_FILES: ${{ steps.last.outputs.files }}
+          ALLOW: ${{ inputs.allow }}
+          ALLOW_SMALLER: ${{ inputs.allow_smaller }}
+        run: node sitecheck.mjs
       - name: Pin images (SVG to PNG)
         if: steps.join.outputs.build == 'true'
         run: |
