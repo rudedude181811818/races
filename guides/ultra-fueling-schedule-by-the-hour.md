@@ -36,7 +36,7 @@ Eat a little every 20 to 30 minutes instead of a lot once an hour.
 
 ## Tips that make it work
 
-- **Set a timer.** A watch alert every 20 or 30 minutes takes the guesswork out.
+- **Set a timer.** A [watch alert](/races/guides/pacing-an-ultra-with-a-gps-watch/) every 20 or 30 minutes takes the guesswork out.
 - **Eat while you walk.** Use climbs and aid station exits to eat.
 - **Carry variety.** Sweet, salty, solid, and liquid options give you choices when one stops working.
 - **Fix lows with food first.** A sudden energy or mood crash is often low blood sugar. Eat and give it 15 to 20 minutes.

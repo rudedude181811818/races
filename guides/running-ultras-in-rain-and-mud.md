@@ -35,7 +35,7 @@ Mud costs time and energy. Accept that early and you will save both.
 - Shorten your stride and keep your feet under you. Long strides are how you slip.
 - Go straight through the middle of a muddy trail when it is safe. The edges are often slicker, and widening the trail damages it.
 - Walk steep, slick downhills. A fall costs more than the minute you save.
-- Poles help a lot on muddy climbs and descents, if your race allows them.
+- [Poles](/races/guides/trekking-poles-for-a-100-mile-race/) help a lot on muddy climbs and descents, if your race allows them.
 - Tie your shoes snug. Deep mud pulls loose shoes off.
 
 ## Adjust your pace plan

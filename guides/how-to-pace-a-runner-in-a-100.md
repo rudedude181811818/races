@@ -35,7 +35,7 @@ Pack for yourself first, then for your runner if the rules allow it. You may be 
 - Warm layer, rain jacket, gloves, and hat
 - Your own food and water for the full stretch
 - A phone with the course map loaded offline
-- A small first aid kit
+- A small [first aid kit](/races/guides/ultra-first-aid-kit-checklist/)
 - Any required gear from the race rules
 
 **Extras for your runner (if allowed):**

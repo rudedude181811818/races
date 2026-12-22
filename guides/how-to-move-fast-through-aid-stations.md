@@ -60,7 +60,7 @@ If you have a crew, give them a job list before the race. They should have bottl
 
 ## Set a target
 
-Give yourself a number. Two minutes at small stations and five at major ones is a solid goal for most runners. Check your watch when you arrive and when you leave. What gets timed gets faster.
+Give yourself a number. Two minutes at small stations and five at major ones is a solid goal for most runners. Check your watch when you arrive and when you leave. What gets timed gets faster. More on [using a GPS watch in an ultra](/races/guides/pacing-an-ultra-with-a-gps-watch/).
 
 ## The short version
 

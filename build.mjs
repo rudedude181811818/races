@@ -23,7 +23,7 @@ import { sharePage } from "./share.mjs";
 import { wsqPage, WSQ_PATH, WSQ_WINDOW, isWsQualifier } from "./wsq.mjs";
 import { hrqPage, HRQ_PATH, isHrQualifier } from "./hrq.mjs";
 import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
-import { buildPodcast, PODCAST_PATH } from "./podcast.mjs";
+import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides } from "./prepguides.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
@@ -531,12 +531,19 @@ ${appCta(r)}
 
 // Two how-to guides picked from this race's own weather, climb and distance (prepguides.mjs), plus its month page.
 const HOWTO = loadGuides();
+const EPISODES = liveEpisodes();
 function prepGuidesBlock(r) {
   const picks = prepGuides(r, distGroup(r).slug, HOWTO, r.city), month = months.linkFor(r);
   if (!picks.length) return "";
   return `<div class="noprint"><h2 id="prep-guides">Free guides that fit this race</h2>
 <div class="cards list">${picks.map(({ guide, why }) => `<a href="${BASE}${GUIDES_PATH}${guide.slug}/"><div class="card"><h3>${esc(guide.title)}</h3><p class="why">${esc(why)}</p></div></a>`).join("")}</div>
-<p class="note"><a href="${BASE}${GUIDES_PATH}">All free ultra guides</a> · ${month ? `<a href="${month.href}">${esc(month.text)}</a>` : `<a href="${BASE}${CALENDAR_PATH}">2027 ultra calendar by month</a>`}</p></div>`;
+<p class="note"><a href="${BASE}${GUIDES_PATH}">All free ultra guides</a> · ${month ? `<a href="${month.href}">${esc(month.text)}</a>` : `<a href="${BASE}${CALENDAR_PATH}">2027 ultra calendar by month</a>`}</p>${episodeLine(r)}</div>`;
+}
+
+// Races with their own podcast episode link straight to it.
+function episodeLine(r) {
+  const e = EPISODES.find((x) => x.race_slug === r.slug);
+  return e ? `\n<p class="note">Prefer to listen? <a href="${BASE}${PODCAST_PATH}#ep-${e.n}">${esc(e.title)}</a>, ${Math.round(e.duration_s / 60)} min on The Long Run podcast (voiced by AI).</p>` : "";
 }
 
 function cardHtml(r, why = "") {
@@ -555,7 +562,7 @@ function milesApart(a, b) {
   return 3958.8 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 const monthOf = (r) => (r.edition_date ? Number(r.edition_date.slice(5, 7)) : null);
-function similarRaces(r, all, n = 6) {
+function rankSimilar(r, all) {
   const g = DIST_ORDER.indexOf(distGroup(r).slug), m = monthOf(r);
   return all.filter((x) => x.slug !== r.slug).map((x) => {
     const gap = Math.abs(DIST_ORDER.indexOf(distGroup(x).slug) - g), mi = milesApart(r, x), mx = monthOf(x);
@@ -564,8 +571,31 @@ function similarRaces(r, all, n = 6) {
     const why = [gap === 0 ? `Also a ${distGroup(x).slug === "100-mile" && Number(x.distance_mi) >= 110 ? "100+ mile race" : DIST_ONE[distGroup(x).slug]}` : null,
       x.state && x.state === r.state ? `also in ${stateName(r.state)}` : mi != null ? `${num(Math.round(mi / 10) * 10 || 10)} mi away` : null,
       mGap === 0 ? "same month" : null].filter(Boolean).join(", ");
-    return { race: x, why: why ? why[0].toUpperCase() + why.slice(1) : "", score };
-  }).sort((a, b) => a.score - b.score).slice(0, n);
+    return { race: x, why: why ? why[0].toUpperCase() + why.slice(1) : "", score, back: score - gap * 1500 };
+  }).sort((a, b) => a.score - b.score);
+}
+// Top 6 matches, plus a link back: a race that fewer than 3 other guides picked (few races of its distance or area) is
+// also added to the lists of its own closest matches (here nearness counts for more than distance class), so no race guide is left without links from other guides (job 667).
+const SIMILAR_N = 6, SIMILAR_MIN_IN = 3, SIMILAR_MAX_EXTRA = 2;
+let similarMap = null;
+function similarRaces(r, all) {
+  if (!similarMap) {
+    const ranked = new Map(all.map((x) => [x.slug, rankSimilar(x, all)])), extra = new Map();
+    similarMap = new Map([...ranked].map(([s, l]) => [s, l.slice(0, SIMILAR_N)]));
+    const inbound = new Map(all.map((x) => [x.slug, 0]));
+    for (const l of similarMap.values()) for (const { race } of l) inbound.set(race.slug, inbound.get(race.slug) + 1);
+    for (const x of all) {
+      let need = SIMILAR_MIN_IN - inbound.get(x.slug);
+      for (const { race } of [...ranked.get(x.slug)].sort((a, b) => a.back - b.back)) {
+        if (need <= 0) break;
+        const list = similarMap.get(race.slug), added = extra.get(race.slug) || 0;
+        if (added >= SIMILAR_MAX_EXTRA || list.some((y) => y.race.slug === x.slug)) continue;
+        list.push(ranked.get(race.slug).find((y) => y.race.slug === x.slug));
+        extra.set(race.slug, added + 1); need--;
+      }
+    }
+  }
+  return similarMap.get(r.slug) || [];
 }
 
 function listPage({ path, title, h1, intro, items, extra = "" }) {
@@ -600,7 +630,7 @@ ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class=
 <a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a>
 <a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a>
 <a class="chip" href="${BASE}${GUIDES_PATH}"><b>Free ultra guides &amp; checklists</b></a>
-<a class="chip" href="${STORY_URL}">Share your race report</a></div>`;
+${EPISODES.length ? `<a class="chip" href="${BASE}${PODCAST_PATH}">The Long Run podcast</a>\n` : ""}<a class="chip" href="${STORY_URL}">Share your race report</a></div>`;
 
 write(`${BASE}/index.html`, listPage({
   path: `${BASE}/`, title: "Race Training Plans & Course Guides | 100 Mile Supply",

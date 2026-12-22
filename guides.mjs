@@ -89,7 +89,10 @@ export function guidesPages(guides, h) {
   const url = (g) => `${BASE}${GUIDES_PATH}${g.slug}/`;
   const catName = Object.fromEntries(CATS);
   for (const g of guides) {
-    const related = guides.filter((x) => x.category === g.category && x.slug !== g.slug).slice(0, 6);
+    // The next 6 guides in the category, wrapping around, so every guide is linked by its neighbours. (Taking the first
+    // 6 by title left the guides at the end of each category with no links except the index, job 667.)
+    const cat = guides.filter((x) => x.category === g.category), at = cat.indexOf(g);
+    const related = [...cat.slice(at + 1), ...cat.slice(0, at)].slice(0, 6);
     const printable = isPrintable(g);
     const body = `<p class="note noprint"><a href="${BASE}${GUIDES_PATH}">Ultra guides</a> › ${esc(catName[g.category] || "Guides")}</p>
 <section class="hero"><div class="kicker">${esc(catName[g.category] || "Guide")}</div><h1>${esc(g.title)}</h1>

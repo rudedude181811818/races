@@ -77,7 +77,7 @@ Do not hand out medication, including ibuprofen. Do not diagnose. Keep the runne
 
 ## When a runner wants to quit
 
-Do not talk them into it or out of it in the first minute. Get food and fluid into them, warm them up or cool them down, and give it ten to fifteen minutes. Many runners who want to drop feel different after calories. If they still want to stop, or if they missed the cutoff, follow the race's drop process exactly: the bib number gets reported to the captain or timing so nobody goes searching the course for them.
+Do not talk them into it or out of it in the first minute. Get food and fluid into them, warm them up or cool them down, and give it ten to fifteen minutes. Many runners who want to drop feel different after calories. Our guide on [when to drop and when to push on](/races/guides/when-to-drop-or-push-on/) lists the warning signs that mean stop. If they still want to stop, or if they missed the cutoff, follow the race's drop process exactly: the bib number gets reported to the captain or timing so nobody goes searching the course for them.
 
 Cutoffs are the race director's rule, not yours to bend. Be kind and be clear.
 

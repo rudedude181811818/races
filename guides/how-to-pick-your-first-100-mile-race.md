@@ -49,7 +49,7 @@ Some of the best known 100-milers use lotteries with long odds, and some need a 
 
 ## 7. Count back from race day
 
-Most runners coming from a 50-mile or 100K base need five to six months of focused training. Count backward from the race date and look at what that block overlaps. A big work season, a move or a new baby during your peak weeks is a real cost. Also check the travel. A race you can drive to is simpler, cheaper and easier for crew to reach than one that needs flights and a rental car.
+Most runners coming from a 50-mile or 100K base need five to six months of focused training. Our [first 100-mile training plan overview](/races/guides/first-100-mile-training-plan/) shows how those months fit together. Count backward from the race date and look at what that block overlaps. A big work season, a move or a new baby during your peak weeks is a real cost. Also check the travel. A race you can drive to is simpler, cheaper and easier for crew to reach than one that needs flights and a rental car.
 
 ## 8. Decide what kind of help you want
 
