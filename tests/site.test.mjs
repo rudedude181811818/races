@@ -135,7 +135,8 @@ test("leaked notes are dropped, the facts next to them stay", () => {
   assert.match(words(pages.get("registration-2027/index.html")), /The race says entry opens in spring\./);
 });
 test("text cleaner: good sentences are left alone", () => {
-  for (const s of ["Can I get a refund if I cannot run?", "The race did not find a new date.", "Aid at mile 7.5. Cutoff 5:00 p.m. at St. Mary's.", "See race.org/a_b for more.", "Runners who asked for a deferral got one.", "", null, undefined]) assert.equal(cleanNote(s), s);
+  for (const s of ["Can I get a refund if I cannot run?", "The race did not find a new date.", "Aid at mile 7.5. Cutoff 5:00 p.m. at St. Mary's.", "See race.org/a_b for more.", "Runners who asked for a deferral got one.", "Email race_director@trail.org or follow @trail_race and #trail_run.", "Download entry_form.pdf or see run_signup.com first.",
+    "The instructions ask runners to park at the school.", "Use the email you provided for entry.", "A waiver left blank is refused.", "", null, undefined]) assert.equal(cleanNote(s), s);
   assert.equal(cleanNote("Race day is Oct 2. I could not confirm the start time. Cutoff is 7.5 hours."), "Race day is Oct 2. Cutoff is 7.5 hours.");
   assert.equal(cleanNote("As your prompt asked, here is the date."), "");
   assert.equal(sourceNote("elevation_gain_ft (7,503), lat, lon"), "elevation gain (7,503), start location");

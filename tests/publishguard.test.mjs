@@ -27,6 +27,8 @@ test("rule: the same race sent many times counts once", () => {
 });
 test("last manifest: missing, broken or empty stops the build instead of skipping the check", () => {
   assert.equal(lastCount(manifest(3)), 3);
+  const twice = join(dir(), "twice.json"); writeFileSync(twice, JSON.stringify({ races: [...rows(3).races, ...rows(3).races] }));
+  assert.equal(lastCount(twice), 3, "a race listed twice counts once, like in the export");
   assert.equal(lastCount("none"), null);
   assert.equal(lastCount(undefined), null);
   assert.throws(() => lastCount("/nowhere/last.json"));

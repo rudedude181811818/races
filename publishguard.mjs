@@ -21,5 +21,5 @@ export function lastCount(path) {
   if (!path || path === "none") return null;
   const m = JSON.parse(readFileSync(path, "utf8"));
   if (!Array.isArray(m.races) || !m.races.length) throw new Error(`${path} lists no races, so the size of the live site is unknown`);
-  return m.races.length;
+  return new Set(m.races.map((r) => r.slug)).size; // counted the same way as the new export
 }

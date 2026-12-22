@@ -5,16 +5,18 @@ const WORDS = {
   elevation_gain_ft: "elevation gain", elevation_loss_ft: "elevation loss", high_point_ft: "high point", low_point_ft: "low point", course_type: "course type",
   aid_stations: "aid stations", aid_list_note: "aid station list", field_size: "field size", finish_rate_pct: "finish rate", mandatory_gear: "required gear",
 };
-const FIELD = /(?<![\w/.=&?-])[a-z]+(?:_[a-z]+)+_?(?![\w/=-])/g;
+// Not a field name when it is part of a web address, an email address, an @handle, a #tag or a file name.
+const FIELD = /(?<![\w/.=&?@#-])[a-z]+(?:_[a-z]+)+_?(?![\w/=@-]|\.(?:com|org|net|run|us|co|pdf|html?|php|aspx?|docx?|xlsx?|jpe?g|png)\b)/g;
 const plainField = (k) => WORDS[k] || k.replace(/_(ft|mi|pct|hours)$/, "").replace(/_+/g, " ").trim();
 
 // A researcher (or a model) talking to itself or to whoever asked, instead of to a runner.
 const SELF = [
   /\bI (?:did not|didn['’]t|could not|couldn['’]t|was not able|was unable|cannot|can['’]t|have not|haven['’]t|only) (?:able to )?(?:find|found|confirm|verify|see|locate|access|open|reach|check)\b/i,
   /\bI (?:found|searched|assumed|estimated|inferred|left)\b/i,
-  /\b(?:your|the) (?:notes?|prompt|hint|brief|instructions?) (?:said|says|asks?|asked|states?|stated|mentions?|mentioned|gave)\b/i,
-  /\b(?:as an AI|language model|system prompt|you (?:asked|provided) (?:me|for)|the user (?:asked|said|wants))\b/i,
-  /\bnot in any source\b|\bleft (?:empty|blank|null|as \[\])|\bset to null\b|\bnot (?:from a source page|taken from a web)|\bno fetched page\b/i,
+  // "the notes say" and "the instructions ask" are kept: races write notes and instructions for runners too.
+  /\b(?:your (?:notes?|instructions?)|(?:your|the) (?:prompt|hint|brief)) (?:said|says?|asks?|asked|states?|stated|mentions?|mentioned|gave)\b/i,
+  /\b(?:as an AI|language model|system prompt|you (?:asked|provided) me|the user (?:asked|said|wants))\b/i,
+  /\bnot in any source\b|\bleft (?:null|as \[\])|\b(?:\w+_\w+|fields?|lists?|values?) (?:(?:is|are|was|were) )?left (?:empty|blank)\b|\bset to null\b|\bnot (?:from a source page|taken from a web)|\bno fetched page\b/i,
 ];
 export const isSelfTalk = (s) => SELF.some((re) => re.test(String(s ?? "")));
 export const hasFieldName = (s) => (String(s ?? "").match(FIELD) || []).length > 0;
