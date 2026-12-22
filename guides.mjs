@@ -18,7 +18,7 @@ export function loadGuides() {
     const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     const meta = {};
     if (m) for (const line of m[1].split("\n")) { const i = line.indexOf(":"); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
-    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", race: meta.race || "", faq: /^y/i.test(meta.faq || ""), md: m ? m[2] : raw };
+    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", race: meta.race || "", faq: /^y/i.test(meta.faq || ""), app: /^y/i.test(meta.app || ""), md: m ? m[2] : raw };
   }).sort((a, b) => a.title.localeCompare(b.title));
 }
 
@@ -79,6 +79,11 @@ export function faqItems(md) {
     .filter(([q]) => /^\d+\. .*\?\s*$/.test(q)).map(([q, a]) => ({ "@type": "Question", name: plain(q.replace(/^\d+\. /, "")), acceptedAnswer: { "@type": "Answer", text: plain(a) } }));
 }
 
+// 100 Mile Coach box under a how-to guide (front matter "app: yes"), the same box the race guides carry (job 790).
+const appBox = (g, esc, appUrl) => `<div class="card noprint" id="app" style="margin:28px 0"><h2 style="margin-top:0">Turn this overview into your own weekly plan</h2>
+<p>Set your goal race in the 100 Mile Coach app. It builds a week-by-week plan from your current running and the days you can train, then adjusts it when you miss a run or feel great. Free to start on iPhone. The full plan is a paid subscription.</p>
+<p style="margin:14px 0 0"><a class="btn" data-ax-app="howto:${esc(g.slug)}" href="${esc(appUrl("howto"))}" rel="noopener">See 100 Mile Coach on the App Store</a></p></div>
+`;
 const isPrintable = (g) => /checklist|log\b|first aid kit/i.test(g.title) || /printable/i.test(g.md.slice(0, 300));
 const GUIDE_CSS = `<style>
 .guide h2{margin-top:30px}.guide p,.guide li{line-height:1.65}.guide ul,.guide ol{padding-left:22px}.guide li{margin:5px 0}
@@ -92,7 +97,7 @@ const GUIDE_CSS = `<style>
 </style>`;
 
 export function guidesPages(guides, h) {
-  const { BASE, ORIGIN, esc, page, planBox } = h;
+  const { BASE, ORIGIN, esc, page, planBox, appUrl } = h;
   if (!guides.length) return [];
   const out = [];
   const url = (g) => `${BASE}${GUIDES_PATH}${g.slug}/`;
@@ -108,7 +113,7 @@ export function guidesPages(guides, h) {
 ${printable ? `<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print this page</button></p>` : ""}</section>
 <p class="planlink noprint"><a href="#plan">Free 12-week plan for your first 50K &darr;</a></p>
 <article class="guide">${renderMd(g.md, esc)}</article>
-<div id="plan">${planBox(`guide:${g.slug}:end`)}</div>
+${g.app ? appBox(g, esc, appUrl) : ""}<div id="plan">${planBox(`guide:${g.slug}:end`)}</div>
 ${related.length ? `<h2 class="noprint">More ${esc((catName[g.category] || "guides").toLowerCase())}</h2><ul class="glist noprint">${related.map((x) => `<li><a href="${url(x)}">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
 <p class="noprint"><a href="${BASE}${GUIDES_PATH}">All ultra guides</a> · <a href="${BASE}/">Race-by-race course guides</a></p>`;
     out.push({ path: url(g), html: page({
