@@ -33,7 +33,7 @@ export function first50kPage(races, h) {
     const listed = (f.aid_stations || []).filter((a) => typeof a.mile === "number" && a.mile > 0);
     let gap = null;
     if (!f.aid_list_note && listed.length >= 3 && Math.max(...listed.map((a) => a.mile)) >= dist - 8) {
-      const g = Math.max(...aidRows(r).map((a) => a.gap));
+      const g = Math.max(...aidRows(r).map((a) => a.dry));
       if (g <= 10) gap = r1(g);
     }
     const pts = [], pros = [], cons = [];

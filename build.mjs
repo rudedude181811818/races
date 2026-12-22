@@ -344,9 +344,14 @@ ${more}`;
 // ---------- race page ----------
 function aidRows(r) {
   const f = r.facts, aids = (f.aid_stations || []).filter((a) => typeof a.mile === "number").sort((a, b) => a.mile - b.mile);
-  let prev = 0;
-  const rows = aids.map((a) => { const gap = Math.round((a.mile - prev) * 10) / 10; prev = a.mile; return { ...a, gap }; });
-  if (f.distance_mi && aids.length && aids[aids.length - 1].mile < Number(f.distance_mi) - 0.3) rows.push({ name: "Finish", mile: Number(f.distance_mi), gap: Math.round((Number(f.distance_mi) - prev) * 10) / 10, cutoff: f.time_limit_hours ? `${f.time_limit_hours} h limit` : null });
+  // dry = miles since the last stop that has aid or water; a row named "... no aid ..." is only a checkpoint.
+  let prev = 0, lastAid = 0;
+  const rows = aids.map((a) => {
+    const gap = Math.round((a.mile - prev) * 10) / 10, dry = Math.round((a.mile - lastAid) * 10) / 10, noAid = /\bno aid\b/i.test(a.name || "");
+    prev = a.mile; if (!noAid) lastAid = a.mile;
+    return { ...a, gap, dry, noAid };
+  });
+  if (f.distance_mi && aids.length && aids[aids.length - 1].mile < Number(f.distance_mi) - 0.3) rows.push({ name: "Finish", mile: Number(f.distance_mi), gap: Math.round((Number(f.distance_mi) - prev) * 10) / 10, dry: Math.round((Number(f.distance_mi) - lastAid) * 10) / 10, cutoff: f.time_limit_hours ? `${f.time_limit_hours} h limit` : null });
   return rows;
 }
 function gapChart(rows) {
@@ -354,7 +359,7 @@ function gapChart(rows) {
   const W = 900, H = 220, padL = 36, padR = 64, padB = 46, top = 16; // padR: room for the last rotated station label
   const max = Math.max(...rows.map((r) => r.gap));
   const bw = (W - padL - padR) / rows.length;
-  const longest = rows.reduce((a, b) => (b.gap > a.gap ? b : a));
+  const longest = rows.reduce((a, b) => (b.dry > a.dry ? b : a)), via = longest.dry > longest.gap;
   const bars = rows.map((r, i) => {
     const h = (r.gap / max) * (H - padB - top), x = padL + i * bw + 3, y = H - padB - h;
     const hot = r === longest;
@@ -362,9 +367,9 @@ function gapChart(rows) {
       (bw > 26 ? `<text x="${(x + (bw - 6) / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="11" fill="#a3a3a3">${r.gap}</text>` : "") +
       `<text transform="translate(${(x + (bw - 6) / 2).toFixed(1)},${H - padB + 12}) rotate(40)" font-size="10" fill="#a3a3a3">${esc(r.name.slice(0, 16))}</text></g>`;
   }).join("");
-  return `<figure style="margin:14px 0"><svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="Miles between aid stations; the longest gap is ${longest.gap} miles, before ${esc(longest.name)}">
+  return `<figure style="margin:14px 0"><svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="Miles between aid stations; the longest stretch without aid is ${longest.dry} miles, before ${esc(longest.name)}">
 <text x="0" y="12" font-size="12" fill="#a3a3a3">miles</text>${bars}</svg>
-<figcaption class="note">Miles between aid stations. Longest stretch (green): ${longest.gap} mi, arriving at ${esc(longest.name)}.</figcaption></figure>`;
+<figcaption class="note">Miles between aid stations. ${via ? "Longest stretch without aid" : "Longest stretch (green)"}: ${longest.dry} mi, arriving at ${esc(longest.name)}${via ? ", because the checkpoint before it has no aid" : ""}.</figcaption></figure>`;
 }
 
 const planLine = (r) => {

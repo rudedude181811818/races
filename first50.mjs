@@ -26,7 +26,7 @@ function score(r, h) {
   const listed = (f.aid_stations || []).filter((a) => typeof a.mile === "number" && a.mile > 0);
   let gap = null;
   if (!f.aid_list_note && listed.length >= 5 && Math.max(...listed.map((a) => a.mile)) >= dist - 12) {
-    const g = Math.max(...h.aidRows(r).map((a) => a.gap));
+    const g = Math.max(...h.aidRows(r).map((a) => a.dry));
     if (g <= 12) gap = r1(g);
   }
   const pts = [], pros = [], cons = [];
