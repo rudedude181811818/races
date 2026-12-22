@@ -5,6 +5,8 @@ description: Two short strength sessions a week for ultrarunners: what the resea
 source: strength-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-22
+plan_before: How it changes through the year
+plan_line: Need the running half of that week? This plan has every run laid out, so you only add the two strength sessions.
 ---
 Most ultrarunners would rather run than lift. That is fair, but two short strength sessions a week can make every mile cost less energy and help your legs hold together late in a 100-miler. Here is what the research says and a simple way to fit it into a training week.
 

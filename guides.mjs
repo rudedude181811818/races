@@ -18,7 +18,7 @@ export function loadGuides() {
     const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     const meta = {};
     if (m) for (const line of m[1].split("\n")) { const i = line.indexOf(":"); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
-    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", race: meta.race || "", published: meta.published || "", updated: meta.updated || meta.published || "", faq: /^y/i.test(meta.faq || ""), app: /^y/i.test(meta.app || ""), md: m ? m[2] : raw };
+    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", race: meta.race || "", published: meta.published || "", updated: meta.updated || meta.published || "", faq: /^y/i.test(meta.faq || ""), app: /^y/i.test(meta.app || ""), planBefore: meta.plan_before || "", planLine: meta.plan_line || "", md: m ? m[2] : raw };
   }).sort((a, b) => a.title.localeCompare(b.title));
 }
 
@@ -79,6 +79,15 @@ export function faqItems(md) {
     .filter(([q]) => /^\d+\. .*\?\s*$/.test(q)).map(([q, a]) => ({ "@type": "Question", name: plain(q.replace(/^\d+\. /, "")), acceptedAnswer: { "@type": "Answer", text: plain(a) } }));
 }
 
+// The plan box normally closes a guide. With front matter "plan_before: <heading text>" it sits just above that heading instead,
+// where the reader has just finished the part about training, with "plan_line" tying it to the guide (job 990). Still one box per page.
+export function splitForPlan(g) {
+  if (!g.planBefore) return [g.md, ""];
+  const lines = g.md.split("\n"), at = lines.findIndex((l) => /^#{2,3} /.test(l) && l.replace(/^#+ /, "").trim() === g.planBefore);
+  if (at < 0) throw new Error(`guides/${g.slug}.md: plan_before names a heading that isn't there: "${g.planBefore}"`);
+  return [lines.slice(0, at).join("\n"), lines.slice(at).join("\n")];
+}
+
 // 100 Mile Coach box under a how-to guide (front matter "app: yes"), the same box the race guides carry (job 790).
 const appBox = (g, esc, appUrl) => `<div class="card noprint" id="app" style="margin:28px 0"><h2 style="margin-top:0">Turn this overview into your own weekly plan</h2>
 <p>Set your goal race in the 100 Mile Coach app. It builds a week-by-week plan from your current running and the days you can train, then adjusts it when you miss a run or feel great. Free to start on iPhone. The full plan is a paid subscription.</p>
@@ -94,7 +103,7 @@ const LISTS = [
 const findRace = (g, { BASE, has }) => { const l = LISTS.filter(([re, p]) => re.test(g.slug) && has(p)); return l.length ? `<p class="note noprint" id="find-race"><b>Find a race:</b> ${l.map(([, p, t]) => `<a href="${BASE}${p}">${t}</a>`).join(" · ")}</p>\n` : ""; };
 const isPrintable = (g) => /checklist|log\b|first aid kit/i.test(g.title) || /printable/i.test(g.md.slice(0, 300));
 const GUIDE_CSS = `<style>
-.guide h2{margin-top:30px}.guide p,.guide li{line-height:1.65}.guide ul,.guide ol{padding-left:22px}.guide li{margin:5px 0}
+.guide h2{margin-top:30px}.guide .planbox h2{margin-top:0}.guide p,.guide li{line-height:1.65}.guide ul,.guide ol{padding-left:22px}.guide li{margin:5px 0}
 .guide ul.checks{list-style:none;padding-left:0}.guide .box{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-radius:3px;margin-right:6px;vertical-align:-2px}
 .guide .tbl{overflow-x:auto;margin:14px 0}.guide table{border-collapse:collapse;width:100%;font-size:15px}.guide th,.guide td{border:1px solid #333;padding:7px 9px;text-align:left;vertical-align:top}
 .guide .note-box{border-left:4px solid #92be2b;padding:10px 14px;margin:14px 0;background:rgba(146,190,43,.08)}
@@ -116,12 +125,14 @@ export function guidesPages(guides, h) {
     const cat = guides.filter((x) => x.category === g.category), at = cat.indexOf(g);
     const related = [...cat.slice(at + 1), ...cat.slice(0, at)].slice(0, 6);
     const printable = isPrintable(g);
+    const [before, after] = splitForPlan(g);
+    const box = `<div id="plan">${planBox(`guide:${g.slug}:${after ? "mid" : "end"}`, { line: g.planLine })}</div>`;
     const body = `<p class="note noprint"><a href="${BASE}${GUIDES_PATH}">Ultra guides</a> › ${esc(catName[g.category] || "Guides")}</p>
 <section class="hero"><div class="kicker">${esc(catName[g.category] || "Guide")}</div><h1>${esc(g.title)}</h1>
 ${printable ? `<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print this page</button></p>` : ""}</section>
 <p class="planlink noprint"><a href="#plan">Free 12-week plan for your first 50K &darr;</a></p>
-<article class="guide">${renderMd(g.md, esc)}</article>
-${g.updated ? `<p class="note">Last updated ${esc(day(g.updated))}.</p>\n` : ""}${findRace(g, h)}${g.app ? appBox(g, esc, appUrl) : ""}<div id="plan">${planBox(`guide:${g.slug}:end`)}</div>
+<article class="guide">${renderMd(before, esc)}${after ? `\n${box}\n${renderMd(after, esc)}` : ""}</article>
+${g.updated ? `<p class="note">Last updated ${esc(day(g.updated))}.</p>\n` : ""}${findRace(g, h)}${g.app ? appBox(g, esc, appUrl) : ""}${after ? "" : box}
 ${related.length ? `<h2 class="noprint">More ${esc((catName[g.category] || "guides").toLowerCase())}</h2><ul class="glist noprint">${related.map((x) => `<li><a href="${url(x)}">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
 <p class="noprint"><a href="${BASE}${GUIDES_PATH}">All ultra guides</a> · <a href="${BASE}/">Race-by-race course guides</a></p>`;
     out.push({ path: url(g), updated: g.updated, html: page({

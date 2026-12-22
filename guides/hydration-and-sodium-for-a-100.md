@@ -5,6 +5,8 @@ description: Most runners worry about drinking too little in a 100-miler. The re
 source: hydration-sodium-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-22
+plan_before: Sources
+plan_line: Practice drinking to thirst on long training runs, well before a 100. This plan puts those long runs on real dates.
 ---
 Most runners worry about drinking too little in a 100-miler. The research points the other way. The more dangerous mistake is drinking too much, and salt tablets do not protect you from it. Here is what the evidence says and how to build a simple plan around it.
 

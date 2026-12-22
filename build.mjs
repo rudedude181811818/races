@@ -269,11 +269,11 @@ addEventListener("beforeprint",function(){document.querySelectorAll("main detail
 // "dated to your race"). 50K guides with a confirmed date a full plan away pass {name, date} and get that race day filled in;
 // other guides pass {name}. planbox.js folds race day and weekly miles into one line, so the first ask is only an email.
 // kind: "marathon" and "100-mile" race guides get a headline that fits those readers (decision 1685, job 801).
-function planBox(src, { top = false, name = "", date = "", kind = "" } = {}) {
+function planBox(src, { top = false, name = "", date = "", kind = "", line = "" } = {}) {
   const head = date ? `Free 12-week plan for ${name}` : kind === "marathon" ? "A 50K is only about 5 miles past a marathon" : name && kind === "100-mile" ? `Is ${name} the dream? Start with a 50K` : name ? `Not ready for ${name} yet? Start with a 50K` : "Free 12-week plan for your first 50K";
   const lead = date ? `Every run for 12 weeks, counted back from race day on ${fmtDate(date)}.` : name ? "Get our free 12-week first 50K plan by email: every run on a real date, plus a calendar file." : "Every run for 12 weeks by email, on real dates, plus a calendar file.";
   return `<div class="planbox noprint${top ? " top" : ""}" id="free-plan"><h2>${esc(head)}</h2>
-<p>${esc(lead)}</p>
+${line ? `<p>${esc(line)}</p>\n` : ""}<p>${esc(lead)}</p>
 <form data-plan data-src="${esc(src)}"${date ? ` data-race="${esc(date)}"` : ""}><input type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Email">
 <label>Race day<input type="date" name="race"></label>
 <label>Miles a week now<select name="base"><option value="20">About 20</option><option value="25" selected>About 25</option><option value="30">About 30</option><option value="35">35+</option></select></label>
