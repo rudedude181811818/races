@@ -27,5 +27,19 @@
     "kind": "race",
     "db_id": 9,
     "hosts": "Jess and Mike (AI voices)"
+  },
+  {
+    "n": 3,
+    "title": "Moab 240 Endurance Run: 2027 lottery, course and cutoffs",
+    "summary": "How the Moab 240 works, from the lottery dates and course to cutoffs, sleep stations, required gear and one workout to try this week. This episode is voiced by AI.",
+    "file": "003.mp3",
+    "transcript": "003.txt",
+    "pub": "2026-12-22T22:02:55Z",
+    "duration_s": 549,
+    "bytes": 4388823,
+    "race_slug": "moab-240",
+    "kind": "race",
+    "db_id": 11,
+    "hosts": "Jess and Mike (AI voices)"
   }
 ]
