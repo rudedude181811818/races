@@ -3,12 +3,19 @@
 import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
+import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
 // Live race-dates calendar feed (edge function races-cal, test 240). race.js adds a per-browser &s= token to these hrefs.
 const CAL_HOST = "qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal";
 export function calLinks(src, lead) {
   const base = `${CAL_HOST}?src=${src}`;
   const web = `webcal://${base}`;
   return `<p class="calsub noprint">${lead} <a id="calsub" data-cal="${base}" href="${web}">iPhone, Mac or Outlook</a> · <a id="calg" data-cal="${base}" href="https://calendar.google.com/calendar/render?cid=${encodeURIComponent(web)}" target="_blank" rel="noopener">Google Calendar</a></p>`;
+}
+// One-event links for the day entry opens (entrycal.mjs), inside the hero box of guides whose entry has not opened.
+function entryCal(r) {
+  if (!entrySoon(r.facts?.registration, buildTime.slice(0, 10))) return "";
+  const ev = entryEvent(r, shortName(r), ORIGIN, BASE);
+  return `<p class="calsub" style="margin:4px 0 0">Or add it to your calendar: <a href="${BASE}/${r.slug}/entry-opens.ics">Apple or Outlook</a> · <a href="${esc(googleLink(ev))}" target="_blank" rel="noopener">Google</a></p>`;
 }
 function calFuture(reg, buildTime) {
   const today = buildTime.slice(0, 10), d = /^\d{4}-\d{2}-\d{2}$/;
@@ -456,7 +463,7 @@ function racePage(r0, all) {
 <p class="sub">${esc(c.intro)}</p>
 <div class="meta"><span class="chip">${esc(dateLabel(r))}</span><span class="chip">${esc(place(r))}</span>${f.distance_label ? `<span class="chip">${esc(f.distance_label)}</span>` : ""}${f.elevation_gain_ft ? `<span class="chip">${num(f.elevation_gain_ft)} ft gain</span>` : ""}</div>
 <div class="capture noprint"><p>${heroHook}</p>
-${signupBox(r.slug, heroBtn)}</div>
+${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
 <p class="herolinks noprint"><a href="#plan">See the race plan</a> · <a href="#pacing">Pace calculator</a> · <a href="#free-plan">Free 50K plan</a></p>
 </section>
 
@@ -677,10 +684,10 @@ for (const [s, items] of states) {
 }
 // 2027 ultra calendar plus one page per busy month (months.mjs, job 311). Thin months redirect to the calendar.
 const months = monthPages(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, stateName, signupBox, buildTime, page, planUrl, planFits });
-for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
+for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); if (entrySoon(r.facts?.registration, buildTime.slice(0, 10))) write(`${BASE}/${r.slug}/entry-opens.ics`, ics(entryEvent(r, shortName(r), ORIGIN, BASE), buildTime)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
 
 // 2027 registration and lottery calendar (registration.mjs)
-writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks }));
+writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks, entrySoon }));
 urls.push(`${ORIGIN}${BASE}/registration-2027/`);
 
 // "Best first 100-mile races" ranking hub (first100.mjs), built from the same facts so it stays in sync.
