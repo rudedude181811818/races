@@ -132,7 +132,7 @@ Everything above should fit on one page, front and back:
 - **Each stop:** three things to hand over, and one question to ask
 - **Back:** printed directions, gas stops, nap times and who drives when
 
-You can fill in the arrival times with the free crew sheet tool linked from our race guides. For seven races we have already pulled the rules together: [Western States](/races/guides/western-states-100-crew-sheet/), [Leadville](/races/guides/leadville-100-crew-sheet/), [Javelina](/races/guides/javelina-jundred-crew-sheet/), [Tunnel Hill](/races/guides/tunnel-hill-100-crew-sheet/), [Cocodona 250](/races/guides/cocodona-250-crew-sheet/), [Badwater 135](/races/guides/badwater-135-crew-sheet/) and [UTMB](/races/guides/utmb-crew-sheet/). Print three copies. One stays in the car, one goes in the backpack and one goes to your home base person.
+You can work out the arrival times with our free [finish and cutoff planner](/races/planner/). Pick the race and the goal time, tick the stops you will drive to, and print it. For seven races we have already pulled the rules together: [Western States](/races/guides/western-states-100-crew-sheet/), [Leadville](/races/guides/leadville-100-crew-sheet/), [Javelina](/races/guides/javelina-jundred-crew-sheet/), [Tunnel Hill](/races/guides/tunnel-hill-100-crew-sheet/), [Cocodona 250](/races/guides/cocodona-250-crew-sheet/), [Badwater 135](/races/guides/badwater-135-crew-sheet/) and [UTMB](/races/guides/utmb-crew-sheet/). Print three copies. One stays in the car, one goes in the backpack and one goes to your home base person.
 
 ## Practice on something small
 

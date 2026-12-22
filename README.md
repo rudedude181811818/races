@@ -27,6 +27,11 @@ Each run reads the database once. `readdb.mjs` (and `get()` in `reels/bot/run.py
 seconds (or as long as the server asks), then stops with one clear error line. A complete answer that the publishing rule refuses is read twice, not six times. `indexnow.mjs` runs after publishing and reads nothing: it uses the `manifest.json` and
 `sitemap.xml` the build just wrote, and a problem there is a warning, not a failed run.
 
+## Finish and cutoff planner
+
+`/races/planner/` (`planner.mjs`, `assets/planner.js`) and the calculator on every guide (`assets/race.js`) share one file of maths and warnings, `assets/pace.js`.
+The stations of all races are written into the page when it is built, so it needs no database. The year of a list comes from the source notes (`listYear`).
+
 ## Tests
 
 `node --test entrystatus.test.mjs tests/*.test.mjs` builds the whole site from made-up races (`tests/fixtures/export.mjs`) and checks the pages.

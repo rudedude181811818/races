@@ -80,7 +80,7 @@ Never seen the course? Our guide to [crewing a race from afar](/races/guides/cre
 ## Quick crew checklist
 
 - Read the race rules and crew access maps
-- Print the crew sheet with times and cutoffs
+- Print the crew sheet with times and cutoffs (the free [race planner](/races/planner/) makes one from your runner's goal time)
 - Pack the car in labeled bins
 - Arrive at each stop early
 - Ask, act, and send them out fast

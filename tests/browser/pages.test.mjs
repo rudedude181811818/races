@@ -58,7 +58,7 @@ async function open(size) {
 test("the site has every page type", () => {
   assert.ok(pages.length > 100, `${pages.length} pages`);
   for (const p of ["", "404.html", "bear-100/", "distance/50k/", "state/ut/", "registration-2027/", "first-100-mile-races/", "first-50-mile-races/", "first-50k-races/", "western-states-qualifiers/", "hardrock-100-qualifiers/", "100-mile-races-still-open-2027/",
-    "missed-utmb-lottery-2027/", "ultramarathon-calendar-2027/", "ultramarathons-august-2027/", "guides/", "podcast/", "share-your-race/", "legal/", "plan/", "unsubscribed/"]) assert.ok(pages.includes(p), p);
+    "missed-utmb-lottery-2027/", "ultramarathon-calendar-2027/", "ultramarathons-august-2027/", "guides/", "podcast/", "share-your-race/", "legal/", "plan/", "planner/", "unsubscribed/"]) assert.ok(pages.includes(p), p);
 });
 for (const size of Object.keys(SIZES)) {
   test(`every page at ${SIZES[size].width} px: nothing sticks out, readable colors, thumb-sized taps, headings in order, everything named`, async () => {
@@ -96,3 +96,31 @@ for (const size of Object.keys(SIZES)) {
     assert.deepEqual(bad, []);
   });
 }
+
+for (const size of Object.keys(SIZES)) test(`the planner at ${SIZES[size].width} px: keyboard only, database down, printed`, async () => {
+  const t = await open(size), { page } = t, bad = [], look = async (when) => { for (const b of await t.look()) bad.push(`${when}: ${b}`); }, on = () => page.evaluate(() => document.activeElement.id || document.activeElement.dataset.i);
+  await page.route(/supabase/, (r) => r.abort()); // nothing on this page may need it
+  await page.goto(`${origin}planner/`); await look("empty"); assert.equal(await page.isVisible("#pl-out"), false);
+  // Keyboard: type the race's name in the list, tab on, type a goal, tick a crew stop with the space bar.
+  await page.focus("#pl-race"); await page.keyboard.type("Bear 100"); await page.keyboard.press("Tab"); assert.equal(await on(), "pl-h");
+  assert.equal(await page.inputValue("#pl-race"), "bear-100"); assert.equal(await page.inputValue("#pl-h"), "33"); assert.equal(await page.inputValue("#pl-start"), "06:00");
+  await page.keyboard.type("30"); await page.keyboard.press("Tab"); await page.keyboard.type("30"); await page.keyboard.press("Tab"); assert.equal(await on(), "pl-fade");
+  assert.match(await page.innerText("#pl-say"), /^You make all 3 cutoffs we have\. Tightest: /); await look("bear");
+  await page.focus('[data-i="1"]'); await page.keyboard.press("Space"); assert.equal(await on(), "1", "the same box keeps the focus"); await page.keyboard.press("Tab"); assert.equal(await on(), "2");
+  const ring = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); assert.equal(ring, "solid", "the focus can be seen");
+  assert.match(page.url(), /\?race=bear-100&goal=30%3A30&fade=20&start=06%3A00&crew=1$/);
+  const before = await page.innerText("#pl-table"); await page.reload(); assert.equal(await page.innerText("#pl-table"), before, "the address brings the plan back");
+  // The guide's calculator and the planner agree, and hand over the plan.
+  await page.goto(`${origin}bear-100/`); await page.fill("#goal", "30:30"); await page.selectOption("#fade", "20"); await look("guide with a slowdown");
+  const cells = await page.$$eval("#calc-out tbody tr", (l) => l.map((r) => r.cells[3].textContent)); await page.click("#crew-print"); await page.waitForSelector("#pl-table tbody tr");
+  assert.deepEqual(await page.$$eval("#pl-table tbody td:nth-child(2) b", (l) => l.map((b) => b.textContent)), cells);
+  // Too slow, no list, no cutoffs, no start time, a race with very long names.
+  await page.fill("#pl-h", "50"); assert.match(await page.innerText("#pl-say"), /misses/); await look("too slow");
+  await page.fill("#pl-h", ""); await page.fill("#pl-m", ""); assert.match(await page.innerText("#pl-say"), /Type a goal/); assert.ok(await page.isDisabled("#pl-print")); await look("no goal");
+  for (const [slug, note] of [["no-list-100", /No station list/], ["vermont-100", /Not the full station list[\s\S]*No station cutoffs/], ["bare-marathon", /do not have a start time/], ["lap-test-100", /does not say which year/]]) { await page.selectOption("#pl-race", slug); assert.match(await page.innerText("#pl-notes"), note); await look(slug); if (slug === "bare-marathon") { assert.equal(await page.inputValue("#pl-h"), "", "no limit, so no made-up goal"); await page.fill("#pl-h", "5"); assert.match(await page.innerText("#pl-table"), /Mile 5\s+0:53/); await page.fill("#pl-start", "07:00"); assert.match(await page.innerText("#pl-table"), /12:00 PM/); await look("own start time"); } }
+  // Paper: the sheet and its warnings, nothing else.
+  await page.selectOption("#pl-race", "full-50"); await page.fill("#pl-name", "Sam <Runner>"); await page.check('[data-i="0"]'); await page.check("#pl-only"); await page.emulateMedia({ media: "print" });
+  const paper = await page.innerText("body"); assert.match(paper, /crew sheet/); assert.match(paper, /Runner: Sam <Runner>/); assert.match(paper, /CREW/); assert.match(paper, /does not say which year/); assert.match(paper, /Crew phone/);
+  assert.doesNotMatch(paper, /Lookout|How the slowdown works|Choose a race|first 50K|All race guides/); assert.doesNotMatch(page.url(), /Sam/);
+  await t.close(); assert.deepEqual(bad, []);
+});

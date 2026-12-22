@@ -36,6 +36,7 @@ import { hrqPage, HRQ_PATH, isHrQualifier } from "./hrq.mjs";
 import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides } from "./prepguides.mjs";
+import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
@@ -481,10 +482,7 @@ function racePage(r0, all) {
     ["Course", f.course_type],
   ].filter(([, v]) => v != null && v !== "");
   const related = similarRaces(r, all);
-  const calcData = {
-    distance: Number(f.distance_mi || 0), start: f.start_time || null, date: r.edition_date, limit: f.time_limit_hours || null,
-    aids: rows.map((a) => ({ name: a.name, mile: a.mile, cutoff: a.cutoff || null })),
-  };
+  const calcData = planData(r, rows);
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: (c.faq || []).map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };
   const eventLd = r.edition_date && !r.date_estimated ? [{
     "@context": "https://schema.org", "@type": "SportsEvent", name: f.official_name || r.name, startDate: r.edition_date, sport: "Running",
@@ -535,12 +533,13 @@ ${raceKitNote(r)}
 ${gearSection(r)}
 
 <h2 id="pacing">Free ${esc(r.name)} pace calculator</h2>
-<p>Enter a goal finish time to see when you'd reach each aid station at an even effort, and how much buffer you'd have on each cutoff.</p>
-<div class="calc noprint"><label>Goal finish time <input id="goal" placeholder="e.g. 28:30" size="8"></label><button class="btn" id="calc" type="button">Calculate</button></div>
+<p>${rows.length ? "Enter a goal finish time and how much you expect to slow down. You see when you'd reach each aid station and how much buffer you'd have on each cutoff." : "Enter a goal finish time and how much you expect to slow down. You see when you'd reach each part of the course."}</p>
+<div class="calc noprint"><label>Goal finish time <input id="goal" placeholder="e.g. 28:30" size="8"></label><label>Slowdown <select id="fade">${fadeOptions(0)}</select></label><button class="btn" id="calc" type="button">Calculate</button></div>
 <div id="calc-out"></div>
-${(() => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110 ? `<p class="note noprint">Want to plan for a slowdown? The <a href="${PACE100_URL(`guide_${esc(r.slug)}`)}">100-mile pace calculator</a> adds realistic late-race slowdown, section paces and how many hours you'll need a headlamp.</p>` : ""; })()}
+<p class="noprint" style="margin:14px 0"><a class="btn ghost" id="crew-print" href="${BASE}${PLANNER_PATH}?race=${esc(r.slug)}">Print this plan as a crew sheet</a></p>
+${(() => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110 ? `<p class="note noprint">Want more detail? The <a href="${PACE100_URL(`guide_${esc(r.slug)}`)}">100-mile pace calculator</a> also shows section paces and how many hours you'll need a headlamp.</p>` : ""; })()}
 <script type="application/json" id="calc-data">${JSON.stringify(calcData).replace(/</g, "\\u003c")}</script>
-<p class="note">Even-effort estimate: it splits your time by distance only, so real splits will be slower on climbs and faster on descents. Use it to see where cutoffs get tight.</p>
+<p class="note">This is an estimate by distance only, so real splits will be slower on climbs and faster on descents. Use it to see where cutoffs get tight.</p>
 <div class="card noprint" style="margin-top:16px"><h3>${rows.length ? `Get the printable ${esc(r.name)} pace chart` : `Get the ${esc(r.name)} race-prep emails`}</h3>
 <p>${hook.replace(/^<b>.*?<\/b> /, "").replace(/^./, (x) => x.toUpperCase())}</p>
 ${signupBox(r.slug, hookBtn)}</div>
@@ -590,6 +589,7 @@ ${related.length ? `<div class="noprint"><h2>Similar races</h2><p class="note">P
 <p class="noprint">Finished or DNF, tell the next runner how it went: the hardest moment, one tip, and what you ate. <a href="${STORY_URL}?race=${encodeURIComponent(r.slug)}">Share your race report</a>.</p>
 
 ${appCta(r)}
+<script src="${BASE}/assets/pace.js?v=${buildTime.slice(0, 10)}" defer></script>
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
   return page({
     title: /100 Mile Supply/i.test(c.title) ? c.title : c.title.length <= 60 ? `${c.title} | 100 Mile Supply` : c.title,
@@ -691,6 +691,7 @@ ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class=
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
 <a class="chip" href="${BASE}${CALENDAR_PATH}"><b>2027 calendar by month</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
+<a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
 <a class="chip" href="${PACE100_URL("hub_chip")}"><b>100-mile pace calculator</b></a>
 <a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100s still open for 2027</b></a>
 <a class="chip" href="${BASE}${WSQ_PATH}"><b>Western States qualifiers</b></a>
@@ -756,6 +757,9 @@ if (hrq) { writeDir(`${BASE}${HRQ_PATH.slice(0, -1)}`, hrq); urls.push(`${ORIGIN
 // Calendar and month pages (months.mjs, built above so the guides can link to them).
 for (const p of months.pages) { writeDir(`${BASE}${p.path.slice(0, -1)}`, p.html); urls.push(`${ORIGIN}${BASE}${p.path}`); }
 if (months.pages.length) for (const { from, to } of months.redirects) { const stub = slashStub(`${BASE}${to.slice(0, -1)}`); write(`${BASE}${from}index.html`, stub); write(`${BASE}${from.slice(0, -1)}.html`, stub); }
+// Finish and cutoff planner with a printable crew sheet (planner.mjs): every race's stations are written into the page, so it needs no database.
+const planner = plannerPage(races, { BASE, ORIGIN, esc, page, aidRows, shortName, distGroup, fmtDate, buildTime });
+if (planner) { writeDir(`${BASE}${PLANNER_PATH.slice(0, -1)}`, planner); urls.push(`${ORIGIN}${BASE}${PLANNER_PATH}`); }
 // "Share your race" report form (share.mjs): faceless runner spotlights, posts to ms-club route=spotlight.
 writeDir(`${BASE}/share-your-race`, sharePage(races, { BASE, esc, shortName, page }));
 urls.push(`${ORIGIN}${BASE}/share-your-race/`);
@@ -812,6 +816,7 @@ write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xm
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
+for (const f of ["pace.js", "planner.js"]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
 write(`${BASE}/assets/planbox.js`, readFileSync(new URL("./assets/planbox.js", import.meta.url), "utf8"));
 for (const f of ["favicon.ico", "apple-touch-icon.png"]) write(`${BASE}/${f}`, readFileSync(new URL(`./assets/icons/${f}`, import.meta.url)));
