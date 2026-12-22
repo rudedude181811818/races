@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, appendFile
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { namesDay, movedDates, changedPrices, lostPages, deadLinks, raceDay, prices, allowList, problems } from "../sitecheck.mjs";
+import { namesDay, movedDates, changedPrices, lostPages, deadLinks, raceDay, prices, allowList, problems, pageFaults, MAX_PAGE } from "../sitecheck.mjs";
 import { fixture } from "./fixtures/export.mjs";
 import { build, files } from "./helpers.mjs";
 
@@ -56,8 +56,36 @@ test("links: our own pages, files and anchors", () => {
   assert.deepEqual(bad('<form action="/races/gone.html">'), ["link:/races/gone.html"]);
   for (const fine of ['<a href="https://other.example/races/gone/">', '<a href="/products/hat/">', '<a href="mailto:a@b.c">', '<script>x=\'<a href="/races/gone/">\'</script>', '<!-- <a href="/races/gone/"> -->', '<a href="/races/a/?x=1&amp;y=2#top-part">', '<a href="/races/a/#top">']) assert.deepEqual(bad(fine), [], fine);
 });
+// ---------- faults on single pages ----------
+const OWNER = "google2b041eb891db77ca.html";
+const page = (title, body = "") => `<title>${title}</title><script src="t.js" defer data-aimax-track></script><body>${body}`;
+const SOUND = { [OWNER]: `google-site-verification: ${OWNER}`, "sitemap.xml": "<loc>https://100milesupply.com/races/</loc><loc>https://100milesupply.com/races/a/</loc>" };
+const faults = (site) => ids(pageFaults(Object.keys(site), (f) => site[f]));
+test("faults: a sound site has none, and each fault is named with its page", () => {
+  const site = { ...SOUND, "index.html": page("Home"), "a/index.html": page("A") };
+  assert.deepEqual(faults(site), []);
+  const a = (html) => faults({ ...site, "a/index.html": html });
+  for (const junk of ["Cutoff: undefined", "NaN miles", "${race.name}", "{{name}}", "[object Object]", "Invalid Date", '<img alt="undefined">']) assert.deepEqual(a(page("A", junk)), ["fault:a/:text"], junk);
+  for (const fine of ["<script>if (x === undefined || isNaN(NaN)) y(`${z}`)</script>", "<style>a{b:c}</style>", "<!-- undefined -->", "Nancy ran undefinedly"]) assert.deepEqual(a(page("A", fine)), [], fine);
+  assert.deepEqual(a(page("Home")), ["fault:a/:title"], "a repeated title");
+  assert.deepEqual(a(page(" ")), ["fault:a/:title"], "an empty title");
+  assert.deepEqual(a("<title>A</title>"), ["fault:a/:counter"]);
+  assert.deepEqual(a(page("A", "x".repeat(MAX_PAGE))), ["fault:a/:size"]);
+  const ld = (json) => a(page("A", `<script type="application/ld+json">${json}</script>`));
+  assert.deepEqual(ld('{"name":"A"}'), []);
+  for (const json of ['{"name":"A",}', '{"name":undefined}', '{"startDate":"undefined"}', ""]) assert.deepEqual(ld(json), ["fault:a/:json-ld"], json);
+});
+test("faults: sitemap, Google's file, and pages that are bare on purpose", () => {
+  const site = { ...SOUND, "index.html": page("Home"), "a/index.html": page("A") }, without = (k) => Object.fromEntries(Object.entries(site).filter(([f]) => f !== k));
+  assert.deepEqual(faults({ ...site, "b/index.html": page("B") }), ["fault:b/:sitemap"]);
+  assert.deepEqual(faults({ ...site, "b/index.html": page("B", '<meta name="robots" content="noindex">') }), []);
+  assert.deepEqual(faults({ ...site, "b.html": '<meta http-equiv="refresh" content="0;url=/races/b/">', "embed/x.html": "<table></table>" }), []);
+  assert.deepEqual(faults(without(OWNER)), [`fault:${OWNER}:missing`]);
+  assert.deepEqual(faults({ ...site, [OWNER]: "" }), [`fault:${OWNER}:missing`]);
+  assert.deepEqual(faults(without("sitemap.xml")), ["fault:sitemap.xml:empty"]);
+});
 test("allowed by hand: exactly the named change", () => {
-  const run = (allow, smaller) => ids(problems({ liveFiles: ["x/index.html", "y/index.html"], live: { ...day("2027-08-20"), prices: { plan: { price: "$39", link: "l" } } }, files: ["index.html"], manifest: { ...day("2027-08-21"), prices: { plan: { price: "$29", link: "l" } } }, read: () => '<a href="/races/gone/">', allow: allowList(allow), smaller }));
+  const run = (allow, smaller) => ids(problems({ liveFiles: ["x/index.html", "y/index.html"], live: { ...day("2027-08-20"), prices: { plan: { price: "$39", link: "l" } } }, files: ["index.html", ...Object.keys(SOUND)], manifest: { ...day("2027-08-21"), prices: { plan: { price: "$29", link: "l" } } }, read: (f) => SOUND[f] ?? page("Home", '<a href="/races/gone/">'), allow: allowList(allow), smaller }));
   assert.deepEqual(run(""), ["page:x/", "page:y/", "date:a", "price:plan", "link:/races/gone/"]);
   assert.deepEqual(run("page:x date:a,  price:plan\nlink:/races/gone/"), ["page:y/"]);
   assert.deepEqual(run("", true), ["date:a", "price:plan", "link:/races/gone/"], "allow_smaller is for pages only");
@@ -69,7 +97,7 @@ const sell = (d) => { d.offers = { plan: { link: "https://buy.example/plan", pri
 let live;
 before(async () => { const r = await build(sell(fixture())); assert.equal(r.code, 0, r.log); stubs(live = r.out); tmp.push(join(r.out, "..")); });
 // The hand-written guides link to real races that the made-up export doesn't have: give those an empty page, in both builds.
-const stubs = (out) => { for (const { id } of deadLinks([...files(out)], (f) => readFileSync(join(out, f), "utf8"))) { const p = id.match(/^link:\/races\/([a-z\d-]+)\/$/)?.[1]; if (p && !madeUp.has(p)) { mkdirSync(join(out, p), { recursive: true }); writeFileSync(join(out, p, "index.html"), "x"); } } };
+const stubs = (out) => { for (const { id } of deadLinks([...files(out)], (f) => readFileSync(join(out, f), "utf8"))) { const p = id.match(/^link:\/races\/([a-z\d-]+)\/$/)?.[1]; if (p && !madeUp.has(p)) { mkdirSync(join(out, p), { recursive: true }); writeFileSync(join(out, p, "index.html"), '<meta http-equiv="refresh" content="0;url=/races/">'); } } };
 const madeUp = new Set(fixture().races.map((r) => r.slug));
 /** Checks a new build against the live one. change edits the data, after edits the finished folder. */
 async function check(change = () => {}, { env = {}, after = () => {}, time } = {}) {
@@ -95,6 +123,11 @@ test("build: a price change, a lost race and a dead link each stop it", async ()
   const price = await check((d) => { d.offers.plan.price = "$29"; }); assert.equal(price.code, 1); assert.match(price.log, /price:plan/);
   const race = await check((d) => { d.races = d.races.filter((r) => r.slug !== "bear-100"); }); assert.equal(race.code, 1); assert.match(race.log, /page:bear-100\//);
   const link = await check(undefined, { after: (out) => appendFileSync(join(out, "index.html"), '<a href="/races/gone/">x</a>') }); assert.equal(link.code, 1); assert.match(link.log, /link:\/races\/gone\//);
+});
+test("build: a planted fault on one page stops it, and its name in allow lets it through", async () => {
+  const plant = { after: (out) => appendFileSync(join(out, "bear-100/index.html"), "<p>Cutoff: undefined hours</p>") };
+  const no = await check(undefined, plant); assert.equal(no.code, 1); assert.match(no.log, /::error::fault:bear-100\/:text: the page shows "undefined".*Cutoff: undefined hours/);
+  assert.equal((await check(undefined, { ...plant, env: { ALLOW: "fault:bear-100/:text" } })).code, 0);
 });
 test("build: unknown live site stops it, a first publish and an older manifest don't", async () => {
   for (const env of [{ LAST_FILES: "" }, { LAST_FILES: "/nowhere" }, { LAST_MANIFEST: "/nowhere" }, { LAST_FILES: "/dev/null" }]) { const r = await check(undefined, { env }); assert.equal(r.code, 1, JSON.stringify(env)); assert.match(r.log, /Not publishing/); }

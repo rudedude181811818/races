@@ -20,6 +20,8 @@ After the build, `sitecheck.mjs` compares the finished pages with the live ones 
 - `date`: a race day moved, vanished or lost its confirmation. It goes through by itself when the race's `date_note` names the new day: that is the reason
 - `price`: a plan or kit has another price or buy link, or is no longer sold
 - `link`: a link, picture or #anchor between our own pages leads nowhere (other sites are not asked)
+- `fault`: a page shows "undefined", "NaN" or template code, has no title or the title of another page, has broken search data (JSON-LD), lost the
+  visit counter, is over 400 KB, or is missing from the sitemap; or Google's ownership file is gone
 
 If the change is right, copy the names from the log into `allow` when starting the workflow by hand, such as `date:bear-100, page:state/ut/`. `allow_smaller`
 lets all lost pages go, but not links that still point to them. The first run after this check was added has no dates or prices to compare with yet.

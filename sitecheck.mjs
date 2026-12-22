@@ -4,6 +4,8 @@
 //   date   a race day moved, or lost its confirmation, and the race's own date note doesn't name the new day
 //   price  a plan or kit has another price or another buy link than the live site, or one that was sold is gone
 //   link   a link, image or #anchor on our own pages leads nowhere
+//   fault  a page shows "undefined", "NaN" or template code, has no title or another page's title, broken search data (JSON-LD),
+//          no visit counter, more than 400 KB, or is missing from the sitemap; or Google's ownership file is not there
 // A reason can come from the data: when date_note names the new day, that is the reason and nothing has to be allowed.
 // Otherwise start the workflow by hand and put the names from the log into "allow", for example: date:bear-100, page:state/ut/
 // "allow_smaller" lets every lost page go, but not a link that still points to one.
@@ -80,10 +82,43 @@ export function deadLinks(files, read, { origin = "https://100milesupply.com", b
 }
 const scripted = (f) => /crew-sheet|^plan\//.test(f);
 
+export const MAX_PAGE = 400_000; // characters; the biggest page was under 250,000 on Dec 22, 2026
+const OWNER_FILE = "google2b041eb891db77ca.html"; // Search Console loses the site without it
+const BARE = /^(?:google[\da-f]+|embed\/.*)\.html$/; // no title, counter or sitemap entry on purpose
+const JUNK = /\bundefined\b|\bNaN\b|\[object \w+\]|\bInvalid Date\b|\$\{|\{\{|<%/;
+/** Faults on single pages that a visitor or Google would see. Redirect pages only pass people on, so they are not looked at. */
+export function pageFaults(files, read, { origin = "https://100milesupply.com", base = "/races" } = {}) {
+  const bad = [], titles = new Map(), all = new Set(files), fault = (f, what, why) => bad.push({ id: `fault:${address(f)}:${what}`, why });
+  if (!all.has(OWNER_FILE) || !read(OWNER_FILE).includes(OWNER_FILE)) fault(OWNER_FILE, "missing", "Google's ownership file for Search Console is gone or empty");
+  const locs = new Set(all.has("sitemap.xml") ? [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()) : []);
+  if (!locs.size) fault("sitemap.xml", "empty", "the sitemap is missing or lists no pages");
+  for (const f of files) {
+    if (!f.endsWith(".html") || f === OWNER_FILE) continue;
+    const html = read(f);
+    if (/<meta[^>]+http-equiv="?refresh/i.test(html)) continue;
+    // What people read: the text, and the words in attributes such as alt and content. Scripts may say "undefined".
+    const shown = html.replace(/<(script|style|template)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, " "), junk = shown.match(JUNK);
+    if (junk) fault(f, "text", `the page shows "${junk[0]}": ${shown.slice(Math.max(0, junk.index - 40), junk.index + 40).replace(/\s+/g, " ").trim()}`);
+    for (const [, json] of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+      try { JSON.parse(json); } catch (e) { fault(f, "json-ld", `its search data can't be read: ${e.message}`); break; }
+      if (/"(?:undefined|NaN)"|\bundefined\b/.test(json)) { fault(f, "json-ld", "its search data says undefined or NaN"); break; }
+    }
+    if (html.length > MAX_PAGE) fault(f, "size", `the page is ${Math.round(html.length / 1000)} KB, over ${MAX_PAGE / 1000}`);
+    if (BARE.test(f)) continue;
+    const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1].trim();
+    if (!title) fault(f, "title", "the page has no title");
+    else if (titles.has(title)) fault(f, "title", `it has the same title as ${address(titles.get(title))}: ${title}`);
+    else titles.set(title, f);
+    if (!html.includes("data-aimax-track")) fault(f, "counter", "the visit counter is not on the page");
+    if (locs.size && !/<meta[^>]+name="robots"[^>]+noindex/i.test(html) && !locs.has(`${origin}${base}/${address(f).replace(/^\/$/, "")}`)) fault(f, "sitemap", "Google may show this page, but the sitemap doesn't list it");
+  }
+  return bad;
+}
+
 /** Everything that stops this build. allow = the names given by hand; smaller = pages may go. */
 export function problems({ liveFiles, live, files, manifest, read, allow = [], smaller = false }) {
   const ok = new Set(allow.map((a) => a.replace(/\/$/, "")));
-  return [...(smaller ? [] : lostPages(liveFiles, files)), ...movedDates(live, manifest), ...changedPrices(live, manifest), ...deadLinks(files, read)].filter((p) => !ok.has(p.id.replace(/\/$/, "")));
+  return [...(smaller ? [] : lostPages(liveFiles, files)), ...movedDates(live, manifest), ...changedPrices(live, manifest), ...deadLinks(files, read), ...pageFaults(files, read)].filter((p) => !ok.has(p.id.replace(/\/$/, "")));
 }
 export const allowList = (text) => String(text || "").split(/[\s,]+/).filter(Boolean);
 
