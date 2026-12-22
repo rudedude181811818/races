@@ -8,7 +8,7 @@ source: post-race-recovery-checklist.md
 
 Finishing 100 miles is a big stress on the whole body, not just the legs. Recovery is not a reward you earn after the race. It is the last section of the race. This list covers the first hour, the first night, the first week, and the first month.
 
-*This is general guidance, not medical advice. If something feels wrong, see the race medical team or a doctor.*
+*This is general guidance, not medical advice. The warning signs were checked against the medical sources at the end. If something feels wrong, see the race medical team or a doctor.*
 
 ---
 
@@ -31,7 +31,8 @@ Finishing 100 miles is a big stress on the whole body, not just the legs. Recove
 - [ ] Keep walking slowly for 5 to 10 minutes before sitting down
 - [ ] Get warm right away, body temperature drops fast after you stop
 - [ ] Change out of wet clothes
-- [ ] Sip fluids with electrolytes, slowly
+- [ ] Drink when you are thirsty, in small sips. Do not force fluids
+- [ ] If you feel faint, lie down and raise your legs
 - [ ] Eat something small as soon as your stomach allows
 - [ ] Take shoes and socks off, and look at your feet
 - [ ] Clean and cover any open blisters
@@ -39,25 +40,43 @@ Finishing 100 miles is a big stress on the whole body, not just the legs. Recove
 - [ ] Tell your crew how you feel, honestly
 - [ ] Do not drive yourself anywhere
 
-## Go to race medical right away if you have
+## Call 911 or get race medical staff now
+
+If the race is over or you are already home, call 911. Do not drive yourself. Crew: watch for these too, because a runner who is in trouble may not notice.
+
+- [ ] Chest pain or pressure that does not go away, is severe, or spreads to an arm, the neck, jaw or back
+- [ ] Chest pain with sweating, feeling sick or light-headed
+- [ ] Trouble breathing
+- [ ] Confusion, odd behavior, slurred speech, a seizure, or a runner you cannot wake properly
+- [ ] Fainting with chest pain, a pounding or irregular heartbeat, a seizure, or an injury
+- [ ] Fainting while moving or while lying down, or not back to normal within a minute or two
+- [ ] A swollen or painful leg together with chest pain or trouble breathing (a blood clot may have reached the lungs)
+
+## Get medical help right away if you have
+
+At the race, go to the medical tent. After the race, go to urgent care or an emergency room.
 
 - [ ] Tea or cola colored urine, or no urine for many hours
 - [ ] Muscle pain or weakness that is far worse than you would expect, even days later
-- [ ] Confusion, slurred speech, or a headache that keeps getting worse
-- [ ] Chest pain or trouble breathing
 - [ ] Vomiting that will not stop
-- [ ] Sudden swelling in the hands, face, or one leg
-- [ ] Fainting, or dizziness that does not pass when you lie down
+- [ ] Headache, nausea or dizziness along with bloating, puffy hands or weight gain. This can be low blood sodium. **Do not drink more water while you get help.**
+- [ ] New throbbing pain or swelling in one calf or thigh, or skin there that turns red or darker. This can be a blood clot.
+- [ ] Any other faint, even if you feel fine now
+- [ ] Dizziness that does not pass when you lie down
 - [ ] Severe pain in one spot, such as a bone or joint
 
-*These can be signs of something serious. Do not wait them out.*
+*Tell them you just ran 100 miles. Do not wait these out.*
+
+**Low blood sodium can start after the finish.** It can show up as late as 24 hours after you stop. The main cause is drinking more than your thirst asks for, and salty food or electrolyte drinks do not make extra fluid safe. A runner with low blood sodium can look like one with heat illness, so let medical staff decide on fluids.
 
 ---
 
 ## The first night
 
 - [ ] Eat a real meal with carbs, protein, and salt
-- [ ] Keep drinking to thirst, and watch that your urine gets lighter
+- [ ] Keep drinking to thirst, no more than that
+- [ ] Check that you are peeing, and that it is not tea or cola colored
+- [ ] Have someone stay with you, and show them the warning signs above
 - [ ] Take a warm shower, and wash every chafed spot gently
 - [ ] Treat blisters and chafing before bed
 - [ ] Sleep with your legs slightly raised
@@ -72,7 +91,7 @@ Finishing 100 miles is a big stress on the whole body, not just the legs. Recove
 - [ ] Walk for 10 to 20 minutes a couple of times a day
 - [ ] Keep your legs up when you sit
 - [ ] Check your feet daily for redness, heat, or swelling around blisters
-- [ ] Expect swollen feet and ankles for a few days
+- [ ] Expect some swelling in both feet and ankles for a few days. Swelling or pain in just one leg is different: get it checked right away
 - [ ] No running
 - [ ] No long drives or flights without getting up to walk every hour
 - [ ] Write down what worked and what went wrong while you still remember
@@ -121,6 +140,14 @@ If all five are checked, you are ready to start building back. If not, give it a
 
 ## Sources
 
+The warning signs come from these sources, checked in December 2026. The packing list, timings and easy-return steps are common practice among ultrarunners.
+
+- Low blood sodium after exercise (symptoms, up to 24 hours later, drink to thirst, salt does not prevent it, hold back fluids in mild cases): Arnold MJ, "Exercise-Associated Hyponatremia: Updated Guidelines from the Wilderness Medical Society," American Family Physician, 2021, https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html
+- When chest pain is an emergency: MedlinePlus, "Chest pain," https://medlineplus.gov/ency/article/003079.htm and NHS, "Chest pain," https://www.nhs.uk/symptoms/chest-pain/
+- When fainting is an emergency, and lying down with raised legs: MedlinePlus, "Fainting," https://medlineplus.gov/ency/article/003092.htm and NHS, "Fainting," https://www.nhs.uk/symptoms/fainting/
+- Blood clot signs in one leg, and moving every hour on long trips: NHS, "DVT (deep vein thrombosis)," https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/
+- Blood clots do happen in endurance runners, though how often is not known: Hull CM, et al., 2015, https://pubmed.ncbi.nlm.nih.gov/24869910/
+- Some calf swelling after a mountain ultra is normal (about 2 percent in one small study): Vitiello D, et al., 2015, https://pubmed.ncbi.nlm.nih.gov/26500765/
 - Dark urine, severe muscle pain, and weakness as signs of rhabdomyolysis, which can show up hours or days later and need medical treatment right away: CDC/NIOSH, "Signs and Symptoms of Rhabdomyolysis," https://cdc.gov/niosh/rhabdo/signs-symptoms
 - Pain medicine caution: a trial of ultramarathon runners found a higher rate of acute kidney injury in those who took ibuprofen. Stanford Medicine news, July 2017, https://med.stanford.edu/news/all-news/2017/07/pain-reliever-linked-to-kidney-injury-in-endurance-runners.html (trial record: https://pubmed.ncbi.nlm.nih.gov/28679502/)
 
