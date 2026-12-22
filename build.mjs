@@ -5,7 +5,7 @@ import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
 import { entryStatus, buildTime, DAY } from "./entrystatus.mjs";
 import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
-import { refusal, usableRaces, lastCount } from "./publishguard.mjs";
+import { refusal, usableRaces, skippedRaces, offerKeys, lastCount, lastOffers } from "./publishguard.mjs";
 import { readJson, stop } from "./readdb.mjs";
 import { cleanRace, sourceNote } from "./racetext.mjs";
 // Live race-dates calendar feed (edge function races-cal, test 240). race.js adds a per-browser &s= token to these hrefs.
@@ -76,11 +76,12 @@ const TRACK_TAG = '<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functio
 async function loadExport() {
   try {
     const last = lastCount(process.env.LAST_MANIFEST), allowSmaller = process.env.ALLOW_SMALLER === "true";
-    return await readJson(EXPORT_URL, { what: "Race export", problem: (j) => refusal(j, last, allowSmaller), tries: Number(process.env.EXPORT_TRIES || 6), waitMs: Number(process.env.EXPORT_WAIT_MS || 15000) });
+    return await readJson(EXPORT_URL, { what: "Race export", problem: (j) => refusal(j, last, allowSmaller, lastOffers(process.env.LAST_MANIFEST)), settled: (j) => usableRaces(j).length > 0, tries: Number(process.env.EXPORT_TRIES || 6), waitMs: Number(process.env.EXPORT_WAIT_MS || 15000) });
   } catch (e) { stop(`Not publishing, the live site stays as it is. ${e.message}`); }
 }
 const data = await loadExport();
 const races = usableRaces(data).map(cleanRace);
+if (skippedRaces(data).length) console.log(`::warning::No page for ${skippedRaces(data).join(", ")}: the export has no title or no facts for it`);
 const offers = data.offers || {};
 
 rmSync(OUT, { recursive: true, force: true });
@@ -853,5 +854,5 @@ ${["Course and aid stations", "Cutoffs and pacing", "Training plans", "2027 regi
 <text x="500" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#0a0a0a">100milesupply.com/races</text>
 </svg>`);
 // Also read by the next build (publishguard.mjs) and by indexnow.mjs right after publishing.
-writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, indexnow_key: data.indexnow_key || null, races: races.map((r) => ({ slug: r.slug, name: r.name, published_at: r.published_at, updated_at: r.updated_at, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
+writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, offers: offerKeys(data), indexnow_key: data.indexnow_key || null, races: races.map((r) => ({ slug: r.slug, name: r.name, published_at: r.published_at, updated_at: r.updated_at, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
 console.log(`built ${races.length} race pages, ${urls.length} urls`);

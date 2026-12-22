@@ -136,12 +136,34 @@ test("leaked notes are dropped, the facts next to them stay", () => {
 });
 test("text cleaner: good sentences are left alone", () => {
   for (const s of ["Can I get a refund if I cannot run?", "The race did not find a new date.", "Aid at mile 7.5. Cutoff 5:00 p.m. at St. Mary's.", "See race.org/a_b for more.", "Runners who asked for a deferral got one.", "Email race_director@trail.org or follow @trail_race and #trail_run.", "Download entry_form.pdf or see run_signup.com first.",
-    "The instructions ask runners to park at the school.", "Use the email you provided for entry.", "A waiver left blank is refused.", "", null, undefined]) assert.equal(cleanNote(s), s);
-  assert.equal(cleanNote("Race day is Oct 2. I could not confirm the start time. Cutoff is 7.5 hours."), "Race day is Oct 2. Cutoff is 7.5 hours.");
+    "The instructions ask runners to park at the school.", "Use the email you provided for entry.", "A waiver left blank is refused.", "Entries with fields left blank are not accepted.",
+    "Use code trail_ten for 10% off.", "Follow bear_hundred on Instagram.", "Our Instagram is bear_hundred.", "", null, undefined]) assert.equal(cleanNote(s), s);
+  assert.equal(cleanNote("Race day is Oct 2. I found no start time. Cutoff is 7.5 hours."), "Race day is Oct 2. Cutoff is 7.5 hours.");
   assert.equal(cleanNote("As your prompt asked, here is the date."), "");
   assert.equal(sourceNote("elevation_gain_ft (7,503), lat, lon"), "elevation gain (7,503), start location");
   assert.equal(sourceNote("Aid chart from the 2026 runner guide, with every station, its mile and its cutoff (Saturday and Sunday)"), "Aid chart from the 2026 runner guide, with every station, its mile and its…");
   for (const s of [null, "", "aid_stations left as [] because the chart is an image"]) assert.equal(sourceNote(s), "");
+});
+
+test("text cleaner: a dropped sentence goes as a whole, and the sentences around it stay", () => {
+  assert.equal(cleanNote("I could not find the cutoff for St. Mary's aid station. Crew may meet at Dam."), "Crew may meet at Dam.");
+  assert.equal(cleanNote("I did not find the cutoff at mi. 45.5 vs. Dr. Smith's list. Bring a light."), "Bring a light.");
+  assert.equal(cleanNote("Start is on Main St. I could not find parking."), "Start is on Main St.");
+  assert.equal(cleanNote("Aid at 45 mi. I found no more."), "Aid at 45 mi.");
+  assert.equal(cleanNote("The bus leaves at 5 a.m. from town. I found it late."), "The bus leaves at 5 a.m. from town.");
+  assert.equal(cleanNote("Cutoff is 30 hours (I assumed the same limit)."), "Cutoff is 30 hours.");
+  assert.equal(cleanNote("See the page start_time."), "See the page start time.");
+});
+test("text cleaner: a doubt about a fact stays, in the site's words", () => {
+  assert.equal(cleanNote("Cutoff is 30 hours (I could not confirm the 2027 number)."), "Cutoff is 30 hours (we could not confirm the 2027 number).");
+  assert.equal(cleanNote("Race day is Oct 2. I was not able to verify the start time."), "Race day is Oct 2. We could not confirm the start time.");
+});
+test("gear: 'I could not find a list' never becomes 'the race has no list'", async () => {
+  const f = fixture(), [a, b, c] = f.races;
+  a.facts.gear = { none_note: "I could not find a required gear list for 2027." }; b.facts.gear = { required: [] }; c.facts.gear = { none_note: "No required gear in 2027." };
+  const r = await build(f), t = (x) => words(read(r.out, `${x.slug}/index.html`));
+  assert.match(t(a), /We could not confirm a required gear list/); assert.doesNotMatch(t(a), /does not publish a mandatory gear list|I could not/);
+  assert.match(t(b), /does not publish a mandatory gear list/); assert.match(t(c), /No required gear in 2027\./);
 });
 
 // ---------- links ----------
