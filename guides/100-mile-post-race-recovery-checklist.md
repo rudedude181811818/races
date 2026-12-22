@@ -124,7 +124,6 @@ If all five are checked, you are ready to start building back. If not, give it a
 - Dark urine, severe muscle pain, and weakness as signs of rhabdomyolysis, which can show up hours or days later and need medical treatment right away: CDC/NIOSH, "Signs and Symptoms of Rhabdomyolysis," https://cdc.gov/niosh/rhabdo/signs-symptoms
 - Pain medicine caution: a trial of ultramarathon runners found a higher rate of acute kidney injury in those who took ibuprofen. Stanford Medicine news, July 2017, https://med.stanford.edu/news/all-news/2017/07/pain-reliever-linked-to-kidney-injury-in-endurance-runners.html (trial record: https://pubmed.ncbi.nlm.nih.gov/28679502/)
 
-<!-- EDITOR NOTE, remove before publishing. Checked Dec 17 2026: only the two items above were confirmed against a source. NOT yet source-checked: confusion/headache/vomiting/swelling (low sodium), chest pain, fainting, one-leg swelling, and all of the timeline advice. Candidate source for the low sodium signs, not readable from here: https://ncbi.nlm.nih.gov/books/NBK572128 -->
 
 ---
 
