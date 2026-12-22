@@ -14,6 +14,13 @@ Static site for **https://100milesupply.com/races/**, rebuilt every 3 hours by G
 A build is refused, and the site that is up stays up, when the export has no usable races or under 90% of the races that are live now
 (`publishguard.mjs`), or when it lost every buy link. To publish a smaller site on purpose, run the workflow by hand with `allow_smaller` ticked (also when the live `manifest.json` is broken). An empty export is never published.
 
+## Joining builds
+
+Builds start at least 15 minutes apart (`joinbuilds.mjs`). A single change builds at once. When more changes follow, the next run waits and then
+builds the newest code and data, so they all go live together, at most about 15 minutes later. A run that finds its change is already live ends green
+without building ("Not building" in the run's notes). Starting the workflow by hand after a data change is still right: the last one is never lost.
+A run with `allow_smaller` ticked does not wait itself; if it shows as cancelled, a newer run took its place in the queue, so start it again.
+
 ## Reading the database
 
 Each run reads the database once. `readdb.mjs` (and `get()` in `reels/bot/run.py`) asks a busy database again after 15, 30, 60, 120 and 240

@@ -8,7 +8,7 @@ import { BUILD_TIME } from "./fixtures/export.mjs";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
 /** Runs the real build.mjs against a made-up export served from this computer. answers: one export (or {status, body}) per try; the last one repeats. */
-export async function build(answers, { env = {}, out = join(mkdtempSync(join(tmpdir(), "races-")), "out") } = {}) {
+export async function build(answers, { env = {}, root = ROOT, out = join(mkdtempSync(join(tmpdir(), "races-")), "out") } = {}) {
   const list = [answers].flat();
   let calls = 0;
   const server = createServer((_, res) => {
@@ -19,7 +19,7 @@ export async function build(answers, { env = {}, out = join(mkdtempSync(join(tmp
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
   try {
     const child = spawn(process.execPath, ["--import", new URL("./offline.mjs", import.meta.url).href, "build.mjs"], {
-      cwd: ROOT, // no inherited EXPORT_URL, LAST_MANIFEST or proxy settings
+      cwd: root, // no inherited EXPORT_URL, LAST_MANIFEST or proxy settings
       env: { PATH: process.env.PATH, EXPORT_URL: `http://127.0.0.1:${server.address().port}/export`, OUT: out, BUILD_TIME, EXPORT_TRIES: "1", EXPORT_WAIT_MS: "5", ...env },
     });
     let log = "";
