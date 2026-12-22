@@ -34,7 +34,7 @@
   var dataEl = document.getElementById("calc-data");
   if (!dataEl) return;
   var D = JSON.parse(dataEl.textContent), P = window.RacePace;
-  var out = document.getElementById("calc-out"), goal = document.getElementById("goal"), fade = document.getElementById("fade"), sheet = document.getElementById("crew-print");
+  var out = document.getElementById("calc-out"), goal = document.getElementById("goal"), fade = document.getElementById("fade"), sheet = document.getElementById("crew-print"), week = document.getElementById("week-link");
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function run() { // the maths and the warnings are in pace.js, shared with the planner page
     var total = P.goal(goal.value);
@@ -49,6 +49,7 @@
     var sec = Math.round(p.pace * 60);
     html += '<p class="note">Average pace ' + Math.floor(sec / 60) + ":" + (sec % 60 < 10 ? "0" : "") + sec % 60 + " per mile, including aid station time.</p>" + P.notes(D, p).map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("");
     out.innerHTML = html;
+    if (week) week.href = week.href.split("&goal=")[0] + "&goal=" + P.dur(total);
     if (sheet) sheet.href = sheet.href.split("&goal=")[0] + "&goal=" + P.dur(total) + "&fade=" + fade.value;
   }
   document.getElementById("calc").addEventListener("click", run);

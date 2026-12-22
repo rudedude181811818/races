@@ -45,7 +45,7 @@ export function planData(r, rows) {
 export const fadeOptions = (picked) => P.fades.map(([v, t]) => `<option value="${v}"${v === picked ? " selected" : ""}>${t}</option>`).join("");
 
 export function plannerPage(races, h) {
-  const { BASE, ORIGIN, esc, page, aidRows, shortName, distGroup, fmtDate, buildTime } = h, v = buildTime.slice(0, 10), path = `${BASE}${PLANNER_PATH}`;
+  const { BASE, ORIGIN, esc, page, aidRows, shortName, distGroup, fmtDate, buildTime, week } = h, v = buildTime.slice(0, 10), path = `${BASE}${PLANNER_PATH}`;
   const all = races.map((r) => ({ slug: r.slug, name: shortName(r), group: distGroup(r), day: r.edition_date ? `${r.date_estimated ? "expected " : ""}${fmtDate(r.edition_date)}` : "", ...planData(r, aidRows(r)) }))
     .filter((r) => r.distance > 0).sort((a, b) => a.name.localeCompare(b.name));
   if (!all.length) return null;
@@ -87,6 +87,7 @@ export function plannerPage(races, h) {
 <div class="paper lines"><span>Crew phone:</span><span>Runner's phone:</span><span>Bib:</span></div>
 <p class="note">Times are estimates by distance only: climbs, heat, night and long stops will move them. Time spent at aid stations is part of your goal time. Some races count the time you leave, not the time you arrive. The official runner guide always wins.</p></div>
 <div class="pl-tools noprint"><button class="btn" id="pl-print" type="button">Print the crew sheet</button><label><input id="pl-only" type="checkbox"> Print only the crew stops</label></div>
+${week ? `<div class="card noprint" style="margin-bottom:14px"><h3>Now train for it: your first week, free</h3><p>Say what you run now and get seven dated training days for this race and goal. No email. It also tells you if there is still time to train.</p><p style="margin-top:12px"><a class="btn" id="pl-week" href="${BASE}/first-week/">Get my first week</a></p></div>` : ""}
 <p class="note noprint">Your choices are kept in this page's web address, so you can save it or send it to your crew. The runner's name is not.</p>
 </div>
 <div class="noprint"><h2>How the slowdown works</h2>

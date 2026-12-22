@@ -37,6 +37,7 @@ import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides } from "./prepguides.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
+import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
@@ -319,10 +320,15 @@ function offerBlock(r) {
 <p>We're finishing the checkout. Leave your email and we'll tell you the day it opens.</p><br>${signupBox(r.slug, "Notify me")}</div>`;
   }
   const short = r.name.replace(/\s*(Endurance Run|Mile Endurance Run|Trail Run)$/i, "");
+  // The plan is at least 4 and at most 20 weeks long and ends on race day. Under 4 weeks out its first days would already be over, so it is not sold then.
+  if (r.edition_date && r.edition_date < buildTime.slice(0, 10)) return `<p>This edition has already been run, and we don't have a plan for the next one until its date is out. ${FIRST_WEEK.on ? `<a class="noprint" href="${esc(weekLink(BASE, r.slug, "guide_plan"))}">See races you have time to train for</a>.` : ""}</p>`;
+  const span = paidPlan(r), late = span && !span.fits;
+  if (late && !kit) return `<p>There are less than 4 weeks to race day, too few for a training plan. Rest, and use the pace calculator above.</p>`;
   return `<div class="offer">
-${plan ? `<div class="card best">
+${late ? `<div class="card"><h3>Too late for a training plan</h3><p>There are less than 4 weeks to race day. Hard training now makes you tired, not fitter, so we don't sell the ${esc(offers.plan?.price || "")} plan for this race anymore. ${FIRST_WEEK.on ? `<a href="${esc(weekLink(BASE, r.slug, "guide_plan"))}">Get a free easy week</a>, or see races you have time for.` : ""}</p></div>` : plan ? `<div class="card best">
 <h3>${esc(short)} Race Plan</h3><div class="price">${esc(offers.plan.price)}</div>
-<ul><li>A week-by-week plan counted back from race day</li><li>Scaled to the hours you can train each week and your experience</li>
+${span ? `<p class="note">${span.weeks} weeks, ending on race day${r.date_estimated ? " (expected date)" : ""}. ${span.start > buildTime.slice(0, 10) ? `Week 1 starts Monday, ${esc(fmtDate(span.start))}.` : ""}</p>
+` : ""}<ul><li>A week-by-week plan counted back from race day</li><li>Scaled to the hours you can train each week and your experience</li>
 <li>Workouts matched to this course: ${r.content?.stats?.profile ? esc(r.content.stats.profile) + " terrain, " : ""}climbing, descents and cutoffs</li>
 <li>Calendar file for your phone, and a printable PDF</li><li>Includes the full Race Day Kit</li>${offers.plan.app_bonus ? `<li><b>Bonus:</b> ${esc(offers.plan.app_bonus)}</li>` : ""}</ul>
 <a class="btn" href="${plan}" rel="nofollow">Get the race plan</a></div>` : ""}
@@ -501,7 +507,7 @@ function racePage(r0, all) {
 <div class="meta"><span class="chip">${esc(dateLabel(r))}</span><span class="chip">${esc(place(r))}</span>${f.distance_label ? `<span class="chip">${esc(f.distance_label)}</span>` : ""}${f.elevation_gain_ft ? `<span class="chip">${num(f.elevation_gain_ft)} ft gain</span>` : ""}</div>
 <div class="capture noprint"><p>${heroHook}</p>
 ${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
-<p class="herolinks noprint"><a href="#plan">See the race plan</a> · <a href="#pacing">Pace calculator</a> · <a href="#free-plan">Free 50K plan</a></p>
+<p class="herolinks noprint">${FIRST_WEEK.on ? `<a href="${esc(weekLink(BASE, r.slug, "guide_top"))}">Free first week of training</a> · ` : ""}<a href="#plan">See the race plan</a> · <a href="#pacing">Pace calculator</a> · <a href="#free-plan">Free 50K plan</a></p>
 </section>
 
 <h2>${esc(r.name)} at a glance</h2>
@@ -536,6 +542,7 @@ ${gearSection(r)}
 <p>${rows.length ? "Enter a goal finish time and how much you expect to slow down. You see when you'd reach each aid station and how much buffer you'd have on each cutoff." : "Enter a goal finish time and how much you expect to slow down. You see when you'd reach each part of the course."}</p>
 <div class="calc noprint"><label>Goal finish time <input id="goal" placeholder="e.g. 28:30" size="8"></label><label>Slowdown <select id="fade">${fadeOptions(0)}</select></label><button class="btn" id="calc" type="button">Calculate</button></div>
 <div id="calc-out"></div>
+${FIRST_WEEK.on ? `<div class="card noprint" id="first-week" style="margin:14px 0"><h3>Train for this goal: your first week, free</h3><p>Say what you run now and get seven dated training days for ${esc(r.name)}. No email. It also tells you if there is still time to train.</p><p style="margin-top:12px"><a class="btn" id="week-link" href="${esc(weekLink(BASE, r.slug, "guide_goal"))}">Get my first week</a></p></div>` : ""}
 <p class="noprint" style="margin:14px 0"><a class="btn ghost" id="crew-print" href="${BASE}${PLANNER_PATH}?race=${esc(r.slug)}">Print this plan as a crew sheet</a></p>
 ${(() => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110 ? `<p class="note noprint">Want more detail? The <a href="${PACE100_URL(`guide_${esc(r.slug)}`)}">100-mile pace calculator</a> also shows section paces and how many hours you'll need a headlamp.</p>` : ""; })()}
 <script type="application/json" id="calc-data">${JSON.stringify(calcData).replace(/</g, "\\u003c")}</script>
@@ -566,6 +573,7 @@ ${prepGuidesBlock(r)}
 ${c.preview?.note ? `<p class="note">${esc(c.preview.note)}</p>` : ""}
 ${(c.preview?.weeks || []).map((wk) => `<div class="week"><h3>${esc(wk.label)}${wk.focus ? ` — <span style="font-weight:400;color:#a3a3a3">${esc(wk.focus)}</span>` : ""}</h3><ol>${(wk.days || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ol></div>`).join("")}
 
+${FIRST_WEEK.on ? `<p class="note noprint">These two weeks are the same for everyone. <a href="${esc(weekLink(BASE, r.slug, "guide_preview"))}">Get a first week with real dates, set to the miles you run now</a>, free.</p>` : ""}
 <div class="noprint"><h2 id="plan">Get your ${esc(r.name)} plan</h2>
 ${offerBlock(r)}
 
@@ -692,7 +700,7 @@ ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class=
 <a class="chip" href="${BASE}${CALENDAR_PATH}"><b>2027 calendar by month</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
-<a class="chip" href="${PACE100_URL("hub_chip")}"><b>100-mile pace calculator</b></a>
+${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free first week of training</b></a>\n` : ""}<a class="chip" href="${PACE100_URL("hub_chip")}"><b>100-mile pace calculator</b></a>
 <a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100s still open for 2027</b></a>
 <a class="chip" href="${BASE}${WSQ_PATH}"><b>Western States qualifiers</b></a>
 <a class="chip" href="${BASE}${HRQ_PATH}"><b>Hardrock 100 qualifiers</b></a>
@@ -758,8 +766,11 @@ if (hrq) { writeDir(`${BASE}${HRQ_PATH.slice(0, -1)}`, hrq); urls.push(`${ORIGIN
 for (const p of months.pages) { writeDir(`${BASE}${p.path.slice(0, -1)}`, p.html); urls.push(`${ORIGIN}${BASE}${p.path}`); }
 if (months.pages.length) for (const { from, to } of months.redirects) { const stub = slashStub(`${BASE}${to.slice(0, -1)}`); write(`${BASE}${from}index.html`, stub); write(`${BASE}${from.slice(0, -1)}.html`, stub); }
 // Finish and cutoff planner with a printable crew sheet (planner.mjs): every race's stations are written into the page, so it needs no database.
-const planner = plannerPage(races, { BASE, ORIGIN, esc, page, aidRows, shortName, distGroup, fmtDate, buildTime });
+const planner = plannerPage(races, { BASE, ORIGIN, esc, page, aidRows, shortName, distGroup, fmtDate, buildTime, week: FIRST_WEEK.on });
 if (planner) { writeDir(`${BASE}${PLANNER_PATH.slice(0, -1)}`, planner); urls.push(`${ORIGIN}${BASE}${PLANNER_PATH}`); }
+// "Your free first week" (firstweek.mjs), a test that can be switched off there.
+const week = FIRST_WEEK.on ? firstWeekPage(races, { BASE, ORIGIN, esc, page, shortName, distGroup, buildTime, buyLink, offers, appUrl, planUrl }) : null;
+if (week) { writeDir(`${BASE}${FIRST_WEEK_PATH.slice(0, -1)}`, week); urls.push(`${ORIGIN}${BASE}${FIRST_WEEK_PATH}`); }
 // "Share your race" report form (share.mjs): faceless runner spotlights, posts to ms-club route=spotlight.
 writeDir(`${BASE}/share-your-race`, sharePage(races, { BASE, esc, shortName, page }));
 urls.push(`${ORIGIN}${BASE}/share-your-race/`);
@@ -799,7 +810,7 @@ urls.push(`${ORIGIN}${BASE}/legal/`);
 
 // Hub pages that are not built today (too few races, or no 100-miler left to enter) are still linked from other hubs, guides and
 // search results, so their address sends visitors to the closest page instead of a 404. Same idea as the thin months above.
-for (const [path, to] of [[OPEN100_PATH, "/registration-2027"], [UTMB100_PATH, "/registration-2027"], [WSQ_PATH, "/registration-2027"], [HRQ_PATH, "/registration-2027"], [CALENDAR_PATH, "/registration-2027"], ["/first-50k-races/", ""], ...DIST_ORDER.map((d) => [`/distance/${d}/`, ""])]) {
+for (const [path, to] of [[OPEN100_PATH, "/registration-2027"], [UTMB100_PATH, "/registration-2027"], [WSQ_PATH, "/registration-2027"], [HRQ_PATH, "/registration-2027"], [CALENDAR_PATH, "/registration-2027"], [FIRST_WEEK_PATH, PLANNER_PATH.slice(0, -1)], ["/first-50k-races/", ""], ...DIST_ORDER.map((d) => [`/distance/${d}/`, ""])]) {
   if (urls.includes(`${ORIGIN}${BASE}${path}`)) continue;
   const stub = slashStub(`${BASE}${to}`);
   write(`${BASE}${path}index.html`, stub); write(`${BASE}${path.slice(0, -1)}.html`, stub);
@@ -816,7 +827,7 @@ write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xm
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
-for (const f of ["pace.js", "planner.js"]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
+for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js"]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
 write(`${BASE}/assets/planbox.js`, readFileSync(new URL("./assets/planbox.js", import.meta.url), "utf8"));
 for (const f of ["favicon.ico", "apple-touch-icon.png"]) write(`${BASE}/${f}`, readFileSync(new URL(`./assets/icons/${f}`, import.meta.url)));

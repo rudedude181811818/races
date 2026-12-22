@@ -32,6 +32,11 @@ seconds (or as long as the server asks), then stops with one clear error line. A
 `/races/planner/` (`planner.mjs`, `assets/planner.js`) and the calculator on every guide (`assets/race.js`) share one file of maths and warnings, `assets/pace.js`.
 The stations of all races are written into the page when it is built, so it needs no database. The year of a list comes from the source notes (`listYear`).
 
+## Your free first week (a test)
+
+`/races/first-week/` (`firstweek.mjs`, `assets/firstweek.js` for the maths, `assets/firstweek-page.js`) turns a race, a goal and today's weekly miles into seven dated training days,
+says when a race is too soon, and offers only what fits. No email, no request. **Switch it off:** set `on: false` in `firstweek.mjs`; the page and every link to it go away.
+
 ## Tests
 
 `node --test entrystatus.test.mjs tests/*.test.mjs` builds the whole site from made-up races (`tests/fixtures/export.mjs`) and checks the pages.
