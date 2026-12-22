@@ -185,7 +185,7 @@ html{scroll-padding-top:76px}.planbox{background:var(--panel);border:1px solid v
 .kicker a{display:inline-block;padding:12px 0;margin:-12px 0}details:not([data-plan-set])>summary{margin:-14px -16px;padding:14px 16px}details[open]:not([data-plan-set])>summary{margin-bottom:-4px;padding-bottom:4px}
 .glist li{margin:0}.glist li a,.srcs li a{display:inline-block;padding:10px 0}
 /* Links on their own (taps() marks the lines that are only links), names in cards and table cells: 40 px or more to tap. Links inside a sentence stay as they are. */
-.taps{margin-top:4px;margin-bottom:4px}.taps a:not([class]),.f100>a,td.tap a{display:inline-block;padding:11px 0}h3>a{display:inline-block;padding:10px 0;margin:-10px 0}.f100>a{margin:-8px 0}
+.taps{margin-top:4px;margin-bottom:4px}.taps a:not([class]),.f100>a,td.tap a{display:inline-block;padding:11px 0}.regtable td{overflow-wrap:anywhere}h3>a{display:inline-block;padding:10px 0;margin:-10px 0}.f100>a{margin:-8px 0}
 input,select{font-size:16px}
 /* The aid-gap chart shrank to 4px labels on a phone: keep it readable and let it scroll sideways. */
 .gapchart{overflow-x:auto;-webkit-overflow-scrolling:touch}.gapchart svg{width:820px;max-width:none}.gapchart+figcaption::before{content:"Swipe the chart sideways. "}}
@@ -216,7 +216,7 @@ const ONLY_LINKS = /<p((?: [^>]*)?)>((?:\s|·|<a [^>]*>(?:(?!<\/?(?:a|p)\b)[\s\S
 const SCROLLS = 'role="group" aria-label="Table, scrolls sideways" tabindex="0"';
 const easyTaps = (html) => html.split(/(<script[\s\S]*?<\/script>)/).map((part) => part.startsWith("<script") ? part : part // page scripts hold HTML in strings: leave them alone
   .replace(ONLY_LINKS, (_, at, links) => `<p${/ class="/.test(at) ? at.replace(' class="', ' class="taps ') : ` class="taps"${at}`}>${links}</p>`)
-  .replace(/<div class="(scroll|tbl)">(?=<table)/g, `<div class="$1" ${SCROLLS}>`)).join("");
+  .replace(/<div (class="(?:scroll|tbl|mt)"|style="overflow-x:auto")>(?=<table)/g, `<div $1 ${SCROLLS}>`)).join("");
 function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false, image = "", plan = !noindex }) {
   const canonical = `${ORIGIN}${path}`;
   title = seoTitle(title); description = seoDesc(description);

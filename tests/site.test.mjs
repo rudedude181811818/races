@@ -214,7 +214,7 @@ everySite("lines of links are marked for bigger taps, wide tables have a name, p
   const bad = [];
   for (const [f, s] of pages) {
     if (!/<p class="taps"><a href="\/races\/">All race guides<\/a>/.test(s)) bad.push(`${f}: footer links`);
-    if (/<div class="(?:scroll|tbl)">/.test(s)) bad.push(`${f}: scrolling table without a name`);
+    if (/<div (?:class="(?:scroll|tbl|mt)"|style="overflow-x:auto")>/.test(s)) bad.push(`${f}: scrolling table without a name`);
     for (const [, js] of s.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new Function(js); } catch (e) { bad.push(`${f}: broken script, ${e.message}`); }
   }
   none(bad);
