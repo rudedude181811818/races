@@ -5,6 +5,8 @@ description: A training log is only useful if you can fill it in two minutes and
 source: training-log-template.md
 published: 2026-12-18
 updated: 2026-12-22
+plan_before: Tips for getting the most from this log
+plan_line: Nothing to write under "Planned" yet? This plan fills in that column for 12 weeks.
 ---
 *A printable log from 100 Mile Supply. Print one copy per week, fill in the plan on Sunday night, and write in each day right after the run while you still remember it.*
 
