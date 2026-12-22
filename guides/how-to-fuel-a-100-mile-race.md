@@ -44,7 +44,7 @@ Sodium advice is where marketing gets furthest ahead of the evidence.
 
 **What the guidelines say.** The ISSN position stand suggests drinks containing roughly 500 to 700 mg of sodium per liter, and about 300 to 600 mg of sodium per hour in hot or humid conditions [1]. If you drink 450 to 750 mL per hour at that concentration, you land at roughly 225 to 525 mg of sodium per hour from fluid alone.
 
-**What runners actually do.** In a study of runners at the 2014 Western States Endurance Run, where the temperature on course peaked at 39 °C (102 °F), 93% of the runners studied used electrolyte capsules, and average sodium intake was 438 mg per hour. About two thirds of that sodium came from ordinary food and drink, not capsules [2].
+**What runners actually do.** In a study of runners at the 2014 Western States Endurance Run, where the temperature on course peaked at 39 °C (102 °F), 93% of the runners studied used electrolyte capsules, and average sodium intake was 438 mg per hour. On average, about 60% of that sodium came from ordinary food and drink, not capsules [2].
 
 **What sodium did and did not do.** In that same study:
 

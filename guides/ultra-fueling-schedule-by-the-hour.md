@@ -26,7 +26,7 @@ Eat a little every 20 to 30 minutes instead of a lot once an hour.
 
 **Hour 1:** Start easy and drink. Take your first gel or snack around 30 to 45 minutes in. It is easy to skip food when you feel great, so don't.
 
-**Hours 2 to 4:** Settle into the rhythm. Something every 20 to 30 minutes: a gel, a few chews, or a bite of a bar. Drink steadily and add electrolytes.
+**Hours 2 to 4:** Settle into the rhythm. Something every 20 to 30 minutes: a gel, a few chews, or a bite of a bar. Drink when you are thirsty and add electrolytes.
 
 **Hours 5 to 8:** Sweet foods often start to get old here. Mix in real food from aid stations, like potatoes with salt, pretzels, or a small sandwich. Keep the same timing.
 
@@ -40,7 +40,7 @@ Eat a little every 20 to 30 minutes instead of a lot once an hour.
 - **Eat while you walk.** Use climbs and aid station exits to eat.
 - **Carry variety.** Sweet, salty, solid, and liquid options give you choices when one stops working.
 - **Fix lows with food first.** A sudden energy or mood crash is often low blood sugar. Eat and give it 15 to 20 minutes.
-- **Watch for warning signs.** Sloshing stomach, nausea, or swelling can mean too much fluid or not enough salt. If symptoms are severe, see the aid station medical staff.
+- **Watch for warning signs.** Bloating, a sloshing stomach, nausea, puffy hands or a headache can mean [low blood sodium from drinking too much](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html). Stop drinking and tell the aid station medical staff. More salt does not make extra fluid safe. Confusion, collapse or a seizure is an emergency.
 - **Nothing new on race day.** Practice your exact plan, foods, and timing on long runs.
 
 ## Quick checklist
