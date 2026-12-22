@@ -39,7 +39,7 @@ Chewing does not require standing still. Grab what you want, put it in a small b
 
 ## Beware the chair
 
-The chair is the most expensive piece of equipment at any aid station. Sitting feels harmless, but legs stiffen, body heat drops, and five minutes turns into twenty. Late at night, a warm tent and a chair end more races than injuries do.
+The chair is the most expensive piece of equipment at any aid station. Sitting feels harmless, but legs stiffen, body heat drops, and five minutes turns into twenty. Late at night, a warm tent and a chair have ended plenty of races that legs could have finished.
 
 If you must sit to change socks or treat a blister, set a time limit before you sit down, and tell a volunteer or crew member to hold you to it.
 

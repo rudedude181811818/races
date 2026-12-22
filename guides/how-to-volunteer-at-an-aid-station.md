@@ -60,7 +60,7 @@ Sitting helps some runners and ends the race for others. If a runner sits, give 
 - Serve food to runners with tongs or in cups when you can. Many hands in one bowl spreads stomach bugs fast.
 - Keep hot food hot and cold food cold.
 - Keep lids on drink coolers and label them clearly.
-- Most races are now cupless. Runners carry their own cup, so pour into theirs.
+- Many races are now cupless. Runners carry their own cup, so pour into theirs.
 
 ## When a runner is in trouble
 
@@ -77,7 +77,7 @@ Do not hand out medication, including ibuprofen. Do not diagnose. Keep the runne
 
 ## When a runner wants to quit
 
-Do not talk them into it or out of it in the first minute. Get food and fluid into them, warm them up or cool them down, and give it ten to fifteen minutes. Many runners who want to drop feel different after calories. Our guide on [when to drop and when to push on](/races/guides/when-to-drop-or-push-on/) lists the warning signs that mean stop. If they still want to stop, or if they missed the cutoff, follow the race's drop process exactly: the bib number gets reported to the captain or timing so nobody goes searching the course for them.
+Do not talk them into it or out of it in the first minute. Get some food into them, offer a drink, warm them up or cool them down, and give it ten to fifteen minutes. Many runners who want to drop feel different after calories. Our guide on [when to drop and when to push on](/races/guides/when-to-drop-or-push-on/) lists the warning signs that mean stop. If they still want to stop, or if they missed the cutoff, follow the race's drop process exactly: the bib number gets reported to the captain or timing so nobody goes searching the course for them.
 
 Cutoffs are the race director's rule, not yours to bend. Be kind and be clear.
 

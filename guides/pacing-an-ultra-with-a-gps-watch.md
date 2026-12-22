@@ -14,7 +14,7 @@ Take current pace off your main screen.
 
 ## Put these on the screen instead
 
-- **Elapsed time.** This drives your eating and drinking schedule.
+- **Elapsed time.** This drives your eating schedule.
 - **Distance.** Useful for knowing how far the next aid station is.
 - **Lap average pace.** Much steadier than instant pace.
 - **Heart rate**, if you train with it. Treat it as an effort ceiling in the first half, not a target.
@@ -46,7 +46,7 @@ Test the full setup on a long training run, including charging on the move.
 
 ## Set alerts for fuel, not speed
 
-A repeating time alert every 20 to 30 minutes is a reliable reminder to eat and drink. Late in a race, it is often the most useful thing the watch does.
+A repeating time alert every 20 to 30 minutes is a reliable reminder to eat. Leave drinking to thirst, not the alarm. Late in a race, it is often the most useful thing the watch does.
 
 ## The short version
 

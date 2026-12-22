@@ -40,7 +40,7 @@ Two to three weeks works for most runners. Ultrarunning coach Jason Koop of CTS 
 
 ## A sample three-week taper
 
-Assume a peak week of 10 hours of running.
+This table follows Koop's plan, which cuts more than the 41 to 60 percent in the studies. If that feels like too much rest, stay nearer to half. Assume a peak week of 10 hours of running.
 
 | Week | Running time | Long run | Faster running |
 |---|---|---|---|

@@ -1,7 +1,7 @@
 ---
 title: How to Recover After a 100-Mile Race
 category: body
-description: You crossed the line. Now your body has a bigger repair job than it has ever had, and the next four weeks decide whether you come back stronger or drag a...
+description: What to do in the first day, week and month after a 100-mile race, when to run again, and the warning signs that need a doctor.
 source: recovery-guide-draft.md
 ---
 You crossed the line. Now your body has a bigger repair job than it has ever had, and the next four weeks decide whether you come back stronger or drag a tired, half-injured body through the next season. Here is what the research and experienced ultra coaches say about recovering from 100 miles.
@@ -33,7 +33,7 @@ Look after your feet early. Clean and cover open blisters, and watch them over t
 
 ## Days 1 to 7
 
-Rest is the training this week. Ultrarunning coach Jason Koop of CTS sets a simple rule for the first seven days after a 100-miler: no runs over 20 minutes. Walking, easy cycling and gentle swimming are fine if they feel good.
+Rest is the training this week. Ultrarunning coach Jason Koop of CTS sets a simple rule for the first seven days after a 100-miler: no runs over 20 minutes. That is a ceiling, not a goal, and no running at all is fine too. Walking, easy cycling and gentle swimming are fine if they feel good.
 
 Expect days one to three to be the worst. Many runners are exhausted and foggy. Somewhere between day four and day seven you will probably feel surprisingly good. That is when people come back too early. In Koop's words, the biggest mistake athletes make is "getting back into structured training too soon."
 

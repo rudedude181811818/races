@@ -1,7 +1,7 @@
 ---
 title: How to Pick Your First 100-Mile Race
 category: start
-description: The race you choose matters almost as much as the training you do for it. A first 100-miler is hard on any course, but some races give a first-timer far more...
+description: How to choose a first 100-mile race you can finish: climbing, time limit, loops, aid station gaps, weather and how to get in.
 source: pick-first-100-draft.md
 ---
 The race you choose matters almost as much as the training you do for it. A first 100-miler is hard on any course, but some races give a first-timer far more room for mistakes than others. Pick for the finish, not for the photos. The famous mountain race will still be there in two years, and you will enjoy it more with a buckle already on the shelf.

@@ -1,7 +1,7 @@
 ---
 title: How to Run Your First 50-Miler
 category: start
-description: A 50-miler is a real jump from a 50K. It is not just 19 more miles. For most runners it means 10 to 15 hours or more on your feet, sometimes finishing in the...
+description: How to train for a first 50-mile race: weekly miles, long runs, fueling, gear, and how to pace a day that may end in the dark.
 source: first-50-miler-guide-draft.md
 ---
 A 50-miler is a real jump from a 50K. It is not just 19 more miles. For most runners it means 10 to 15 hours or more on your feet, sometimes finishing in the dark, with a lot more eating and problem-solving along the way. It is also the race that tells you whether a 100 might be next. Here is how to get ready.
@@ -22,7 +22,7 @@ For a first 50, choose a race with generous cutoffs, moderate climbing, and aid 
 
 **Train for the course.** Practice power hiking on climbs and controlled running on downhills. If your race is hilly, your training should be too.
 
-**Add simple strength work.** Squats, lunges, step-ups, and core work two or three times a week help your form hold up late in the race.
+**Add simple strength work.** Squats, lunges, step-ups, and core work twice a week help your form hold up late in the race.
 
 ## Fueling matters more now
 
@@ -53,7 +53,7 @@ In a 50-miler you will eat a lot. Many runners aim for roughly 200 to 300 calori
 
 ## After the race
 
-Eat, drink, and get warm right away. Expect a week or more of sore legs. Take at least one to two weeks of easy running or rest before training hard again. Then write down what worked and what didn't. Those notes are gold if you decide to try 100 miles. When you do, start with [how a first 100-mile plan fits together](/races/guides/first-100-mile-training-plan/).
+Eat, drink when you are thirsty, and get warm right away. Expect a week or more of sore legs. Take at least one to two weeks of easy running or rest before training hard again. Then write down what worked and what didn't. Those notes are gold if you decide to try 100 miles. When you do, start with [how a first 100-mile plan fits together](/races/guides/first-100-mile-training-plan/).
 
 Not ready for 100 miles yet? A [first 100K](/races/guides/how-to-run-your-first-100k/) is a good step in between.
 

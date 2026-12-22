@@ -41,7 +41,7 @@ If you find yourself breathing hard before halfway, you are going too fast, what
 
 ## A plan by section
 
-**Miles 0 to 30: hold back.** You are tapered and excited, and everything feels easy. That is the trap. Let people pass you. Eat and drink on schedule from the first hour.
+**Miles 0 to 30: hold back.** You are tapered and excited, and everything feels easy. That is the trap. Let people pass you. Eat on a schedule from the first hour, and drink when you are thirsty.
 
 **Miles 30 to 60: stay steady.** This is where the day gets hot and the early mistakes show up. Keep the same effort, keep eating, and solve small problems (a hot spot, a sour stomach) the moment they start.
 

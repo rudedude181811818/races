@@ -4,7 +4,7 @@ category: body
 description: Chafing rarely ends a race by itself, but it changes how you move, and a changed stride at mile 40 becomes a sore hip or a blister by mile 70.
 source: chafing-guide-draft.md
 ---
-Chafing rarely ends a race by itself, but it changes how you move, and a changed stride at mile 40 becomes a sore hip or a blister by mile 70. The good news is that almost all of it is preventable. Chafing needs three things: friction, moisture, and time. An ultra gives you plenty of time, so your job is to cut the other two.
+Chafing rarely ends a race by itself, but it changes how you move, and a changed stride at mile 40 becomes a sore hip or a blister by mile 70. Almost all of it is preventable. Chafing needs three things: friction, moisture, and time. An ultra gives you plenty of time, so your job is to cut the other two.
 
 ## Know your hot spots
 

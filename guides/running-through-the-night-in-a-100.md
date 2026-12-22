@@ -1,10 +1,10 @@
 ---
 title: How to Run Through the Night in a 100-Mile Race
 category: race
-description: Most 100-mile races are won and lost after dark. You start in daylight, but somewhere between mile 50 and mile 70 the sun goes down, the temperature drops,...
+description: How to get through the night in a 100-mile race: lights, warm layers, food, caffeine, short naps and what your pacer should do.
 source: night-running-guide-draft.md
 ---
-Most 100-mile races are won and lost after dark. You start in daylight, but somewhere between mile 50 and mile 70 the sun goes down, the temperature drops, your body starts asking for sleep, and the trail shrinks to a small circle of light. Plenty of runners who feel great at sunset are sitting in a chair by 2 AM. This guide covers how to get through the night and still be moving when the sun comes back up.
+The hardest hours of a 100 are usually the dark ones. You start in daylight, but for many runners the sun goes down somewhere between mile 50 and mile 70, the temperature drops, your body starts asking for sleep, and the trail shrinks to a small circle of light. Plenty of runners who feel great at sunset are sitting in a chair by 2 AM. This guide covers how to get through the night and still be moving when the sun comes back up.
 
 ## Why the night is so hard
 
@@ -33,22 +33,22 @@ Temperatures can fall fast after sunset, especially in the mountains or the dese
 
 ## Keep eating
 
-Your appetite often fades at night, and that is exactly when you need fuel the most. Set a simple rule, like eating something every 30 to 45 minutes, and follow it even when you do not feel hungry. Warm food at aid stations, like broth, soup, or noodles, is easier to get down in the cold and can lift your mood. If sweet gels stop working, switch to something salty or real food. A small dip in sugar can feel like a huge wave of tiredness, and a few hundred calories can turn it around in 15 to 20 minutes.
+Your appetite often fades at night, and that is exactly when you need fuel the most. Set a simple rule, like eating something every 20 to 30 minutes, and follow it even when you do not feel hungry. Warm food at aid stations, like broth, soup, or noodles, is easier to get down in the cold and can lift your mood. If sweet gels stop working, switch to something salty or real food. A small dip in sugar can feel like a huge wave of tiredness, and a few hundred calories can turn it around in 15 to 20 minutes.
 
 ## Handle the sleep monster
 
 Almost everyone gets sleepy in a 100-miler. Here is what tends to help:
 
-- **Caffeine, used on purpose.** If caffeine is part of your plan, cut back in the weeks before the race so it works better, then save it for the night. Small, steady doses work better than one big hit.
+- **Caffeine, used on purpose.** Some runners cut back in the days before the race, then save caffeine for the night, when they need it most. Small, steady doses work better than one big hit.
 - **Talk and engage.** Chat with a pacer or other runners, count steps, or sing in your head. A busy brain stays awake longer.
 - **Cold water and light.** Splashing cold water on your face or turning your light up for a few minutes can give a quick boost.
 - **A short nap, if you need it.** If you are weaving on the trail or can't keep your eyes open, a 5 to 15 minute nap at an aid station can do more than an hour of stumbling. Ask a volunteer or crew member to wake you up, and get warm before you lie down.
 
-Note that sleep deprivation can cause hallucinations late in a race. Seeing faces in rocks or animals in bushes is common and usually harmless, but if you are confused about where you are, stop at the next aid station and let someone check on you.
+Note that sleep deprivation can cause hallucinations late in a race. Seeing faces in rocks or animals in bushes is common. Tell your pacer, and slow down near drops, water and roads. Being confused about where you are is different and needs medical help. Get someone to stay with you and get the medical team. More in [handling sleep deprivation](/races/guides/sleep-deprivation-in-a-100-mile-race/).
 
 ## Use your pacer and crew well
 
-If your race allows pacers, the night is where they earn their place. A good night pacer keeps you on course, reminds you to eat and drink, watches your mood, and keeps the pace moving without pushing too hard. Talk with your pacer before the race about what you want: quiet or chatter, reminders or none, and what to say if you want to quit.
+If your race allows pacers, the night is where they earn their place. A good night pacer keeps you on course, reminds you to eat, watches your mood, and keeps the pace moving without pushing too hard. Talk with your pacer before the race about what you want: quiet or chatter, reminders or none, and what to say if you want to quit.
 
 Crew at night should have a warm layer, hot food, and your next set of batteries ready to hand you. Keep aid station stops short. The chair is warm, and it gets harder to leave every minute you sit there.
 
