@@ -66,7 +66,7 @@ const buildTime = new Date().toISOString();
 rmSync(OUT, { recursive: true, force: true });
 // The repo is published as a GitHub Pages project site at /races/, so files live at the branch root
 // while every URL keeps the /races prefix (same paths on github.io and on 100milesupply.com via proxy).
-const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(BASE.length) : p}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
+const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(BASE.length) : p}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, f.endsWith(".html") ? s.replace(/\bthe The /g, "the ") : s); }; // race names that start with "The"
 // GitHub Pages answers a folder URL without its trailing slash (/races/bear-100) with a 301 to rudedude181811818.github.io,
 // and the 100milesupply.com proxy passes that on, so visitors left the domain. A same-named .html file is served for the
 // no-slash URL instead; it sends the visitor to the real page on the same domain (keeping ?query and #hash).
