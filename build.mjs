@@ -548,10 +548,11 @@ ${gearSection(r)}
 <div class="calc noprint"><label>Goal finish time <input id="goal" placeholder="e.g. 28:30" size="8"></label><label>Slowdown <select id="fade">${fadeOptions(0)}</select></label><button class="btn" id="calc" type="button">Calculate</button></div>
 <div id="calc-out"></div>
 ${FIRST_WEEK.on ? `<div class="card noprint" id="first-week" style="margin:14px 0"><h3>Train for this goal: your first week, free</h3><p>Say what you run now and get seven dated training days for ${esc(r.name)}. No email. It also tells you if there is still time to train.</p><p style="margin-top:12px"><a class="btn" id="week-link" href="${esc(weekLink(BASE, r.slug, "guide_goal"))}">Get my first week</a></p></div>` : ""}
-<p class="noprint" style="margin:14px 0"><a class="btn ghost" id="crew-print" href="${BASE}${PLANNER_PATH}?race=${esc(r.slug)}">Print this plan as a crew sheet</a>${cardPlan(r, rows) ? ` <a class="btn ghost" href="${BASE}${cardPath(r.slug)}">Crew card for any pace</a>` : ""}</p>
+<p class="noprint" style="margin:14px 0"><a class="btn ghost" id="crew-print" href="${BASE}${PLANNER_PATH}?race=${esc(r.slug)}">Print this plan as a crew sheet</a></p>
 ${(() => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110 ? `<p class="note noprint">Want more detail? The <a href="${PACE100_URL(`guide_${esc(r.slug)}`)}">100-mile pace calculator</a> also shows section paces and how many hours you'll need a headlamp.</p>` : ""; })()}
 <script type="application/json" id="calc-data">${JSON.stringify(calcData).replace(/</g, "\\u003c")}</script>
 <p class="note">This is an estimate by distance only, so real splits will be slower on climbs and faster on descents. Use it to see where cutoffs get tight.</p>
+${cardPlan(r, rows) ? `<p class="noprint" style="margin:14px 0"><a class="btn ghost" id="crew-card" href="${BASE}${cardPath(r.slug)}">Print a crew card for any pace</a></p>` : ""}
 <div class="card noprint" style="margin-top:16px"><h3>${rows.length ? `Get the printable ${esc(r.name)} pace chart` : `Get the ${esc(r.name)} race-prep emails`}</h3>
 <p>${hook.replace(/^<b>.*?<\/b> /, "").replace(/^./, (x) => x.toUpperCase())}</p>
 ${signupBox(r.slug, hookBtn)}</div>
