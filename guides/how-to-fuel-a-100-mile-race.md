@@ -1,10 +1,10 @@
 ---
 title: How to Fuel a 100-Mile Race: Carbs Per Hour, Sodium, and Fluid
 category: fuel
-description: Most 100-mile races are not lost in the legs. They are lost in the stomach. Nausea and vomiting are among the most common problems runners report at this...
+description: How many carbs and calories to eat per hour in a 100-mile race, what sodium does and does not do, and why you should drink to thirst.
 source: ultra-nutrition-guide-draft.md
 ---
-Most 100-mile races are not lost in the legs. They are lost in the stomach. Nausea and vomiting are among the most common problems runners report at this distance: in one study at the Western States Endurance Run, 57% of surveyed runners reported nausea or vomiting during the race [2]. A fueling plan will not make 100 miles easy, but it gives you numbers to aim for when your brain stops being useful around mile 60.
+A bad stomach ends more 100-mile races than most first-timers expect. In [a survey of two big 100s](https://pubmed.ncbi.nlm.nih.gov/21487147/), nausea or vomiting was the top reason people dropped out. In another study at the Western States Endurance Run, 57% of surveyed runners reported nausea or vomiting during the race [2]. A fueling plan will not make 100 miles easy, but it gives you numbers to aim for when your brain stops being useful around mile 60.
 
 This guide covers the three numbers that matter most: carbohydrate per hour, sodium, and fluid. Every figure comes from published research, and where the research disagrees, we say so.
 

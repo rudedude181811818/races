@@ -88,7 +88,7 @@ At this stop, in this order:
 - **Less is more.** A bag full of "maybe" items costs you time. Pack what you'll actually use.
 - **Put night gear in the last bag before dark,** not the one after. Plan from your slowest realistic pace.
 - **Sit for 5 minutes, not 25.** The chair is comfortable on purpose.
-- **Change socks even if your feet feel fine.** Problems start before you feel them.
+- **Change socks if they are wet or gritty, even if your feet feel fine.** Problems start before you feel them.
 - **Don't try anything new on race day,** including food in your drop bag.
 
 *100 Mile Supply: guides, gear lists and race info for ultrarunners. 100milesupply.com*

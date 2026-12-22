@@ -34,7 +34,7 @@ Climbs tire your lungs, but descents tire your legs. Running downhill beats up y
 
 ## Strength work helps
 
-Simple leg and hip exercises like step-ups, lunges, squats, and calf raises, done two or three times a week, make climbs and descents easier. Keep it simple and consistent.
+Simple leg and hip exercises like step-ups, lunges, squats, and calf raises, done twice a week, make climbs and descents easier. Our [strength guide](/races/guides/strength-training-for-ultrarunners/) covers sets, weights and where to fit it.
 
 ## How to fit it in
 

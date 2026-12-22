@@ -1,10 +1,10 @@
 ---
 title: Training for Your First 100-Miler: A Plan Overview
 category: training
-description: A 100-mile race is not just a longer marathon. It is a long day and night of moving, eating, and solving problems on your feet.
+description: How a first 100-mile training plan fits together: 16 to 24 weeks, four phases, peak miles, long runs, a sample week and the mistakes to avoid.
 source: first-100-training-plan-overview-draft.md
 ---
-A 100-mile race is not just a longer marathon. It is a long day and night of moving, eating, and solving problems on your feet. Good training gets you used to all of that, not just the miles. This overview lays out how a first 100-mile plan usually fits together, so you can build your own or judge one you are thinking about buying.
+Your longest training run will probably be 30 to 40 miles. The race is 100. The gap is filled by things a mileage chart does not show: eating while you move, hiking hills with purpose, and staying calm in the dark. This overview lays out how a first 100-mile plan usually fits together, so you can build your own or judge one you are thinking about buying.
 
 ## Before you start
 
@@ -38,7 +38,7 @@ Treat these weeks as dress rehearsals. Wear your race shoes and pack, eat your r
 
 ### 4. Taper (about 2 to 3 weeks)
 
-Cut volume gradually, often by about a third the first week and more the next, while keeping a few short, easy efforts so your legs stay fresh. It is normal to feel restless or sluggish during the taper. Trust the work you have done. You cannot gain fitness in the last two weeks, but you can lose a race by overdoing it.
+Cut your weekly volume by about half, step by step, while keeping the same running days and a little faster running. Our [taper guide](/races/guides/how-to-taper-for-a-100-mile-race/) has the research and a sample three weeks. It is normal to feel restless or sluggish during the taper. Trust the work you have done. You cannot gain fitness in the last two weeks, but you can lose a race by overdoing it.
 
 ## A sample week in the build phase
 
@@ -56,7 +56,7 @@ Adjust the days to your schedule. Every few weeks, take an easier recovery week 
 
 ## Train your stomach
 
-Fueling problems end more first-100 attempts than tired legs do. Use every long run to practice eating. Many runners aim for roughly 200 to 300 calories an hour, but the right number is personal, and the only way to find it is to test it. Try the foods your race aid stations will serve. Practice eating while moving, and keep a simple note of what worked and what did not.
+Nausea or vomiting was the top reason runners dropped out in [a survey of two big 100s](https://pubmed.ncbi.nlm.nih.gov/21487147/). Use every long run to practice eating. Many runners aim for roughly 200 to 300 calories an hour, but the right number is personal, and the only way to find it is to test it. Try the foods your race aid stations will serve. Practice eating while moving, and keep a simple note of what worked and what did not.
 
 ## Practice power hiking
 

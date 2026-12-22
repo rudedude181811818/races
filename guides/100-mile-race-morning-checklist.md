@@ -42,7 +42,7 @@ Race morning is not the time to think. Every decision you make before the start 
 - [ ] Tape or cover any known hot spots on your feet
 - [ ] Apply sunscreen, even if the start is dark
 - [ ] Apply lip balm
-- [ ] Trim or check toenails if you forgot yesterday
+- [ ] Feel for sharp toenail edges and file them smooth (do the real trim a few days before)
 - [ ] Take any regular medications as you normally do
 
 ## Get dressed
@@ -106,7 +106,7 @@ Race morning is not the time to think. Every decision you make before the start 
 
 1. **Nothing new.** No new food, new shoes, new socks, or new gear.
 2. **Start slower than feels right.** If the first hour feels too easy, you are doing it correctly.
-3. **Eat and drink before you want to.** The first bite should come inside the first 45 minutes.
+3. **Eat before you want to.** The first bite should come inside the first 45 minutes. Drink when you are thirsty.
 
 ---
 

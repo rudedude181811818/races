@@ -12,7 +12,7 @@ In [a survey of two big 100-milers](https://pubmed.ncbi.nlm.nih.gov/21487147/), 
 
 **Test your sock and shoe combination.** Run at least one long run of four hours or more in the exact pair you plan to race in. Thin, sweat-wicking socks work for most runners. Toe socks help if you blister between your toes.
 
-**Look after your nails and calluses.** Trim toenails straight across and file the edges smooth about a week before the race. File thick calluses down gently, since a blister under a callus is hard to treat.
+**Look after your nails and calluses.** Trim toenails straight across and file the edges smooth a few days to a week before the race. File thick calluses down gently, since a blister under a callus is hard to treat.
 
 **Learn your trouble spots.** Note where you get hot spots on long runs. Those are the places to tape or lube on race morning.
 
@@ -25,7 +25,7 @@ In [a survey of two big 100-milers](https://pubmed.ncbi.nlm.nih.gov/21487147/), 
 
 ## During the race
 
-**Fix hot spots right away.** A warm, rubbing feeling is the warning. Stop, take the shoe off, dry the spot, and tape or lube it. Two minutes now saves an hour later.
+**Fix hot spots right away.** A warm, rubbing feeling is the warning. Stop, take the shoe off, dry the spot, and tape or lube it.
 
 **Empty your shoes.** A single pebble or a bit of sand becomes a blister over ten miles. Shake it out at the next chance.
 

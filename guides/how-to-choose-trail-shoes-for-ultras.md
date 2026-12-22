@@ -1,10 +1,10 @@
 ---
 title: How to Choose Trail Shoes for Ultras
 category: gear
-description: Your shoes carry you every step of an ultra. The right pair can mean happy feet at mile 80.
+description: How to pick trail shoes for an ultra: fit for swollen feet, grip for your terrain, cushion, drop, and how to test a pair before race day.
 source: choosing-trail-shoes-guide-draft.md
 ---
-Your shoes carry you every step of an ultra. The right pair can mean happy feet at mile 80. The wrong pair can end your race with blisters, black toenails, or sore joints. There is no single best shoe, but there is a best shoe for your feet and your race. Here is how to find it.
+The shoe that feels perfect in the store can be too small by mile 50, because your feet swell. That is why fit comes first here, and brand does not come up at all. This guide covers fit, grip, cushion and how to test a pair before you trust it for a whole day.
 
 ## Start with fit
 

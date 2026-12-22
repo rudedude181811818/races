@@ -48,7 +48,7 @@ Drop bag stops can eat a lot of time. Have a routine:
 
 1. Read the note on top.
 2. Restock fuel and drink first.
-3. Deal with feet or clothing, only if needed.
+3. Change wet or gritty socks and wet clothes. If they are dry, skip this.
 4. Swap lights or batteries if it's getting dark.
 5. Repack what you are leaving, close the bag, and go.
 

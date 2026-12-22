@@ -101,7 +101,7 @@ At the race, go to the medical tent. After the race, go to urgent care or an eme
 
 - [ ] Keep walking daily, a little longer each day
 - [ ] Add easy movement if it feels good: a gentle bike ride, a swim, or light stretching
-- [ ] Still no running unless you feel truly normal walking and on stairs
+- [ ] Best choice: still no running. If walking and stairs feel truly normal, keep any run under 20 minutes
 - [ ] Keep eating well, your body is still rebuilding
 - [ ] Keep sleep a priority
 - [ ] Watch your mood, a low patch after a big race is common and usually passes
@@ -111,7 +111,7 @@ At the race, go to the medical tent. After the race, go to urgent care or an eme
 - [ ] Try a first run only when stairs feel normal and nothing hurts when you walk
 - [ ] Keep the first runs short, flat, and easy: 20 to 30 minutes
 - [ ] Take a rest day after every run for the first two weeks back
-- [ ] No hard workouts or long runs until at least week 3 or 4
+- [ ] No hard workouts or long runs until at least week 4
 - [ ] Stop and back off if any pain is sharp, one sided, or gets worse as you run
 - [ ] Replace your race shoes if they are worn out
 - [ ] Get any pain that has lasted two weeks checked out

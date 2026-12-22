@@ -1,7 +1,7 @@
 ---
 title: Heat Training for Hot Ultras: A Simple, Proven Plan
 category: training
-description: A hot race does not care how fit you are. Runners with great training blocks fall apart in the canyons at Western States, on the road at Badwater, or at any...
+description: Three ways to get used to heat before a hot ultra: hot runs, sauna or hot baths, with a 3 week plan, the research behind it and safety rules.
 source: heat-training-guide-draft.md
 ---
 A hot race does not care how fit you are. Runners with great training blocks fall apart in the canyons at Western States, on the road at Badwater, or at any summer 100 where the afternoon climbs past 90°F. The good news is that heat tolerance is trainable, it comes quickly, and you do not need to live in the desert to get it.
