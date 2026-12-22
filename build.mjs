@@ -489,8 +489,8 @@ ${f.terrain ? `<p class="note">${esc(f.terrain)}</p>` : ""}
 
 ${rows.length || f.aid_list_note ? `<h2>Aid stations and cutoffs</h2>
 ${f.aid_list_note ? `<p class="note">${esc(f.aid_list_note)}</p>` : gapChart(rows)}
-${rows.length ? `<div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th class="n">Gap</th><th>Cutoff</th></tr></thead><tbody>
-${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td><td class="n">${a.gap}</td><td>${esc(a.cutoff || "—")}</td></tr>`).join("")}
+${rows.length ? `<div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th>${f.aid_list_note ? "" : '<th class="n">Gap</th>'}<th>Cutoff</th></tr></thead><tbody>
+${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td>${f.aid_list_note ? "" : `<td class="n">${a.gap}</td>`}<td>${esc(a.cutoff || "—")}</td></tr>`).join("")}
 </tbody></table></div>` : ""}
 <p class="note">As published by the race. Cutoffs and mileages can change; confirm them in the official participant guide before race day.</p>` : ""}
 ${crewSheetNote(r, rows)}
