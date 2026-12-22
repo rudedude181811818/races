@@ -12,7 +12,7 @@ Static site for **https://100milesupply.com/races/**, rebuilt every 3 hours by G
 ## Publishing rule
 
 A build is refused, and the site that is up stays up, when the export has no usable races or under 90% of the races that are live now
-(`publishguard.mjs`). To publish a smaller site on purpose, run the workflow by hand with `allow_smaller` ticked. An empty export is never published.
+(`publishguard.mjs`), or when it lost every buy link. To publish a smaller site on purpose, run the workflow by hand with `allow_smaller` ticked (also when the live `manifest.json` is broken). An empty export is never published.
 
 ## Tests
 

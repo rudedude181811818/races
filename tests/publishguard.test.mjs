@@ -1,14 +1,15 @@
 // The build refuses to publish an empty export, or one much smaller than the site that is up. See publishguard.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { refusal, lastCount } from "../publishguard.mjs";
+import { refusal, lastCount, lastOffers } from "../publishguard.mjs";
 import { fixture } from "./fixtures/export.mjs";
 import { build, has, read } from "./helpers.mjs";
 
-const rows = (n) => ({ races: Array.from({ length: n }, (_, i) => ({ slug: `r${i}`, content: {}, facts: {} })) });
+const rows = (n) => ({ races: Array.from({ length: n }, (_, i) => ({ slug: `r${i}`, content: { title: `Race ${i}` }, facts: { distance_mi: 50 } })) });
 const dir = () => mkdtempSync(join(tmpdir(), "guard-"));
 const manifest = (n) => { const f = join(dir(), "last.json"); writeFileSync(f, JSON.stringify({ races: rows(n).races })); return f; };
 /** A folder with a site already in it: a refused build must leave it exactly as it was. */
@@ -35,7 +36,25 @@ test("last manifest: missing, broken or empty stops the build instead of skippin
   for (const body of ["", "{}", '{"races":[]}']) { const f = join(dir(), "m.json"); writeFileSync(f, body); assert.throws(() => lastCount(f)); }
 });
 
+test("rule: rows without a title or without facts are not races", () => {
+  const blank = (o) => ({ races: rows(100).races.map((r) => ({ ...r, ...o })) });
+  for (const o of [{ content: {} }, { content: { title: "" } }, { content: "x" }, { facts: {} }, { facts: "x" }, { facts: null }]) assert.match(refusal(blank(o), 100) || "", /no usable races/, JSON.stringify(o));
+});
+test("rule: an export that lost every buy link is refused, one offer less is fine", () => {
+  const sells = (...k) => ({ ...rows(100), offers: Object.fromEntries(k.map((x) => [x, { link: "https://buy.example/", price: "$1" }])) }), both = ["plan", "kit"];
+  for (const d of [rows(100), sells(), { ...rows(100), offers: { plan: {}, kit: null } }]) assert.match(refusal(d, 100, false, both) || "", /no buy links and the live site sells plan and kit/);
+  assert.equal(refusal(sells("plan"), 100, false, both), null);
+  assert.equal(refusal(rows(100), 100, true, both), null, "deliberate override");
+  assert.equal(refusal(rows(100), 100, false, []), null, "the live site sells nothing, or its manifest is from before this rule");
+});
+test("rule: exactly 90% is always enough, whatever the size of the site", () => {
+  for (let n = 1; n <= 400; n++) assert.equal(refusal(rows(Math.ceil((n * 9) / 10)), n), null, `${n} races live`);
+});
+
 const refused = {
+  "all pages would be blank (no facts)": { answer: { races: fixture().races.map((r) => ({ ...r, facts: {} })) } },
+  "all pages would crash (no titles)": { answer: { races: fixture().races.map((r) => ({ ...r, content: {} })) } },
+  "buy links gone from every guide": { answer: fixture(), env: { LAST_MANIFEST: (() => { const f = manifest(8); writeFileSync(f, JSON.stringify({ ...JSON.parse(readFileSync(f)), offers: ["plan"] })); return f; })() } },
   "empty export": { answer: { races: [] } },
   "races without content": { answer: { races: fixture().races.map(({ content, ...r }) => r) } },
   "server error": { answer: { status: 503, body: { error: "busy" } } },
@@ -59,6 +78,36 @@ test("build goes on: a busy database that recovers, a site of the same size, the
   assert.equal(lastCount(join(again.out, "manifest.json")), 8, "the manifest it writes is what the next build compares with");
   const small = await build(ok, { env: { LAST_MANIFEST: manifest(100), ALLOW_SMALLER: "true" } });
   assert.equal(small.code, 0, small.log);
+});
+
+test("one broken race doesn't hold up the others, and the log names it", async () => {
+  const f = fixture(); f.races.push({ slug: "half-saved-100", content: {}, facts: { distance_mi: 100 } });
+  f.offers = { plan: { link: "https://buy.example/plan", price: "$29" } };
+  const r = await build(f, { env: { LAST_MANIFEST: manifest(8) } });
+  assert.equal(r.code, 0, r.log); assert.match(r.log, /built 8 race pages/);
+  assert.match(r.log, /^::warning::No page for half-saved-100:/m); assert.ok(!has(r.out, "half-saved-100/index.html"));
+  assert.deepEqual(lastOffers(join(r.out, "manifest.json")), ["plan"]);
+});
+
+// Runs the workflow's own shell step against a made-up gh-pages branch on this computer.
+const git = (cwd, ...a) => { const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...a], { cwd, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); };
+function saveStep(manifestText, { branch = "gh-pages", allow = "false", repo } = {}) {
+  const src = dir(), tmp = dir(), yml = readFileSync(new URL("../.github/workflows/build.yml", import.meta.url), "utf8");
+  git(src, "init", "-q", "-b", branch); if (manifestText != null) writeFileSync(join(src, "manifest.json"), manifestText); writeFileSync(join(src, "x"), "x"); git(src, "add", "-A"); git(src, "commit", "-qm", "x");
+  const script = yml.match(/name: Save the last published race list[\s\S]*?run: \|\n([\s\S]*?)\n {6}- /)[1].replace(/^ {10}/gm, "").replace("sleep 10", "sleep 0");
+  writeFileSync(join(tmp, "output"), "");
+  const r = spawnSync("bash", ["-e", "-c", script], { encoding: "utf8", env: { PATH: process.env.PATH, HOME: tmp, REPO: repo || `file://${src}`, RUNNER_TEMP: tmp, GITHUB_OUTPUT: join(tmp, "output"), ALLOW_SMALLER: allow } });
+  return { code: r.status, log: r.stdout + r.stderr, set: readFileSync(join(tmp, "output"), "utf8").trim().replace(tmp, "") };
+}
+test("workflow step: reads the live list, and only the override gets past a broken one", () => {
+  const good = JSON.stringify({ races: rows(3).races });
+  const ok = saveStep(good); assert.equal(ok.code, 0, ok.log); assert.equal(ok.set, "manifest=/last-manifest.json");
+  const first = saveStep(good, { branch: "main" }); assert.equal(first.code, 0, first.log); assert.equal(first.set, "manifest=none");
+  for (const broken of [null, "", "{}", '{"races":[]}', "<html>"]) {
+    const no = saveStep(broken); assert.equal(no.code, 1, no.log); assert.match(no.log, /::error::The live race list/); assert.equal(no.set, "");
+    const asked = saveStep(broken, { allow: "true" }); assert.equal(asked.code, 0, asked.log); assert.equal(asked.set, "manifest=none");
+  }
+  const down = saveStep(good, { repo: "file:///nowhere/x.git", allow: "true" }); assert.equal(down.code, 1); assert.match(down.log, /Could not read gh-pages/);
 });
 
 test("workflows: publishing is wired to the rule, and tests run on pull requests only", () => {
