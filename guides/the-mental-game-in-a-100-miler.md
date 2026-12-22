@@ -1,5 +1,5 @@
 ---
-title: The Mental Game in a 100-Miler
+title: Mental Toughness for Ultramarathons: Getting Through the Low Points
 category: race
 description: How to get through the low points of a 100-mile race: shrink the distance, check your body first, and pick your reasons and words early.
 source: mental-guide-draft.md
@@ -44,7 +44,7 @@ Keep it somewhere you will see it: on a card in a drop bag, written on your arm,
 
 ## Pick your words ahead of time
 
-How you talk to yourself matters ([the research on self-talk](/races/guides/mental-toughness-for-a-100-mile-race/) backs this up), and the middle of a race is a hard time to come up with something helpful. Choose a few short phrases before the start and practice them on long runs. Some that runners use:
+How you talk to yourself matters (the research below backs this up), and the middle of a race is a hard time to come up with something helpful. Choose a few short phrases before the start and practice them on long runs. Some that runners use:
 
 - "This will pass."
 - "Just to the next aid station."
@@ -72,6 +72,18 @@ Set layered goals before the race: an A goal for a great day, a B goal for a nor
 
 It also helps to decide ahead of time [how you will handle the urge to quit](/races/guides/when-to-drop-or-push-on/). A common rule is to never make that call on the trail or in a chair. Get to an aid station, eat, drink, warm up, and then see how you feel. Real medical warning signs are different, and those always come first.
 
+## Write if-then plans
+
+Write down the problems you expect and your answer to each. "If my stomach turns, then I walk ten minutes and sip broth." "If I want to quit, then I eat, sit five minutes and leave the aid station before deciding." A plan made while you are calm beats a decision made at 3 AM.
+
+## What the research says
+
+**A tired mind makes exercise feel harder.** In a 2009 study in the Journal of Applied Physiology (Marcora and colleagues), 16 people rode to exhaustion twice: once after 90 minutes of a demanding mental task, once after 90 minutes of watching documentaries. After the mental task they quit about 15 percent sooner (640 seconds versus 754). Their bodies responded the same way both times. The difference was that the effort felt harder, sooner.
+
+**Self-talk makes the same effort feel easier.** In a 2014 study in Medicine and Science in Sports and Exercise (Blanchfield and colleagues), 24 people did a ride to exhaustion, then half of them practiced motivational self-talk for two weeks. The self-talk group lasted about 18 percent longer on the retest (637 seconds up to 750) and rated the effort as lower at the halfway mark. The control group did not change.
+
+One honest caveat: both studies used cycling tests of 10 to 15 minutes, not ultras. They show that how hard an effort feels can be shifted by your mind. Applying that to a 24 to 30 hour race is a reasonable step, and it matches what experienced ultrarunners report, but it has not been proven at that distance.
+
 ## Train your head like your legs
 
 You can practice all of this before race day:
@@ -80,6 +92,14 @@ You can practice all of this before race day:
 - Practice your phrases and your aid-station-to-aid-station thinking on your hardest training days.
 - Picture the race, including the rough parts, and picture yourself working through them.
 - After each tough run, note what helped. Build your own list.
+
+## Protect your head in race week
+
+The mental fatigue research points to something easy to miss. Showing up mentally drained makes the race feel harder from the first mile. In the last few days, finish your packing and logistics early, avoid stressful work if you can, and sleep as much as possible. Hand race-day decisions to your crew and a written plan, so you spend your mental energy on moving forward.
+
+## When stopping is the right call
+
+Toughness is not ignoring danger. Stop and get medical help for chest pain, confusion, an injury that changes how you run, or signs of heat illness or severe dehydration. Pushing through discomfort is the sport. Pushing through a medical problem is not.
 
 ## Quick reference
 
@@ -90,3 +110,8 @@ You can practice all of this before race day:
 **Say it:** "This will pass."
 
 **Remember:** low points are normal, and they end. Keep moving.
+
+## Sources
+
+- Marcora SM, Staiano W, Manning V. Mental fatigue impairs physical performance in humans. Journal of Applied Physiology, 2009. https://pubmed.ncbi.nlm.nih.gov/19131473/
+- Blanchfield AW, Hardy J, De Morree HM, Staiano W, Marcora SM. Talking yourself out of exhaustion: the effects of self-talk on endurance performance. Medicine and Science in Sports and Exercise, 2014. https://pubmed.ncbi.nlm.nih.gov/24121242/

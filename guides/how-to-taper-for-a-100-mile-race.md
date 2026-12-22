@@ -58,7 +58,7 @@ Use the extra time for logistics, not extra miles.
 - Write out your aid station plan and your crew instructions.
 - Study the course cutoffs.
 - Protect your sleep, especially two and three nights before the race.
-- [Protect your head too](/races/guides/mental-toughness-for-a-100-mile-race/). Showing up mentally drained makes the race feel harder.
+- [Protect your head too](/races/guides/the-mental-game-in-a-100-miler/). Showing up mentally drained makes the race feel harder.
 - Eat familiar food.
 
 ## Common taper mistakes

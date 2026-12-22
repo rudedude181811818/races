@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
-import { entryStatus, buildTime, DAY } from "./entrystatus.mjs";
+import { regType, entryStatus, buildTime, DAY } from "./entrystatus.mjs";
 import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
 import { refusal, usableRaces, skippedRaces, offerKeys, lastCount, lastOffers } from "./publishguard.mjs";
 import { readJson, stop } from "./readdb.mjs";
@@ -93,7 +93,8 @@ const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(
 // GitHub Pages answers a folder URL without its trailing slash (/races/bear-100) with a 301 to rudedude181811818.github.io,
 // and the 100milesupply.com proxy passes that on, so visitors left the domain. A same-named .html file is served for the
 // no-slash URL instead; it sends the visitor to the real page on the same domain (keeping ?query and #hash).
-const slashStub = (dir) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${ORIGIN}${dir}/"><meta http-equiv="refresh" content="0; url=${dir}/"><script>location.replace("${dir}/"+location.search+location.hash)</script><title>Moved</title></head><body><a href="${dir}/">Continue</a></body></html>`;
+// No noindex here: together with the canonical it tells Google two different things, and the old address should pass on what it has.
+const slashStub = (dir) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="canonical" href="${ORIGIN}${dir}/"><meta http-equiv="refresh" content="0; url=${dir}/"><script>location.replace("${dir}/"+location.search+location.hash)</script><title>Moved</title></head><body><a href="${dir}/">Continue</a></body></html>`;
 const writeDir = (dir, s) => { write(`${dir}/index.html`, s); if (dir !== BASE) write(`${dir}.html`, slashStub(dir)); };
 
 // ---------- helpers ----------
@@ -517,6 +518,7 @@ ${f.registration ? `<p class="note" id="entry-status" data-status="${es.key}" st
 ${f.entry ? `<p class="note"${f.registration ? "" : ` style="margin-top:12px"`}><b>${f.registration ? "How entry works" : "Entry"}:</b> ${esc(f.entry)}</p>` : ""}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a>${months.linkFor(r) ? ` · <a href="${months.linkFor(r).href}">${months.linkFor(r).text}</a>` : ""}</p>` : ""}
 ${calFuture(reg, buildTime) ? calLinks("guide", "<b>Follow the 2027 entry dates in your calendar.</b> It updates itself when we re-check a race:") : ""}
+${distGroup(r).slug === "100-mile" && regType(r) !== "open" ? `<p class="note noprint">Can't get in, or not open yet? <a href="${BASE}${OPEN100_PATH}">100-mile races still open for 2027</a></p>` : ""}
 ${isWsQualifier(r.slug) ? `<p class="note noprint"><a href="${BASE}${WSQ_PATH}">${r.slug === "western-states-100" ? "Need a qualifier? See every Western States qualifying race we cover" : `A Western States qualifier: see all ${WSQ_WINDOW.lottery} qualifying races, time limits and dates`}</a></p>` : ""}
 ${isHrQualifier(r.slug) || r.slug === "hardrock-100" ? `<p class="note noprint"><a href="${BASE}${HRQ_PATH}">${r.slug === "hardrock-100" ? "Missed the draw? See the Hardrock qualifiers you can still enter for 2027" : "A Hardrock 100 qualifier: see which qualifiers are still open for 2027"}</a></p>` : ""}
 ${distGroup(r).slug === "100-mile" ? `<p class="note noprint"><a href="${BASE}/first-100-mile-races/">Planning your first 100? See the best first 100-mile races, ranked</a></p>` : ""}
@@ -675,7 +677,7 @@ function similarRaces(r, all) {
   return similarMap.get(r.slug) || [];
 }
 
-function listPage({ path, title, h1, intro, items, extra = "" }) {
+function listPage({ path, title, h1, intro, items, extra = "", noindex = false }) {
   const byMonth = new Map();
   for (const r of items) { const k = r.edition_date ? monthKey(r.edition_date) : "Date to be announced"; if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(r); }
   const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div><h1>${esc(h1)}</h1><p class="sub">${esc(intro)}</p>
@@ -685,7 +687,7 @@ ${[...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards l
 <h2>New race guides every week</h2><p>Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:end")}
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
   const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: items.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}${BASE}/${r.slug}/`, name: r.name })) };
-  return page({ title, description: intro, path, body, jsonld: [ld] });
+  return page({ title, description: intro, path, body, jsonld: [ld], noindex });
 }
 
 // ---------- pages ----------
@@ -694,25 +696,30 @@ for (const r of races) {
   const g = distGroup(r); if (!groups.has(g.slug)) groups.set(g.slug, { ...g, items: [] }); groups.get(g.slug).items.push(r);
   if (r.state) { if (!states.has(r.state)) states.set(r.state, []); states.get(r.state).push(r); }
 }
-const hubLinks = `<div class="meta">${[...groups.values()].filter((g) => g.items.length >= 2).map((g) => `<a class="chip" href="${BASE}/distance/${g.slug}/">${esc(g.label)}</a>`).join("")}
-${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("")}
+// A state page says little of its own until it lists a few races, so small ones stay for visitors but out of Google and the sitemap.
+const STATE_MIN_INDEX = 4;
+const stateIndexed = (items) => items.length >= STATE_MIN_INDEX;
+// The state chips are only on the front page: on every list page they were most of the text and made the pages near copies.
+const hubChips = (withStates) => `<div class="meta">${[...groups.values()].filter((g) => g.items.length >= 2).map((g) => `<a class="chip" href="${BASE}/distance/${g.slug}/">${esc(g.label)}</a>`).join("")}
+${withStates ? [...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("") : ""}
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
 <a class="chip" href="${BASE}${CALENDAR_PATH}"><b>2027 calendar by month</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
 ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free first week of training</b></a>\n` : ""}<a class="chip" href="${PACE100_URL("hub_chip")}"><b>100-mile pace calculator</b></a>
-<a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100s still open for 2027</b></a>
-<a class="chip" href="${BASE}${WSQ_PATH}"><b>Western States qualifiers</b></a>
+<a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100-mile races still open for 2027</b></a>
+<a class="chip" href="${BASE}${WSQ_PATH}"><b>Western States qualifying races</b></a>
 <a class="chip" href="${BASE}${HRQ_PATH}"><b>Hardrock 100 qualifiers</b></a>
 <a class="chip" href="${BASE}/missed-utmb-lottery-2027/"><b>Missed the UTMB lottery?</b></a>
 <a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a>
 <a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a>
 <a class="chip" href="${BASE}${GUIDES_PATH}"><b>Free ultra guides &amp; checklists</b></a>
 ${EPISODES.length ? `<a class="chip" href="${BASE}${PODCAST_PATH}">The Long Run podcast</a>\n` : ""}<a class="chip" href="${STORY_URL}">Share your race report</a></div>`;
+const hubLinks = hubChips(true), listLinks = hubChips(false);
 
 write(`${BASE}/index.html`, listPage({
-  path: `${BASE}/`, title: "Race Training Plans & Course Guides | 100 Mile Supply",
-  h1: "Training plans and course guides, race by race",
+  path: `${BASE}/`, title: "Ultra Race Guides 2027: Courses, Cutoffs, Pace Charts",
+  h1: "Ultra race guides for 2027: courses, cutoffs and training plans",
   intro: "Course stats, aid station gaps, cutoff pacing, race-day weather history and a training plan built for each specific race, from 50Ks to 100 milers.",
   items: races, extra: hubLinks,
 }));
@@ -721,15 +728,15 @@ for (const g of groups.values()) {
   if (g.items.length < 2) continue;
   const p = `${BASE}/distance/${g.slug}/`;
   writeDir(p.slice(0, -1), listPage({ path: p, title: `${g.label}: Training Plans & Course Guides | 100 Mile Supply`, h1: `${g.label}: training plans and course guides`,
-    intro: `Course stats, cutoffs, weather history and race-specific training plans for ${g.items.length} ${g.label.toLowerCase()}.`, items: g.items, extra: hubLinks }));
+    intro: `Course stats, cutoffs, weather history and race-specific training plans for ${g.items.length} ${g.label.toLowerCase()}.`, items: g.items, extra: listLinks }));
   urls.push(`${ORIGIN}${p}`);
 }
 for (const [s, items] of states) {
   if (items.length < 2) continue;
   const p = `${BASE}/state/${s.toLowerCase()}/`;
-  writeDir(p.slice(0, -1), listPage({ path: p, title: `${stateName(s)} Races: Training Plans & Course Guides | 100 Mile Supply`, h1: `${stateName(s)} races: training plans and course guides`,
-    intro: `Course stats, cutoffs, weather history and race-specific training plans for ${items.length} races in ${stateName(s)}.`, items, extra: hubLinks }));
-  urls.push(`${ORIGIN}${p}`);
+  writeDir(p.slice(0, -1), listPage({ path: p, noindex: !stateIndexed(items), title: `${stateName(s)} Race Guides 2027: Ultras, Dates and Cutoffs`, h1: `${stateName(s)} race guides for 2027`,
+    intro: `Course stats, cutoffs, weather history and race-specific training plans for ${items.length} races in ${stateName(s)}.`, items, extra: listLinks }));
+  if (stateIndexed(items)) urls.push(`${ORIGIN}${p}`);
 }
 // 2027 ultra calendar plus one page per busy month (months.mjs, job 311). Thin months redirect to the calendar.
 const months = monthPages(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, stateName, signupBox, buildTime, page, planUrl, planFits });
@@ -779,6 +786,13 @@ urls.push(`${ORIGIN}${BASE}/share-your-race/`);
 for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox, appUrl })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); }
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
+// Guides joined into a fuller one (Dec 22 2026): both halves covered the same search.
+const MOVED_GUIDES = { "foot-care-for-ultras": "blisters-in-a-100-miler", "mental-toughness-for-a-100-mile-race": "the-mental-game-in-a-100-miler" };
+for (const [from, to] of Object.entries(MOVED_GUIDES)) {
+  if (HOWTO.some((g) => g.slug === from) || !HOWTO.some((g) => g.slug === to)) continue;
+  const stub = slashStub(`${BASE}${GUIDES_PATH}${to}`);
+  write(`${BASE}${GUIDES_PATH}${from}/index.html`, stub); write(`${BASE}${GUIDES_PATH}${from}.html`, stub);
+}
 const MOVED = { "mohican-trail-run": "mohican-100", "superior-fall-trail-race": "superior-100" };
 for (const [from, to] of Object.entries(MOVED)) {
   if (races.some((r) => r.slug === from) || !races.some((r) => r.slug === to)) continue;

@@ -145,7 +145,7 @@ Desert trails can be hard to follow. Dry washes look like trails. Social trails 
 
 **Cactus.** Carry a small comb. Cocodona's guide suggests one for flicking off cholla, the kind that comes away in clumps and sticks to everything. Do not pull it with your fingers.
 
-Sand gets into shoes as well, and wet, sandy socks cause blisters. Gaiters help. See our [foot care guide](/races/guides/foot-care-for-ultras/).
+Sand gets into shoes as well, and wet, sandy socks cause blisters. Gaiters help. See our [foot care guide](/races/guides/blisters-in-a-100-miler/).
 
 ## A simple desert checklist
 

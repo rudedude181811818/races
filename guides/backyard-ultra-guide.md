@@ -75,7 +75,7 @@ Rest time disappears. The fix is to do the same things in the same order every t
 4. **Minutes 7 to 8:** Legs up, eyes closed, or toilet.
 5. **Minutes 8 to 10:** Stand at the three whistles, walk to the corral, start.
 
-Fix small problems at once. A hot spot at yard 5 is a two minute job. At yard 12 it may be the end of your race. See our [foot care guide](/races/guides/foot-care-for-ultras/).
+Fix small problems at once. A hot spot at yard 5 is a two minute job. At yard 12 it may be the end of your race. See our [foot care guide](/races/guides/blisters-in-a-100-miler/).
 
 ## Eating every hour
 

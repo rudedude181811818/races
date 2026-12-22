@@ -47,7 +47,7 @@ In a 50-miler you will eat a lot. Many runners aim for roughly 200 to 300 calori
 
 **Keep aid stops short.** Know what you need before you arrive, refill, grab food, and go.
 
-**Expect a low point.** Somewhere past halfway, you will probably feel awful. Eat, drink, slow down, and keep moving. It usually passes. These [mental skills](/races/guides/mental-toughness-for-a-100-mile-race/) are worth practicing before race day.
+**Expect a low point.** Somewhere past halfway, you will probably feel awful. Eat, drink, slow down, and keep moving. It usually passes. These [mental skills](/races/guides/the-mental-game-in-a-100-miler/) are worth practicing before race day.
 
 **Think in sections.** Focus on the next aid station, not the finish.
 
