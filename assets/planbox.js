@@ -4,6 +4,7 @@
 // the visitor's real source on the signup, and a one-tap plan offer after a race-guide email signup.
 (function () {
   var FN = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/ms-club?route=plan";
+  var LATER = "You're in. We've had a lot of signups today, so your plan can take up to a day to arrive."; // the daily send limit was reached; ms-club mails it from its queue
   var iso = function (d) { return d.toISOString().slice(0, 10); };
   var plus = function (d, n) { return new Date(d.getTime() + n * 864e5); };
   var nice = function (s) { return new Date(s + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); };
@@ -58,7 +59,7 @@
       send(f.email.value.trim(), race, Number(base.value), (f.company || {}).value || "", src)
         .then(function (j) {
           btn.disabled = false;
-          if (j.ok) { msg.textContent = "Sent. Check your inbox for the plan (and the spam folder, just in case)."; f.email.value = ""; }
+          if (j.ok) { msg.textContent = j.queued ? LATER : "Sent. Check your inbox for the plan (and the spam folder, just in case)."; f.email.value = ""; }
           else msg.textContent = j.error || "That didn't work. Try again?";
         })
         .catch(function () { btn.disabled = false; msg.textContent = "Something went wrong. Try again in a minute."; });
@@ -77,7 +78,7 @@
     b.addEventListener("click", function () {
       b.disabled = true; m.textContent = "Sending your plan...";
       send(email, race, 25, "", "after:" + src)
-        .then(function (j) { if (j.ok) { b.remove(); t.remove(); m.textContent = "Sent. The plan is on its way to your inbox."; } else { b.disabled = false; m.textContent = j.error || "That didn't work. Try again?"; } })
+        .then(function (j) { if (j.ok) { b.remove(); t.remove(); m.textContent = j.queued ? LATER : "Sent. The plan is on its way to your inbox."; } else { b.disabled = false; m.textContent = j.error || "That didn't work. Try again?"; } })
         .catch(function () { b.disabled = false; m.textContent = "Something went wrong. Try again in a minute."; });
     });
     el.appendChild(t); el.appendChild(b); el.appendChild(m); after.insertAdjacentElement("afterend", el);
