@@ -66,6 +66,7 @@
     var slug = el("race").value, D = known(slug) ? RACES[slug] : null, miles = number("miles"), hint = "", g = goal();
     last = null;
     if (!D) hint = ""; else if (miles == null) hint = el("miles").value.trim() ? "Type your weekly miles as a number, like 25." : "Type the miles you run in a normal week to see your week. 0 is fine."; else if (miles > 150) hint = "That is over 150 miles a week. Check the number.";
+    if (D && g && g / D.distance < 4.5) { g = null; hint = hint || "That goal is faster than anyone runs this distance, so we left it out. Check the hours."; }
     var ok = D && miles != null && miles <= 150;
     if (el("hint").textContent !== hint) el("hint").textContent = hint;
     el("out").hidden = el("next").hidden = !ok; el("tools").hidden = true;

@@ -141,6 +141,7 @@ for (const size of Object.keys(SIZES)) test(`the free first week at ${SIZES[size
   await page.selectOption("#fw-race", "soon-50k"); assert.match(await page.innerText("#fw-next .card"), /^Free: all 12 weeks/); await look("free 50K plan");
   await page.clock.setFixedTime(new Date("2027-06-20T12:00:00Z")); await page.goto(`${origin}first-week/?race=lap-test-100&miles=10`); assert.match(await page.innerText("#fw-out"), /too soon to train/); assert.equal(await page.locator("#fw-next [data-ax-buy]").count(), 0); await look("too soon");
   await page.clock.setFixedTime(new Date("2027-08-20T12:00:00Z")); await page.reload(); assert.match(await page.innerText("#fw-out"), /too late to train/); assert.equal(await page.locator("#fw-next [data-ax-buy=plan]").count(), 0); assert.equal(await page.locator("#fw-next [data-ax-buy=kit]").count(), 1); await look("too late");
+  await page.fill("#fw-h", "3"); assert.match(await page.innerText("#fw-hint"), /faster than anyone/); assert.doesNotMatch(await page.innerText("#fw-out"), /a mile with stops/);
   await page.fill("#fw-miles", "lots"); assert.match(await page.innerText("#fw-hint"), /as a number/); assert.equal(await page.isVisible("#fw-out"), false); await look("not a number");
   await page.selectOption("#fw-race", "bare-marathon"); await page.fill("#fw-miles", "0"); assert.match(await page.innerText("#fw-out"), /no date yet/); await look("no date, not running yet");
   // Paper: the week, no form and nothing for sale.
