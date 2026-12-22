@@ -80,6 +80,7 @@ ${list.map((r) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(
 <p class="meta">${lott.length ? `<a class="chip" href="#lotteries">Lotteries open (${lott.length})</a>` : ""}${open.length ? `<a class="chip" href="#open">Open now (${open.length})</a>` : ""}${just.length ? `<a class="chip" href="#opened">Opened, check (${just.length})</a>` : ""}${soon.length ? `<a class="chip" href="#soon">Opening soon (${soon.length})</a>` : ""}<a class="chip" href="#dropped">No longer count</a><a class="chip" href="#abroad">Outside the US</a></p>
 <div class="capture noprint"><p><b>Need a qualifier?</b> Get an email when registration opens, prices rise or lotteries close for the races we cover. Free.</p>${signupBox("", "Send me registration alerts", "hub:hrq:top")}</div></section>
 
+<h2>What counts for the ${LOTTERY} lottery</h2>
 <div class="cards">
 <div class="card"><h3>2026 or 2027</h3><p>The finish years that count for the ${LOTTERY} lottery. Already finished a listed race in 2026? You have your qualifier.</p></div>
 <div class="card"><h3>Inside the cutoff</h3><p>Your finish has to be within the race's normal time limit to count.</p></div>

@@ -17,3 +17,16 @@ jobs:
           node-version: 20
       - run: node --test entrystatus.test.mjs tests/*.test.mjs
       - run: python3 tests/test_reels_read.py
+  pages:
+    # Opens every made-up page in Chrome at phone and laptop width (tests/browser/pages.test.mjs).
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.66.1
+      - run: node --test tests/browser/pages.test.mjs

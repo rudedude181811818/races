@@ -158,6 +158,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:12px;
 summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:#d4d4d4}
 .calc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
 input,select{background:#0f0f0f;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:15px}
+::placeholder{color:var(--muted);opacity:1}
 .ok{color:var(--accent)}.warn{color:#f5b041}.bad{color:#ef5350}
 .list a{display:block;text-decoration:none;color:var(--text)}.list .card:hover{border-color:#3a3a3a}
 .list .card small{color:var(--muted)}.card .why{margin-top:6px;font-size:13px;color:var(--muted)}
@@ -175,14 +176,17 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;colo
 a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min-width:0}
 /* Free 12-week plan box (lead magnet, Dec 18): on every indexable page. */
 html{scroll-padding-top:76px}.planbox{background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:16px;margin:28px 0}.planbox.top{margin:6px 0 22px}
-.planbox h3{font-size:18px;margin:0 0 4px}.planbox p{margin:0 0 10px;color:#d4d4d4;font-size:15px;line-height:1.45}
+.planbox h2,.planbox h3{font-size:18px;margin:0 0 4px}.planbox p{margin:0 0 10px;color:#d4d4d4;font-size:15px;line-height:1.45}
 .planbox form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.planbox label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
 .planbox input[type=email]{flex:1 1 220px;min-width:0;font-size:16px}.planbox input,.planbox select{font-size:16px}.planbox .hp{position:absolute;left:-5000px}
 .planbox .note:empty{display:none}.planbox .note{margin:8px 0 0;font-size:13px;color:var(--muted)}@media (max-width:560px){.planbox label,.planbox .btn{flex:1 1 100%}}
 /* Thumb-sized taps on phones (job 777): bigger touch areas, and 16px inputs so iPhones don't zoom in on the goal-time box. */
 @media screen and (max-width:640px){nav.links a,.brand{display:inline-flex;align-items:center;min-height:44px}.brand span{margin-left:.4em}a.chip{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px}
 .kicker a{display:inline-block;padding:12px 0;margin:-12px 0}details:not([data-plan-set])>summary{margin:-14px -16px;padding:14px 16px}details[open]:not([data-plan-set])>summary{margin-bottom:-4px;padding-bottom:4px}
-.glist li{margin:0}.glist li a{display:inline-block;padding:10px 0}input,select{font-size:16px}
+.glist li{margin:0}.glist li a,.srcs li a{display:inline-block;padding:10px 0}
+/* Links on their own (taps() marks the lines that are only links), names in cards and table cells: 40 px or more to tap. Links inside a sentence stay as they are. */
+.taps{margin-top:4px;margin-bottom:4px}.taps a:not([class]),.f100>a,td.tap a{display:inline-block;padding:11px 0}h3>a{display:inline-block;padding:10px 0;margin:-10px 0}.f100>a{margin:-8px 0}
+input,select{font-size:16px}
 /* The aid-gap chart shrank to 4px labels on a phone: keep it readable and let it scroll sideways. */
 .gapchart{overflow-x:auto;-webkit-overflow-scrolling:touch}.gapchart svg{width:820px;max-width:none}.gapchart+figcaption::before{content:"Swipe the chart sideways. "}}
 /* Paper (job 694): dark text on white, small margins, no signup boxes, rows and boxes never cut across a page. */
@@ -206,11 +210,18 @@ function seoDesc(d) {
   if (stop >= 90) return cut.slice(0, stop + 1);
   return cut.slice(0, 157).replace(/[\s,;:.\-]+\S*$/, "") + "...";
 }
+// For every page, so a new hub gets it too: a line that holds nothing but links ("A · B · C") is marked, and phones give those links
+// a thumb-sized box; a table that can be wider than the screen gets a name and can be scrolled with the keyboard.
+const ONLY_LINKS = /<p((?: [^>]*)?)>((?:\s|·|<a [^>]*>(?:(?!<\/?(?:a|p)\b)[\s\S])*<\/a>)+)<\/p>/g;
+const SCROLLS = 'role="group" aria-label="Table, scrolls sideways" tabindex="0"';
+const easyTaps = (html) => html.split(/(<script[\s\S]*?<\/script>)/).map((part) => part.startsWith("<script") ? part : part // page scripts hold HTML in strings: leave them alone
+  .replace(ONLY_LINKS, (_, at, links) => `<p${/ class="/.test(at) ? at.replace(' class="', ' class="taps ') : ` class="taps"${at}`}>${links}</p>`)
+  .replace(/<div class="(scroll|tbl)">(?=<table)/g, `<div class="$1" ${SCROLLS}>`)).join("");
 function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false, image = "", plan = !noindex }) {
   const canonical = `${ORIGIN}${path}`;
   title = seoTitle(title); description = seoDesc(description);
   const img = image || `${ORIGIN}${BASE}/pins/_races.png`;
-  return `<!doctype html>
+  return easyTaps(`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -241,7 +252,7 @@ ${TRACK_TAG}
 ${body.includes("data-plan") || plan ? `<script src="${BASE}/assets/planbox.js?v=${buildTime.slice(0, 10)}" defer></script>` : ""}
 <script>/* closed FAQ answers would print as bare questions, so open them for paper (not podcast transcripts) */
 addEventListener("beforeprint",function(){document.querySelectorAll("main details:not([open])").forEach(function(d){if(d.textContent.length<2500){d.open=true;d.dataset.p=1}})});addEventListener("afterprint",function(){document.querySelectorAll("details[data-p]").forEach(function(d){d.open=false;d.removeAttribute("data-p")})});</script>
-</body></html>`;
+</body></html>`);
 }
 
 // Free 12-week plan signup (ms-club route=plan): emails a dated first-50K plan, 3 training emails, then The Long Run weekly.
@@ -252,7 +263,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("main detail
 function planBox(src, { top = false, name = "", date = "", kind = "" } = {}) {
   const head = date ? `Free 12-week plan for ${name}` : kind === "marathon" ? "A 50K is only about 5 miles past a marathon" : name && kind === "100-mile" ? `Is ${name} the dream? Start with a 50K` : name ? `Not ready for ${name} yet? Start with a 50K` : "Free 12-week plan for your first 50K";
   const lead = date ? `Every run for 12 weeks, counted back from race day on ${fmtDate(date)}.` : name ? "Get our free 12-week first 50K plan by email: every run on a real date, plus a calendar file." : "Every run for 12 weeks by email, on real dates, plus a calendar file.";
-  return `<div class="planbox noprint${top ? " top" : ""}" id="free-plan"><h3>${esc(head)}</h3>
+  return `<div class="planbox noprint${top ? " top" : ""}" id="free-plan"><h2>${esc(head)}</h2>
 <p>${esc(lead)}</p>
 <form data-plan data-src="${esc(src)}"${date ? ` data-race="${esc(date)}"` : ""}><input type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Email">
 <label>Race day<input type="date" name="race"></label>
@@ -408,7 +419,7 @@ function gapChart(rows) {
       (bw > 26 ? `<text x="${(x + (bw - 6) / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="11" fill="#a3a3a3">${r.gap}</text>` : "") +
       `<text transform="translate(${(x + (bw - 6) / 2).toFixed(1)},${H - padB + 12}) rotate(40)" font-size="10" fill="#a3a3a3">${esc(r.name.slice(0, 16))}</text></g>`;
   }).join("");
-  return `<figure style="margin:14px 0"><div class="gapchart" tabindex="0"><svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="Miles between aid stations; the longest stretch without aid is ${longest.dry} miles, before ${esc(longest.name)}">
+  return `<figure style="margin:14px 0"><div class="gapchart" role="group" aria-label="Chart, scrolls sideways" tabindex="0"><svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="Miles between aid stations; the longest stretch without aid is ${longest.dry} miles, before ${esc(longest.name)}">
 <text x="0" y="12" font-size="12" fill="#a3a3a3">miles</text>${bars}</svg></div>
 <figcaption class="note">Miles between aid stations. ${via ? "Longest stretch without aid" : "Longest stretch (green)"}: ${longest.dry} mi, arriving at ${esc(longest.name)}${via ? ", because the checkpoint before it has no aid" : ""}.</figcaption></figure>`;
 }
@@ -569,7 +580,7 @@ ${signupBox(r.slug, hookBtn)}</div>
 
 <h2>Sources</h2>
 <p class="note">Official website: <a href="${esc(r.website)}" rel="nofollow noopener">${esc(r.website)}</a></p>
-<ul class="note">${[...new Map((f.sources || []).filter((s) => /^https?:/.test(s.url || "")).map((s) => [s.url, s])).values()].slice(0, 12).map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>${sourceNote(s.fields) ? ` — ${esc(sourceNote(s.fields))}` : ""}</li>`).join("")}</ul>
+<ul class="note srcs">${[...new Map((f.sources || []).filter((s) => /^https?:/.test(s.url || "")).map((s) => [s.url, s])).values()].slice(0, 12).map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>${sourceNote(s.fields) ? ` — ${esc(sourceNote(s.fields))}` : ""}</li>`).join("")}</ul>
 <p class="note">Last checked ${esc(fmtDate((r.updated_at || buildTime).slice(0, 10)))}.</p>
 
 ${related.length ? `<div class="noprint"><h2>Similar races</h2><p class="note">Picked from our guides by distance, then by how close the start line and race month are.</p><div class="cards list">${related.map(({ race, why }) => cardHtml(race, why)).join("")}</div></div>` : ""}

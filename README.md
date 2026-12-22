@@ -25,3 +25,6 @@ seconds, then stops with one clear error line. `indexnow.mjs` runs after publish
 `node --test entrystatus.test.mjs tests/*.test.mjs` builds the whole site from made-up races (`tests/fixtures/export.mjs`) and checks the pages.
 `python3 tests/test_reels_read.py` checks how the Reel robot reads its job list.
 It never calls the live export: any request that leaves the computer stops the test. GitHub runs it on every pull request.
+
+`tests/browser/pages.test.mjs` opens every made-up page in Chrome at 390 and 1366 px and fails on sideways scrolling, low contrast, small taps,
+headings out of order and controls without a name. It needs `npm install --no-save playwright-core@1.66.1` first (set `CHROME` to use another Chrome).

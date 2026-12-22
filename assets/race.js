@@ -76,7 +76,7 @@
     var total = Number(m[1]) * 60 + Number(m[2] || 0);
     var pace = total / D.distance;
     var rows = D.aids.length ? D.aids : [{ name: "Finish", mile: D.distance, cutoff: D.limit ? D.limit + " h" : null }];
-    var html = '<div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th class="n">Elapsed</th>' + (startMin != null ? "<th>Clock</th>" : "") + "<th>Cutoff buffer</th></tr></thead><tbody>";
+    var html = '<div class="scroll" role="group" aria-label="Your times at each aid station, scrolls sideways" tabindex="0"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th class="n">Elapsed</th>' + (startMin != null ? "<th>Clock</th>" : "") + "<th>Cutoff buffer</th></tr></thead><tbody>";
     rows.forEach(function (a) {
       var el = a.mile * pace, cut = cutoffElapsed(a.cutoff), buf = "";
       if (cut != null) {

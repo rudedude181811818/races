@@ -40,7 +40,7 @@
     var weeks = p.weeks || [];
     if (weeks.length) {
       var raceDate = r.edition_date || addDays(new Date().toISOString().slice(0, 10), weeks.length * 7);
-      html += '<div class="calc noprint"><label>Race date <input type="date" id="race-date" value="' + esc(raceDate) + '"></label>' +
+      html += '<h2>Week by week</h2><div class="calc noprint"><label>Race date <input type="date" id="race-date" value="' + esc(raceDate) + '"></label>' +
         '<button class="btn" id="ics" type="button">Add to my calendar (.ics)</button>' +
         '<button class="btn ghost" type="button" onclick="window.print()">Print / save PDF</button></div>' +
         (r.date_estimated ? '<p class="note">The race hasn\'t confirmed its date yet, so we used the expected date. Change it above and every week moves with it.</p>' : "") +
@@ -52,12 +52,12 @@
       if (s[1] && s[1].length) html += '<div class="card" style="margin-bottom:10px"><h3>' + s[0] + "</h3>" + list(s[1]) + "</div>";
     });
     if (r.aid_stations && r.aid_stations.length) {
-      html += '<h2>Aid stations</h2><div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th>Cutoff</th></tr></thead><tbody>' +
+      html += '<h2>Aid stations</h2><div class="scroll" role="group" aria-label="Aid stations, scrolls sideways" tabindex="0"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th>Cutoff</th></tr></thead><tbody>' +
         r.aid_stations.map(function (a) { return "<tr><td>" + esc(a.name) + '</td><td class="n">' + esc(a.mile) + "</td><td>" + esc(a.cutoff || "—") + "</td></tr>"; }).join("") +
         '</tbody></table></div><p class="note">As published by the race; always check the official participant guide before race day.</p>';
     }
     if (state.app && state.app.code) {
-      html = '<div class="card best noprint" style="margin-bottom:24px"><h3>Your bonus: 3 months of 100 Mile Coach premium, free</h3>' +
+      html = '<div class="card best noprint" style="margin-bottom:24px"><h2 style="margin:0 0 6px;font-size:18px">Your bonus: 3 months of 100 Mile Coach premium, free</h2>' +
         '<p>100 Mile Coach is our iPhone app: it adapts your training as you go and has a coach you can ask anything. Tap below on your iPhone to claim it (one use).</p>' +
         '<p style="margin:12px 0"><a class="btn" href="' + esc(state.app.url) + '">Redeem 3 months free</a></p>' +
         '<p class="note">Or open the App Store, tap your photo, then "Redeem Gift Card or Code" and enter <b>' + esc(state.app.code) + '</b>. After 3 months it renews at the normal yearly price unless you cancel in Settings.</p></div>' + html;

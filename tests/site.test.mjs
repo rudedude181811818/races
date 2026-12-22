@@ -208,3 +208,15 @@ everySite("every no-slash address sends the visitor to a real page on the same s
   for (const [f, s] of stubs) { const to = s.match(/url=\/races\/([^"]*)"/)[1]; assert.ok(pages.has(`${to}index.html`), `${f} -> ${to}`); }
   for (const f of pages.keys()) if (f.endsWith("/index.html") && f !== "unsubscribed/index.html") assert.ok(stubs.has(f.replace("/index.html", ".html")), `${f} has no no-slash twin`);
 });
+
+// ---------- phones and screen readers (the full check in a browser is tests/browser/pages.test.mjs) ----------
+everySite("lines of links are marked for bigger taps, wide tables have a name, page scripts are left alone", ({ pages }) => {
+  const bad = [];
+  for (const [f, s] of pages) {
+    if (!/<p class="taps"><a href="\/races\/">All race guides<\/a>/.test(s)) bad.push(`${f}: footer links`);
+    if (/<div class="(?:scroll|tbl)">/.test(s)) bad.push(`${f}: scrolling table without a name`);
+    for (const [, js] of s.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new Function(js); } catch (e) { bad.push(`${f}: broken script, ${e.message}`); }
+  }
+  none(bad);
+  assert.doesNotMatch(pages.get("legal/index.html"), /class="taps"[^>]*>[^<]*[a-z]{3}/, "a sentence with a link in it is not a line of links");
+});
