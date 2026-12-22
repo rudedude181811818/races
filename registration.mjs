@@ -11,6 +11,7 @@ const TYPES = {
   closed: { label: "2027 entry closed", order: 5, intro: "The lottery or entry window for 2027 is over. Each row has the dates it ran, which is a good guide to when the next one opens." },
 };
 
+const CHIPS = { lottery: "Lotteries", opened: "Opened, check", notyet: "Not open yet", open: "Open now", full: "Full", closed: "Closed" }; // only for tables that are on the page
 export function registrationPage(races, h) {
   const { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks, entrySoon } = h;
   const rows = races.filter((r) => r.facts?.entry || r.facts?.registration);
@@ -55,7 +56,7 @@ ${list.map(row).join("\n")}
 <div class="capture noprint"><p><b>Don't miss a lottery window.</b> Get an email when we add races and when registration news changes for the races we cover.</p>${signupBox("", "Remind me", "hub:registration:top")}</div>
 ${calLinks("reg", "<b>Follow these dates in your calendar.</b> It updates itself when we re-check a race:")}</section>
 <p class="noprint"><b>Missed a lottery?</b> <a href="${BASE}/100-mile-races-still-open-2027/">See the 100-mile races still open for 2027</a>.</p>
-<p class="meta"><a class="chip" href="#lottery">Lotteries (${counts.lottery})</a>${counts.opened ? `<a class="chip" href="#opened">Opened, check (${counts.opened})</a>` : ""}<a class="chip" href="#notyet">Not open yet (${counts.notyet})</a><a class="chip" href="#open">Open now (${counts.open})</a><a class="chip" href="#full">Full (${counts.full})</a>${counts.closed ? `<a class="chip" href="#closed">Closed (${counts.closed})</a>` : ""}</p>
+<p class="meta">${Object.entries(CHIPS).filter(([k]) => counts[k]).map(([k, t]) => `<a class="chip" href="#${k}">${t} (${counts[k]})</a>`).join("")}</p>
 <p class="noprint"><label for="regdist">Distance: </label><select id="regdist"><option value="">All distances</option>${dists.map((g) => `<option value="${esc(g.slug)}">${esc(g.label)}</option>`).join("")}</select></p>
 ${sections}
 <h2>Questions</h2>

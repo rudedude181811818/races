@@ -5,6 +5,9 @@ import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
 import { entryStatus, buildTime, DAY } from "./entrystatus.mjs";
 import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
+import { refusal, usableRaces, skippedRaces, offerKeys, lastCount, lastOffers } from "./publishguard.mjs";
+import { readJson, stop } from "./readdb.mjs";
+import { cleanRace, sourceNote } from "./racetext.mjs";
 // Live race-dates calendar feed (edge function races-cal, test 240). race.js adds a per-browser &s= token to these hrefs.
 const CAL_HOST = "qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal";
 export function calLinks(src, lead) {
@@ -67,23 +70,18 @@ const RD_KEYS = { "western-states-100": "ws", "hardrock-100": "hr", "bear-100": 
 // AI Max analytics (same tracker as every AI Max site): views, scroll, clicks.
 const TRACK_TAG = '<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script>';
 
-// The database can be busy for a few minutes. Try again instead of failing the build, and never publish a site with no races.
-async function loadExport(tries = Number(process.env.EXPORT_TRIES || 6), waitMs = Number(process.env.EXPORT_WAIT_MS || 45000)) {
-  for (let i = 1; ; i++) {
-    let why;
-    try {
-      const res = await fetch(EXPORT_URL, { signal: AbortSignal.timeout(90000) });
-      const j = await res.json();
-      if (res.ok && Array.isArray(j.races) && j.races.length) return j;
-      why = `HTTP ${res.status}, ${Array.isArray(j.races) ? j.races.length : "no"} races`;
-    } catch (e) { why = String(e.message || e).slice(0, 200); }
-    if (i >= tries) throw new Error(`race export failed ${tries} times: ${why}`);
-    console.log(`race export try ${i}: ${why}; trying again`);
-    await new Promise((r) => setTimeout(r, waitMs));
-  }
+// The export is read once per run (readdb.mjs tries again when the database is busy); indexnow.mjs reuses it through manifest.json.
+// If it stays empty or much smaller than the live site (publishguard.mjs), the build stops with an error before it writes
+// anything, and the site that is up stays up.
+async function loadExport() {
+  try {
+    const last = lastCount(process.env.LAST_MANIFEST), allowSmaller = process.env.ALLOW_SMALLER === "true";
+    return await readJson(EXPORT_URL, { what: "Race export", problem: (j) => refusal(j, last, allowSmaller, lastOffers(process.env.LAST_MANIFEST)), settled: (j) => usableRaces(j).length > 0, tries: Number(process.env.EXPORT_TRIES || 6), waitMs: Number(process.env.EXPORT_WAIT_MS || 15000) });
+  } catch (e) { stop(`Not publishing, the live site stays as it is. ${e.message}`); }
 }
 const data = await loadExport();
-const races = (data.races || []).filter((r) => r.content && r.facts);
+const races = usableRaces(data).map(cleanRace);
+if (skippedRaces(data).length) console.log(`::warning::No page for ${skippedRaces(data).join(", ")}: the export has no title or no facts for it`);
 const offers = data.offers || {};
 
 rmSync(OUT, { recursive: true, force: true });
@@ -161,6 +159,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:12px;
 summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:#d4d4d4}
 .calc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
 input,select{background:#0f0f0f;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:15px}
+::placeholder{color:var(--muted);opacity:1}
 .ok{color:var(--accent)}.warn{color:#f5b041}.bad{color:#ef5350}
 .list a{display:block;text-decoration:none;color:var(--text)}.list .card:hover{border-color:#3a3a3a}
 .list .card small{color:var(--muted)}.card .why{margin-top:6px;font-size:13px;color:var(--muted)}
@@ -178,14 +177,17 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;colo
 a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min-width:0}
 /* Free 12-week plan box (lead magnet, Dec 18): on every indexable page. */
 html{scroll-padding-top:76px}.planbox{background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:16px;margin:28px 0}.planbox.top{margin:6px 0 22px}
-.planbox h3{font-size:18px;margin:0 0 4px}.planbox p{margin:0 0 10px;color:#d4d4d4;font-size:15px;line-height:1.45}
+.planbox h2,.planbox h3{font-size:18px;margin:0 0 4px}.planbox p{margin:0 0 10px;color:#d4d4d4;font-size:15px;line-height:1.45}
 .planbox form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.planbox label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
 .planbox input[type=email]{flex:1 1 220px;min-width:0;font-size:16px}.planbox input,.planbox select{font-size:16px}.planbox .hp{position:absolute;left:-5000px}
 .planbox .note:empty{display:none}.planbox .note{margin:8px 0 0;font-size:13px;color:var(--muted)}@media (max-width:560px){.planbox label,.planbox .btn{flex:1 1 100%}}
 /* Thumb-sized taps on phones (job 777): bigger touch areas, and 16px inputs so iPhones don't zoom in on the goal-time box. */
 @media screen and (max-width:640px){nav.links a,.brand{display:inline-flex;align-items:center;min-height:44px}.brand span{margin-left:.4em}a.chip{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px}
 .kicker a{display:inline-block;padding:12px 0;margin:-12px 0}details:not([data-plan-set])>summary{margin:-14px -16px;padding:14px 16px}details[open]:not([data-plan-set])>summary{margin-bottom:-4px;padding-bottom:4px}
-.glist li{margin:0}.glist li a{display:inline-block;padding:10px 0}input,select{font-size:16px}
+.glist li{margin:0}.glist li a,.srcs li a{display:inline-block;padding:10px 0}
+/* Links on their own (taps() marks the lines that are only links), names in cards and table cells: 40 px or more to tap. Links inside a sentence stay as they are. */
+.taps{margin-top:4px;margin-bottom:4px}.taps a:not([class]),.f100>a,td.tap a{display:inline-block;padding:11px 0}.regtable td{overflow-wrap:anywhere}h3>a{display:inline-block;padding:10px 0;margin:-10px 0}.f100>a{margin:-8px 0}
+input,select{font-size:16px}
 /* The aid-gap chart shrank to 4px labels on a phone: keep it readable and let it scroll sideways. */
 .gapchart{overflow-x:auto;-webkit-overflow-scrolling:touch}.gapchart svg{width:820px;max-width:none}.gapchart+figcaption::before{content:"Swipe the chart sideways. "}}
 /* Paper (job 694): dark text on white, small margins, no signup boxes, rows and boxes never cut across a page. */
@@ -209,11 +211,18 @@ function seoDesc(d) {
   if (stop >= 90) return cut.slice(0, stop + 1);
   return cut.slice(0, 157).replace(/[\s,;:.\-]+\S*$/, "") + "...";
 }
+// For every page, so a new hub gets it too: a line that holds nothing but links ("A · B · C") is marked, and phones give those links
+// a thumb-sized box; a table that can be wider than the screen gets a name and can be scrolled with the keyboard.
+const ONLY_LINKS = /<p((?: [^>]*)?)>((?:\s|·|<a [^>]*>(?:(?!<\/?(?:a|p)\b)[\s\S])*<\/a>)+)<\/p>/g;
+const SCROLLS = 'role="group" aria-label="Table, scrolls sideways" tabindex="0"';
+const easyTaps = (html) => html.split(/(<script[\s\S]*?<\/script>)/).map((part) => part.startsWith("<script") ? part : part // page scripts hold HTML in strings: leave them alone
+  .replace(ONLY_LINKS, (_, at, links) => `<p${/ class="/.test(at) ? at.replace(' class="', ' class="taps ') : ` class="taps"${at}`}>${links}</p>`)
+  .replace(/<div (class="(?:scroll|tbl|mt)"|style="overflow-x:auto")>(?=<table)/g, `<div $1 ${SCROLLS}>`)).join("");
 function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false, image = "", plan = !noindex }) {
   const canonical = `${ORIGIN}${path}`;
   title = seoTitle(title); description = seoDesc(description);
   const img = image || `${ORIGIN}${BASE}/pins/_races.png`;
-  return `<!doctype html>
+  return easyTaps(`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -244,7 +253,7 @@ ${TRACK_TAG}
 ${body.includes("data-plan") || plan ? `<script src="${BASE}/assets/planbox.js?v=${buildTime.slice(0, 10)}" defer></script>` : ""}
 <script>/* closed FAQ answers would print as bare questions, so open them for paper (not podcast transcripts) */
 addEventListener("beforeprint",function(){document.querySelectorAll("main details:not([open])").forEach(function(d){if(d.textContent.length<2500){d.open=true;d.dataset.p=1}})});addEventListener("afterprint",function(){document.querySelectorAll("details[data-p]").forEach(function(d){d.open=false;d.removeAttribute("data-p")})});</script>
-</body></html>`;
+</body></html>`);
 }
 
 // Free 12-week plan signup (ms-club route=plan): emails a dated first-50K plan, 3 training emails, then The Long Run weekly.
@@ -255,7 +264,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("main detail
 function planBox(src, { top = false, name = "", date = "", kind = "" } = {}) {
   const head = date ? `Free 12-week plan for ${name}` : kind === "marathon" ? "A 50K is only about 5 miles past a marathon" : name && kind === "100-mile" ? `Is ${name} the dream? Start with a 50K` : name ? `Not ready for ${name} yet? Start with a 50K` : "Free 12-week plan for your first 50K";
   const lead = date ? `Every run for 12 weeks, counted back from race day on ${fmtDate(date)}.` : name ? "Get our free 12-week first 50K plan by email: every run on a real date, plus a calendar file." : "Every run for 12 weeks by email, on real dates, plus a calendar file.";
-  return `<div class="planbox noprint${top ? " top" : ""}" id="free-plan"><h3>${esc(head)}</h3>
+  return `<div class="planbox noprint${top ? " top" : ""}" id="free-plan"><h2>${esc(head)}</h2>
 <p>${esc(lead)}</p>
 <form data-plan data-src="${esc(src)}"${date ? ` data-race="${esc(date)}"` : ""}><input type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Email">
 <label>Race day<input type="date" name="race"></label>
@@ -272,16 +281,28 @@ function signupBox(slug, text, src) {
 <p class="note" data-signup-msg></p>`;
 }
 
+// Places to get aid on the way: the finish (added by aidRows, or listed by the race, sometimes just short of the full distance),
+// a mile-0 start row and "no aid" checkpoints are not aid stations.
+const isFinishRow = (a, i, rows, dist) => i === rows.length - 1 && (/\bfinish\b/i.test(a.name || "") || !!(dist && a.mile >= dist - 0.3));
+function aidStops(r, rows) {
+  const dist = Number(r.facts?.distance_mi || r.distance_mi) || 0;
+  return rows.filter((a, i) => a.mile > 0 && !a.noAid && !isFinishRow(a, i, rows, dist));
+}
+// The stored station count sometimes includes the finish row. A lap race's count can be lower than its stops (5 stations, 19 stops); that is right.
+function aidCount(r, rows) {
+  const n = r.content?.stats?.aid_count || null, stops = aidStops(r, rows).length;
+  return n && !r.facts.aid_list_note && stops && n > stops && n <= rows.length ? stops : n;
+}
+
 // Guide-specific signup hook, built from races.facts with a template (no AI) so every promise matches what races-mail sends:
 // the pace email tables every aid row with cutoff buffers; dated races also get the taper/fueling/drop-bag countdown (job 173, Dec 17).
 function signupHook(r, rows) {
   const f = r.facts || {}, name = esc(r.name);
-  const dist = Number(f.distance_mi || r.distance_mi) || 0;
-  const aids = rows.filter((a, i) => a.mile > 0 && !a.noAid && !(i === rows.length - 1 && (/\bfinish\b/i.test(a.name) || (dist && a.mile >= dist - 0.3))));
+  const aids = aidStops(r, rows), stations = aidCount(r, rows);
   const cuts = rows.filter((a) => a.cutoff && !/h limit$/i.test(a.cutoff)).length;
   const limit = f.time_limit_hours ? ` against the ${esc(f.time_limit_hours)}-hour limit` : "";
   let what;
-  if (aids.length >= 2 && !f.aid_list_note) what = `your arrival time at ${aids.length === 2 ? "both" : `all ${aids.length}`} aid stations for three finish goals${cuts ? `, with your buffer on ${cuts === 1 ? "the cutoff" : `each of the ${cuts} cutoffs`}` : limit}`;
+  if (aids.length >= 2 && !f.aid_list_note) what = `your arrival time at ${aids.length === 2 ? "both" : `all ${aids.length}`} aid station${stations && stations < aids.length ? " stops" : "s"} for three finish goals${cuts ? `, with your buffer on ${cuts === 1 ? "the cutoff" : `each of the ${cuts} cutoffs`}` : limit}`;
   else if (rows.length) what = `your arrival time at ${aids.length === 1 ? "the published checkpoint" : `the ${aids.length} published checkpoints`} and the finish for three finish goals${limit}`;
   const upcoming = r.edition_date && !r.date_estimated && r.edition_date > buildTime.slice(0, 10);
   const then = upcoming ? ` Then taper, fueling and race-week reminders counted back from the ${esc(fmtDate(r.edition_date))} start.` : "";
@@ -333,7 +354,7 @@ function crewSheetLink(r, rows) {
   const key = CREW_KEYS[r.slug];
   if (key) return { url: `${CREW_URL}?race=${key}&${crewUtm("crew_sheet")}`, prefilled: true };
   const f = r.facts, d = Number(f.distance_mi || r.distance_mi || 0), clock = startClock(f.start_time);
-  const aids = rows.filter((a) => a.mile > 0 && a.mile < d && a.name && a.name !== "Finish");
+  const aids = rows.filter((a, i) => a.mile > 0 && a.mile < d && a.name && !isFinishRow(a, i, rows, d));
   if (!clock || !r.edition_date || !d || d > 300) return { url: `${CREW_URL}?${crewUtm("crew_sheet_blank")}`, prefilled: false };
   // No full aid list: still open "Another race" with the name, start and limit filled in, so only the stations are left to type.
   // The sheet caps hours at 120, so a longer limit (Cocodona 125) is left blank rather than shown wrong.
@@ -399,7 +420,7 @@ function gapChart(rows) {
       (bw > 26 ? `<text x="${(x + (bw - 6) / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="11" fill="#a3a3a3">${r.gap}</text>` : "") +
       `<text transform="translate(${(x + (bw - 6) / 2).toFixed(1)},${H - padB + 12}) rotate(40)" font-size="10" fill="#a3a3a3">${esc(r.name.slice(0, 16))}</text></g>`;
   }).join("");
-  return `<figure style="margin:14px 0"><div class="gapchart" tabindex="0"><svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="Miles between aid stations; the longest stretch without aid is ${longest.dry} miles, before ${esc(longest.name)}">
+  return `<figure style="margin:14px 0"><div class="gapchart" role="group" aria-label="Chart, scrolls sideways" tabindex="0"><svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="Miles between aid stations; the longest stretch without aid is ${longest.dry} miles, before ${esc(longest.name)}">
 <text x="0" y="12" font-size="12" fill="#a3a3a3">miles</text>${bars}</svg></div>
 <figcaption class="note">Miles between aid stations. ${via ? "Longest stretch without aid" : "Longest stretch (green)"}: ${longest.dry} mi, arriving at ${esc(longest.name)}${via ? ", because the checkpoint before it has no aid" : ""}.</figcaption></figure>`;
 }
@@ -453,7 +474,7 @@ function racePage(r0, all) {
     ["High point", f.high_point_ft ? `${num(f.high_point_ft)} ft` : null],
     ["Time limit", f.time_limit_hours ? `${f.time_limit_hours} hours` : null],
     ["Start time", f.start_time],
-    ["Aid stations", st.aid_count || null],
+    ["Aid stations", aidCount(r, rows)],
     ["Longest aid gap", Number(st.longest_gap?.miles) ? `${st.longest_gap.miles} mi` : null],
     ["Finish rate", f.finish_rate_pct ? `${f.finish_rate_pct}%` : null],
     ["Field size", f.field_size ? num(f.field_size) : null],
@@ -560,7 +581,7 @@ ${signupBox(r.slug, hookBtn)}</div>
 
 <h2>Sources</h2>
 <p class="note">Official website: <a href="${esc(r.website)}" rel="nofollow noopener">${esc(r.website)}</a></p>
-<ul class="note">${[...new Map((f.sources || []).filter((s) => /^https?:/.test(s.url || "")).map((s) => [s.url, s])).values()].slice(0, 12).map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>${s.fields ? ` — ${esc(String(s.fields).slice(0, 80))}` : ""}</li>`).join("")}</ul>
+<ul class="note srcs">${[...new Map((f.sources || []).filter((s) => /^https?:/.test(s.url || "")).map((s) => [s.url, s])).values()].slice(0, 12).map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>${sourceNote(s.fields) ? ` — ${esc(sourceNote(s.fields))}` : ""}</li>`).join("")}</ul>
 <p class="note">Last checked ${esc(fmtDate((r.updated_at || buildTime).slice(0, 10)))}.</p>
 
 ${related.length ? `<div class="noprint"><h2>Similar races</h2><p class="note">Picked from our guides by distance, then by how close the start line and race month are.</p><div class="cards list">${related.map(({ race, why }) => cardHtml(race, why)).join("")}</div></div>` : ""}
@@ -770,6 +791,15 @@ writeDir(`${BASE}/legal`, page({
 <h2>Privacy</h2><p>At checkout, Stripe processes your payment; we receive your email address, the race you chose and your training answers so we can build your plan. We email you a link to your plan so you can always get back to it. If you ask for a pace chart, we store your email address to send it, and every email has a link to stop further emails; you can also ask us to delete your address at any time. Emails are sent through our email provider, Resend. We don't sell your information.</p>
 <h2>Contact</h2><p><a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>`,
 }));
+urls.push(`${ORIGIN}${BASE}/legal/`);
+
+// Hub pages that are not built today (too few races, or no 100-miler left to enter) are still linked from other hubs, guides and
+// search results, so their address sends visitors to the closest page instead of a 404. Same idea as the thin months above.
+for (const [path, to] of [[OPEN100_PATH, "/registration-2027"], [UTMB100_PATH, "/registration-2027"], [WSQ_PATH, "/registration-2027"], [HRQ_PATH, "/registration-2027"], [CALENDAR_PATH, "/registration-2027"], ["/first-50k-races/", ""], ...DIST_ORDER.map((d) => [`/distance/${d}/`, ""])]) {
+  if (urls.includes(`${ORIGIN}${BASE}${path}`)) continue;
+  const stub = slashStub(`${BASE}${to}`);
+  write(`${BASE}${path}index.html`, stub); write(`${BASE}${path.slice(0, -1)}.html`, stub);
+}
 
 // The Long Run podcast (podcast.mjs, idea #87): /races/podcast/ + feed.xml
 if (buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fmtDate }).count) urls.push(`${ORIGIN}${BASE}${PODCAST_PATH}`);
@@ -823,5 +853,6 @@ ${["Course and aid stations", "Cutoffs and pacing", "Training plans", "2027 regi
 <rect x="90" y="1320" width="820" height="100" rx="18" fill="#92be2b"/>
 <text x="500" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#0a0a0a">100milesupply.com/races</text>
 </svg>`);
-writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, races: races.map((r) => ({ slug: r.slug, name: r.name, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
+// Also read by the next build (publishguard.mjs, and joinbuilds.mjs: built is taken before the export is read) and by indexnow.mjs right after publishing.
+writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, sha: process.env.BUILD_SHA || null, offers: offerKeys(data), indexnow_key: data.indexnow_key || null, races: races.map((r) => ({ slug: r.slug, name: r.name, published_at: r.published_at, updated_at: r.updated_at, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
 console.log(`built ${races.length} race pages, ${urls.length} urls`);

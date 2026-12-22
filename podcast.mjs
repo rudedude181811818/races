@@ -79,7 +79,7 @@ ${eps.map((e) => `<item>
   const list = eps.map((e) => `<section class="ep" id="ep-${e.n}"><h2>Episode ${e.n}: ${esc(e.title)}</h2>
 <p class="note">${esc(fmtDate(e.pub.slice(0, 10)))} · ${Math.round(e.duration_s / 60)} min · voiced by AI</p>
 <p>${esc(e.summary)}</p>
-<audio controls preload="none" src="${root}episodes/${e.file}" style="width:100%"></audio>
+<audio controls preload="none" aria-label="Episode ${e.n}: ${esc(e.title)}" src="${root}episodes/${e.file}" style="width:100%"></audio>
 ${e.race_slug ? `<p><a href="${BASE}/${e.race_slug}/">Read the race guide</a></p>` : ""}
 ${tx(e) ? `<details><summary>Transcript</summary>${tx(e).split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("")}</details>` : ""}</section>`).join("\n");
   writeDir(root.slice(0, -1), page({

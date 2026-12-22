@@ -4,7 +4,7 @@ Supabase table reel_jobs holds one JSON config per Reel (status 'ready'). This s
 race-reels kit, checks the result, and leaves <id>.mp4, <id>.jpg and <id>.json in out/. The workflow publishes them;
 reel_tick() in Supabase then copies the video into storage and queues the post. See README.md for the config format.
 """
-import difflib, json, os, re, shutil, subprocess, sys, tarfile, urllib.request
+import difflib, http.client, json, os, random, re, shutil, subprocess, sys, tarfile, time, urllib.error, urllib.request
 from pathlib import Path
 
 SB = "https://qgwbrwqyeyvrilwemtvy.supabase.co"
@@ -18,12 +18,32 @@ KINDS = {"hook": 4, "fact": 4, "bar": 5, "end": 5}
 BEDS = {"ad-1-glitter-pop", "ad-2-glitter-nights", "ad-3-throwback", "tip-4-tokyo-dreams"}
 
 
-def get(url, headers=None):
-    return urllib.request.urlopen(urllib.request.Request(url, headers=headers or {}), timeout=120).read()
+def get(url, headers=None, tries=6, wait=15):
+    """Downloads a file. A busy server (429, 5xx, no answer) is asked again after 15, 30, 60... seconds (same rule as readdb.mjs)."""
+    name = url.split("?")[0].rsplit("/", 1)[-1]
+    for i in range(1, tries + 1):
+        asked = 0  # seconds a busy server asked to be left alone (Retry-After)
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=headers or {}), timeout=120).read()
+        except urllib.error.HTTPError as e:
+            why, again = f"HTTP {e.code}", e.code >= 500 or e.code in (408, 425, 429)
+            after = (e.headers or {}).get("Retry-After") or ""
+            asked = min(int(after), 300) if after.isdigit() else 0
+        except (OSError, http.client.HTTPException) as e:
+            why, again = f"{type(e).__name__}: {e}"[:200], True
+        if not again or i == tries:
+            raise RuntimeError(f"{name} failed after {i} {'try' if i == 1 else 'tries'}: {why}")
+        pause = max(min(wait * 2 ** (i - 1), 300) * random.uniform(0.8, 1), asked)
+        print(f"{name}, try {i} of {tries}: {why}. Trying again in {pause:.0f} s", flush=True)
+        time.sleep(pause)
 
 
 def next_job():
-    rows = json.loads(get(f"{SB}/rest/v1/reel_jobs?status=eq.ready&select=id,name,config&order=id.asc", {"apikey": KEY}))
+    """The only read of the job list in a run: the workflow saves the answer in job.json and passes that on."""
+    try:
+        rows = json.loads(get(f"{SB}/rest/v1/reel_jobs?status=eq.ready&select=id,name,config&order=id.asc", {"apikey": KEY}))
+    except (RuntimeError, ValueError) as e:
+        sys.exit(f"::error::No Reel was looked for, the next run tries again. {e}")
     done = {p.stem for p in Path(os.environ.get("DONE_DIR", "done")).glob("*.json")}
     return next((r for r in rows if str(r["id"]) not in done), None)
 

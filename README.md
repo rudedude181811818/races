@@ -8,3 +8,30 @@ Static site for **https://100milesupply.com/races/**, rebuilt every 3 hours by G
 - 100milesupply.com serves it through one Netlify rewrite on the main site:
   `/races/*  https://rudedude181811818.github.io/races/:splat  200`
 - Buyer plans: Stripe Payment Links (client_reference_id = race slug) → webhook → plan page `/races/plan/?sid=...`.
+
+## Publishing rule
+
+A build is refused, and the site that is up stays up, when the export has no usable races or under 90% of the races that are live now
+(`publishguard.mjs`), or when it lost every buy link. To publish a smaller site on purpose, run the workflow by hand with `allow_smaller` ticked (also when the live `manifest.json` is broken). An empty export is never published.
+
+## Joining builds
+
+Builds start at least 15 minutes apart (`joinbuilds.mjs`). A single change builds at once. When more changes follow, the next run waits and then
+builds the newest code and data, so they all go live together, at most about 15 minutes later. A run that finds its change is already live ends green
+without building ("Not building" in the run's notes). Starting the workflow by hand after a data change is still right: the last one is never lost.
+A run with `allow_smaller` ticked does not wait itself; if it shows as cancelled, a newer run took its place in the queue, so start it again.
+
+## Reading the database
+
+Each run reads the database once. `readdb.mjs` (and `get()` in `reels/bot/run.py`) asks a busy database again after 15, 30, 60, 120 and 240
+seconds (or as long as the server asks), then stops with one clear error line. A complete answer that the publishing rule refuses is read twice, not six times. `indexnow.mjs` runs after publishing and reads nothing: it uses the `manifest.json` and
+`sitemap.xml` the build just wrote, and a problem there is a warning, not a failed run.
+
+## Tests
+
+`node --test entrystatus.test.mjs tests/*.test.mjs` builds the whole site from made-up races (`tests/fixtures/export.mjs`) and checks the pages.
+`python3 tests/test_reels_read.py` checks how the Reel robot reads its job list.
+It never calls the live export: any request that leaves the computer stops the test. GitHub runs it on every pull request.
+
+`tests/browser/pages.test.mjs` opens every made-up page in Chrome at 390 and 1366 px and fails on sideways scrolling, low contrast, small taps,
+headings out of order and controls without a name. It needs `npm install --no-save playwright-core@1.66.1` first (set `CHROME` to use another Chrome).

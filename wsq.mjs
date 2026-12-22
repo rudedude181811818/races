@@ -117,6 +117,7 @@ ${list.map(({ r, q }) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(sho
 <p class="meta"><a class="chip" href="#q100">100-milers (${c100.length})</a>${c100k.length ? `<a class="chip" href="#q100k">100Ks (${c100k.length})</a>` : ""}${cLong.length ? `<a class="chip" href="#qlong">Other distances (${cLong.length})</a>` : ""}${later.length ? `<a class="chip" href="#later">Next window (${later.length})</a>` : ""}</p>
 <div class="capture noprint"><p><b>Chasing a Western States ticket?</b> Get an email when registration opens, prices rise or lotteries close for the qualifiers we cover. Free.</p>${signupBox("", "Send me registration alerts", "hub:wsq:top")}</div></section>
 
+<h2>What counts for the ${W.lottery} lottery</h2>
 <div class="cards">
 <div class="card"><h3>${esc(fmtDate(W.from))} to ${esc(fmtDate(W.to))}</h3><p>Your qualifying finish must fall in this window for the ${W.lottery} lottery.</p></div>
 <div class="card"><h3>Inside the listed limit</h3><p>Western States sets a time for each qualifier. Some are tighter than the race's own cutoff.</p></div>

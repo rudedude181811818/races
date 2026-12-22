@@ -53,7 +53,7 @@ export function renderMd(md, esc) {
       const body = rows.filter((r) => !/^\|[\s:|-]+\|?\s*$/.test(r));
       const head = rows.length > 1 && /^\|[\s:|-]+\|?\s*$/.test(rows[1]) ? cells(body.shift()) : null;
       const hasHead = head && head.some((c) => c);
-      html.push(`<div class="tbl"><table>${hasHead ? `<thead><tr>${head.map((c) => `<th>${inline(c, esc)}</th>`).join("")}</tr></thead>` : ""}<tbody>${body.map((r) => `<tr>${cells(r).map((c) => `<td>${inline(c, esc)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      html.push(`<div class="tbl"><table>${hasHead ? `<thead><tr>${head.map((c) => c ? `<th>${inline(c, esc)}</th>` : "<td></td>").join("")}</tr></thead>` : ""}<tbody>${body.map((r) => `<tr>${cells(r).map((c) => { const t = inline(c, esc); return `<td${t.includes("<a ") && !/[a-z]{3}/i.test(t.replace(/<a [^>]*>.*?<\/a>/g, "")) ? ' class="tap"' : ""}>${t}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`);
       continue;
     }
     if (/^([-*]|\d+\.) /.test(l)) {

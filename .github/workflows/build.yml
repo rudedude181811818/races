@@ -5,29 +5,76 @@ on:
   schedule:
     - cron: "25 */3 * * *"   # every 3 hours; GitHub schedules can lag, so this self-heals
   workflow_dispatch:
+    inputs:
+      allow_smaller:
+        description: "Publish even with far fewer races than the live site, without buy links, or when the live race list is broken (an empty export is still refused)"
+        type: boolean
+        default: false
   push:
     branches: [main]
+    # No page is made from these, so a change here needs no build (tests/joinbuilds.test.mjs checks that).
+    paths-ignore: ["README.md", ".gitignore", "tests/**", "*.test.mjs", "reels/**", "newsletter/**", "podcast/bot/**", ".github/workflows/test.yml", ".github/workflows/podcast-bot.yml", ".github/workflows/race-reel.yml"]
 permissions:
   contents: write
+  actions: read # joinbuilds.mjs asks when this run was triggered
 concurrency:
   group: pages-build
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # Rule (publishguard.mjs): no races, or under 90% of the races that are live now, means the build fails here,
+      # nothing below runs and the site that is up stays up.
+      - name: Save the last published race list
+        id: last
+        env:
+          REPO: https://github.com/${{ github.repository }}.git
+          ALLOW_SMALLER: ${{ inputs.allow_smaller || false }}
+        run: |
+          for i in 1 2 3; do rc=0; git ls-remote --exit-code "$REPO" refs/heads/gh-pages >/dev/null || rc=$?; case $rc in 0|2) break;; esac; sleep 10; done
+          if [ "$rc" = 2 ]; then echo "manifest=none" >> "$GITHUB_OUTPUT"; echo "No gh-pages branch: first publish"; exit 0; fi
+          [ "$rc" = 0 ] || { echo "::error::Could not read gh-pages, so nothing is published"; exit 1; }
+          git clone -q --depth 1 --filter=blob:none --no-checkout --branch gh-pages "$REPO" "$RUNNER_TEMP/last"
+          if ! git -C "$RUNNER_TEMP/last" show HEAD:manifest.json > "$RUNNER_TEMP/last-manifest.json" || ! node -e 'if (!JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).races.length) throw 0' "$RUNNER_TEMP/last-manifest.json" 2>/dev/null; then
+            if [ "$ALLOW_SMALLER" = true ]; then echo "manifest=none" >> "$GITHUB_OUTPUT"; echo "::warning::The live race list cannot be read; publishing anyway, as asked"; exit 0; fi
+            echo "::error::The live race list (manifest.json on gh-pages) cannot be read, so nothing is published. Run this workflow by hand with allow_smaller ticked to repair it"; exit 1
+          fi
+          echo "manifest=$RUNNER_TEMP/last-manifest.json" >> "$GITHUB_OUTPUT"
+      # Rule (joinbuilds.mjs): triggers under 15 minutes apart become one build. After the wait the newest code is taken, not the code of the trigger.
+      - name: Join triggers that are close together
+        id: join
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LAST_MANIFEST: ${{ steps.last.outputs.manifest }}
+          ALLOW_SMALLER: ${{ inputs.allow_smaller || false }}
+        run: |
+          HEAD_SHA=$(git ls-remote origin "$GITHUB_REF" | cut -f1) || HEAD_SHA=""
+          export HEAD_SHA; node joinbuilds.mjs
+      - name: Take the newest code
+        if: steps.join.outputs.build == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - name: Build site
-        run: node build.mjs
+        if: steps.join.outputs.build == 'true'
+        env:
+          LAST_MANIFEST: ${{ steps.last.outputs.manifest }}
+          ALLOW_SMALLER: ${{ inputs.allow_smaller || false }}
+        run: BUILD_SHA=$(git rev-parse HEAD) node build.mjs
       - name: Pin images (SVG to PNG)
+        if: steps.join.outputs.build == 'true'
         run: |
           sudo apt-get install -y -qq librsvg2-bin fonts-dejavu-core >/dev/null
           for f in out/pins/*.svg; do [ -e "$f" ] && rsvg-convert -w 1000 -h 1500 "$f" -o "${f%.svg}.png"; done
           ls out/pins | head
       - name: Publish to gh-pages
+        if: steps.join.outputs.build == 'true'
         run: |
           cd out
           git init -q
@@ -38,6 +85,7 @@ jobs:
           git commit -q -m "Build $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
       - name: Ping IndexNow for new pages
+        if: steps.join.outputs.build == 'true'
         run: node indexnow.mjs
       - name: Keep the schedule alive
         # GitHub turns off scheduled workflows after 60 days without commits; a tiny monthly commit prevents that.
