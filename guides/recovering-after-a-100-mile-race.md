@@ -66,6 +66,7 @@ Hard 100-milers can cause rhabdomyolysis, where broken-down muscle floods the bl
 - Vomiting or nausea that starts or continues a day or two after the race
 - Fast weight gain, bloating or puffy hands with a headache or nausea. This can be low blood sodium, so do not drink more water while you get help
 - New pain or swelling in one calf or thigh, which can be a [blood clot](https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/)
+- Swelling that keeps getting worse
 - Fainting, even once
 
 **Call 911** for chest pain that is severe or does not go away, trouble breathing, confusion, a seizure, or fainting with chest pain or a pounding heartbeat.

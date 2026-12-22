@@ -59,6 +59,7 @@ At the race, go to the medical tent. After the race, go to urgent care or an eme
 - [ ] Tea or cola colored urine, or no urine for many hours
 - [ ] Muscle pain or weakness that is far worse than you would expect, even days later
 - [ ] Vomiting that will not stop
+- [ ] A headache that keeps getting worse, or sudden swelling in the hands or face
 - [ ] Headache, nausea or dizziness along with bloating, puffy hands or weight gain. This can be low blood sodium. **Do not drink more water while you get help.**
 - [ ] New throbbing pain or swelling in one calf or thigh, or skin there that turns red or darker. This can be a blood clot.
 - [ ] Any other faint, even if you feel fine now
