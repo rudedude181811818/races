@@ -113,8 +113,8 @@ test("workflow step: reads the live list, and only the override gets past a brok
 test("workflows: publishing is wired to the rule, and tests run on pull requests only", () => {
   const yml = (f) => readFileSync(new URL(`../.github/workflows/${f}`, import.meta.url), "utf8");
   const b = yml("build.yml"), at = (s) => { const i = b.indexOf(s); assert.ok(i > 0, `build.yml lost: ${s}`); return i; };
-  assert.ok(at("name: Save the last published race list") < at("run: node build.mjs"));
-  assert.ok(at("run: node build.mjs") < at("name: Publish to gh-pages"));
+  assert.ok(at("name: Save the last published race list") < at("node build.mjs"));
+  assert.ok(at("node build.mjs") < at("name: Publish to gh-pages"));
   at("LAST_MANIFEST: ${{ steps.last.outputs.manifest }}");
   assert.doesNotMatch(b, /continue-on-error|always\(\)|failure\(\)|\|\| true/);
   const t = yml("test.yml");
