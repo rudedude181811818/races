@@ -28,7 +28,7 @@ export function rankFirst100(races, aidRows) {
     const listed = (f.aid_stations || []).filter((a) => typeof a.mile === "number" && a.mile > 0);
     let gap = null;
     if (!f.aid_list_note && listed.length >= 8 && Math.max(...listed.map((a) => a.mile)) >= dist - 15) {
-      const g = Math.max(...aidRows(r).map((a) => a.gap));
+      const g = Math.max(...aidRows(r).map((a) => a.dry));
       if (g <= 15) gap = r1(g);
     }
     const pts = [], pros = [], cons = [];
