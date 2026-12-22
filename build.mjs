@@ -21,6 +21,7 @@ import { monthPages, CALENDAR_PATH } from "./months.mjs";
 import { open100Page, OPEN100_PATH, UTMB100_PATH } from "./open100.mjs";
 import { sharePage } from "./share.mjs";
 import { wsqPage, WSQ_PATH, WSQ_WINDOW, isWsQualifier } from "./wsq.mjs";
+import { hrqPage, HRQ_PATH, isHrQualifier } from "./hrq.mjs";
 import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, PODCAST_PATH } from "./podcast.mjs";
 
@@ -442,6 +443,7 @@ ${f.entry ? `<p class="note" style="margin-top:12px"><b>Entry:</b> ${esc(f.entry
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a>${months.linkFor(r) ? ` · <a href="${months.linkFor(r).href}">${months.linkFor(r).text}</a>` : ""}</p>` : ""}
 ${calFuture(reg, buildTime) ? calLinks("guide", "<b>Follow the 2027 entry dates in your calendar.</b> It updates itself when we re-check a race:") : ""}
 ${isWsQualifier(r.slug) ? `<p class="note noprint"><a href="${BASE}${WSQ_PATH}">${r.slug === "western-states-100" ? "Need a qualifier? See every Western States qualifying race we cover" : `A Western States qualifier: see all ${WSQ_WINDOW.lottery} qualifying races, time limits and dates`}</a></p>` : ""}
+${isHrQualifier(r.slug) || r.slug === "hardrock-100" ? `<p class="note noprint"><a href="${BASE}${HRQ_PATH}">${r.slug === "hardrock-100" ? "Missed the draw? See the Hardrock qualifiers you can still enter for 2027" : "A Hardrock 100 qualifier: see which qualifiers are still open for 2027"}</a></p>` : ""}
 ${distGroup(r).slug === "100-mile" ? `<p class="note noprint"><a href="${BASE}/first-100-mile-races/">Planning your first 100? See the best first 100-mile races, ranked</a></p>` : ""}
 ${["50-mile", "100k"].includes(distGroup(r).slug) ? `<p class="note noprint"><a href="${BASE}/first-50-mile-races/">Planning your first 50 or 100K? See the best first 50-mile races, ranked</a></p>` : ""}
 ${distGroup(r).slug === "50k" ? `<p class="note noprint"><a href="${BASE}/first-50k-races/">Picking a first ultra? See the best first 50K races, ranked</a></p>` : ""}
@@ -580,6 +582,7 @@ ${[...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class=
 <a class="chip" href="${PACE100_URL("hub_chip")}"><b>100-mile pace calculator</b></a>
 <a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100s still open for 2027</b></a>
 <a class="chip" href="${BASE}${WSQ_PATH}"><b>Western States qualifiers</b></a>
+<a class="chip" href="${BASE}${HRQ_PATH}"><b>Hardrock 100 qualifiers</b></a>
 <a class="chip" href="${BASE}/missed-utmb-lottery-2027/"><b>Missed the UTMB lottery?</b></a>
 <a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a>
 <a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a>
@@ -635,6 +638,9 @@ if (first50k) { writeDir(`${BASE}/first-50k-races`, first50k); urls.push(`${ORIG
 // Western States qualifying races hub (wsq.mjs, job 307): official qualifier list x our guides.
 const wsq = wsqPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page });
 if (wsq) { writeDir(`${BASE}${WSQ_PATH.slice(0, -1)}`, wsq); urls.push(`${ORIGIN}${BASE}${WSQ_PATH}`); }
+// Hardrock 100 qualifiers still open for 2027 (hrq.mjs, job 261): official qualifier list x our registration data.
+const hrq = hrqPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page });
+if (hrq) { writeDir(`${BASE}${HRQ_PATH.slice(0, -1)}`, hrq); urls.push(`${ORIGIN}${BASE}${HRQ_PATH}`); }
 // Calendar and month pages (months.mjs, built above so the guides can link to them).
 for (const p of months.pages) { writeDir(`${BASE}${p.path.slice(0, -1)}`, p.html); urls.push(`${ORIGIN}${BASE}${p.path}`); }
 if (months.pages.length) for (const { from, to } of months.redirects) { const stub = slashStub(`${BASE}${to.slice(0, -1)}`); write(`${BASE}${from}index.html`, stub); write(`${BASE}${from.slice(0, -1)}.html`, stub); }
