@@ -35,7 +35,7 @@ Look after your feet early. Clean and cover open blisters, and watch them over t
 
 Rest is the training this week. Ultrarunning coach Jason Koop of CTS sets a simple rule for the first seven days after a 100-miler: no runs over 20 minutes. Walking, easy cycling and gentle swimming are fine if they feel good.
 
-Expect days one to three to be the worst. Many runners are exhausted and foggy. Somewhere between day four and day seven you will probably feel surprisingly good. Koop calls this the danger zone. In his words, the biggest mistake athletes make is "getting back into structured training too soon."
+Expect days one to three to be the worst. Many runners are exhausted and foggy. Somewhere between day four and day seven you will probably feel surprisingly good. That is when people come back too early. In Koop's words, the biggest mistake athletes make is "getting back into structured training too soon."
 
 ## Weeks 2 and 3
 
@@ -45,7 +45,7 @@ This is also a good time to deal with anything that still hurts. General sorenes
 
 ## Week 4 and beyond
 
-Koop's test for being ready to train again is mostly mental. You should feel physically fresh and you should be excited to train, not just feel like you ought to. He notes that most runners need three to four weeks before their head is ready for the next goal. Well-prepared runners who had a smooth race may be back in a few weeks. Runners who were undertrained or had a brutal day may need a couple of months.
+Koop's test for being ready to train again is mostly mental. You should feel physically fresh and you should be excited to train, not just feel like you ought to. He says people are in a good place three to four weeks after a 100-miler when they honestly don't know what's next. Well-prepared runners who had a smooth race may be back in training after a few weeks. Runners who were undertrained or had a brutal day may need several weeks or months.
 
 ## Sleep and food
 
@@ -77,7 +77,7 @@ One easy month costs you almost nothing. Coming back two weeks early can cost yo
 
 ## Sources
 
-- "Recovery from ultramarathon may take five days or longer." Association of Academic Physiatrists, via ScienceDaily, 2016. https://sciencedaily.com/releases/2016/02/160218062221.htm
+- "How the body recovers from an ultramarathon." Association of Academic Physiatrists, via ScienceDaily, 2016. https://www.sciencedaily.com/releases/2016/02/160218062221.htm
 - Koop J. "Recovery After Running an Ultramarathon." CTS. https://trainright.com/recovery-after-running-an-ultramarathon/
 - Lipman GS, et al. "Ibuprofen versus placebo effect on acute kidney injury in ultramarathons: a randomised controlled trial." Emergency Medicine Journal, 2017. https://pubmed.ncbi.nlm.nih.gov/28679502/
 - "Pain reliever linked to kidney injury in endurance runners." Stanford Medicine, 2017. https://med.stanford.edu/news/all-news/2017/07/pain-reliever-linked-to-kidney-injury-in-endurance-runners.html
