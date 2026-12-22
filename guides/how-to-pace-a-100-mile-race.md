@@ -61,7 +61,7 @@ A 100-miler can have 15 to 25 aid stations. Five extra minutes at each adds up t
 
 If you are chasing the cutoffs instead of a time goal:
 
-1. Write down every aid station cutoff.
+1. Write down every aid station cutoff. Our free [finish and cutoff planner](/races/planner/) has them for many races, with your arrival times next to them.
 2. Aim to be 30 to 60 minutes ahead at the early stations, earned by efficiency and not by running hard.
 3. Note which sections are slow (big climbs, technical trail, night) so a slow split there does not cause panic.
 4. Give the list to your crew so they can tell you where you stand.

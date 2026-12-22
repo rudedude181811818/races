@@ -39,7 +39,7 @@ The lesson is not that less sleep makes you faster. Faster runners also have few
 
 **3. Know the tent rules.** At Moab, sleep stations have tents with cots or camp pads, and Bigfoot has camp pads and blankets in a tent or canopy. Both limit sleep to 6 hours [1][2]. Sleeping spots are for registered runners only, so pacers need their own bed [1][2].
 
-**4. Leave a time cushion.** Sleep only works if you have time to spend. Before you lie down, check three numbers: the time now, the cutoff here, and the cutoff at the next station.
+**4. Leave a time cushion.** Sleep only works if you have time to spend. Before you lie down, check three numbers: the time now, the cutoff here, and the cutoff at the next station. The [race planner](/races/planner/) shows your cushion at every cutoff we have for your race.
 
 **5. Pick a length and set two alarms.** A practical starting plan is one longer sleep of 60 to 90 minutes each night, plus short naps of 10 to 20 minutes when you are weaving. This is our suggestion, not a proven formula. It sits close to what runners in the survey reported.
 

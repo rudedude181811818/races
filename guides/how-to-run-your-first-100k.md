@@ -109,7 +109,7 @@ Split the day in four:
 
 **Watch the stops.** Ten aid stations at six minutes each is an hour. Walk in knowing the two things you need, get them, and eat as you walk out.
 
-**Know your cutoffs.** Write each one on a card with the time you hope to arrive. A cushion of 45 minutes or more early on is a good sign. If the cushion is shrinking at two stations in a row, save time in the aid station before you try to run faster.
+**Know your cutoffs.** Write each one on a card with the time you hope to arrive, or print them from our free [race planner](/races/planner/). A cushion of 45 minutes or more early on is a good sign. If the cushion is shrinking at two stations in a row, save time in the aid station before you try to run faster.
 
 ## What to pack
 

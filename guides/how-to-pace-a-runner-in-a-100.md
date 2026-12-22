@@ -46,7 +46,7 @@ Pack for yourself first, then for your runner if the rules allow it. You may be 
 - Caffeine, if it is part of their plan
 - A spare light
 
-Know the cutoff times for every aid station on your section. Keep them on a small card or in your phone so you can check them without stopping.
+Know the cutoff times for every aid station on your section. The [race planner](/races/planner/) prints them next to your runner's expected times. Keep them on a small card or in your phone so you can check them without stopping.
 
 ## On the trail
 
