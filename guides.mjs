@@ -36,6 +36,7 @@ function inline(s, esc) {
   return out;
 }
 export function renderMd(md, esc) {
+  md = String(md).replace(/<!--[\s\S]*?-->/g, ""); // editor notes never reach the page (job 694)
   const lines = md.split("\n"), html = [];
   let i = 0;
   const isBlockStart = (l) => /^(#{1,4} |[-*] |\d+\. |\||> |---\s*$)/.test(l);
@@ -79,7 +80,8 @@ const GUIDE_CSS = `<style>
 .guide .note-box{border-left:4px solid #92be2b;padding:10px 14px;margin:14px 0;background:rgba(146,190,43,.08)}
 .guide hr{border:0;border-top:1px solid #333;margin:24px 0}.guide a{word-break:break-word}
 .planlink{margin:-6px 0 18px;font-weight:700}.glist{columns:2 280px;column-gap:28px;padding-left:18px}.glist li{margin:6px 0;break-inside:avoid}
-@media print{.guide th,.guide td{border-color:#999}.guide .note-box{background:none}}
+@media print{.guide hr{margin:7px 0;border-color:#bbb}.guide th,.guide td{border-color:#999;padding:3px 6px}.guide table{font-size:9pt}.guide .tbl{overflow:visible;margin:6px 0}
+.guide .note-box{background:none;padding:3px 10px;margin:7px 0;break-inside:avoid}.guide .box{width:11px;height:11px;border-width:1.5px}.guide ul.checks{columns:2;column-gap:22px}.guide ul.checks li{padding-left:19px;text-indent:-19px}.guide{font-size:9.5pt}.guide p,.guide li{line-height:1.26}.guide li{margin:.5px 0}.guide p,.guide ul,.guide ol{margin-top:4px;margin-bottom:4px}.guide h2{margin-top:8px;font-size:12pt}.guide p:has(+ul),.guide p:has(+.tbl){break-after:avoid}.guide .tbl:not(:has(tbody tr:nth-child(11))){break-inside:avoid}}
 </style>`;
 
 export function guidesPages(guides, h) {

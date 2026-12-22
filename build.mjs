@@ -159,7 +159,14 @@ html{scroll-padding-top:76px}.planbox{background:var(--panel);border:1px solid v
 .planbox form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.planbox label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
 .planbox input[type=email]{flex:1 1 220px;min-width:0;font-size:16px}.planbox input,.planbox select{font-size:16px}.planbox .hp{position:absolute;left:-5000px}
 .planbox .note:empty{display:none}.planbox .note{margin:8px 0 0;font-size:13px;color:var(--muted)}@media (max-width:560px){.planbox label,.planbox .btn{flex:1 1 100%}}
-@media print{header.top,footer,.noprint,.planbox{display:none}body{background:#fff;color:#000}.week,.card,details{background:#fff;border-color:#ccc}a{color:#000}}
+/* Paper (job 694): dark text on white, small margins, no signup boxes, rows and boxes never cut across a page. */
+@media print{@page{margin:.38in .45in}:root{--bg:#fff;--panel:#fff;--line:#bbb;--text:#000;--muted:#444;--accent:#4c6612}
+header.top,footer,.noprint,.planbox,.capture,form.signup,.btn{display:none!important}html,body{background:#fff;color:#000}body{font-size:10pt;line-height:1.35}.wrap{max-width:none;padding:0}
+a,.ok,.warn,.bad{color:#000}.sub,.note,.card p,details p,.offer ul,.planbox p{color:#333}.sub{font-size:10.5pt;max-width:none}.note{font-size:8.5pt}
+.hero{padding:0 0 6px}h1{font-size:20pt;margin:2px 0 6px}h2{font-size:13pt;margin:14px 0 5px}h3{font-size:10.5pt;margin:0 0 3px}h1,h2,h3{break-after:avoid}p,ul,ol{margin-top:5px;margin-bottom:5px;orphans:3;widows:3}
+.meta{margin:6px 0}.chip{padding:1px 8px;font-size:8.5pt}.grid{grid-template-columns:repeat(4,1fr);gap:5px}.stat{padding:5px 8px;border-radius:6px}.stat b{font-size:11.5pt}.stat small{font-size:7.5pt}
+.cards{grid-template-columns:1fr 1fr;gap:6px}.card,.week,details{padding:7px 10px;margin-bottom:6px;border-radius:6px}.card,.stat,.week,details,tr,li,svg{break-inside:avoid}
+table{font-size:9pt}th,td{padding:3px 6px}thead{display:table-header-group}.scroll{overflow:visible;border-radius:0}.week li{padding:1px 0;font-size:9pt}details p{margin:3px 0 0}}
 `;
 
 // Search snippets (job 241, Dec 17): Google cuts titles past ~60 chars and descriptions past ~160, so long titles drop the
@@ -206,6 +213,8 @@ ${extraHead}
 </div></footer>
 ${TRACK_TAG}
 ${body.includes("data-plan") || plan ? `<script src="${BASE}/assets/planbox.js?v=${buildTime.slice(0, 10)}" defer></script>` : ""}
+<script>/* closed FAQ answers would print as bare questions, so open them for paper (not podcast transcripts) */
+addEventListener("beforeprint",function(){document.querySelectorAll("main details:not([open])").forEach(function(d){if(d.textContent.length<2500){d.open=true;d.dataset.p=1}})});addEventListener("afterprint",function(){document.querySelectorAll("details[data-p]").forEach(function(d){d.open=false;d.removeAttribute("data-p")})});</script>
 </body></html>`;
 }
 
@@ -472,7 +481,7 @@ ${gearSection(r)}
 ${(() => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110 ? `<p class="note noprint">Want to plan for a slowdown? The <a href="${PACE100_URL(`guide_${esc(r.slug)}`)}">100-mile pace calculator</a> adds realistic late-race slowdown, section paces and how many hours you'll need a headlamp.</p>` : ""; })()}
 <script type="application/json" id="calc-data">${JSON.stringify(calcData).replace(/</g, "\\u003c")}</script>
 <p class="note">Even-effort estimate: it splits your time by distance only, so real splits will be slower on climbs and faster on descents. Use it to see where cutoffs get tight.</p>
-<div class="card" style="margin-top:16px"><h3>${rows.length ? `Get the printable ${esc(r.name)} pace chart` : `Get the ${esc(r.name)} race-prep emails`}</h3>
+<div class="card noprint" style="margin-top:16px"><h3>${rows.length ? `Get the printable ${esc(r.name)} pace chart` : `Get the ${esc(r.name)} race-prep emails`}</h3>
 <p>${hook.replace(/^<b>.*?<\/b> /, "").replace(/^./, (x) => x.toUpperCase())}</p>
 ${signupBox(r.slug, hookBtn)}</div>
 ${RD_KEYS[r.slug] ? `<p class="note noprint" style="margin-top:12px"><b>Help run the ${esc(r.name)}?</b> <a href="${RD_URL}?race=${RD_KEYS[r.slug]}&amp;utm_source=races&amp;utm_medium=guide&amp;utm_content=${esc(r.slug)}">Put a free pace and cutoff calculator for this race on its website</a>, with its aid stations already filled in.</p>` : ""}
@@ -498,10 +507,10 @@ ${prepGuidesBlock(r)}
 ${c.preview?.note ? `<p class="note">${esc(c.preview.note)}</p>` : ""}
 ${(c.preview?.weeks || []).map((wk) => `<div class="week"><h3>${esc(wk.label)}${wk.focus ? ` — <span style="font-weight:400;color:#a3a3a3">${esc(wk.focus)}</span>` : ""}</h3><ol>${(wk.days || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ol></div>`).join("")}
 
-<h2 id="plan">Get your ${esc(r.name)} plan</h2>
+<div class="noprint"><h2 id="plan">Get your ${esc(r.name)} plan</h2>
 ${offerBlock(r)}
 
-<h2>Race-day tips</h2>
+</div><h2>Race-day tips</h2>
 <ul>${(c.race_day || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
 
 <h2>${esc(r.name)} FAQ</h2>
@@ -515,10 +524,10 @@ ${signupBox(r.slug, hookBtn)}</div>
 <ul class="note">${[...new Map((f.sources || []).filter((s) => /^https?:/.test(s.url || "")).map((s) => [s.url, s])).values()].slice(0, 12).map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>${s.fields ? ` — ${esc(String(s.fields).slice(0, 80))}` : ""}</li>`).join("")}</ul>
 <p class="note">Last checked ${esc(fmtDate((r.updated_at || buildTime).slice(0, 10)))}.</p>
 
-${related.length ? `<h2>Similar races</h2><p class="note">Picked from our guides by distance, then by how close the start line and race month are.</p><div class="cards list">${related.map(({ race, why }) => cardHtml(race, why)).join("")}</div>` : ""}
+${related.length ? `<div class="noprint"><h2>Similar races</h2><p class="note">Picked from our guides by distance, then by how close the start line and race month are.</p><div class="cards list">${related.map(({ race, why }) => cardHtml(race, why)).join("")}</div></div>` : ""}
 
-<h2>Ran ${esc(r.name)}?</h2>
-<p>Finished or DNF, tell the next runner how it went: the hardest moment, one tip, and what you ate. <a href="${STORY_URL}?race=${encodeURIComponent(r.slug)}">Share your race report</a>.</p>
+<h2 class="noprint">Ran ${esc(r.name)}?</h2>
+<p class="noprint">Finished or DNF, tell the next runner how it went: the hardest moment, one tip, and what you ate. <a href="${STORY_URL}?race=${encodeURIComponent(r.slug)}">Share your race report</a>.</p>
 
 ${appCta(r)}
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
