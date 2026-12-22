@@ -24,6 +24,7 @@ import { wsqPage, WSQ_PATH, WSQ_WINDOW, isWsQualifier } from "./wsq.mjs";
 import { hrqPage, HRQ_PATH, isHrQualifier } from "./hrq.mjs";
 import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, PODCAST_PATH } from "./podcast.mjs";
+import { prepGuides } from "./prepguides.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
 const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine";
@@ -491,6 +492,7 @@ ${w ? `<h2>Race-day weather history</h2>
 <h2>How to train for ${esc(r.name)}</h2>
 <div class="cards">${(c.training_focus || []).map((k) => `<div class="card"><h3>${esc(k.title)}</h3><p>${esc(k.detail)}</p></div>`).join("")}</div>
 
+${prepGuidesBlock(r)}
 <h2>Free preview: the first two weeks</h2>
 ${c.preview?.note ? `<p class="note">${esc(c.preview.note)}</p>` : ""}
 ${(c.preview?.weeks || []).map((wk) => `<div class="week"><h3>${esc(wk.label)}${wk.focus ? ` — <span style="font-weight:400;color:#a3a3a3">${esc(wk.focus)}</span>` : ""}</h3><ol>${(wk.days || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ol></div>`).join("")}
@@ -524,6 +526,16 @@ ${appCta(r)}
     description: c.meta_description || c.intro, path, body, image: `${ORIGIN}${BASE}/pins/${r.slug}.png`, plan: planBoxFor(r),
     jsonld: [faqLd, crumbs, ...eventLd],
   });
+}
+
+// Two how-to guides picked from this race's own weather, climb and distance (prepguides.mjs), plus its month page.
+const HOWTO = loadGuides();
+function prepGuidesBlock(r) {
+  const picks = prepGuides(r, distGroup(r).slug, HOWTO, r.city), month = months.linkFor(r);
+  if (!picks.length) return "";
+  return `<div class="noprint"><h2 id="prep-guides">Free guides that fit this race</h2>
+<div class="cards list">${picks.map(({ guide, why }) => `<a href="${BASE}${GUIDES_PATH}${guide.slug}/"><div class="card"><h3>${esc(guide.title)}</h3><p class="why">${esc(why)}</p></div></a>`).join("")}</div>
+<p class="note"><a href="${BASE}${GUIDES_PATH}">All free ultra guides</a> · ${month ? `<a href="${month.href}">${esc(month.text)}</a>` : `<a href="${BASE}${CALENDAR_PATH}">2027 ultra calendar by month</a>`}</p></div>`;
 }
 
 function cardHtml(r, why = "") {
@@ -649,7 +661,7 @@ writeDir(`${BASE}/share-your-race`, sharePage(races, { BASE, esc, shortName, pag
 urls.push(`${ORIGIN}${BASE}/share-your-race/`);
 
 // Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.
-for (const gp of guidesPages(loadGuides(), { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); }
+for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); }
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
 const MOVED = { "mohican-trail-run": "mohican-100", "superior-fall-trail-race": "superior-100" };
