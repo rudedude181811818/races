@@ -39,6 +39,7 @@ import { hrqPage, HRQ_PATH, isHrQualifier } from "./hrq.mjs";
 import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides } from "./prepguides.mjs";
+import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
@@ -547,7 +548,7 @@ ${gearSection(r)}
 <div class="calc noprint"><label>Goal finish time <input id="goal" placeholder="e.g. 28:30" size="8"></label><label>Slowdown <select id="fade">${fadeOptions(0)}</select></label><button class="btn" id="calc" type="button">Calculate</button></div>
 <div id="calc-out"></div>
 ${FIRST_WEEK.on ? `<div class="card noprint" id="first-week" style="margin:14px 0"><h3>Train for this goal: your first week, free</h3><p>Say what you run now and get seven dated training days for ${esc(r.name)}. No email. It also tells you if there is still time to train.</p><p style="margin-top:12px"><a class="btn" id="week-link" href="${esc(weekLink(BASE, r.slug, "guide_goal"))}">Get my first week</a></p></div>` : ""}
-<p class="noprint" style="margin:14px 0"><a class="btn ghost" id="crew-print" href="${BASE}${PLANNER_PATH}?race=${esc(r.slug)}">Print this plan as a crew sheet</a></p>
+<p class="noprint" style="margin:14px 0"><a class="btn ghost" id="crew-print" href="${BASE}${PLANNER_PATH}?race=${esc(r.slug)}">Print this plan as a crew sheet</a>${cardPlan(r, rows) ? ` <a class="btn ghost" href="${BASE}${cardPath(r.slug)}">Crew card for any pace</a>` : ""}</p>
 ${(() => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110 ? `<p class="note noprint">Want more detail? The <a href="${PACE100_URL(`guide_${esc(r.slug)}`)}">100-mile pace calculator</a> also shows section paces and how many hours you'll need a headlamp.</p>` : ""; })()}
 <script type="application/json" id="calc-data">${JSON.stringify(calcData).replace(/</g, "\\u003c")}</script>
 <p class="note">This is an estimate by distance only, so real splits will be slower on climbs and faster on descents. Use it to see where cutoffs get tight.</p>
@@ -749,7 +750,7 @@ for (const [s, items] of states) {
 }
 // 2027 ultra calendar plus one page per busy month (months.mjs, job 311). Thin months redirect to the calendar.
 const months = monthPages(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, stateName, signupBox, buildTime, page, planUrl, planFits });
-for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); if (entrySoon(r)) write(`${BASE}/${r.slug}/entry-opens.ics`, ics(entryEvent(r, shortName(r), ORIGIN, BASE), buildTime)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
+for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); const card = crewCard(r, aidRows(r), { BASE, ORIGIN, esc, page, shortName, fmtDate }); const cardDir = `${BASE}${cardPath(r.slug).slice(0, -1)}`; if (card) writeDir(cardDir, card); else for (const f of [`${cardDir}/index.html`, `${cardDir}.html`]) write(f, slashStub(`${BASE}/${r.slug}`)); /* no card (yet, or no longer): the address leads to the guide, so it never goes dead */ if (entrySoon(r)) write(`${BASE}/${r.slug}/entry-opens.ics`, ics(entryEvent(r, shortName(r), ORIGIN, BASE), buildTime)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
 
 // 2027 registration and lottery calendar (registration.mjs)
 writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks, entrySoon, tablePath: TABLE_ON ? TABLE_PATH : "" }));
