@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
+import { entryStatus, buildTime, DAY } from "./entrystatus.mjs";
 import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
 // Live race-dates calendar feed (edge function races-cal, test 240). race.js adds a per-browser &s= token to these hrefs.
 const CAL_HOST = "qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal";
@@ -13,12 +14,12 @@ export function calLinks(src, lead) {
 }
 // One-event links for the day entry opens (entrycal.mjs), inside the hero box of guides whose entry has not opened.
 function entryCal(r) {
-  if (!entrySoon(r.facts?.registration, buildTime.slice(0, 10))) return "";
+  if (!entrySoon(r)) return "";
   const ev = entryEvent(r, shortName(r), ORIGIN, BASE);
   return `<p class="calsub" style="margin:4px 0 0">Or add it to your calendar: <a href="${BASE}/${r.slug}/entry-opens.ics">Apple or Outlook</a> · <a href="${esc(googleLink(ev))}" target="_blank" rel="noopener">Google</a></p>`;
 }
 function calFuture(reg, buildTime) {
-  const today = buildTime.slice(0, 10), d = /^\d{4}-\d{2}-\d{2}$/;
+  const today = DAY, d = /^\d{4}-\d{2}-\d{2}$/;
   return [reg?.opens, reg?.closes].some((x) => d.test(x || "") && x > today);
 }
 import { first100Page } from "./first100.mjs";
@@ -69,7 +70,6 @@ const TRACK_TAG = '<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functio
 const data = await (await fetch(EXPORT_URL)).json();
 const races = (data.races || []).filter((r) => r.content && r.facts);
 const offers = data.offers || {};
-const buildTime = new Date().toISOString();
 
 rmSync(OUT, { recursive: true, force: true });
 // The repo is published as a GitHub Pages project site at /races/, so files live at the branch root
@@ -427,8 +427,8 @@ function racePage(r0, all) {
   const hookBtn = rows.length ? "Email me the pace chart" : "Send me the race emails";
   // Registration not open yet: the hero box leads with a reminder offer. races-regmail emails guide subscribers 1-3 days before facts.registration.opens.
   const reg = f.registration || {};
-  const regSoon = /^\d{4}-\d{2}-\d{2}$/.test(reg.opens || "") && reg.opens > buildTime.slice(0, 10) && !["sold_out", "full", "closed"].includes(reg.status);
-  const heroHook = regSoon ? `<b>${reg.type === "lottery" ? "The lottery" : "Registration"} opens ${fmtDate(reg.opens)}.</b> We'll email you a reminder a few days before it opens. You also get ${rows.length ? "the pace chart" : "the race-prep emails"} now: ${hook.replace(/^<b>.*?<\/b> /, "")}` : hook;
+  const regSoon = entrySoon(r), es = entryStatus(r);
+  const heroHook = regSoon ? `<b>${es.lottery ? "The lottery" : "Registration"} opens ${fmtDate(reg.opens)}.</b> We'll email you a reminder a few days before it opens. You also get ${rows.length ? "the pace chart" : "the race-prep emails"} now: ${hook.replace(/^<b>.*?<\/b> /, "")}` : hook;
   const heroBtn = regSoon ? "Remind me" : hookBtn;
   const stats = [
     ["Distance", f.distance_label || (f.distance_mi ? `${f.distance_mi} mi` : null)],
@@ -473,7 +473,8 @@ ${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
 <h2>${esc(r.name)} at a glance</h2>
 ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
-${f.entry ? `<p class="note" style="margin-top:12px"><b>Entry:</b> ${esc(f.entry)}</p>` : ""}
+${f.registration ? `<p class="note" id="entry-status" data-status="${es.key}" style="margin-top:12px"><b>Entry status:</b> ${esc(es.long)}${es.source ? ` <a href="${esc(es.source)}" rel="nofollow noopener" target="_blank">Race page</a>` : ""}</p>` : ""}
+${f.entry ? `<p class="note"${f.registration ? "" : ` style="margin-top:12px"`}><b>${f.registration ? "How entry works" : "Entry"}:</b> ${esc(f.entry)}</p>` : ""}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a>${months.linkFor(r) ? ` · <a href="${months.linkFor(r).href}">${months.linkFor(r).text}</a>` : ""}</p>` : ""}
 ${calFuture(reg, buildTime) ? calLinks("guide", "<b>Follow the 2027 entry dates in your calendar.</b> It updates itself when we re-check a race:") : ""}
 ${isWsQualifier(r.slug) ? `<p class="note noprint"><a href="${BASE}${WSQ_PATH}">${r.slug === "western-states-100" ? "Need a qualifier? See every Western States qualifying race we cover" : `A Western States qualifier: see all ${WSQ_WINDOW.lottery} qualifying races, time limits and dates`}</a></p>` : ""}
@@ -687,7 +688,7 @@ for (const [s, items] of states) {
 }
 // 2027 ultra calendar plus one page per busy month (months.mjs, job 311). Thin months redirect to the calendar.
 const months = monthPages(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, stateName, signupBox, buildTime, page, planUrl, planFits });
-for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); if (entrySoon(r.facts?.registration, buildTime.slice(0, 10))) write(`${BASE}/${r.slug}/entry-opens.ics`, ics(entryEvent(r, shortName(r), ORIGIN, BASE), buildTime)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
+for (const r of races) { writeDir(`${BASE}/${r.slug}`, racePage(r, races)); if (entrySoon(r)) write(`${BASE}/${r.slug}/entry-opens.ics`, ics(entryEvent(r, shortName(r), ORIGIN, BASE), buildTime)); urls.push(`${ORIGIN}${BASE}/${r.slug}/`); }
 
 // 2027 registration and lottery calendar (registration.mjs)
 writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks, entrySoon }));
