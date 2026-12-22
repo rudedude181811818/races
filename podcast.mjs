@@ -22,11 +22,16 @@ const hms = (s) => `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Ma
 const POD_TRACK = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=pod&amp;f=";
 const cdata = (s) => `<![CDATA[${String(s).replace(/]]>/g, "]]]]><![CDATA[>")}]]>`;
 
+// Episodes that are live now, newest first (also used by build.mjs to link the podcast from the hubs and race guides).
+export function liveEpisodes() {
+  const dir = new URL("./podcast/", import.meta.url);
+  return JSON.parse(readFileSync(new URL("episodes.json", dir), "utf8"))
+    .filter((e) => Date.parse(e.pub) <= Date.now() && existsSync(new URL(`episodes/${e.file}`, dir))).sort((a, b) => b.n - a.n);
+}
+
 export function buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fmtDate }) {
   const dir = new URL("./podcast/", import.meta.url);
-  const all = JSON.parse(readFileSync(new URL("episodes.json", dir), "utf8"));
-  const now = Date.now();
-  const eps = all.filter((e) => Date.parse(e.pub) <= now && existsSync(new URL(`episodes/${e.file}`, dir))).sort((a, b) => b.n - a.n);
+  const eps = liveEpisodes();
   const root = `${BASE}${PODCAST_PATH}`, url = `${ORIGIN}${root}`;
   const outDir = `${OUT}${PODCAST_PATH}`;
   mkdirSync(`${outDir}episodes`, { recursive: true });

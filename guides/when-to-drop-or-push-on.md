@@ -8,7 +8,7 @@ At some point in almost every 100-mile race, a voice in your head says, "I'm don
 
 ## Why you want to quit
 
-Late in a 100, your body and brain are under a lot of stress. You are short on sleep and calories, your legs hurt, and the finish feels impossibly far. Low blood sugar, cold, and dehydration all make your mood drop fast. A low moment can feel permanent, even when it will pass in 30 minutes.
+Late in a 100, your body and brain are under a lot of stress. You are short on sleep and calories, your legs hurt, and the finish feels impossibly far. Low blood sugar, cold, and dehydration all make your mood drop fast. A [low moment](/races/guides/the-mental-game-in-a-100-miler/) can feel permanent, even when it will pass in 30 minutes.
 
 That is why the urge to quit is not, by itself, a reason to quit. The real question is whether continuing is unsafe or truly impossible, or whether you are just in a hard stretch.
 

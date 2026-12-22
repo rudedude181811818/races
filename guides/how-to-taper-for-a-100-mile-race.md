@@ -48,7 +48,7 @@ Assume a peak week of 10 hours of running.
 | 2 weeks out | 2 to 3 hours | Short and easy | 2 short tempo efforts |
 | Race week | 2 hours or less | None | 1 short tempo effort early in the week |
 
-Scale the hours to your own training. A runner peaking at 14 hours a week would run about 6 to 7 hours in the first taper week.
+Scale the hours to your own training. A runner peaking at 14 hours a week would run about 6 to 7 hours in the first taper week. For the months before the taper, see the [first 100-mile plan overview](/races/guides/first-100-mile-training-plan/).
 
 ## Race week
 
@@ -58,6 +58,7 @@ Use the extra time for logistics, not extra miles.
 - Write out your aid station plan and your crew instructions.
 - Study the course cutoffs.
 - Protect your sleep, especially two and three nights before the race.
+- [Protect your head too](/races/guides/mental-toughness-for-a-100-mile-race/). Showing up mentally drained makes the race feel harder.
 - Eat familiar food.
 
 ## Common taper mistakes

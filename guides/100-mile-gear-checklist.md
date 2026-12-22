@@ -60,7 +60,7 @@ These show up on required lists again and again, mostly at mountain and remote r
 - ☐ Whistle (many packs have one built into the chest strap: check yours works)
 - ☐ Phone, charged, with the race emergency number saved and roaming on if you are traveling
 - ☐ Course map, GPX file on your watch or phone, or both
-- ☐ Small first aid kit: elastic bandage or self-adhesive wrap, a few sterile pads, tape
+- ☐ Small [first aid kit](/races/guides/ultra-first-aid-kit-checklist/): elastic bandage or self-adhesive wrap, a few sterile pads, tape
 - ☐ ID, and cash or a card
 - ☐ Bib worn on the front and visible at all times
 - ☐ Tracker, if the race issues one (pick it up at check-in)

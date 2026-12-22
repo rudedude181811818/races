@@ -16,7 +16,7 @@ On steep grades, a strong hike uses less energy than running and is often almost
 - **Lean slightly from the ankles,** not the waist.
 - **Hands on thighs on steep grades.** Push down with each step to help your legs.
 - **Steady rhythm.** Find a pace you could hold for an hour.
-- **Poles, if your race allows them.** Practice with them in training first.
+- **Poles, if your race allows them.** Practice with them in training first. See [how to choose and use trekking poles](/races/guides/trekking-poles-for-a-100-mile-race/).
 
 ## Key workouts
 

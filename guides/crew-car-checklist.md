@@ -88,6 +88,8 @@ Your runner carries what they need for the next few hours. The crew car carries 
 
 ## 6. Foot care and first aid bin
 
+Want the item-by-item version? Print the [ultra first aid kit checklist](/races/guides/ultra-first-aid-kit-checklist/).
+
 - [ ] Blister kit: tape, blister patches, needle, alcohol wipes
 - [ ] Lubricant or anti chafe balm
 - [ ] Foot powder

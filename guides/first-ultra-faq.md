@@ -38,7 +38,7 @@ Trail shoes that fit with room for swelling, a hydration vest or handheld bottle
 
 ## 9. What if I miss a cutoff or have to drop?
 
-It happens to experienced runners too. Know the cutoff times before the start, and keep moving through low points, because most of them pass within an hour. If you are injured, or a medical volunteer tells you to stop, stop. There is always another race.
+It happens to experienced runners too. Know the cutoff times before the start, and keep moving through low points, because most of them pass within an hour. If you are injured, or a medical volunteer tells you to stop, stop. There is always another race. Here is [how to tell a low point from a real reason to stop](/races/guides/when-to-drop-or-push-on/).
 
 ## 10. How do I pick my first ultra?
 

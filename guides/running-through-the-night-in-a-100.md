@@ -58,7 +58,7 @@ Course markings can be harder to spot in the dark. Many races use reflective fla
 
 ## Hold on until sunrise
 
-The best thing about the night is that it ends. When the sky starts to lighten, most runners feel a real lift in energy and mood. Your job at 3 AM is not to feel good. It is to keep moving forward, keep eating, and stay warm until the sun comes back. Do that, and you will be in a much stronger spot than you expect for the final miles.
+The best thing about the night is that it ends. When the sky starts to lighten, most runners feel a real lift in energy and mood. Your job at 3 AM is not to feel good. It is to keep moving forward, keep eating, and stay warm until the sun comes back. Do that, and you will be in a much stronger spot than you expect for the final miles. For more on low points, read [the mental game in a 100-miler](/races/guides/the-mental-game-in-a-100-miler/).
 
 ## Night running checklist
 

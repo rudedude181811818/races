@@ -47,13 +47,13 @@ In a 50-miler you will eat a lot. Many runners aim for roughly 200 to 300 calori
 
 **Keep aid stops short.** Know what you need before you arrive, refill, grab food, and go.
 
-**Expect a low point.** Somewhere past halfway, you will probably feel awful. Eat, drink, slow down, and keep moving. It usually passes.
+**Expect a low point.** Somewhere past halfway, you will probably feel awful. Eat, drink, slow down, and keep moving. It usually passes. These [mental skills](/races/guides/mental-toughness-for-a-100-mile-race/) are worth practicing before race day.
 
 **Think in sections.** Focus on the next aid station, not the finish.
 
 ## After the race
 
-Eat, drink, and get warm right away. Expect a week or more of sore legs. Take at least one to two weeks of easy running or rest before training hard again. Then write down what worked and what didn't. Those notes are gold if you decide to try 100 miles.
+Eat, drink, and get warm right away. Expect a week or more of sore legs. Take at least one to two weeks of easy running or rest before training hard again. Then write down what worked and what didn't. Those notes are gold if you decide to try 100 miles. When you do, start with [how a first 100-mile plan fits together](/races/guides/first-100-mile-training-plan/).
 
 ## Quick checklist
 

@@ -63,7 +63,7 @@ Get some rest yourself when you can. If there is a long gap between stops, nap i
 
 ## When they want to quit
 
-Almost every runner wants to quit at some point. Usually it is a low moment, not a true end. Ask what is wrong and fix what you can: food, warmth, dry socks, a short sit. Remind them of their goal and how far they have come. Suggest walking to the next aid station before deciding anything.
+Almost every runner wants to quit at some point. Usually it is [a low moment](/races/guides/the-mental-game-in-a-100-miler/), not a true end. Ask what is wrong and fix what you can: food, warmth, dry socks, a short sit. Remind them of their goal and how far they have come. Suggest walking to the next aid station before deciding anything.
 
 But there is a line. Signs like confusion, trouble staying upright, chest pain, trouble breathing, or very dark urine are medical issues, not toughness tests. Get the aid station medical staff involved right away. A safe finish another year is always better than a dangerous one today.
 

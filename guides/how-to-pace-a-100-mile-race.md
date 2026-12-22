@@ -37,7 +37,7 @@ Use effort instead. A simple check for the first half:
 - Climbs are hiked, not run, unless they are very gentle.
 - Downhills feel controlled, not fast. Quads that are wrecked by mile 40 turn the last 60 into a walk.
 
-If you find yourself breathing hard before halfway, you are going too fast, whatever the watch says.
+If you find yourself breathing hard before halfway, you are going too fast, whatever the watch says. Here is [which watch numbers are worth your screen space](/races/guides/pacing-an-ultra-with-a-gps-watch/).
 
 ## A plan by section
 

@@ -44,7 +44,7 @@ Keep it somewhere you will see it: on a card in a drop bag, written on your arm,
 
 ## Pick your words ahead of time
 
-How you talk to yourself matters, and the middle of a race is a hard time to come up with something helpful. Choose a few short phrases before the start and practice them on long runs. Some that runners use:
+How you talk to yourself matters ([the research on self-talk](/races/guides/mental-toughness-for-a-100-mile-race/) backs this up), and the middle of a race is a hard time to come up with something helpful. Choose a few short phrases before the start and practice them on long runs. Some that runners use:
 
 - "This will pass."
 - "Just to the next aid station."
@@ -70,7 +70,7 @@ Something will not go to plan. A sour stomach, a wrong turn, a blister, a slower
 
 Set layered goals before the race: an A goal for a great day, a B goal for a normal one, and a C goal of simply finishing before the cutoff. When the A goal slips away, you still have something to run for.
 
-It also helps to decide ahead of time how you will handle the urge to quit. A common rule is to never make that call on the trail or in a chair. Get to an aid station, eat, drink, warm up, and then see how you feel. Real medical warning signs are different, and those always come first.
+It also helps to decide ahead of time [how you will handle the urge to quit](/races/guides/when-to-drop-or-push-on/). A common rule is to never make that call on the trail or in a chair. Get to an aid station, eat, drink, warm up, and then see how you feel. Real medical warning signs are different, and those always come first.
 
 ## Train your head like your legs
 

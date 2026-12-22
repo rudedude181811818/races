@@ -54,7 +54,7 @@ The review found the evidence too thin to say that changing your stride reduces 
 - Lean slightly forward from the ankles. Leaning back means more braking.
 - Keep your arms loose and a little wide for balance.
 - Look 10 to 15 feet ahead and pick your line early.
-- On steep or technical ground, use poles if the race allows them, and slow down. A fall costs more than a minute.
+- On steep or technical ground, use [poles](/races/guides/trekking-poles-for-a-100-mile-race/) if the race allows them, and slow down. A fall costs more than a minute.
 
 ## Race day
 
