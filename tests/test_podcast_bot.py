@@ -418,6 +418,11 @@ class Robot(unittest.TestCase):
         self.published(3)
         self.assertEqual(self.builds(), 1)
 
+    def test_two_runs_with_the_same_episode_in_the_same_second(self):
+        """The clock stands still, so everything in the two commits is equal. The run that loses must still see that it lost."""
+        self.env |= {"GIT_AUTHOR_DATE": "2026-12-22T16:09:00Z", "GIT_COMMITTER_DATE": "2026-12-22T16:09:00Z"}
+        self.test_two_runs_with_the_same_episode()
+
     def test_two_runs_with_different_episodes(self):
         arts = [self.make([script(i)])[0] for i in (901, 902)]
         self.assertEqual(self.both(*arts), [[], []], self.log)

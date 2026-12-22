@@ -2,7 +2,7 @@
 # Nothing is pushed unless length, loudness, file size, feed and episode number all pass, and it ends with an error unless the push landed.
 # Starts from the newest main on every try, so a second run or a change that came in meanwhile cannot give a double episode or number.
 # Resets the checkout it runs in. usage: python podcast/bot/publish.py episode.json workdir
-import datetime, json, os, re, shutil, subprocess, sys, time, urllib.parse
+import datetime, json, os, re, shutil, subprocess, sys, time, urllib.parse, uuid
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 import audio
@@ -170,7 +170,9 @@ def publish(ep_file, mp3):
         n, m = add(ep, mp3)
         check_all(ep, n, m, before, feed_before)
         git("add", "-A", LIST, DIR)
-        git("commit", "-q", "-m", f"Podcast: {ep['title']}")
+        # Two runs with the same episode in the same second made the very same commit, so the one that lost found "its" push on main and
+        # ended green, with a second build. The run line makes every commit its own.
+        git("commit", "-q", "-m", f"Podcast: {ep['title']}", "-m", f"Run: {uuid.uuid4().hex}")
         pushed.append(git("rev-parse", "HEAD").stdout.strip())
         try:
             git("push", "-q", "origin", "HEAD:main")
