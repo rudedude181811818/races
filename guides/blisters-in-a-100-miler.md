@@ -6,7 +6,7 @@ source: blister-guide-draft.md
 ---
 *The medical points in this guide were checked against the sources listed at the end. Where a tip is common ultrarunning practice and not proven, we say so.*
 
-Blisters are one of the most common reasons a 100-mile race turns into a slow walk. In [a survey of two big 100-milers](https://pubmed.ncbi.nlm.nih.gov/21487147/), 40 percent of finishers said blisters hurt their race. They are rarely dangerous, but a hot spot at mile 30 that gets ignored can become a race-ending problem by mile 70. The good news is that most blisters are predictable, and most can be managed without stopping for long. This guide covers what causes them, how to stop them before they start, and what to do at an aid station when one shows up anyway.
+Blisters are one of the most common reasons a 100-mile race turns into a slow walk. In [a survey of two big 100-milers](https://pubmed.ncbi.nlm.nih.gov/21487147/), 40 percent of finishers said blisters hurt their race. They are rarely dangerous, but a hot spot at mile 30 that gets ignored can become a race-ending problem by mile 70. Most blisters are predictable, and most can be managed without stopping for long. This guide covers what causes them, how to stop them before they start, and what to do at an aid station when one shows up anyway.
 
 ## Why blisters happen
 
@@ -26,7 +26,7 @@ Every prevention method works by reducing one of those three.
 
 **Test your socks.** Use thin synthetic or merino socks that pull moisture away. Avoid cotton. Toe socks help many runners who blister between the toes. Whatever you pick, wear the exact shoe and sock pairing on several long runs first. Race day is not the time for new gear.
 
-**Take care of your skin.** Trim toenails straight across a few days before the race and file the edges smooth. File down thick calluses, because blisters that form under a callus are deep, painful, and hard to drain. Keep skin moisturized in the weeks before so it stays flexible.
+**Take care of your skin.** Trim toenails straight across a few days to a week before the race and file the edges smooth. File down thick calluses, because blisters that form under a callus are deep, painful, and hard to drain. Keep skin moisturized in the weeks before so it stays flexible.
 
 **Pre-tape known trouble spots.** If you always blister in the same place, tape it the morning of the race. Use a thin, stretchy, sticky tape, round the corners, and apply it smooth with no wrinkles. Practice in training so you know it stays on for hours. The evidence is mixed. In [one trial](https://pubmed.ncbi.nlm.nih.gov/27070112/) in 155-mile stage races, thin paper tape cut blisters by 40 percent. In [an earlier trial](https://pubmed.ncbi.nlm.nih.gov/25443754/) by the same lead researcher, it made no clear difference.
 

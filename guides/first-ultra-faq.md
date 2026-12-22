@@ -11,7 +11,7 @@ Any race longer than a marathon (26.2 miles). The common distances are 50K (31 m
 
 ## 2. Do I need to run a marathon first?
 
-No, but you should be comfortable with long runs of three hours or more before you start a 50K plan. A marathon is useful practice for pacing and fueling, not a requirement.
+No. If you can run a half marathon, or comfortably run 20 to 25 miles a week, you can start a 50K plan. A marathon is useful practice for pacing and fueling, not a requirement.
 
 ## 3. How long does it take to train for a 50K?
 
@@ -19,7 +19,7 @@ Plan on 12 to 16 weeks if you already run 20 to 25 miles a week, and longer if y
 
 ## 4. How long should my longest training run be?
 
-For a 50K, a longest run of 20 to 24 miles is enough. Many plans also use back-to-back long runs, such as 16 miles on Saturday and 10 on Sunday, to practice running on tired legs without one huge day.
+For a 50K, a longest run of about 20 to 26 miles, three to four weeks before the race, is enough. Many plans also use back-to-back long runs, such as 16 miles on Saturday and 10 on Sunday, to practice running on tired legs without one huge day.
 
 ## 5. Is it okay to walk?
 
