@@ -1,10 +1,10 @@
 ---
 title: When to Drop and When to Push On in a 100-Miler
 category: race
-description: At some point in almost every 100-mile race, a voice in your head says, "I'm done." Sometimes that voice is right. Most of the time, it is not.
+description: The warning signs that mean stop now, the problems you can often fix at an aid station, and a simple way to decide in a 100-mile race.
 source: drop-or-push-on-guide-draft.md
 ---
-At some point in almost every 100-mile race, a voice in your head says, "I'm done." Sometimes that voice is right. Most of the time, it is not. Knowing the difference is one of the most important skills in ultrarunning. This guide will help you make that call with a clearer head.
+It is 3 AM, you are in a chair, and a voice in your head says, "I'm done." Sometimes that voice is right. Often it just needs soup. This guide gives you two lists, one for problems that mean stop now and one for problems you can fix, and a short process for telling them apart.
 
 ## Why you want to quit
 
@@ -40,7 +40,7 @@ Many race-ending feelings come from problems that can be solved. Before you deci
 
 **Sleepiness.** Use caffeine if you planned to, or take a 5 to 15 minute nap with someone to wake you up.
 
-**Blisters and hot spots.** Have them taped or drained by aid station staff. Change into dry socks. Foot problems hurt, but they rarely end a race if you treat them early.
+**Blisters and hot spots.** Have them padded or taped at the aid station. Leave small ones closed, and let medical staff decide if a large, very painful one should be drained. Change into dry socks. Foot problems hurt, but they rarely end a race if you treat them early.
 
 **Sore, tired legs.** This is normal. Everyone's legs hurt at mile 70. Walking is allowed and often almost as fast as shuffling.
 

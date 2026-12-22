@@ -17,7 +17,7 @@ Fits in one small zip bag.
 - [ ] Blister patches or hydrocolloid bandages x 4
 - [ ] Pre-cut strips of kinesiology or zinc oxide tape x 4
 - [ ] Alcohol wipes x 4
-- [ ] Safety pin or sterile lancet x 1 (for draining blisters)
+- [ ] Safety pin or sterile lancet x 1 (only for a large, very painful blister, see the [blister guide](/races/guides/blisters-in-a-100-miler/))
 - [ ] Adhesive bandages, mixed sizes x 4
 - [ ] Small tube or sachet of anti-chafe lubricant
 - [ ] Gauze pad x 2
@@ -76,7 +76,7 @@ Everything above, in larger amounts, plus:
 ## Quick notes
 
 - **Test everything in training.** Tape, lube and stomach remedies should never be new on race day.
-- **Fix hot spots early.** Stop at the first sign of rubbing. Two minutes now saves an hour later.
+- **Fix hot spots early.** Stop at the first sign of rubbing.
 - **Be careful with pain relievers.** Anti-inflammatory drugs such as ibuprofen and naproxen are linked to kidney problems during long, dehydrating efforts. Many race medical teams advise against them during the race. Ask your doctor what is safe for you.
 - **Check the mandatory gear list.** Your race may require specific items. The race rules come first.
 - **Know when to stop.** Chest pain, confusion, no urine for many hours, very dark urine, or uncontrolled shivering or vomiting need the race medical team, not a kit.
