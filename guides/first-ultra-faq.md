@@ -3,6 +3,7 @@ title: First Ultra FAQ: 10 Questions New Ultrarunners Ask
 category: start
 description: Answers to the 10 questions new ultrarunners ask most: what counts as an ultra, how long to train for a 50K, walking, fueling, gear and cutoffs.
 source: first-ultra-faq-draft.md
+faq: yes
 ---
 ## 1. What counts as an ultramarathon?
 
@@ -43,3 +44,5 @@ It happens to experienced runners too. Know the cutoff times before the start, a
 ## 10. How do I pick my first ultra?
 
 Choose a race with generous cutoffs, frequent aid stations, moderate climbing and mild weather. A course close to home also helps, since you can train on similar terrain and travel stress stays low.
+
+Ready for the big one? Read the [first 100-miler FAQ](/races/guides/first-100-mile-race-faq/).

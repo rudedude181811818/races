@@ -10,6 +10,8 @@ A 100-mile race is not just a longer marathon. It is a long day and night of mov
 
 Most runners who finish a first 100 already have some ultra experience. A 50K and a 50-miler, or a 100K, teach you how your stomach, feet, and head behave after many hours out there. Many races also require a qualifying finish, so check yours early.
 
+Quick questions first? See the [first 100-miler FAQ](/races/guides/first-100-mile-race-faq/).
+
 You should also be able to run comfortably for 30 to 40 miles a week before a dedicated 100-mile block begins. If you are below that, spend a few months building a base first.
 
 ## How long the plan should be
