@@ -62,3 +62,5 @@ Write down these numbers for each race on your list: feet of climb per mile, tim
 Our [easiest first 100-mile races ranking](/races/first-100-mile-races/) scores races on these same factors, and each race guide lists the aid stations, cutoffs and registration dates so you can check the details yourself. Always confirm dates and rules on the race's official site before you register.
 
 Finish one. Then go pick the hard, pretty one.
+
+More questions? Our [first 100-miler FAQ](/races/guides/first-100-mile-race-faq/) answers 12 common ones.

@@ -18,7 +18,7 @@ export function loadGuides() {
     const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     const meta = {};
     if (m) for (const line of m[1].split("\n")) { const i = line.indexOf(":"); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
-    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", race: meta.race || "", md: m ? m[2] : raw };
+    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", race: meta.race || "", faq: /^y/i.test(meta.faq || ""), md: m ? m[2] : raw };
   }).sort((a, b) => a.title.localeCompare(b.title));
 }
 
@@ -72,6 +72,13 @@ export function renderMd(md, esc) {
   return html.join("\n");
 }
 
+// FAQ guides (front matter "faq: yes"): every "## 1. Question?" heading and its text also go out as FAQPage data (job 731).
+export function faqItems(md) {
+  const plain = (t) => t.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\*+/g, "").replace(/\s+/g, " ").trim();
+  return String(md).split(/^## /m).slice(1).map((x) => { const i = x.indexOf("\n"); return [x.slice(0, i), x.slice(i + 1)]; })
+    .filter(([q]) => /^\d+\. .*\?\s*$/.test(q)).map(([q, a]) => ({ "@type": "Question", name: plain(q.replace(/^\d+\. /, "")), acceptedAnswer: { "@type": "Answer", text: plain(a) } }));
+}
+
 const isPrintable = (g) => /checklist|log\b|first aid kit/i.test(g.title) || /printable/i.test(g.md.slice(0, 300));
 const GUIDE_CSS = `<style>
 .guide h2{margin-top:30px}.guide p,.guide li{line-height:1.65}.guide ul,.guide ol{padding-left:22px}.guide li{margin:5px 0}
@@ -110,7 +117,8 @@ ${related.length ? `<h2 class="noprint">More ${esc((catName[g.category] || "guid
         author: { "@type": "Organization", name: "100 Mile Supply" }, publisher: { "@type": "Organization", name: "100 Mile Supply" } },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Ultra guides", item: `${ORIGIN}${BASE}${GUIDES_PATH}` },
-        { "@type": "ListItem", position: 2, name: g.title, item: `${ORIGIN}${url(g)}` }] }],
+        { "@type": "ListItem", position: 2, name: g.title, item: `${ORIGIN}${url(g)}` }] },
+      ...(g.faq && faqItems(g.md).length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems(g.md) }] : [])],
       body,
     }) });
   }
