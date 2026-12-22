@@ -59,7 +59,8 @@
         '<button class="btn" id="ics" type="button">Add to my calendar (.ics)</button>' +
         '<button class="btn ghost" type="button" onclick="window.print()">Print / save PDF</button></div>' +
         (r.date_estimated ? '<p class="note">The race hasn\'t confirmed its date yet, so we used the expected date. Change it above and every week moves with it.</p>' : "") +
-        '<div id="weeks"></div>';
+        '<div id="weeks"></div>' + (p.notes ? '<h3>What this plan watches out for</h3><ul id="plan-notes"></ul>' : "");
+      if (canRemake()) html = remakeForm() + html;
     }
     var k = p.kit || {};
     html += "<h2>Race Day Kit</h2>";
@@ -86,8 +87,41 @@
       var draw = function () { document.getElementById("weeks").innerHTML = weekHtml(weeks, input.value); };
       var good = raceDate; // an emptied or half-typed date keeps the last good one
       input.addEventListener("change", function () { if (!input.value) { input.value = good; return; } good = input.value; save(good); draw(); }); draw();
+      var show = function () { var n = document.getElementById("plan-notes"); if (n) n.innerHTML = (p.notes || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join(""); };
+      show();
+      if (canRemake()) wireRemake(function (made) { weeks = made.weeks; p.notes = made.notes; draw(); show(); }, function () { return input.value || good; });
       document.getElementById("ics").addEventListener("click", function () { ics(weeks, good, r.name || "Race"); });
     }
+  }
+
+  // Plans made by assets/planmaker.js come with what they were made from (state.make), so the buyer can put in new numbers after a missed week
+  // and get the weeks from today to the race again. It happens in the page and is kept in this browser; the plan we stored stays as it was.
+  var AGAIN = "ms_remake:" + sid;
+  function canRemake() { return !!(state.make && state.make.race && window.PlanMaker && window.FirstWeek); }
+  function localToday() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())).toISOString().slice(0, 10); }
+  function remakeForm() {
+    var r = state.make.runner || {}, v = function (x) { return x == null ? "" : esc(x); };
+    return '<style>#rm-undo[hidden]{display:none}</style><details class="noprint" id="remake" style="margin-bottom:20px"' + (state.make.assumed ? " open" : "") + "><summary>" + (state.make.assumed ? "Start here: what do you run now?" : "Missed a week, or your numbers changed? Make your weeks again") + "</summary><p>" +
+      (state.make.assumed ? "Your order didn't say how much you run, so we made this plan for a careful " + v(r.miles) + " miles a week. Put in your own numbers before you start." : "This plan is made for " + v(r.miles) + " miles a week" + (r.longest ? " and a longest run of " + v(r.longest) : "") + ". After a missed week, an illness or a great month, put in what you run now.") + "</p>" +
+      '<div class="calc"><label>Miles a week now <input id="rm-miles" inputmode="numeric" size="4" value="' + (state.make.assumed ? "" : v(r.miles)) + '"></label><label>Longest run, last month <input id="rm-long" inputmode="decimal" size="4" value="' + v(r.longest) + '"></label><label>Days a week <input id="rm-days" inputmode="numeric" size="2" value="' + v(r.days) + '"></label><label>Age (optional) <input id="rm-age" inputmode="numeric" size="3" value="' + v(r.age) + '"></label><label>Hills near you <select id="rm-hills"><option value="1">Yes</option><option value="0"' + (r.hills === 0 ? " selected" : "") + ">No</option></select></label>" +
+      '<button class="btn" type="button" id="rm-go">Make my weeks again</button><button class="btn ghost" type="button" id="rm-undo" hidden>Back to the first version</button></div><p class="note" id="rm-say" role="status"></p></details>';
+  }
+  function wireRemake(use, raceDate) {
+    var el = function (id) { return document.getElementById("rm-" + id); }, first = { weeks: state.plan.weeks, notes: state.plan.notes };
+    function run(o, date, quiet) {
+      var race = Object.assign({}, state.make.race, { date: raceDate() }), made = window.PlanMaker.make(race, Object.assign({}, state.make.runner, o), { today: date }), why = made.why;
+      if (o.miles == null || !made.weeks.length) { if (!quiet) el("say").textContent = o.miles == null ? "Type your weekly miles as a number, like 25." : "There are no weeks left to plan before this race date."; return false; }
+      use(made); el("undo").hidden = false;
+      el("say").textContent = "Made again for " + o.miles + " miles a week, from " + window.FirstWeek.nice(made.start) + ". " + ({ soon: "From these miles there is not enough time to be ready for this race. These weeks are safe to follow, but we'd move to a later race. If you want your money back, just email us.", late: "Less than 4 weeks are left, so this is an easy build-down, not training.", few: "Build up to regular running first. If you want your money back, just email us.", hurt: "" }[why] || "");
+      return true;
+    }
+    function typed(id) { var s = el(id).value.trim().replace(",", "."); return /^\d+(\.\d+)?$/.test(s) ? Number(s) : null; }
+    el("go").addEventListener("click", function () {
+      var o = { miles: typed("miles"), longest: typed("long"), days: typed("days"), age: typed("age"), hills: Number(el("hills").value) }, d = localToday();
+      if (run(o, d)) try { localStorage.setItem(AGAIN, JSON.stringify({ o: o, d: d })); } catch (e) { /* private window */ }
+    });
+    el("undo").addEventListener("click", function () { use(first); el("undo").hidden = true; el("say").textContent = "This is the plan as we first made it."; try { localStorage.removeItem(AGAIN); } catch (e) { /* private window */ } });
+    try { var k = JSON.parse(localStorage.getItem(AGAIN) || "null"); if (k && k.o && /^\d{4}-\d{2}-\d{2}$/.test(k.d)) run(k.o, k.d, true); } catch (e) { /* nothing kept */ }
   }
 
   function weekStart(weeks, raceDate, n) {

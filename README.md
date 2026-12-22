@@ -37,6 +37,13 @@ The stations of all races are written into the page when it is built, so it need
 `/races/first-week/` (`firstweek.mjs`, `assets/firstweek.js` for the maths, `assets/firstweek-page.js`) turns a race, a goal and today's weekly miles into seven dated training days,
 says when a race is too soon, and offers only what fits. No email, no request. **Switch it off:** set `on: false` in `firstweek.mjs`; the page and every link to it go away.
 
+## The race plan and its two-week sample
+
+`assets/planmaker.js` writes the whole paid plan: every week and day, from what the runner does now and the course. No AI, no request. Its limits (`LIMITS`) keep runners from getting hurt;
+`tests/planmaker.test.mjs` checks them over thousands of runners. The shop (`races-engine`) carries a copy of `firstweek.js` and `planmaker.js`, so the free two weeks on a guide are weeks 1 and 2 of the plan.
+**Change either file here and the shop's copy must change with it, first there, then here.**
+`planoffer.mjs` puts the sample and the offer after the pace calculator, but only when the export says `offers.plan.maker` is 1 or more. **Switch it off:** `on: false` in `planoffer.mjs`, or the shop setting `plan_maker` = `off`.
+
 ## What search results show
 
 `search.mjs` works out titles, descriptions and the tables on `/races/distance/` and `/races/state/` from the race data. A guide whose stored title only says "X Race Guide"
