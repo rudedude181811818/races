@@ -62,7 +62,7 @@
         '<p style="margin:12px 0"><a class="btn" href="' + esc(state.app.url) + '">Redeem 3 months free</a></p>' +
         '<p class="note">Or open the App Store, tap your photo, then "Redeem Gift Card or Code" and enter <b>' + esc(state.app.code) + '</b>. After 3 months it renews at the normal yearly price unless you cancel in Settings.</p></div>' + html;
     }
-    html += '<h2 class="noprint">Keep training with 100 Mile Coach</h2><p class="noprint">Want the plan to adapt as you train? <a href="https://apps.apple.com/app/id6773119878">Get 100 Mile Coach</a>.</p>' +
+    html += '<h2 class="noprint">Keep training with 100 Mile Coach</h2><p class="noprint">Want the plan to adapt as you train? <a href="https://apps.apple.com/app/id6773119878?pt=128939698&amp;ct=kit&amp;mt=8">Get 100 Mile Coach</a>.</p>' +
       '<p class="note">Training guidance, not medical advice. Questions or a refund: <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>';
     root.innerHTML = html;
     if (weeks.length) {

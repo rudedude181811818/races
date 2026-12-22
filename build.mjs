@@ -40,7 +40,8 @@ const BASE = "/races";
 const OUT = process.env.OUT || "out";
 const APP_URL = "https://apps.apple.com/app/id6773119878";
 // App Store campaign links (job 237): pt = App Store Connect provider id, ct = campaign (max 40 chars), so App Analytics
-// > Acquisition > Campaigns shows page views and installs per guide ("g-<slug>") and for the nav link ("races-nav").
+// > Acquisition > Campaigns shows installs per kind of link: "races-nav", "raceguide" (race guides), "howto" (guides/), "kit" (paid plan page).
+// Apple shows a campaign only after 5 people installed from it, so one token per page never shows up; our own tracker has clicks per page (job 790).
 const APP_PT = "128939698";
 const appUrl = (ct) => `${APP_URL}?pt=${APP_PT}&ct=${encodeURIComponent(String(ct).slice(0, 40))}&mt=8`;
 const STORE_URL = "https://100milesupply.com/";
@@ -399,14 +400,14 @@ const planBoxFor = (r) => {
   return Number(r.distance_mi || 0) >= 40 ? { name: shortName(r) } : {};
 };
 const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Training Guide|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+\(?20\d\d\)?$/, "").trim() || r.name;
-// Race-specific 100 Mile Coach app box (job 237). Links carry ct=g-<slug> (App Analytics) and data-ax-app (click tracker label).
+// Race-specific 100 Mile Coach app box (job 237). Links carry ct=raceguide (App Analytics) and data-ax-app (click tracker label).
 function appCta(r) {
   const n = shortName(r), d = r.facts?.distance_label;
   const when = r.edition_date && !r.date_estimated ? fmtDate(r.edition_date) : null;
   const info = [d, when].filter(Boolean).join(", ");
   return `<div class="card noprint" id="app" style="margin-top:28px"><h2 style="margin-top:0">Build your ${esc(n)} training plan in the 100 Mile Coach app</h2>
 <p>Set ${esc(n)}${info ? ` (${esc(info)})` : ""} as your goal race. 100 Mile Coach builds a week-by-week plan from your current running and the days you can train, then adjusts it when you miss a run or feel great. Free to start on iPhone.</p>
-<p style="margin:14px 0 0"><a class="btn" data-ax-app="${esc(r.slug)}" href="${esc(appUrl(`g-${r.slug}`))}" rel="noopener">Get the free app for ${esc(n)}</a></p></div>`;
+<p style="margin:14px 0 0"><a class="btn" data-ax-app="${esc(r.slug)}" href="${esc(appUrl("raceguide"))}" rel="noopener">Get the free app for ${esc(n)}</a></p></div>`;
 }
 // Free race-week kits (guides/*.md with front matter race: <slug>), linked from that race's guide (booster job 419, Dec 19 2026).
 const RACE_KITS = new Map(loadGuides().filter((g) => g.race).map((g) => [g.race, g]));
@@ -721,7 +722,7 @@ writeDir(`${BASE}/share-your-race`, sharePage(races, { BASE, esc, shortName, pag
 urls.push(`${ORIGIN}${BASE}/share-your-race/`);
 
 // Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.
-for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); }
+for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox, appUrl })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); }
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
 const MOVED = { "mohican-trail-run": "mohican-100", "superior-fall-trail-race": "superior-100" };
