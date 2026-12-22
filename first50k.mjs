@@ -2,7 +2,7 @@
 // to a first ultra, using only fact-checked fields from races.facts (time limit, climbing, course format, aid spacing, altitude,
 // entry rules). No AI text, no invented facts: every number and every "why" line comes straight from the data, and the scoring
 // rules are shown on the page. Same pattern as first100.mjs, with thresholds sized for 31 miles.
-import { regType } from "./registration.mjs";
+import { regType, isLottery, entryLabel } from "./entrystatus.mjs";
 
 const FORMAT = {
   "multi-loop": { pts: 1, label: "Loops", why: "Loop course: you pass the same aid station and your drop bag again" },
@@ -65,10 +65,11 @@ export function first50kPage(races, h) {
     const hi = Number(r.weather?.avg_high_f) || null;
     if (hi && hi >= 85) { pts.push(-1); cons.push(`Hot: race-week highs average ${hi}°F (10-year history)`); }
     else if (hi && hi <= 65) pros.push(`Cool race-week weather (average high ${hi}°F)`);
-    if (type === "lottery") { pts.push(-1); cons.push("Lottery entry: you may not get in"); }
-    else if (type !== "full") pros.push(type === "open" ? "Open registration, no lottery" : "First-come entry, no lottery");
+    if (isLottery(r)) { pts.push(-1); cons.push("Lottery entry: you may not get in"); }
+    else if (type !== "full" && type !== "closed") pros.push(type === "open" ? "Open registration, no lottery" : "First-come entry, no lottery");
     if (qualifier) { pts.push(-0.5); cons.push("Needs a qualifying race finish to enter (details in the guide)"); }
     if (type === "full") cons.push("2027 is sold out (waitlist)");
+    if (type === "closed") cons.push("2027 entry is closed");
     const score = r1(pts.reduce((a, b) => a + b, 0));
     return { r, f, dist, gain, gpm, tl, pace, hp, gap, type, qualifier, road, score, pros, cons, blocked: NOT_FOR_FIRST.test(entry) };
   });
@@ -79,8 +80,7 @@ export function first50kPage(races, h) {
   const top = ranked.slice(0, 10);
 
   const entryCell = (s) => {
-    const reg = s.f.registration || {};
-    const base = s.type === "lottery" ? "Lottery" : s.type === "full" ? "Sold out (waitlist)" : s.type === "notyet" ? (reg.opens && reg.opens > buildTime.slice(0, 10) ? `Opens ${fmtDate(reg.opens)}` : "Not open yet") : "Open";
+    const base = entryLabel(s.r, "Sold out (waitlist)");
     return base + (s.qualifier ? " · qualifier" : "");
   };
   const fmt = (s) => s.f.course_type ? (FORMAT[s.f.course_type]?.label || s.f.course_type.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase())) : "—";
@@ -117,7 +117,7 @@ export function first50kPage(races, h) {
   // Lists each 50K in our guides whose confirmed date is still a full plan away, with its own week-1 date.
   const today = buildTime.slice(0, 10), ny = plan && today < plan.nyUntil;
   const fits = plan ? pool.filter((r) => plan.fits(r, today)).sort((a, b) => a.edition_date.localeCompare(b.edition_date)) : [];
-  const fitsTxt = fits.map((r) => `<a href="${esc(plan.url("hub_race", r.edition_date, shortName(r)))}">${esc(shortName(r))}</a> (${esc(fmtDate(r.edition_date))}${/sold|full/.test(r.facts?.registration?.status || "") ? ", sold out" : ""}): start ${esc(fmtDate(plan.start(r.edition_date)))}`).join(" · ");
+  const fitsTxt = fits.map((r) => `<a href="${esc(plan.url("hub_race", r.edition_date, shortName(r)))}">${esc(shortName(r))}</a> (${esc(fmtDate(r.edition_date))}${regType(r) === "full" ? ", sold out" : regType(r) === "closed" ? ", entry closed" : ""}): start ${esc(fmtDate(plan.start(r.edition_date)))}`).join(" · ");
   const planBox = !plan ? "" : `<div class="card nyplan noprint" id="plan"><h2 style="margin-top:0">${ny ? "New Year start: Monday, January 4" : "Free 12-week plan, dated to your race"}</h2>
 <p>Our free first-50K plan puts every run on a real date, with easy weeks, a taper and a calendar file for your phone. ${ny ? "Start on the first Monday of 2027 and you are ready for a 50K on Saturday, March 27 or Sunday, March 28. Racing later? Start one week later for each week your race is later." : "Pick your race day and week 1 is counted back from it."}</p>
 <a class="btn" href="${esc(ny ? plan.url("hub_newyear", plan.nyRace) : plan.url("hub_plan"))}">${ny ? "Start Jan 4: get the free plan" : "Get the free dated plan"}</a>

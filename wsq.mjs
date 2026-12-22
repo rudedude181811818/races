@@ -3,7 +3,7 @@
 // Hand facts are only the WSQ table below, copied from https://www.wser.org/qualifying-races/ on Dec 17 2026
 // and re-read in full on Dec 22 2026 (job 745).
 // Everything else (dates, registration, stats) comes from races.facts, so the page keeps itself current.
-import { regType, entrySummary } from "./registration.mjs";
+import { regType, entrySummary, entryStatus, DAY } from "./entrystatus.mjs";
 
 export const WSQ_PATH = "/western-states-qualifiers/";
 export const WSQ_SOURCE = "https://www.wser.org/qualifying-races/";
@@ -72,11 +72,9 @@ export const WSQ = {
 
 export const isWsQualifier = (slug) => Object.prototype.hasOwnProperty.call(WSQ, slug);
 
-const REG_LABEL = { open: "Open now", lottery: "Lottery or application", notyet: "Not open yet", full: "Full or waitlist" };
-
 export function wsqPage(races, h) {
   const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page } = h;
-  const today = buildTime.slice(0, 10);
+  const today = DAY;
   const W = WSQ_WINDOW;
   const rows = races.filter((r) => isWsQualifier(r.slug)).map((r) => ({ r, q: WSQ[r.slug] }));
   if (rows.length < 5) return null;
@@ -95,7 +93,7 @@ export function wsqPage(races, h) {
   const limitCell = (q) => `${q.limit ? `<b>${esc(q.limit)}</b>` : "See official list"}${q.list !== "2028" ? `<br><small class="note">On the ${WSQ_WINDOW.lottery - 1} list; confirm for ${W.lottery}</small>` : ""}${q.note ? `<br><small class="note">${esc(q.note)}</small>` : ""}`;
   const table = (list) => `<div style="overflow-x:auto"><table class="regtable"><thead><tr><th>Race</th><th>Race date</th><th>Finish within</th><th>Registration</th></tr></thead><tbody>
 ${list.map(({ r, q }) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(r))}</b></a><br><small>${esc(q.d)} · ${esc(where(r))}</small></td>
-<td>${esc(date(r))}</td><td>${limitCell(q)}</td><td><b>${esc(REG_LABEL[regType(r)] || "")}</b><br><small>${esc(entrySummary(r, 180))}</small>${regLink(r)}</td></tr>`).join("\n")}
+<td>${esc(date(r))}</td><td>${limitCell(q)}</td><td><b>${esc(entryStatus(r).text)}</b><br><small>${esc(entrySummary(r, 180))}</small>${regLink(r)}</td></tr>`).join("\n")}
 </tbody></table></div>`;
   const names = (list) => list.map((x) => shortName(x.r)).join(", ").replace(/, ([^,]*)$/, " and $1");
   const srcA = `<a href="${WSQ_SOURCE}" rel="noopener" target="_blank">official qualifying list</a>`;

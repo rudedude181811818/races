@@ -1,7 +1,7 @@
 // "Ultramarathons by month" (job 311): one calendar hub with every ultra we cover, plus a page per month that has enough races
 // to be worth its own page (MIN_RACES). Built only from fact-checked fields (dates, climb, limits, weather history, registration);
 // no AI text and no invented facts. A month that drops under MIN_RACES (or rolls to the next year) redirects to the calendar.
-import { regType, entrySummary } from "./registration.mjs";
+import { entryStatus, entrySummary, DAY } from "./entrystatus.mjs";
 
 const YEAR = 2027, MIN_RACES = 6, ULTRA_MI = 27;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -19,7 +19,7 @@ const climb = (r) => (Number(r.facts?.elevation_gain_ft) ? Math.round(Number(r.f
 
 export function monthPages(races, h) {
   const { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, stateName, signupBox, buildTime, page, planUrl, planFits } = h;
-  const today = buildTime.slice(0, 10);
+  const today = DAY;
   const covered = races.filter((r) => isDay(r.edition_date) && r.edition_date.startsWith(`${YEAR}-`))
     .sort((a, b) => a.edition_date.localeCompare(b.edition_date) || mi(b) - mi(a));
   const ultras = covered.filter((r) => mi(r) >= ULTRA_MI);
@@ -31,17 +31,9 @@ export function monthPages(races, h) {
 
   // Entry status as of today, from the race's own registration dates.
   const entry = (r) => {
-    const g = reg(r), t = regType(r), over = isDay(g.closes) && g.closes < today, ahead = isDay(g.opens) && g.opens > today;
-    if (r.edition_date < today) return { key: "done", text: "Already run" };
-    if (over) return { key: "closed", text: t === "lottery" ? "Lottery closed" : "Entry closed" };
-    if (t === "lottery") {
-      if (/closed|full|sold/.test(String(g.status || "").toLowerCase())) return { key: "closed", text: "Lottery closed" };
-      return { key: "lottery", text: ahead ? `Lottery opens ${short(g.opens)}` : isDay(g.closes) ? `Lottery until ${short(g.closes)}` : "Lottery or application" };
-    }
-    if (t === "full") return { key: "closed", text: /closed/.test(String(g.status || "").toLowerCase()) ? "Entry closed" : "Full" };
-    if (ahead) return { key: "soon", text: `Opens ${short(g.opens)}` };
-    if (t === "notyet") return { key: "soon", text: "Not open yet" };
-    return { key: "open", text: isDay(g.closes) ? `Open until ${short(g.closes)}` : "Open now" };
+    const s = entryStatus(r);
+    const key = { open: s.lottery ? "lottery" : "open", opened: s.lottery ? "lottery" : "opened", not_open: s.lottery ? "lottery" : "soon", not_announced: s.lottery ? "lottery" : "soon", full: "closed", closed: "closed", done: "done" }[s.key];
+    return { key, text: s.key === "not_announced" && !s.lottery ? "Not open yet" : s.text };
   };
 
   const alsoRuns = (r) => {
@@ -57,7 +49,7 @@ export function monthPages(races, h) {
   const table = (list) => `<div class="mt"><table><thead><tr><th>Date</th><th>Race</th><th>Distance</th><th>Climb</th><th>Limit</th><th>Usual high / low</th><th>Entry</th></tr></thead><tbody>
 ${list.map(row).join("\n")}
 </tbody></table></div>`;
-  const style = `<style>.mt{border:1px solid var(--line);border-radius:12px;overflow-x:auto}.mt td:not(.r){white-space:nowrap}.mt small{color:var(--muted)}.mt .r{min-width:200px}.mt tr:last-child td{border-bottom:0}.e-open{color:var(--accent);font-weight:700}.e-lottery,.e-soon{color:#f5d08a}.e-closed,.e-done{color:var(--muted)}
+  const style = `<style>.mt{border:1px solid var(--line);border-radius:12px;overflow-x:auto}.mt td:not(.r){white-space:nowrap}.mt small{color:var(--muted)}.mt .r{min-width:200px}.mt tr:last-child td{border-bottom:0}.e-open{color:var(--accent);font-weight:700}.e-lottery,.e-soon,.e-opened{color:#f5d08a}.e-closed,.e-done{color:var(--muted)}
 @media (max-width:640px){.mt thead{display:none}.mt table,.mt tbody{display:block}.mt tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px;padding:14px;border-bottom:1px solid var(--line)}.mt tr:last-child{border-bottom:0}.mt td,.mt td:not(.r){display:block;border:0;padding:0;white-space:normal}.mt .d,.mt .r{grid-column:1/-1;min-width:0}.mt td[data-l="Entry"]{grid-column:span 2}.mt td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:12px;font-weight:400}}</style>`;
   const script = `<script src="${BASE}/assets/race.js?v=${today}" defer></script>`;
   const ld = (faq, list, name, trail) => [
@@ -84,7 +76,7 @@ ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></det
     if (!own[m]) { redirects.push({ from: monthPath(m), to: CALENDAR_PATH }); continue; }
     const M = MONTHS[m], list = inMonth(ultras, m), n = list.length;
     const marathons = inMonth(covered, m).filter((r) => mi(r) < ULTRA_MI);
-    const open = list.filter((r) => entry(r).key === "open"), lot = list.filter((r) => entry(r).key === "lottery"), soon = list.filter((r) => entry(r).key === "soon");
+    const open = list.filter((r) => entry(r).key === "open"), lot = list.filter((r) => entry(r).key === "lottery"), soon = list.filter((r) => entry(r).key === "soon"), just = list.filter((r) => entry(r).key === "opened");
     const wx = list.filter((r) => r.weather?.avg_high_f != null).sort((a, b) => a.weather.avg_high_f - b.weather.avg_high_f);
     const byClimb = list.filter((r) => climb(r) != null).sort((a, b) => climb(a) - climb(b));
     const byPace = list.filter((r) => Number(r.facts?.time_limit_hours)).map((r) => ({ r, tl: Number(r.facts.time_limit_hours), p: (Number(r.facts.time_limit_hours) * 60) / mi(r) })).sort((a, b) => b.p - a.p);
@@ -102,7 +94,7 @@ ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></det
     ].filter(Boolean);
     const faq = [
       { q: `What ultramarathons are in ${M} ${YEAR}?`, a: `We cover ${n} US ultras in ${M} ${YEAR}: ${distMix(list)}. In date order: ${list.map((r) => `${shortName(r)} (${r.date_estimated ? "expected " : ""}${short(r.edition_date)}, ${r.state})`).join(", ")}.` },
-      { q: `Which ${M} ${YEAR} ultras can I still enter?`, a: `${open.length ? `Open now with first-come entry: ${names(open)}.` : "None of the first-come races we cover are open right now."}${lot.length ? ` Lottery or application: ${names(lot)}.` : ""}${soon.length ? ` Not open yet: ${names(soon)}.` : ""} Status comes from each race's registration page the last time we checked it.` },
+      { q: `Which ${M} ${YEAR} ultras can I still enter?`, a: `${open.length ? `Open now with first-come entry: ${names(open)}.` : "None of the first-come races we cover are open right now."}${just.length ? ` Opened, check the race page: ${names(just)}.` : ""}${lot.length ? ` Lottery or application: ${names(lot)}.` : ""}${soon.length ? ` Not open yet: ${names(soon)}.` : ""} Status comes from each race's registration page the last time we checked it.` },
       ...(wx.length > 1 ? [{ q: `How hot are ultras in ${M}?`, a: `It depends on where you race. Usual highs at the start towns run from ${cool.weather.avg_high_f}°F (${shortName(cool)}) to ${hot.weather.avg_high_f}°F (${shortName(hot)}), from 10 years of weather records around each race day. High points on mountain courses are colder than the start town.` }] : []),
       ...(byClimb.length > 1 ? [{ q: `What is the flattest ultra in ${M}?`, a: `By climbing per mile among the ${byClimb.length} that publish their total climb, ${shortName(flat)} is the flattest at ${climb(flat)} ft per mile. ${shortName(steep)} has the most at ${climb(steep)} ft per mile.` }] : []),
     ];

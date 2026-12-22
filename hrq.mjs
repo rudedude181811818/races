@@ -3,7 +3,7 @@
 // Hand facts are only the lists below, copied from the official "HRH Qualifiers" sheet embedded on
 // https://hardrock100.com/hardrock-qualify.php (read Dec 21 2026). Dates, entry status and stats come from races.facts,
 // so rows move between the tables by themselves as windows open and close. Plain text only: no logo, not affiliated.
-import { regType, entrySummary } from "./registration.mjs";
+import { regType, entrySummary, DAY } from "./entrystatus.mjs";
 
 export const HRQ_PATH = "/hardrock-100-qualifiers/";
 const CHECKED = "2026-12-21";
@@ -28,7 +28,7 @@ export const isHrQualifier = (slug) => HRQ.includes(slug);
 
 export function hrqPage(races, h) {
   const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page } = h;
-  const today = buildTime.slice(0, 10);
+  const today = DAY;
   const have = new Map(races.map((r) => [r.slug, r]));
   const reg = (r) => (r.facts?.registration && typeof r.facts.registration === "object" ? r.facts.registration : {});
   const byDate = (a, b) => String(a.edition_date || "9999").localeCompare(String(b.edition_date || "9999"));
@@ -37,16 +37,12 @@ export function hrqPage(races, h) {
 
   // Where can you get in? A lottery is only useful while its window is open or still ahead.
   const bucket = (r) => {
-    if (r.edition_date < today) return "gone";
-    const t = regType(r), g = reg(r), ended = g.closes && g.closes < today;
-    if (t === "lottery") return ended || !g.closes || /closed|full|sold/.test(String(g.status)) ? "gone" : "lottery";
-    if (ended || t === "full") return "gone";
-    // An opening day that has passed since we last checked means open.
-    if (t === "notyet") return g.opens && g.opens <= today ? "open" : "soon";
-    return "open";
+    const t = regType(r);
+    if (t === "lottery") return reg(r).closes ? "lottery" : "gone";
+    return { open: "open", opened: "opened", notyet: "soon" }[t] || "gone";
   };
   const pick = (b) => rows.filter((r) => bucket(r) === b);
-  const open = pick("open"), lott = pick("lottery").sort((a, b) => reg(a).closes.localeCompare(reg(b).closes)), soon = pick("soon"), gone = pick("gone");
+  const open = pick("open"), lott = pick("lottery").sort((a, b) => reg(a).closes.localeCompare(reg(b).closes)), just = pick("opened"), soon = pick("soon"), gone = pick("gone");
 
   const date = (r) => (r.date_estimated ? `~${fmtDate(r.edition_date)}` : fmtDate(r.edition_date));
   const where = (r) => [r.city, r.state].filter(Boolean).join(", ");
@@ -67,7 +63,7 @@ ${list.map((r) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(
   const faq = [
     { q: `Which races qualify for the Hardrock ${LOTTERY} lottery?`, a: `Any race on Hardrock's official list that you finish in 2026 or 2027, inside that race's normal cutoff. The US races we cover are ${names(rows)}.${usOther.length ? ` Also on the list in the US: ${usOther.map((x) => x[1]).join(", ")}.` : ""} A Hardrock finish from 2025, 2026 or 2027 counts too.` },
     { q: "Does my 2026 finish still count?", a: `Yes, if the race is on the list. The official sheet gives each current race two years for the ${LOTTERY} lottery: 2026 and 2027. So a 2026 finish that got you into the 2027 draw also works for ${LOTTERY}.` },
-    ...(open.length || lott.length ? [{ q: "Which Hardrock qualifiers can I still enter for 2027?", a: `${open.length ? `Open now, first come: ${names(open)} (spots left and entry rules are in each row above).` : ""}${lott.length ? ` Lotteries still taking entries: ${lott.map((r) => `${shortName(r)} (${reg(r).opens > today ? `opens ${fmtDate(reg(r).opens)}, ` : ""}closes ${fmtDate(reg(r).closes)})`).join(", ")}.` : ""}${soon.length ? ` Not open yet: ${soon.map((r) => `${shortName(r)}${reg(r).opens ? ` (opens ${fmtDate(reg(r).opens)})` : ""}`).join(", ")}.` : ""}`.trim() }] : []),
+    ...(open.length || lott.length ? [{ q: "Which Hardrock qualifiers can I still enter for 2027?", a: `${open.length ? `Open now, first come: ${names(open)} (spots left and entry rules are in each row above).` : ""}${lott.length ? ` Lotteries still taking entries: ${lott.map((r) => `${shortName(r)} (${reg(r).opens > today ? `opens ${fmtDate(reg(r).opens)}, ` : ""}closes ${fmtDate(reg(r).closes)})`).join(", ")}.` : ""}${just.length ? ` Opened, check the race page: ${names(just)}.` : ""}${soon.length ? ` Not open yet: ${soon.map((r) => `${shortName(r)}${reg(r).opens ? ` (opens ${fmtDate(reg(r).opens)})` : ""}`).join(", ")}.` : ""}`.trim() }] : []),
     { q: "When does the Hardrock 2028 lottery open?", a: "Hardrock has not posted the 2028 application dates. For the 2027 race, applications ran October 1 to 14, 2026, and the draw was December 5, 2026." },
     { q: "What are the odds of getting into Hardrock?", a: "Low for a first-timer. The race says it picks its starters from about 3,000 applicants, and for the 2026 race it drew 147 people: 64 from the pool of past finishers and 83 from everyone else. Tickets in the never-finished pool double with each past year you applied and didn't start, so applying every year matters." },
     { q: "Are Bighorn, Bigfoot 200 and Plain 100 Hardrock qualifiers?", a: `Not for finishes in 2026 or later, going by the official sheet: 2025 is the last year it lists for all three. Tahoe 200 is listed for 2026 but not for 2027.` },
@@ -81,7 +77,7 @@ ${list.map((r) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(
   const body = `<section class="hero"><div class="kicker"><a href="${BASE}/" style="color:inherit;text-decoration:none">Race guides</a> · 100 milers</div>
 <h1>Hardrock 100 qualifiers you can still enter for 2027</h1>
 <p class="sub">Missed the 2027 draw, or never had a qualifier? To apply for Hardrock ${LOTTERY} you need a 2026 or 2027 finish at a race on its official list. ${usTotal} of those races are in the US. Here is which ones you can still get into, how hard each one is, and what closes first. Updated ${esc(fmtDate(today))}.</p>
-<p class="meta">${lott.length ? `<a class="chip" href="#lotteries">Lotteries open (${lott.length})</a>` : ""}${open.length ? `<a class="chip" href="#open">Open now (${open.length})</a>` : ""}${soon.length ? `<a class="chip" href="#soon">Opening soon (${soon.length})</a>` : ""}<a class="chip" href="#dropped">No longer count</a><a class="chip" href="#abroad">Outside the US</a></p>
+<p class="meta">${lott.length ? `<a class="chip" href="#lotteries">Lotteries open (${lott.length})</a>` : ""}${open.length ? `<a class="chip" href="#open">Open now (${open.length})</a>` : ""}${just.length ? `<a class="chip" href="#opened">Opened, check (${just.length})</a>` : ""}${soon.length ? `<a class="chip" href="#soon">Opening soon (${soon.length})</a>` : ""}<a class="chip" href="#dropped">No longer count</a><a class="chip" href="#abroad">Outside the US</a></p>
 <div class="capture noprint"><p><b>Need a qualifier?</b> Get an email when registration opens, prices rise or lotteries close for the races we cover. Free.</p>${signupBox("", "Send me registration alerts", "hub:hrq:top")}</div></section>
 
 <div class="cards">
@@ -98,6 +94,10 @@ ${table(lott)}` : ""}
 ${open.length ? `<h2 id="open">Open now, first come (${open.length})</h2>
 <p>No draw. Some ask for a past finish or volunteer hours; the rule is in each row.</p>
 ${table(open)}` : ""}
+
+${just.length ? `<h2 id="opened">Opened, check the race page (${just.length})</h2>
+<p>The opening day the race gave has passed and we have not confirmed what is left, so check the race page.</p>
+${table(just)}` : ""}
 
 ${soon.length ? `<h2 id="soon">Not open yet (${soon.length})</h2>
 ${table(soon)}` : ""}

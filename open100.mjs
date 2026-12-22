@@ -2,7 +2,7 @@
 // Built only from races.facts.registration (same data as registration-2027) plus the first-100 scoring, so it updates itself:
 // open races drop off when they close or fill, lotteries drop off when their window ends. The only hand-written facts are the
 // 2027 lottery numbers below, each with its source.
-import { regType, entrySummary } from "./registration.mjs";
+import { regType, entrySummary, DAY } from "./entrystatus.mjs";
 import { rankFirst100 } from "./first100.mjs";
 
 export const OPEN100_PATH = "/100-mile-races-still-open-2027/";
@@ -31,21 +31,21 @@ export function open100Page(races, h, variant = "wser") {
   const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewUrl, planUrl } = h;
   const isU = variant === "utmb";
   const PATH = isU ? UTMB100_PATH : OPEN100_PATH;
-  const today = buildTime.slice(0, 10);
+  const today = DAY;
   const { scored } = rankFirst100(races, aidRows);
   const bySlug = new Map(scored.map((s) => [s.r.slug, s]));
   const reg = (r) => (r.facts?.registration && typeof r.facts.registration === "object" ? r.facts.registration : {});
   const pool = scored.map((s) => s.r);
-  const notClosed = (r) => !reg(r).closes || reg(r).closes >= today;
   const byDate = (a, b) => String(a.edition_date || "9999").localeCompare(String(b.edition_date || "9999"));
 
-  const open = pool.filter((r) => regType(r) === "open" && notClosed(r) && !bySlug.get(r.slug).blocked).sort(byDate);
+  const open = pool.filter((r) => regType(r) === "open" && !bySlug.get(r.slug).blocked).sort(byDate);
   const openFree = open.filter((r) => !bySlug.get(r.slug).qualifier);
   const openQual = open.filter((r) => bySlug.get(r.slug).qualifier);
-  const lotteries = pool.filter((r) => regType(r) === "lottery" && reg(r).closes && reg(r).closes >= today && !bySlug.get(r.slug).blocked)
+  const lotteries = pool.filter((r) => regType(r) === "lottery" && reg(r).closes && !bySlug.get(r.slug).blocked)
     .sort((a, b) => String(reg(a).closes).localeCompare(String(reg(b).closes)));
   const soon = pool.filter((r) => regType(r) === "notyet" && reg(r).opens && reg(r).opens >= today)
     .sort((a, b) => String(reg(a).opens).localeCompare(String(reg(b).opens)));
+  const just = pool.filter((r) => regType(r) === "opened").sort((a, b) => String(reg(b).opens).localeCompare(String(reg(a).opens)));
   const picks = scored.filter((s) => !s.blocked && !s.qualifier && open.includes(s.r)).sort((a, b) => b.score - a.score).slice(0, 3);
   if (!open.length) return null;
 
@@ -82,6 +82,7 @@ ${list.map((r) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(
     ...(lotteries.length ? [{ q: "Which 100-mile lotteries are still open for 2027?", a: `Still taking entries: ${lotteries.map((r) => `${shortName(r)} (${reg(r).opens > today ? `opens ${fmtDate(reg(r).opens)}, ` : ""}closes ${fmtDate(reg(r).closes)})`).join(", ")}. Several also ask for a qualifying finish; check each row.` }] : []),
     ...(picks.length ? [{ q: "What is a good first 100-miler that is still open?", a: `By our first-100 scoring (time limit, climbing per mile, course format, aid spacing, altitude), the best open choices are ${names(picks.map((s) => s.r))}. ${shortName(picks[0].r)} scores best: ${picks[0].pros.slice(0, 2).join("; ").toLowerCase()}.` }] : []),
     ...(openQual.length ? [{ q: "Which open 100s need a qualifying race?", a: `${names(openQual)} are open now but ask for a qualifying finish, anywhere from a 50K to a 100-miler. Each guide has the exact rule.` }] : []),
+    ...(just.length ? [{ q: "Which 100-mile races have opened registration recently?", a: just.map((r) => `${shortName(r)} opened ${fmtDate(reg(r).opens)}`).join(", ") + ", going by the date each race gave. Check the race page for what is left." }] : []),
     ...(soon.length ? [{ q: "Which 100-mile races open registration soon?", a: soon.map((r) => `${shortName(r)} opens ${fmtDate(reg(r).opens)}`).join(", ") + ". Popular races can fill fast, so set a reminder." }] : []),
   ];
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };
@@ -94,7 +95,7 @@ ${list.map((r) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(
 ${isU ? `<h1>Missed the UTMB lottery? US 100-milers you can still enter for 2027</h1>
 <p class="sub">${uPending ? `The 2027 UTMB lottery results come out ${esc(fmtDate(U.results))}. If you are one of the many who hear no, you don't have to wait a year.` : `The 2027 UTMB lottery results came out ${esc(fmtDate(U.results))}, and most entrants heard no.`} ${U.prereg2026} runners pre-registered for the 2026 race, for a field that hasn't grown since 2006.` : `<h1>Didn't get into Western States? 100-mile races still open for 2027</h1>
 <p class="sub">${n0(L.entrants)} runners entered the 2027 lottery for a race that starts ${L.starters}, so almost everyone heard no on ${esc(fmtDate(L.drawDate))}.`} Here are the ${open.length} US 100-milers you can still sign up for today, ${lotteries.length ? `the ${lotteries.length} lotteries still taking entries, ` : ""}and the best open picks for a first 100. Built from each race's official registration page. Updated ${esc(fmtDate(today))}.</p>
-<p class="meta"><a class="chip" href="#open">Open now (${openFree.length})</a>${openQual.length ? `<a class="chip" href="#qualifier">Open with a qualifier (${openQual.length})</a>` : ""}${lotteries.length ? `<a class="chip" href="#lotteries">Lotteries still open (${lotteries.length})</a>` : ""}${soon.length ? `<a class="chip" href="#soon">Opening soon (${soon.length})</a>` : ""}<a class="chip" href="#picks">First-100 picks</a></p>
+<p class="meta"><a class="chip" href="#open">Open now (${openFree.length})</a>${openQual.length ? `<a class="chip" href="#qualifier">Open with a qualifier (${openQual.length})</a>` : ""}${lotteries.length ? `<a class="chip" href="#lotteries">Lotteries still open (${lotteries.length})</a>` : ""}${just.length ? `<a class="chip" href="#opened">Opened, check (${just.length})</a>` : ""}${soon.length ? `<a class="chip" href="#soon">Opening soon (${soon.length})</a>` : ""}<a class="chip" href="#picks">First-100 picks</a></p>
 <div class="capture noprint"><p><b>Still choosing your 2027 100?</b> Get an email when registration opens, prices rise or lotteries close for the races we cover. Free.</p>${signupBox("", "Send me registration alerts", `hub:open100-${variant}:top`)}</div></section>
 
 ${isU ? `<h2>The UTMB 2027 lottery dates</h2>
@@ -123,6 +124,10 @@ ${table(openQual, "Registration", closesCell)}` : ""}
 ${lotteries.length ? `<h2 id="lotteries">Lotteries still taking entries (${lotteries.length})</h2>
 <p>Another lottery, another chance. Enter before the window closes.</p>
 ${table(lotteries, "Lottery window", (r) => [reg(r).opens ? `${reg(r).opens > today ? "Opens" : "Opened"} ${esc(fmtDate(reg(r).opens))}` : null, `Closes ${esc(fmtDate(reg(r).closes))}`].filter(Boolean).join("<br>"))}` : ""}
+
+${just.length ? `<h2 id="opened">Opened, check the race page (${just.length})</h2>
+<p>The opening day the race gave has passed and we have not confirmed what is left. Popular ones can fill in hours, so check the race page.</p>
+${table(just, "Opened", (r) => esc(fmtDate(reg(r).opens)))}` : ""}
 
 ${soon.length ? `<h2 id="soon">Registration opens soon (${soon.length})</h2>
 <p>These open on a set day. Popular ones can fill in hours.</p>

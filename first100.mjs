@@ -1,7 +1,7 @@
 // "Best first 100-mile races" hub: ranks every published 100-miler by how beginner-friendly it is, using only fact-checked
 // fields from races.facts (time limit, climbing, course format, aid spacing, altitude, entry rules). No AI text, no invented facts:
 // every number and every "why" line on the page comes straight from the data, and the scoring rules are shown on the page.
-import { regType } from "./registration.mjs";
+import { regType, isLottery, entryLabel } from "./entrystatus.mjs";
 
 const FORMAT = {
   "multi-loop": { pts: 2, label: "Loops", why: "Loop course: you pass the same aid stations and your drop bag every lap" },
@@ -55,10 +55,11 @@ export function rankFirst100(races, aidRows) {
     if (hp && hp >= 10000) { pts.push(-2); cons.push(`High altitude: the course tops out at ${hp.toLocaleString("en-US")} ft`); }
     else if (hp && hp >= 8000) { pts.push(-1); cons.push(`Runs up to ${hp.toLocaleString("en-US")} ft above sea level`); }
     else if (hp && hp < 3000) pros.push(`Low elevation (high point ${hp.toLocaleString("en-US")} ft)`);
-    if (type === "lottery") { pts.push(-1); cons.push("Lottery entry: you may not get in"); }
-    else if (type !== "full") pros.push(type === "open" ? "Open registration, no lottery" : "First-come entry, no lottery");
+    if (isLottery(r)) { pts.push(-1); cons.push("Lottery entry: you may not get in"); }
+    else if (type !== "full" && type !== "closed") pros.push(type === "open" ? "Open registration, no lottery" : "First-come entry, no lottery");
     if (qualifier) { pts.push(-0.5); cons.push("Needs a qualifying race finish to enter (details in the guide)"); }
     if (type === "full") cons.push("2027 is full (waitlist)");
+    if (type === "closed") cons.push("2027 entry is closed");
     const score = r1(pts.reduce((a, b) => a + b, 0));
     return { r, f, dist, gain, gpm, tl, hp, gap, type, qualifier, score, pros, cons, blocked: NOT_FOR_FIRST.test(entry), known: pts.length };
   });
@@ -75,8 +76,7 @@ export function first100Page(races, h) {
   const top = ranked.slice(0, 10);
 
   const entryCell = (s) => {
-    const reg = s.f.registration || {};
-    const base = s.type === "lottery" ? "Lottery" : s.type === "full" ? "Full (waitlist)" : s.type === "notyet" ? (reg.opens && reg.opens > buildTime.slice(0, 10) ? `Opens ${fmtDate(reg.opens)}` : "Not open yet") : "Open";
+    const base = entryLabel(s.r);
     return base + (s.qualifier ? " · qualifier" : "");
   };
   const fmt = (s) => s.f.course_type ? (FORMAT[s.f.course_type]?.label || s.f.course_type.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase())) : "—";

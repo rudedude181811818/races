@@ -2,11 +2,11 @@
 // plus the same event as a Google Calendar link. Everything comes from facts.registration; nothing is guessed:
 // a clock time is used only when the note gives it, with its time zone, right after the opening date. Without a zone
 // ("12:00 PM on UltraSignup") or with two times the event is an all-day one on the opening date and the note says the rest.
-const D = /^\d{4}-\d{2}-\d{2}$/;
+import { entryStatus, DAY } from "./entrystatus.mjs";
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const ZONES = { E: "America/New_York", C: "America/Chicago", M: "America/Denver", P: "America/Los_Angeles" };
 
-export const entrySoon = (reg, today) => D.test(reg?.opens || "") && reg.opens > today && !["sold_out", "full", "closed", "open"].includes(reg.status);
+export const entrySoon = (r, day = DAY) => { const s = entryStatus(r, day); return s.key === "not_open" && !!s.opens && s.opens > day; };
 
 /** The opening time in the note, as {h, m, zone}, or null. */
 export function openTime(reg, state) {
