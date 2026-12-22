@@ -236,8 +236,9 @@ addEventListener("beforeprint",function(){document.querySelectorAll("main detail
 // The box always says "first 50K", because that is the plan we send (job 640: guides for 100-milers used to promise a plan
 // "dated to your race"). 50K guides with a confirmed date a full plan away pass {name, date} and get that race day filled in;
 // other guides pass {name}. planbox.js folds race day and weekly miles into one line, so the first ask is only an email.
-function planBox(src, { top = false, name = "", date = "" } = {}) {
-  const head = date ? `Free 12-week plan for ${name}` : name ? `Not ready for ${name} yet? Start with a 50K` : "Free 12-week plan for your first 50K";
+// kind: "marathon" and "100-mile" race guides get a headline that fits those readers (decision 1685, job 801).
+function planBox(src, { top = false, name = "", date = "", kind = "" } = {}) {
+  const head = date ? `Free 12-week plan for ${name}` : kind === "marathon" ? "A 50K is only about 5 miles past a marathon" : name && kind === "100-mile" ? `Is ${name} the dream? Start with a 50K` : name ? `Not ready for ${name} yet? Start with a 50K` : "Free 12-week plan for your first 50K";
   const lead = date ? `Every run for 12 weeks, counted back from race day on ${fmtDate(date)}.` : name ? "Get our free 12-week first 50K plan by email: every run on a real date, plus a calendar file." : "Every run for 12 weeks by email, on real dates, plus a calendar file.";
   return `<div class="planbox noprint${top ? " top" : ""}" id="free-plan"><h3>${esc(head)}</h3>
 <p>${esc(lead)}</p>
@@ -245,7 +246,7 @@ function planBox(src, { top = false, name = "", date = "" } = {}) {
 <label>Race day<input type="date" name="race"></label>
 <label>Miles a week now<select name="base"><option value="20">About 20</option><option value="25" selected>About 25</option><option value="30">About 30</option><option value="35">35+</option></select></label>
 <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn" type="submit">Email me the plan</button></form><p class="note" data-plan-msg role="status"></p>
+<button class="btn" type="submit">${kind ? "Email me the 50K plan" : "Email me the plan"}</button></form><p class="note" data-plan-msg role="status"></p>
 <p class="note">You also get 3 short training emails, then The Long Run, our weekly newsletter. Unsubscribe anytime.</p></div>`;
 }
 
@@ -394,10 +395,11 @@ const planLine = (r) => {
   if (today < PLAN_NY_UNTIL) return `<p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${esc(planUrl("guide_newyear", PLAN_NY_RACE))}">Start the free 12-week 50K plan on Monday, January 4</a>, ready for a 50K on March 27 or 28.</p>`;
   return `<p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${PLAN50K_URL}">Get the free dated 12-week 50K plan</a>.</p>`;
 };
-// What the free plan box on a guide offers: this race's own dated plan (50Ks), a first 50K on the way to a longer race, or the plain box.
+// What the free plan box on a guide offers: this race's own dated plan (50Ks), a first 50K after a marathon or on the way to a longer race, or the plain box.
 const planBoxFor = (r) => {
   if (distGroup(r).slug === "50k") return planFits(r, buildTime.slice(0, 10)) ? { name: shortName(r), date: r.edition_date } : {};
-  return Number(r.distance_mi || 0) >= 40 ? { name: shortName(r) } : {};
+  if (distGroup(r).slug === "marathon") return { kind: "marathon" };
+  return Number(r.distance_mi || 0) >= 40 ? { name: shortName(r), kind: distGroup(r).slug === "100-mile" ? "100-mile" : "" } : {};
 };
 const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Training Guide|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+\(?20\d\d\)?$/, "").trim() || r.name;
 // Race-specific 100 Mile Coach app box (job 237). Links carry ct=raceguide (App Analytics) and data-ax-app (click tracker label).
