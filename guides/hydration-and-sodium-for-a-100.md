@@ -14,36 +14,39 @@ Most runners worry about drinking too little in a 100-miler. The research points
 - Losing some weight during a 100 is normal. Gaining weight is a warning sign.
 - Sodium is fine to take and salty food helps, but it will not save you if you overdrink.
 - Bloating, puffy hands and no thirst mean slow down on fluids, not speed up.
-- Confusion, vomiting or collapse is a medical emergency. Get to the medical team.
+- Confusion, a seizure or collapse is a medical emergency. So is vomiting that will not stop. Get the medical team.
+- Leave the ibuprofen at home. It can add to both low blood sodium and kidney injury.
 
 ## The real risk: drinking too much
 
-Exercise-associated hyponatremia (EAH) is when blood sodium drops too low during or after long exercise. The Wilderness Medical Society's guidelines say it is usually caused by overhydration with water or sports drinks, not by a lack of salt. Hard effort, pain, stress and nausea also raise a hormone that makes your body hold on to water, so fluid you drink can stay in instead of passing through.
+Exercise-associated hyponatremia (EAH) is when blood sodium drops too low during long exercise or in the 24 hours after it. In plain words, you have more water in you than your body can balance. Severe cases can kill. The [Wilderness Medical Society's guidelines](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html) say it is usually caused by overhydration with water or sports drinks, not by a lack of salt. Hard effort, pain, stress and nausea also raise a hormone that makes your body hold on to water, so fluid you drink can stay in instead of passing through.
 
-It is not rare in ultras. In a study of the Western States 100, 6.6 percent of finishers tested were hyponatremic. The same guideline summary notes that in some screenings, up to half of ultramarathon participants without symptoms had low sodium.
+It is not rare in ultras. In [a study of the Western States 100](https://pubmed.ncbi.nlm.nih.gov/25551404/), 6.6 percent of the finishers tested were hyponatremic. The same guideline summary notes that in some screenings, up to half of ultramarathon participants without symptoms had low sodium.
 
 ## Drink to thirst
 
-The guideline recommendation is plain: limit drinking to thirst. No specific fluid volume per hour has been shown to prevent EAH, and replacing fluid to match weight loss does not prevent it either.
+The [guideline recommendation](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html) is plain: limit drinking to thirst. No specific fluid volume per hour has been shown to prevent EAH, and replacing fluid to match weight loss does not prevent it either.
 
 In practice:
 
 - Carry enough fluid to reach the next aid station, and sip when thirsty.
 - Expect to want more in the heat of the day and less at night. Follow that.
 - Do not chug at aid stations "to catch up."
-- Do not judge by urine color alone during a race. Thirst is the better guide.
+- Let thirst, not a set number of bottles, decide how much you drink.
 
 ## Weight loss is normal
 
-Many runners still believe they must finish at their starting weight. The data says otherwise. In the Western States study, no hyponatremic finisher had lost more than 4.3 percent of body weight, and larger weight gain went with lower blood sodium. Overhydration was the main feature of the runners who got into trouble.
+Many runners still believe they must finish at their starting weight. The data says otherwise. In [the Western States study](https://pubmed.ncbi.nlm.nih.gov/25551404/), no hyponatremic finisher had lost more than 4.3 percent of body weight, and larger weight gain went with lower blood sodium. Overhydration was the main feature of the runners who got into trouble.
 
-In a second study at the same race, in heat up to 39°C (102°F), six runners who took no sodium supplements and drank mostly water to thirst finished about 3.4 percent lighter, and they finished fine.
+In [a second study of a 100-mile race](https://pubmed.ncbi.nlm.nih.gov/26907835/), in heat up to 39°C (102°F), six runners who took no sodium supplements and drank mostly water to thirst finished about 3.4 percent lighter on average. That is a very small group, but the authors judged the weight loss appropriate.
+
+Heat experts do not all agree on the limit. A [2015 consensus statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC4473280) warns that performance in the heat tends to drop once you have lost about 2 percent of your body weight, and that thirst alone may fall short when you sweat heavily for many hours. The same statement tells recreational runners to be careful not to overdrink. So never ignore thirst in the heat, and do not drink past it.
 
 If your race has scales at aid stations, a small drop is expected. A gain means you are taking in more than you are losing.
 
 ## What sodium does and does not do
 
-Nearly everyone takes salt. In the Western States study, 93.9 percent of runners used sodium supplements. But supplement intake was no different between runners who became hyponatremic and those who did not. The authors concluded that low sodium intake had minimal responsibility for hyponatremia and that avoiding overhydration matters most.
+Nearly everyone takes salt. In the Western States study, 93.9 percent of runners used sodium supplements. But the rate of sodium intake from supplements was no different between runners who became hyponatremic and those who did not. The authors concluded that low sodium intake had minimal responsibility for hyponatremia and that avoiding overhydration matters most.
 
 The second study found that runners who took sodium throughout lost a bit less weight (about 1.9 percent at the finish against 3.2 percent for those who took none). The authors' conclusion was that supplemental sodium is unnecessary to maintain proper hydration in the heat.
 
@@ -62,20 +65,26 @@ So a sensible approach is:
 - No thirst
 - Headache, nausea, dizziness, unusual fatigue
 
-If you notice these, stop drinking for a while, eat something salty, and tell the aid station medical staff.
+If you notice these, stop drinking and tell the aid station medical staff. The [guidelines](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html) treat mild cases by holding back fluid until you are peeing freely, plus salty food or strong broth.
 
 **Emergency signs:**
 - Confusion or odd behavior
 - Repeated vomiting
+- Trouble breathing or frothy spit
 - Collapse or seizure
 
-These need medical help immediately. Crews and pacers should know these signs, because the runner often cannot spot them in themselves.
+These need medical help immediately. Get race medical staff or call 911, and do not give more water. Crews and pacers should know these signs, because the runner often cannot spot them in themselves.
 
-**A note on heat illness.** Heat illness can look similar. The guideline summary says heat illness tends to come with thirst, a dry mouth and a high body temperature, while EAH tends to come with bloating and no thirst. Giving lots of fluid to someone with EAH can make it worse, which is why the medical team should make the call.
+**A note on heat illness.** Heat illness can look similar. The guideline summary says heat illness tends to come with thirst, a dry mouth and a high body temperature, while EAH tends to come with bloating and no thirst. Giving lots of fluid to someone with EAH can make it worse, which is why the medical team should make the call. It matters, because the two get mixed up: in one national park's records, [one in five injuries first logged as heat-related turned out to be EAH](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html).
 
 ## Painkillers
 
-The guidelines note that anti-inflammatory painkillers (NSAIDs such as ibuprofen) can raise the water-retaining hormone linked to EAH. Many race medical teams advise against them during ultras. Ask your race's medical director or your doctor before race day.
+Skip anti-inflammatory painkillers (NSAIDs such as ibuprofen and naproxen) during the race. There are two separate risks.
+
+- **Low blood sodium.** The [guidelines](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html) note that NSAIDs can raise the hormone that makes you hold on to water.
+- **Kidney injury.** In [a randomized trial](https://pubmed.ncbi.nlm.nih.gov/28679502/) of 89 runners in 50-mile desert races, 52 percent of those given ibuprofen finished with signs of acute kidney injury, against 34 percent of those given a placebo. The trial was too small to be certain of the exact gap, but its authors urge runners to think twice.
+
+If you take one of these drugs for a medical condition, talk to your doctor before race day. Do not just stop on your own.
 
 ## A simple race-day plan
 
@@ -93,4 +102,6 @@ Thirst is a better guide than any schedule. Expect to lose a little weight, enjo
 
 - Hoffman MD, Stuempfle KJ. "Sodium Supplementation and Exercise-Associated Hyponatremia during Prolonged Exercise." Medicine & Science in Sports & Exercise, 2015. https://pubmed.ncbi.nlm.nih.gov/25551404/
 - Hoffman MD, Stuempfle KJ. "Is Sodium Supplementation Necessary to Avoid Dehydration During Prolonged Exercise in the Heat?" Journal of Strength and Conditioning Research, 2016. https://pubmed.ncbi.nlm.nih.gov/26907835/
+- Racinais S, et al. "Consensus recommendations on training and competing in the heat." 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4473280
+- Lipman GS, et al. "Ibuprofen versus placebo effect on acute kidney injury in ultramarathons: a randomised controlled trial." Emergency Medicine Journal, 2017. https://pubmed.ncbi.nlm.nih.gov/28679502/
 - Arnold MJ. "Exercise-Associated Hyponatremia: Updated Guidelines from the Wilderness Medical Society." American Family Physician, 2021 (summarizing Wilderness & Environmental Medicine, 2020). https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html

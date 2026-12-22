@@ -1,10 +1,10 @@
 ---
 title: Foot Care for Ultras: The Short Guide
 category: body
-description: Feet are the most common reason runners slow down or drop in a 100 miler. Your legs can be fine and your stomach can be settled, but wrecked feet still stop...
+description: Four in ten finishers in one 100-mile survey said blisters hurt their race. How to look after your feet before, during and after an ultra.
 source: foot-care-guide-draft.md
 ---
-Feet are the most common reason runners slow down or drop in a 100 miler. Your legs can be fine and your stomach can be settled, but wrecked feet still stop you. Most foot trouble starts weeks before the race, and most of it is preventable.
+In [a survey of two big 100-milers](https://pubmed.ncbi.nlm.nih.gov/21487147/), 40 percent of finishers said blisters hurt their race. Your legs can be fine and your stomach can be settled, but wrecked feet still slow you down. Most foot trouble starts weeks before the race, and most of it is preventable.
 
 ## In training
 
@@ -46,4 +46,17 @@ Feet are the most common reason runners slow down or drop in a 100 miler. Your l
 
 Wash and dry your feet, clean any open blisters, and cover them. Elevate your feet and wear loose shoes or sandals. See a doctor if a blister turns red, hot or swollen, or if a nail bed shows signs of infection.
 
-For more on treating blisters mid-race, see the blister guide.
+Runners with diabetes or poor circulation should talk to a doctor about foot care before an ultra, and get any open sore looked at early.
+
+For more on treating blisters mid-race, see the [blister guide](/races/guides/blisters-in-a-100-miler/).
+
+*This guide is general information, not medical advice.*
+
+## Sources
+
+- Hoffman MD, Fogard K. "Factors related to successful completion of a 161-km ultramarathon." 2011. https://pubmed.ncbi.nlm.nih.gov/21487147/
+- Hoffman MD. "Etiological Foundation for Practical Strategies to Prevent Exercise-Related Foot Blisters." 2016. https://pubmed.ncbi.nlm.nih.gov/27618242/
+- NHS, "Blisters." https://www.nhs.uk/conditions/blisters/
+- American Academy of Dermatology, "How to prevent and treat blisters." https://www.aad.org/public/everyday-care/injured-skin/burns/prevent-treat-blisters
+
+Tips on socks, lacing, shoe size and tape are common practice among ultrarunners.

@@ -4,13 +4,13 @@ category: body
 description: Blisters are one of the most common reasons a 100-mile race turns into a slow walk.
 source: blister-guide-draft.md
 ---
-*The medical points in this guide (draining, blood blisters, infection signs) were checked against the medical sources listed at the end. The gear and prevention tips are general ultrarunning practice.*
+*The medical points in this guide were checked against the sources listed at the end. Where a tip is common ultrarunning practice and not proven, we say so.*
 
-Blisters are one of the most common reasons a 100-mile race turns into a slow walk. They are rarely dangerous, but a hot spot at mile 30 that gets ignored can become a race-ending problem by mile 70. The good news is that most blisters are predictable, and most can be managed without stopping for long. This guide covers what causes them, how to stop them before they start, and what to do at an aid station when one shows up anyway.
+Blisters are one of the most common reasons a 100-mile race turns into a slow walk. In [a survey of two big 100-milers](https://pubmed.ncbi.nlm.nih.gov/21487147/), 40 percent of finishers said blisters hurt their race. They are rarely dangerous, but a hot spot at mile 30 that gets ignored can become a race-ending problem by mile 70. The good news is that most blisters are predictable, and most can be managed without stopping for long. This guide covers what causes them, how to stop them before they start, and what to do at an aid station when one shows up anyway.
 
 ## Why blisters happen
 
-A blister is not really a burn from rubbing. It forms when the bone inside your foot moves while the outer skin stays stuck to your sock. The layers of skin in between get stretched back and forth thousands of times until they tear apart and fill with fluid.
+A blister is not really a burn from rubbing. [It comes from shear](https://pubmed.ncbi.nlm.nih.gov/27618242/), which means it forms when the bone inside your foot moves while the outer skin stays stuck to your sock. The layers of skin in between get stretched back and forth thousands of times until they tear apart and fill with fluid.
 
 Three things make that tearing worse:
 
@@ -28,7 +28,7 @@ Every prevention method works by reducing one of those three.
 
 **Take care of your skin.** Trim toenails straight across a few days before the race and file the edges smooth. File down thick calluses, because blisters that form under a callus are deep, painful, and hard to drain. Keep skin moisturized in the weeks before so it stays flexible.
 
-**Pre-tape known trouble spots.** If you always blister in the same place, tape it the morning of the race. Use a thin, stretchy, sticky tape, round the corners, and apply it smooth with no wrinkles. Practice in training so you know it stays on for hours.
+**Pre-tape known trouble spots.** If you always blister in the same place, tape it the morning of the race. Use a thin, stretchy, sticky tape, round the corners, and apply it smooth with no wrinkles. Practice in training so you know it stays on for hours. The evidence is mixed. In [one trial](https://pubmed.ncbi.nlm.nih.gov/27070112/) in 155-mile stage races, thin paper tape cut blisters by 40 percent. In [an earlier trial](https://pubmed.ncbi.nlm.nih.gov/25443754/) by the same lead researcher, it made no clear difference.
 
 **Choose a lubricant or a powder, and test it.** Some runners do best with a lubricant on toes and heels. Others do better with powder to keep feet dry. Both work for some feet and fail for others. Long training runs will tell you which group you are in.
 
@@ -48,13 +48,13 @@ Every prevention method works by reducing one of those three.
 
 **Small and not too painful: leave it alone.** Medical guidance is consistent here. Unbroken skin is a natural barrier against bacteria, and popping a blister can lead to infection. Cover it loosely with a bandage or blister patch and keep moving. On the sole of the foot, a donut-shaped pad around the blister takes the pressure off.
 
-**Large and very painful: draining is the exception.** Dermatology guidance allows draining only when a blister is large and very painful. The cleanest option is to let the medical team at an aid station do it. If you have to do it yourself, follow the standard first aid steps:
+**Large and very painful: draining is the exception.** The NHS says not to burst a blister yourself. The American Academy of Dermatology allows draining only when a blister is large and very painful. The cleanest option is to let the medical team at an aid station do it. If you have to do it yourself, follow the standard first aid steps:
 
 1. Wash your hands and the blister with soap and water, or use an antiseptic wipe if there is no water.
 2. Sterilize a sharp needle with rubbing alcohol or an antiseptic wipe.
 3. Prick the blister in a few spots near its edge and let the fluid drain.
 4. Leave the roof of skin in place. It protects the raw skin underneath while it heals.
-5. Apply petroleum jelly or antibiotic ointment, then cover with a non-stick bandage or gauze pad.
+5. Wash the area, apply petroleum jelly, then cover with a non-stick bandage or gauze pad.
 6. Put on dry socks if you have them, and check the spot every day afterward for signs of infection.
 
 **Torn open: protect it.** Let the fluid drain, do not peel off the skin or pick at the edges, and cover it with a plaster or dressing. A hydrocolloid dressing may reduce pain and speed healing.
@@ -83,8 +83,11 @@ Fit your shoes with room to swell. Test socks, tape, and lubricant in training. 
 
 ## Sources
 
-Checked Dec 17, 2026 for the draining, blood blister, and infection points.
+Checked in December 2026.
 
+- Hoffman MD. "Etiological Foundation for Practical Strategies to Prevent Exercise-Related Foot Blisters." 2016: https://pubmed.ncbi.nlm.nih.gov/27618242/
+- Lipman GS, et al. Paper tape trials (Pre-TAPED), 2014 and 2016: https://pubmed.ncbi.nlm.nih.gov/25443754/ and https://pubmed.ncbi.nlm.nih.gov/27070112/
+- Hoffman MD, Fogard K. "Factors related to successful completion of a 161-km ultramarathon." 2011: https://pubmed.ncbi.nlm.nih.gov/21487147/
 - American Academy of Dermatology, "How to prevent and treat blisters": https://www.aad.org/public/everyday-care/injured-skin/burns/prevent-treat-blisters
 - Mayo Clinic, "Blisters: First aid": https://www.mayoclinic.org/first-aid/first-aid-blisters/basics/art-20056691
 - NHS, "Blisters": https://www.nhs.uk/conditions/blisters/
