@@ -96,3 +96,5 @@ Hand off clearly to the next pacer or crew. Tell them what your runner ate, how 
 - Fix the body before the mind
 - Break the race into small goals
 - Know the warning signs and when to get help
+
+**Crewing a specific race?** Free crew sheets with arrival times, crew access and pacer rules: [Western States 100](https://100milesupply.com/races/guides/western-states-100-crew-sheet/), [Leadville 100](https://100milesupply.com/races/guides/leadville-100-crew-sheet/), [Javelina Jundred](https://100milesupply.com/races/guides/javelina-jundred-crew-sheet/) and [Tunnel Hill 100](https://100milesupply.com/races/guides/tunnel-hill-100-crew-sheet/).

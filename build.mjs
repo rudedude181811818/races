@@ -383,6 +383,7 @@ function appCta(r) {
 const RACE_KITS = new Map(loadGuides().filter((g) => g.race).map((g) => [g.race, g]));
 function raceKitNote(r) {
   const k = RACE_KITS.get(r.slug);
+  if (k?.slug.endsWith("-crew-sheet")) return `<p class="note noprint"><b>Crew rules for this race:</b> <a href="${BASE}${GUIDES_PATH}${k.slug}/">where crew can go, when to be there, pacer rules and drop bags</a>, checked against the official race pages.</p>`;
   return k ? `<p class="note noprint"><b>Racing ${esc(r.name)} this year?</b> <a href="${BASE}${GUIDES_PATH}${k.slug}/">Free ${esc(r.name)} race week kit</a>: pace chart with the cutoffs, drop bag plan, crew access and a day-by-day countdown.</p>` : "";
 }
 function racePage(r0, all) {
