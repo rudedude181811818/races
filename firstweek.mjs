@@ -34,9 +34,9 @@ export function firstWeekPage(races, h) {
 .fw .hm{display:flex;gap:8px}.fw .hm label{flex-direction:row;align-items:center}.fw .hm input{width:72px}.fw select,.fw>label>input{width:100%}.fw input,.fw select{min-height:44px;font-size:16px}
 :where(.fw,#fw-out,#fw-next,.fw-tools) :is(input,select,button,a):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fw-say{border-left:4px solid var(--accent);padding:4px 14px;margin:0 0 16px}.fw-say.warn{border-color:#f5b041;color:inherit}.fw-say.bad{border-color:#ef5350;color:inherit}.fw-say p{margin:4px 0}.fw-say b{font-size:17px}
-#fw-table th[scope=row]{color:var(--text);font-size:14px;text-transform:none;letter-spacing:0;white-space:nowrap;width:1%}#fw-table th small{display:block;color:var(--muted);font-weight:400}#fw-table td b{white-space:nowrap}
+#fw-table th[scope=row]{color:var(--text);font-size:14px;text-transform:none;letter-spacing:0;white-space:nowrap;width:1%}#fw-table th small{display:block;color:var(--muted);font-weight:400}#fw-table td{overflow-wrap:anywhere}#fw-table td b{white-space:nowrap}
 #fw-table tr.rest td{color:var(--muted)}.fw-tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}#fw-ahead dt{font-weight:700;margin-top:10px}#fw-ahead dd{margin:2px 0 0;color:#d4d4d4}.fw-only{display:none}
-#fw-next .card{margin-bottom:12px}#fw-next .btn{margin-top:12px}#fw-next h3{font-size:18px}#fw-later li{margin:0}#fw-later a{display:inline-block;padding:10px 0}
+#fw-out,#fw-next{overflow-wrap:anywhere}#fw-next .card{margin-bottom:12px}#fw-next .btn{margin-top:12px}#fw-next h3{font-size:18px}#fw-later li{margin:0}#fw-later a{display:inline-block;padding:10px 0}
 @media screen{#fw-form{color-scheme:dark}}@media print{.fw-only{display:block}#fw-table th[scope=row]{color:#000}#fw-table th small,#fw-table tr.rest td,#fw-ahead dd{color:#333}#fw-table{font-size:10.5pt}#fw-table td,#fw-table th{border-bottom:1px solid #999;padding:6px}#fw-ahead dt{margin-top:5px}.fw-say{border-color:#000}}
 </style>
 <section class="hero noprint"><div class="kicker"><a href="${BASE}/" style="color:inherit;text-decoration:none">Race guides</a> · Free tool</div>
