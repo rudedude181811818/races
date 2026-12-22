@@ -17,6 +17,24 @@ jobs:
           node-version: 20
       - run: node --test entrystatus.test.mjs tests/*.test.mjs
       - run: python3 tests/test_reels_read.py
+  podcast:
+    # Runs the podcast robot from script to feed with everything that can go wrong. No voice model, no network, nothing is published.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy soundfile pyyaml
+      - run: python tests/test_podcast_bot.py -v
   pages:
     # Opens every made-up page in Chrome at phone and laptop width (tests/browser/pages.test.mjs).
     runs-on: ubuntu-latest

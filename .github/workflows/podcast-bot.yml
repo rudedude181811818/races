@@ -2,6 +2,9 @@ name: podcast-bot
 # The Long Run podcast robot (AI Max, Dec 20 2026). Supabase writes + fact-checks each two-host script
 # (podcast_tick, status=ready). This workflow renders it for free with Chatterbox on 6 parallel CPU runners,
 # stitches the MP3, appends podcast/episodes.json, and rebuilds the site so the RSS feed (Spotify/Apple) updates.
+# Rule: an episode goes out only when its script, length, loudness, file size, episode number and the whole feed pass
+# (script.mjs, audio.py, publish.py). Anything else leaves the feed as it is and turns the run red. tests/test_podcast_bot.py
+# runs the steps below with made-up voices and a made-up GitHub.
 on:
   schedule:
     - cron: "40 */2 * * *"
@@ -17,8 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       has_work: ${{ steps.next.outputs.has_work }}
+      refused: ${{ steps.next.outputs.refused }}
     steps:
+      # The newest main and not the commit of the trigger: a run that waited for another one would make the same episode again.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -29,6 +36,17 @@ jobs:
         with:
           name: episode
           path: episode.json
+  refused:
+    needs: check
+    if: needs.check.outputs.refused != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: A script was refused
+        env:
+          REFUSED: ${{ needs.check.outputs.refused }}
+        run: |
+          echo "::error::Not made into an episode: $REFUSED"
+          exit 1
   render:
     needs: check
     if: needs.check.outputs.has_work == 'true'
@@ -40,6 +58,8 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -63,12 +83,19 @@ jobs:
         with:
           name: lines-${{ matrix.shard }}
           path: lines/*.wav
+          if-no-files-found: error
           retention-days: 2
   publish:
     needs: render
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - uses: actions/download-artifact@v4
         with:
           name: episode
@@ -77,18 +104,16 @@ jobs:
           pattern: lines-*
           path: lines
           merge-multiple: true
-      - name: Stitch
+      - name: Stitch and check the sound
         run: |
           sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q soundfile numpy
-          python podcast/bot/stitch.py episode.json lines
-      - name: Commit episode
+          python podcast/bot/stitch.py episode.json lines work
+      - name: Check the feed and publish
         run: |
           git config user.name "race-guides-bot"
           git config user.email "race-guides-bot@users.noreply.github.com"
-          git add -A podcast/episodes.json podcast/episodes/
-          git commit -q -m "Podcast: $(node -e 'const e=require("./podcast/episodes.json");console.log(e[e.length-1].title)')"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          python podcast/bot/publish.py episode.json work
       - name: Rebuild site (feed)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
