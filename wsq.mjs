@@ -26,6 +26,7 @@ export const WSQ = {
   "eastern-states-100": { d: "100M", limit: "36 hours", list: "2028" },
   "grindstone-100": { d: "100M", limit: "36 hours", list: "2028" },
   "hardrock-100": { d: "100M", limit: "48 hours", list: "2028" },
+  "hellbender-100": { d: "100M", limit: "40 hours", list: "2028" },
   "hennepin-hundred": { d: "100M", limit: "30 hours", list: "2028" },
   "high-lonesome-100": { d: "100M", limit: "37 hours", list: "2028" },
   "imtuf-100": { d: "100M", limit: "36 hours", list: "2028" },
