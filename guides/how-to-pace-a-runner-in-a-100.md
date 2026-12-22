@@ -1,7 +1,7 @@
 ---
 title: Pacing a 100-Miler: What to Carry and How to Get Your Runner Through the Low Points
 category: crew
-description: You are joining your runner when the race gets hard. By the time pacers are allowed on course, usually somewhere past the halfway point, your runner has been...
+description: What a pacer should carry, what to ask your runner before race day, how to help in a low point, and the signs that mean get medical help.
 source: pacer-guide-draft.md
 ---
 You are joining your runner when the race gets hard. By the time pacers are allowed on course, usually somewhere past the halfway point, your runner has been moving for many hours. Your fresh legs matter, but your clear head matters more. This guide covers what to carry and what to say when things get dark.
@@ -64,7 +64,7 @@ Know the cutoff times for every aid station on your section. Keep them on a smal
 
 Almost every 100-miler has a deep low. It often comes in the middle of the night or when the runner realizes how far is left. Here is how to help.
 
-**Fix the body first.** Most low moods are low blood sugar, cold, or dehydration in disguise. Before you try a pep talk, get them to eat something, drink, and add a layer. Then wait 15 to 20 minutes. Many lows lift on their own once food kicks in.
+**Fix the body first.** Many low moods are low blood sugar or cold in disguise. Before you try a pep talk, get them to eat something, add a layer, and drink if they are thirsty. Then wait 15 to 20 minutes. Many lows lift on their own once food kicks in.
 
 **Shrink the goal.** "We have 40 miles left" is crushing. "Let's get to the next aid station" is doable. Break the race into small chunks: the next marker, the top of this climb, the next 10 minutes.
 
@@ -92,7 +92,7 @@ Hand off clearly to the next pacer or crew. Tell them what your runner ate, how 
 - Agree on goals and what to say if they want to quit
 - Pack lights, layers, food, and a backup
 - Carry the cutoff times
-- Remind them to eat and drink on a timer
+- Remind them to eat on a timer and drink when thirsty
 - Fix the body before the mind
 - Break the race into small goals
 - Know the warning signs and when to get help

@@ -1,10 +1,10 @@
 ---
 title: How to Run Downhill in an Ultra
 category: training
-description: Climbs get the attention, but descents are what wreck most runners' races. Downhills feel easy on the lungs and brutal on the legs, and the damage shows up...
+description: Why downhills wreck your quads, how one session protects you for weeks, and how to train, time and pace descents for an ultra.
 source: downhill-running-guide-draft.md
 ---
-Climbs get the attention, but descents are what wreck most runners' races. Downhills feel easy on the lungs and brutal on the legs, and the damage shows up hours later as quads that will not bend. The good news is that your legs adapt to downhill running faster than to almost anything else in training. Here is what the research says and how to prepare.
+Climbs get the attention, but descents do the damage. Downhills feel easy on the lungs and brutal on the legs, and the damage shows up hours later as quads that will not bend. Your legs do learn: a single downhill session protects them for weeks. Here is what the research says and how to prepare.
 
 ## The short version
 

@@ -1,7 +1,7 @@
 ---
 title: How to Run Your First 50K
 category: start
-description: A 50K is 31 miles, about five miles longer than a marathon. That doesn't sound like much, but most 50Ks are on trails, with hills, roots, rocks, and aid...
+description: How to train for and finish a first 50K: picking a race, 12 to 16 weeks of training, long runs, walking the hills, food, gear and race day.
 source: first-50k-guide-draft.md
 ---
 A 50K is 31 miles, about five miles longer than a marathon. That doesn't sound like much, but most 50Ks are on trails, with hills, roots, rocks, and aid stations spread across the course. It is the most common first step into ultrarunning, and it is a very reachable goal. Here is how to get to the finish line.
@@ -45,7 +45,7 @@ This surprises many new ultrarunners: walking is part of the plan. Almost everyo
 
 ## Fueling and hydration
 
-In a race this long, you need to eat along the way. Most runners take in some calories every 30 to 45 minutes after the first hour. Gels, chews, bars, and real food like potatoes, pretzels, or sandwiches all work. Practice eating on every long run so you know what your stomach can handle.
+In a race this long, you need to eat along the way. Start in the first hour, then take in something small every 20 to 30 minutes. Gels, chews, bars, and real food like potatoes, pretzels, or sandwiches all work. Practice eating on every long run so you know what your stomach can handle.
 
 Drink to thirst, and use electrolytes, especially in heat. Carry enough water to get between aid stations, usually with a handheld bottle or a running vest.
 
@@ -73,7 +73,7 @@ Rest more, run less, and sleep well. Read the race website: course map, aid stat
 
 **Walk the hills early.** Save your legs for the second half.
 
-**Eat before you're hungry and drink before you're thirsty.** By the time you feel hungry, you are already behind.
+**Eat before you're hungry, but drink when you're thirsty.** Food needs a timer because appetite fades. Water does not, and [drinking past your thirst](/races/guides/hydration-and-sodium-for-a-100/) can make you sick.
 
 **Use aid stations well.** Know what you need before you arrive. Refill water, grab food, and move on. Thank the volunteers.
 
