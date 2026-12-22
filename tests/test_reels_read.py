@@ -7,8 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "reels/bot"))
 import run
 
 
-def http(code):
-    return urllib.error.HTTPError("https://x.example/", code, "busy", {}, None)
+def http(code, headers=None):
+    return urllib.error.HTTPError("https://x.example/", code, "busy", headers or {}, None)
 
 
 class Read(unittest.TestCase):
@@ -28,6 +28,11 @@ class Read(unittest.TestCase):
         self.assertEqual(job["id"], 7)
         for got, want in zip(self.waits, (15, 30, 60, 120), strict=True):
             self.assertTrue(want * 0.8 <= got <= want, self.waits)
+
+    def test_waits_as_long_as_the_server_asks(self):
+        self.ask([http(429, {"Retry-After": "90"}), http(503, {"Retry-After": "soon"}), http(429, {"Retry-After": "99999"}), [{"id": 7}]], run.next_job)
+        self.assertEqual((self.waits[0], self.waits[2]), (90, 300))
+        self.assertLessEqual(self.waits[1], 30)
 
     def test_gives_up_with_one_clear_line(self):
         with self.assertRaises(SystemExit) as e:

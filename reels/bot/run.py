@@ -22,15 +22,18 @@ def get(url, headers=None, tries=6, wait=15):
     """Downloads a file. A busy server (429, 5xx, no answer) is asked again after 15, 30, 60... seconds (same rule as readdb.mjs)."""
     name = url.split("?")[0].rsplit("/", 1)[-1]
     for i in range(1, tries + 1):
+        asked = 0  # seconds a busy server asked to be left alone (Retry-After)
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=headers or {}), timeout=120).read()
         except urllib.error.HTTPError as e:
             why, again = f"HTTP {e.code}", e.code >= 500 or e.code in (408, 425, 429)
+            after = (e.headers or {}).get("Retry-After") or ""
+            asked = min(int(after), 300) if after.isdigit() else 0
         except (OSError, http.client.HTTPException) as e:
             why, again = f"{type(e).__name__}: {e}"[:200], True
         if not again or i == tries:
             raise RuntimeError(f"{name} failed after {i} {'try' if i == 1 else 'tries'}: {why}")
-        pause = min(wait * 2 ** (i - 1), 300) * random.uniform(0.8, 1)
+        pause = max(min(wait * 2 ** (i - 1), 300) * random.uniform(0.8, 1), asked)
         print(f"{name}, try {i} of {tries}: {why}. Trying again in {pause:.0f} s", flush=True)
         time.sleep(pause)
 

@@ -7,7 +7,7 @@ import { mkdtempSync, readFileSync, writeFileSync, existsSync, readdirSync } fro
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readJson, waitFor, worthRetry } from "../readdb.mjs";
+import { readJson, waitFor, worthRetry, askedFor } from "../readdb.mjs";
 import { changedUrls } from "../indexnow.mjs";
 import { build, read } from "./helpers.mjs";
 import { fixture, INDEXNOW_KEY } from "./fixtures/export.mjs";
@@ -44,7 +44,19 @@ test("only readdb.mjs and the two robots know a database address to read from", 
   assert.doesNotMatch(readFileSync(join(ROOT, "indexnow.mjs"), "utf8"), /supabase|EXPORT_URL/);
 });
 
+test("a server that says how long to wait is left alone that long, 5 minutes at most", () => {
+  const now = Date.parse("2026-12-22T06:00:00Z");
+  assert.deepEqual(["90", "0", null, "soon", "99999", "Tue, 22 Dec 2026 06:01:00 GMT", "Tue, 22 Dec 2026 05:00:00 GMT"].map((h) => askedFor(h, now)), [90000, 0, 0, 0, 300000, 60000, 0]);
+});
+
 // ---------- the build ----------
+test("build: a healthy export that is refused is read twice, not six times; an empty one is worth all tries", async () => {
+  const last = join(dir(), "last.json"); writeFileSync(last, JSON.stringify({ races: Array.from({ length: 100 }, (_, i) => ({ slug: `r${i}` })) }));
+  const small = await build(fixture(), { env: { EXPORT_TRIES: "6", LAST_MANIFEST: last } });
+  assert.equal(small.code, 1); assert.equal(small.calls, 2, small.log); assert.match(small.log, /failed after 2 tries: the export has 8 usable races and the live site has 100/);
+  const empty = await build({ races: [] }, { env: { EXPORT_TRIES: "6", EXPORT_WAIT_MS: "1", LAST_MANIFEST: last } });
+  assert.equal(empty.calls, 6);
+});
 test("build: one read when the database answers, one clear line when it does not", async () => {
   const good = await build(fixture());
   assert.equal(good.calls, 1);

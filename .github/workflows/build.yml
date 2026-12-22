@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       allow_smaller:
-        description: "Publish even if far fewer races than the live site (an empty export is still refused)"
+        description: "Publish even with far fewer races than the live site, without buy links, or when the live race list is broken (an empty export is still refused)"
         type: boolean
         default: false
   push:
@@ -31,12 +31,16 @@ jobs:
         id: last
         env:
           REPO: https://github.com/${{ github.repository }}.git
+          ALLOW_SMALLER: ${{ inputs.allow_smaller || false }}
         run: |
-          rc=0; git ls-remote --exit-code "$REPO" refs/heads/gh-pages >/dev/null || rc=$?
+          for i in 1 2 3; do rc=0; git ls-remote --exit-code "$REPO" refs/heads/gh-pages >/dev/null || rc=$?; case $rc in 0|2) break;; esac; sleep 10; done
           if [ "$rc" = 2 ]; then echo "manifest=none" >> "$GITHUB_OUTPUT"; echo "No gh-pages branch: first publish"; exit 0; fi
           [ "$rc" = 0 ] || { echo "::error::Could not read gh-pages, so nothing is published"; exit 1; }
           git clone -q --depth 1 --filter=blob:none --no-checkout --branch gh-pages "$REPO" "$RUNNER_TEMP/last"
-          git -C "$RUNNER_TEMP/last" show HEAD:manifest.json > "$RUNNER_TEMP/last-manifest.json"
+          if ! git -C "$RUNNER_TEMP/last" show HEAD:manifest.json > "$RUNNER_TEMP/last-manifest.json" || ! node -e 'if (!JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).races.length) throw 0' "$RUNNER_TEMP/last-manifest.json" 2>/dev/null; then
+            if [ "$ALLOW_SMALLER" = true ]; then echo "manifest=none" >> "$GITHUB_OUTPUT"; echo "::warning::The live race list cannot be read; publishing anyway, as asked"; exit 0; fi
+            echo "::error::The live race list (manifest.json on gh-pages) cannot be read, so nothing is published. Run this workflow by hand with allow_smaller ticked to repair it"; exit 1
+          fi
           echo "manifest=$RUNNER_TEMP/last-manifest.json" >> "$GITHUB_OUTPUT"
       - name: Build site
         env:
