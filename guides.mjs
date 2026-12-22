@@ -85,6 +85,13 @@ const appBox = (g, esc, appUrl) => `<div class="card noprint" id="app" style="ma
 <p style="margin:14px 0 0"><a class="btn" data-ax-app="howto:${esc(g.slug)}" href="${esc(appUrl("howto"))}" rel="noopener">See 100 Mile Coach on the App Store</a></p></div>
 `;
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+// The race list a reader wants after this guide, by what the guide is about. Only lists that exist in this build are linked.
+const LISTS = [
+  [/50k|first-ultra|ultra-costs|glossary/, "/first-50k-races/", "Best first 50K races, ranked"], [/50-miler/, "/first-50-mile-races/", "Best first 50-mile races, ranked"], [/100k/, "/distance/100k/", "100K races compared"], [/200-mile/, "/distance/200-plus/", "200-mile races compared"],
+  [/first-100|(?:pace|taper-for|fuel)-a-100/, "/first-100-mile-races/", "Best first 100-mile races, ranked"], [/first-100|lotteries|pick-a-2027/, "/100-mile-races-still-open-2027/", "100-mile races still open for 2027"],
+  [/lotteries/, "/western-states-qualifiers/", "Western States qualifying races"], [/lotteries|pick-a-2027/, "/registration-2027/", "2027 entry and lottery dates"], [/pick-a-2027|first-ultra|50-miler/, "/ultramarathon-calendar-2027/", "2027 ultra calendar by month"],
+];
+const findRace = (g, { BASE, has }) => { const l = LISTS.filter(([re, p]) => re.test(g.slug) && has(p)); return l.length ? `<p class="note noprint" id="find-race"><b>Find a race:</b> ${l.map(([, p, t]) => `<a href="${BASE}${p}">${t}</a>`).join(" · ")}</p>\n` : ""; };
 const isPrintable = (g) => /checklist|log\b|first aid kit/i.test(g.title) || /printable/i.test(g.md.slice(0, 300));
 const GUIDE_CSS = `<style>
 .guide h2{margin-top:30px}.guide p,.guide li{line-height:1.65}.guide ul,.guide ol{padding-left:22px}.guide li{margin:5px 0}
@@ -114,7 +121,7 @@ export function guidesPages(guides, h) {
 ${printable ? `<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print this page</button></p>` : ""}</section>
 <p class="planlink noprint"><a href="#plan">Free 12-week plan for your first 50K &darr;</a></p>
 <article class="guide">${renderMd(g.md, esc)}</article>
-${g.updated ? `<p class="note">Last updated ${esc(day(g.updated))}.</p>\n` : ""}${g.app ? appBox(g, esc, appUrl) : ""}<div id="plan">${planBox(`guide:${g.slug}:end`)}</div>
+${g.updated ? `<p class="note">Last updated ${esc(day(g.updated))}.</p>\n` : ""}${findRace(g, h)}${g.app ? appBox(g, esc, appUrl) : ""}<div id="plan">${planBox(`guide:${g.slug}:end`)}</div>
 ${related.length ? `<h2 class="noprint">More ${esc((catName[g.category] || "guides").toLowerCase())}</h2><ul class="glist noprint">${related.map((x) => `<li><a href="${url(x)}">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
 <p class="noprint"><a href="${BASE}${GUIDES_PATH}">All ultra guides</a> · <a href="${BASE}/">Race-by-race course guides</a></p>`;
     out.push({ path: url(g), updated: g.updated, html: page({

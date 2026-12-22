@@ -15,6 +15,7 @@ test("guide titles: a bare one says what the page has, and only that; all get th
   assert.equal(guideTitle(race("Ute 100 Race Guide"), "Ute 100", NO_CUT), "Ute 100 2027 Race Guide: Course, Aid Stations, Training Plan", "a finish limit alone is not a cutoff table");
   assert.equal(guideTitle(race("Ute 100 Race Guide"), "Ute 100", []), "Ute 100 2027 Race Guide: Course, Training Plan");
   assert.match(guideTitle(race("HURT 100 Race Guide", { type: "lottery" }), "HURT 100", AID), /: Lottery, Course, Cutoffs$/);
+  assert.equal(guideTitle(race("Western States 100 Training Plan & Course Guide", { type: "lottery" }), "Western States 100", AID), "Western States 100 2027 Race Guide: Lottery, Course, Cutoffs", "labels go, the race's name stays whole");
   assert.equal(guideTitle(race("Bighorn 100 Race Guide: Course, Cutoffs & Training"), "Bighorn 100", AID), "Bighorn 100 2027 Race Guide: Course, Cutoffs & Training", "a stored title that says something keeps its words");
   assert.equal(guideTitle(race("Way Too Cool 50K 2027 Race Guide"), "Way Too Cool 50K", []), "Way Too Cool 50K 2027 Race Guide: Course, Training Plan", "the year once");
   for (const d of ["2026-08-20", null]) assert.doesNotMatch(guideTitle(race("Ute 100 Race Guide", { edition_date: d }), "Ute 100", AID), /20\d\d/, "no year once the race is run or without a date");
@@ -22,6 +23,7 @@ test("guide titles: a bare one says what the page has, and only that; all get th
 });
 test("long titles lose list items, long descriptions end on a real word", () => {
   assert.equal(fitTitle("Leadville 100 Crew Sheet: Crew Stops, Shuttles, Cutoffs and Pacer Rules"), "Leadville 100 Crew Sheet: Crew Stops, Shuttles, Cutoffs");
+  assert.equal(fitTitle("Running Ultras in the Cold: How to Stay Warm, Fed, and Moving"), "Running Ultras in the Cold: How to Stay Warm, Fed", "no comma left behind");
   assert.equal(fitTitle("Pacing a 100-Miler: What to Carry and How to Get Your Runner Through the Low Points"), "Pacing a 100-Miler: What to Carry and How to Get Your Runner Through the Low Points", "nothing to drop: left alone");
   const d = fitDesc(`${"Course, training focus and race-day notes for the ".repeat(3)}with an 8.5 hour limit and more`);
   assert.ok(d.length <= 160); assert.doesNotMatch(d, /\b(with|an|the|for|\d+)\.\.\.$/);
@@ -51,7 +53,7 @@ const csv = (s) => s.trim().split("\r\n").map((l) => [...l.matchAll(/("(?:[^"]|"
 test("distance and state pages: every race side by side with its own numbers, no copy of the front page's cards", () => {
   const s = page("distance/100-mile/index.html"), t = words(s);
   assert.match(t, /Bear 100 100 miles · Testville, UT August 20, 2027 usually 49 to 78°F 21,000 ft 36 h limit, 21:36\/mi Open now/);
-  assert.match(t, /Estimated 100 .*?~August 7, 2027/); assert.match(t, /Climb not published/);
+  assert.match(t, /Estimated 100 .*?~August 7, 2027/); assert.match(t, /No climb figure yet/);
   assert.doesNotMatch(s.match(/<main[\s\S]*<\/main>/)[0], /class="cards list"/);
   assert.match(s, /<title>100-Mile Races in the US 2027: \d+ Compared/);
 });
@@ -60,6 +62,12 @@ test("a race guide links up to its distance and state page, and says so in its b
   assert.match(s, /class="kicker">[\s\S]{0,300}href="\/races\/distance\/100-mile\/"[\s\S]{0,200}href="\/races\/state\/ut\/"/);
   assert.match(s, /"position":2,"name":"100-Mile Races","item":"https:\/\/100milesupply\.com\/races\/distance\/100-mile\/"\},\{"@type":"ListItem","position":3/);
   assert.doesNotMatch(s, /Finish rate\?/, "left out on the page and in the FAQ data");
+});
+test("how-to guides link to the race list that answers the next question, only where that list exists", () => {
+  const next = (g, o = site.out) => read(o, `guides/${g}/index.html`).match(/<p class="note noprint" id="find-race">[\s\S]*?<\/p>/)?.[0] || "";
+  assert.match(next("how-to-run-your-first-50k"), /href="\/races\/first-50k-races\/"/); assert.match(next("how-to-run-your-first-50-miler"), /first-50-mile-races/);
+  assert.match(next("ultra-lotteries-and-qualifiers"), /western-states-qualifiers[\s\S]*registration-2027|registration-2027[\s\S]*western-states-qualifiers/);
+  assert.equal(next("trekking-poles-for-a-100-mile-race"), "");
 });
 test("how-to guides: every one has a date, on the page, in its data and in the sitemap", () => {
   const map = page("sitemap.xml");

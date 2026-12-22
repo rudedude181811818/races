@@ -134,7 +134,7 @@ ${list.map(({ r, q }) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(sho
 
 ${soonest.length ? `<h2 id="next">Soonest qualifiers you can still enter</h2>
 <ol>${soonest.map((x) => `<li><a href="${BASE}/${esc(x.r.slug)}/"><b>${esc(shortName(x.r))}</b></a>, ${esc(date(x.r))}: finish in ${esc(x.q.limit)}${paceText(x.q) ? ` (${paceText(x.q)})` : ""}</li>`).join("")}</ol>` : ""}
-${roomiest.length ? `<p><b>Most time per mile among the open 100-milers:</b> ${roomiest.map((x) => `${esc(shortName(x.r))} (${paceText(x.q)})`).join(", ")}. More time does not mean an easier race: the longest limits usually go with the most climbing.</p>` : ""}
+${roomiest.length ? `<p><b>Most time per mile among the open 100-milers:</b> ${roomiest.map((x) => `${esc(shortName(x.r))} (${paceText(x.q)})`).join(", ")}. More time does not mean an easier race, so check the climb in each guide.</p>` : ""}
 
 <h2 id="q100">100-mile qualifiers (${c100.length})</h2>
 <p>Sorted by race date. The Finish within column is the Western States time limit, not always the race's own cutoff.</p>

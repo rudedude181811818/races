@@ -12,7 +12,7 @@ export const guideYear = (r) => (isDay(r.edition_date) && r.edition_date >= DAY 
 export function fitTitle(t, max = MAX_TITLE) {
   let s = String(t);
   const colon = s.indexOf(": ");
-  while (s.length > max && colon > 0 && s.lastIndexOf(", ") > colon) s = s.slice(0, Math.max(s.lastIndexOf(", "), s.lastIndexOf(" and "), s.lastIndexOf(" & ")));
+  while (s.length > max && colon > 0 && s.lastIndexOf(", ") > colon) s = s.slice(0, Math.max(s.lastIndexOf(", "), s.lastIndexOf(" and "), s.lastIndexOf(" & "))).replace(/,$/, "");
   return s.length > max ? String(t) : s;
 }
 
@@ -23,8 +23,10 @@ export function fitTitle(t, max = MAX_TITLE) {
 export function guideTitle(r, name, rows, brand = " | 100 Mile Supply") {
   let t = String(r.content?.title || name).replace(brand, "").trim();
   const year = guideYear(r), has = (y) => !y || t.includes(y);
-  if (new RegExp(`^.{0,60}?\\b(Race Guide|Course Guide|Training Guide|Training Plan|Guide)( 20\\d\\d)?$`).test(t) && !/[:,]/.test(t)) {
-    const named = t.replace(/\s+(Race Guide|Course Guide|Training Guide|Training Plan|Guide)( 20\d\d)?$/, "").replace(/\s+\(?20\d\d\)?$/, "");
+  // Nothing after the race's name but a label: "Race Guide", "Training Plan & Course Guide", "2027 Race Guide".
+  const rest = t.startsWith(name) ? t.slice(name.length) : null;
+  if (rest != null && /^[\s(]*(?:20\d\d\)?\s*)?(?:(?:Race|Course|Training) Guide|Training Plan|Guide|\s|&|and\b)*(?:20\d\d)?$/.test(rest)) {
+    const named = name;
     const parts = [isLottery(r) ? "Lottery" : "", "Course", rows.slice(0, -1).some((a) => a.cutoff && a.mile > 0) ? "Cutoffs" : "", rows.length ? "Aid Stations" : "", "Training Plan"].filter(Boolean);
     let best = "";
     for (const lead of [`${named}${year ? ` ${year}` : ""} Race Guide: `, `${named}${year ? ` ${year}` : ""}: `]) {
@@ -92,7 +94,7 @@ export function compareBlock(items, { BASE, esc, shortName }) {
   ].filter(Boolean);
   const row = (r) => { const f = r.facts || {}, w = r.weather, st = entryStatus(r); return `<tr><td class="tap">${link(r).replace(">", "><b>").replace("</a>", "</b></a>")}<br><small>${esc([f.distance_label || r.distance_label, [r.city, r.state].filter(Boolean).join(", ")].filter(Boolean).join(" · "))}</small></td>
 <td>${r.edition_date ? `${r.date_estimated ? "~" : ""}${longDate(r.edition_date)}` : "Date TBA"}${w?.avg_high_f != null && w?.avg_low_f != null ? `<br><small>usually ${w.avg_low_f} to ${w.avg_high_f}°F</small>` : ""}</td>
-<td>${f.elevation_gain_ft ? `${n0(f.elevation_gain_ft)} ft` : "Climb not published"}<br><small>${limitH(r) ? `${limitH(r)} h limit, ${paceText(need(r))}` : "No time limit published"}</small></td><td>${esc(st.text)}</td></tr>`; };
+<td>${f.elevation_gain_ft ? `${n0(f.elevation_gain_ft)} ft` : "No climb figure yet"}<br><small>${limitH(r) ? `${limitH(r)} h limit, ${paceText(need(r))}` : "No time limit on file"}</small></td><td>${esc(st.text)}</td></tr>`; };
   return `<h2>What stands out</h2>
 <ul>${facts.map((x) => `<li>${x}</li>`).join("")}</ul>
 <h2 id="compare">All ${list.length} side by side</h2>

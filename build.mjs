@@ -796,7 +796,7 @@ else { const stub = slashStub(`${BASE}/registration-2027`); write(`${BASE}${TABL
 write(`${BASE}${EMBED_PATH}`, entryEmbed(races, tableHelp)); write(`${BASE}${CSV_PATH}`, entryCsv(races, tableHelp));
 
 // Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.
-for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox, appUrl })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); if (gp.updated) newest.set(`${ORIGIN}${gp.path}`, gp.updated); }
+for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox, appUrl, has: (p) => urls.includes(`${ORIGIN}${BASE}${p}`) })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); if (gp.updated) newest.set(`${ORIGIN}${gp.path}`, gp.updated); }
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
 // Guides joined into a fuller one (Dec 22 2026): both halves covered the same search.
