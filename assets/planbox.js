@@ -14,6 +14,12 @@
   if (def < "2027-03-27") def = "2027-03-27"; // New Year start: week 1 is Monday, January 4
   var q = new URLSearchParams(location.search), seen = {};
   try { seen = JSON.parse(sessionStorage.getItem("ax_utm") || "null") || {}; } catch (e) { seen = {}; } // the visit's first source, kept by aimax-track
+  // Store pages (Netlify): thumb-sized header and footer links on phones (job 777).
+  if (document.querySelector("footer.foot")) {
+    var st = document.createElement("style");
+    st.textContent = "@media screen and (max-width:640px){.logo,nav.links a{display:inline-flex;align-items:center;min-height:44px}nav.links .hide-sm{display:none}footer.foot li{margin:0}footer.foot li a{display:inline-block;padding:11px 0}}";
+    document.head.appendChild(st);
+  }
   function utm(src) {
     return { utm_source: q.get("utm_source") || seen.s || "races_site", utm_medium: q.get("utm_medium") || seen.m || "plan_box", utm_campaign: q.get("utm_campaign") || seen.c || "free_plan", utm_content: src };
   }

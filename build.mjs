@@ -159,6 +159,12 @@ html{scroll-padding-top:76px}.planbox{background:var(--panel);border:1px solid v
 .planbox form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.planbox label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
 .planbox input[type=email]{flex:1 1 220px;min-width:0;font-size:16px}.planbox input,.planbox select{font-size:16px}.planbox .hp{position:absolute;left:-5000px}
 .planbox .note:empty{display:none}.planbox .note{margin:8px 0 0;font-size:13px;color:var(--muted)}@media (max-width:560px){.planbox label,.planbox .btn{flex:1 1 100%}}
+/* Thumb-sized taps on phones (job 777): bigger touch areas, and 16px inputs so iPhones don't zoom in on the goal-time box. */
+@media screen and (max-width:640px){nav.links a,.brand{display:inline-flex;align-items:center;min-height:44px}.brand span{margin-left:.4em}a.chip{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px}
+.kicker a{display:inline-block;padding:12px 0;margin:-12px 0}details:not([data-plan-set])>summary{margin:-14px -16px;padding:14px 16px}details[open]:not([data-plan-set])>summary{margin-bottom:-4px;padding-bottom:4px}
+.glist li{margin:0}.glist li a{display:inline-block;padding:10px 0}input,select{font-size:16px}
+/* The aid-gap chart shrank to 4px labels on a phone: keep it readable and let it scroll sideways. */
+.gapchart{overflow-x:auto;-webkit-overflow-scrolling:touch}.gapchart svg{width:820px;max-width:none}.gapchart+figcaption::before{content:"Swipe the chart sideways. "}}
 /* Paper (job 694): dark text on white, small margins, no signup boxes, rows and boxes never cut across a page. */
 @media print{@page{margin:.38in .45in}:root{--bg:#fff;--panel:#fff;--line:#bbb;--text:#000;--muted:#444;--accent:#4c6612}
 header.top,footer,.noprint,.planbox,.capture,form.signup,.btn{display:none!important}html,body{background:#fff;color:#000}body{font-size:10pt;line-height:1.35}.wrap{max-width:none;padding:0}
@@ -369,8 +375,8 @@ function gapChart(rows) {
       (bw > 26 ? `<text x="${(x + (bw - 6) / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="11" fill="#a3a3a3">${r.gap}</text>` : "") +
       `<text transform="translate(${(x + (bw - 6) / 2).toFixed(1)},${H - padB + 12}) rotate(40)" font-size="10" fill="#a3a3a3">${esc(r.name.slice(0, 16))}</text></g>`;
   }).join("");
-  return `<figure style="margin:14px 0"><svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="Miles between aid stations; the longest stretch without aid is ${longest.dry} miles, before ${esc(longest.name)}">
-<text x="0" y="12" font-size="12" fill="#a3a3a3">miles</text>${bars}</svg>
+  return `<figure style="margin:14px 0"><div class="gapchart" tabindex="0"><svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="Miles between aid stations; the longest stretch without aid is ${longest.dry} miles, before ${esc(longest.name)}">
+<text x="0" y="12" font-size="12" fill="#a3a3a3">miles</text>${bars}</svg></div>
 <figcaption class="note">Miles between aid stations. ${via ? "Longest stretch without aid" : "Longest stretch (green)"}: ${longest.dry} mi, arriving at ${esc(longest.name)}${via ? ", because the checkpoint before it has no aid" : ""}.</figcaption></figure>`;
 }
 
