@@ -34,7 +34,7 @@ test("a server that never answers is cut off and named in the error", async () =
   let calls = 0;
   const server = createServer(() => { calls++; });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
-  try { await assert.rejects(readJson(`http://127.0.0.1:${server.address().port}/`, { what: "Race export", tries: 2, waitMs: 1, timeoutMs: 60 }), /^Error: Race export failed after 2 tries: .*timeout/); } finally { server.closeAllConnections(); server.close(); }
+  try { await assert.rejects(readJson(`http://127.0.0.1:${server.address().port}/`, { what: "Race export", tries: 2, waitMs: 1, timeoutMs: 700 }), /^Error: Race export failed after 2 tries: .*timeout/); } finally { server.closeAllConnections(); server.close(); }
   assert.equal(calls, 2);
 });
 test("only readdb.mjs and the two robots know a database address to read from", () => {
