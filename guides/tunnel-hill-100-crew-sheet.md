@@ -4,6 +4,7 @@ category: crew
 description: Free Tunnel Hill 100 crew sheet for November 13, 2027: arrival times at Vienna, Karnak and Tunnel Hill, cutoffs, crew limits, pacer rules, fee and drop bags.
 source: tunnel-hill-100-crew-sheet.md
 race: tunnel-hill-100
+published: 2026-12-22
 ---
 *Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Tunnel Hill 100 course guide](https://100milesupply.com/races/tunnel-hill-100/). To print one with your own runner's goal time, use the free [crew sheet maker](https://100mile.ai-systems.cc/crew-sheet/).*
 

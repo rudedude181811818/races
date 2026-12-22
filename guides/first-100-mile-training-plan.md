@@ -4,6 +4,8 @@ category: training
 description: How a first 100-mile training plan fits together: 16 to 24 weeks, four phases, peak miles, long runs, a sample week and the mistakes to avoid.
 source: first-100-training-plan-overview-draft.md
 app: yes
+published: 2026-12-18
+updated: 2026-12-22
 ---
 Your longest training run will probably be 30 to 40 miles. The race is 100. The gap is filled by things a mileage chart does not show: eating while you move, hiking hills with purpose, and staying calm in the dark. This overview lays out how a first 100-mile plan usually fits together, so you can build your own or judge one you are thinking about buying.
 

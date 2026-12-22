@@ -4,6 +4,7 @@ category: crew
 description: Free Javelina Jundred 100 mile crew sheet: when your runner finishes each loop, the one place crew can help, crew canopy rules, pacers, drop bags and cutoffs.
 source: javelina-jundred-crew-sheet.md
 race: javelina-jundred
+published: 2026-12-22
 ---
 *Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Javelina Jundred course guide](https://100milesupply.com/races/javelina-jundred/). To print one with your own runner's goal time, use the free [crew sheet maker](https://100mile.ai-systems.cc/crew-sheet/).*
 

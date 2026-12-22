@@ -3,6 +3,7 @@ title: Desert Ultras: Heat, Water Carry and Navigation
 category: race
 description: How to plan water by the hour, handle the heat and stay on course in a desert ultra, with real rules from Javelina, Moab 240 and Cocodona.
 source: desert-ultras-guide-draft.md
+published: 2026-12-22
 ---
 A desert ultra can look easy on paper. Plenty of them have rolling trail, dry footing and not much climbing. Then the sun gets high, the next water is hours away, and a small mistake at the last aid station turns into a big one.
 
@@ -145,7 +146,7 @@ Desert trails can be hard to follow. Dry washes look like trails. Social trails 
 
 **Cactus.** Carry a small comb. Cocodona's guide suggests one for flicking off cholla, the kind that comes away in clumps and sticks to everything. Do not pull it with your fingers.
 
-Sand gets into shoes as well, and wet, sandy socks cause blisters. Gaiters help. See our [foot care guide](/races/guides/foot-care-for-ultras/).
+Sand gets into shoes as well, and wet, sandy socks cause blisters. Gaiters help. See our [foot care guide](/races/guides/blisters-in-a-100-miler/).
 
 ## A simple desert checklist
 

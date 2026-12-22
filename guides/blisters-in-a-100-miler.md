@@ -1,8 +1,10 @@
 ---
-title: Blisters in a 100 Miler: How to Prevent Them and Fix Them Mid-Race
+title: Ultramarathon Foot Care: How to Prevent and Fix Blisters
 category: body
-description: Blisters are one of the most common reasons a 100-mile race turns into a slow walk.
+description: Foot care for ultras: shoes, socks and tape before the race, wet feet and hot spots during it, how to treat a blister at an aid station, and care after the finish.
 source: blister-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 *The medical points in this guide were checked against the sources listed at the end. Where a tip is common ultrarunning practice and not proven, we say so.*
 
@@ -44,6 +46,10 @@ Every prevention method works by reducing one of those three.
 
 **Empty your shoes.** If you feel a pebble, stop. It will not work its way out.
 
+**Know when to loosen.** Numb toes or pain on top of the foot means the laces are too tight. Shoes that fit at the start can be tight by mile 50.
+
+**Change socks before the night section.** Dry your feet and reapply your lube or powder each time you change.
+
 ## Treating a blister mid-race
 
 **Small and not too painful: leave it alone.** Medical guidance is consistent here. Unbroken skin is a natural barrier against bacteria, and popping a blister can lead to infection. Cover it loosely with a bandage or blister patch and keep moving. On the sole of the foot, a donut-shaped pad around the blister takes the pressure off.
@@ -72,6 +78,19 @@ A small foot care kit weighs almost nothing. Put one in each drop bag and give o
 - Non-stick bandages or gauze pads
 - A small tube of petroleum jelly or lubricant, or a packet of powder
 - Spare socks and a small towel
+
+For races over 50 miles, a spare pair of shoes half a size larger in a drop bag is worth the space. More on that in the [drop bag checklist](/races/guides/100-mile-drop-bag-checklist/).
+
+## Race morning foot check
+
+- Lube or powder on the trouble spots you found in training
+- Tape on, corners rounded, no wrinkles
+- Socks smooth, laces firm over the midfoot with room at the toes
+- Gaiters on for sandy or gravel courses
+
+## After the finish
+
+Wash and dry your feet, clean any open blisters and cover them. Put your feet up and wear loose shoes or sandals. See a doctor if a nail bed looks infected.
 
 ## When to get help
 

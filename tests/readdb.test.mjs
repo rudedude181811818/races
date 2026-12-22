@@ -84,7 +84,8 @@ test("IndexNow: sends the changed races and real hub pages from the build's own 
   const { key, keyLocation, urlList } = r.asked[1].body;
   assert.equal(key, INDEXNOW_KEY); assert.equal(keyLocation, `${SITE}/${INDEXNOW_KEY}.txt`);
   assert.equal(read(site.out, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
-  for (const u of ["", "bear-100/", "full-50/", "registration-2027/", "ultramarathon-calendar-2027/", "state/ut/"]) assert.ok(urlList.includes(`${SITE}/${u}`), u);
+  for (const u of ["", "bear-100/", "full-50/", "registration-2027/", "ultramarathon-calendar-2027/"]) assert.ok(urlList.includes(`${SITE}/${u}`), u);
+  assert.ok(!urlList.includes(`${SITE}/state/ut/`), "a state with a few races is not sent to search engines");
   for (const u of ["vermont-100/", "western-states-qualifiers/", "first-50k-races/"]) assert.ok(!urlList.includes(`${SITE}/${u}`), `${u} did not change, or is a redirect today`);
 });
 test("IndexNow: a problem after a good publish is a warning, never a failed run", () => {

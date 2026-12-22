@@ -4,6 +4,7 @@ category: crew
 description: Free Badwater 135 crew sheet for 2027: crew size and vehicle rules, the five time limits, where you can't stop, when pacers can start, ice and store hours, and a heat plan.
 source: badwater-135-crew-heat-2027.md
 race: badwater-135
+published: 2026-12-22
 ---
 *Free crew sheet from 100 Mile Supply. Full course guide: [Badwater 135 course guide](https://100milesupply.com/races/badwater-135/).*
 

@@ -3,6 +3,7 @@ title: Ultrarunning Glossary: Terms Every New Ultrarunner Should Know
 category: start
 description: New to ultras? Here are the words you'll hear at the start line, in race rules, and around the aid station table.
 source: ultra-glossary-draft.md
+published: 2026-12-18
 ---
 New to ultras? Here are the words you'll hear at the start line, in race rules, and around the aid station table.
 

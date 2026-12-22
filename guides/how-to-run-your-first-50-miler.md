@@ -3,6 +3,8 @@ title: How to Run Your First 50-Miler
 category: start
 description: How to train for a first 50-mile race: weekly miles, long runs, fueling, gear, and how to pace a day that may end in the dark.
 source: first-50-miler-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 A 50-miler is a real jump from a 50K. It is not just 19 more miles. For most runners it means 10 to 15 hours or more on your feet, sometimes finishing in the dark, with a lot more eating and problem-solving along the way. It is also the race that tells you whether a 100 might be next. Here is how to get ready.
 
@@ -47,7 +49,7 @@ In a 50-miler you will eat a lot. Many runners aim for roughly 200 to 300 calori
 
 **Keep aid stops short.** Know what you need before you arrive, refill, grab food, and go.
 
-**Expect a low point.** Somewhere past halfway, you will probably feel awful. Eat, drink, slow down, and keep moving. It usually passes. These [mental skills](/races/guides/mental-toughness-for-a-100-mile-race/) are worth practicing before race day.
+**Expect a low point.** Somewhere past halfway, you will probably feel awful. Eat, drink, slow down, and keep moving. It usually passes. These [mental skills](/races/guides/the-mental-game-in-a-100-miler/) are worth practicing before race day.
 
 **Think in sections.** Focus on the next aid station, not the finish.
 

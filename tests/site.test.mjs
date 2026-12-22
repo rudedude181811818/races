@@ -235,10 +235,24 @@ everySite("every no-slash address sends the visitor to a real page on the same s
 everySite("lines of links are marked for bigger taps, wide tables have a name, page scripts are left alone", ({ pages }) => {
   const bad = [];
   for (const [f, s] of pages) {
-    if (!/<p class="taps"><a href="\/races\/">All race guides<\/a>/.test(s)) bad.push(`${f}: footer links`);
+    if (!f.startsWith("embed/") && !/<p class="taps"><a href="\/races\/">All race guides<\/a>/.test(s)) bad.push(`${f}: footer links`);
     if (/<div (?:class="(?:scroll|tbl|mt)"|style="overflow-x:auto")>/.test(s)) bad.push(`${f}: scrolling table without a name`);
     for (const [, js] of s.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new Function(js); } catch (e) { bad.push(`${f}: broken script, ${e.message}`); }
   }
   none(bad);
   assert.doesNotMatch(pages.get("legal/index.html"), /class="taps"[^>]*>[^<]*[a-z]{3}/, "a sentence with a link in it is not a line of links");
+});
+
+test("search: thin state pages are out, moved addresses point on without a noindex, the UTMB page (test 165) is left alone", () => {
+  assert.match(pages.get("state/ut/index.html"), /<meta name="robots" content="noindex">/); // the made-up site has too few races there
+  assert.ok(!read(out, "sitemap.xml").includes("/state/ut/"));
+  for (const [from, to] of [["foot-care-for-ultras", "blisters-in-a-100-miler"], ["mental-toughness-for-a-100-mile-race", "the-mental-game-in-a-100-miler"]]) {
+    const s = read(out, `guides/${from}/index.html`);
+    assert.ok(s.includes(`<link rel="canonical" href="https://100milesupply.com/races/guides/${to}/">`), from);
+    assert.ok(!s.includes("noindex"), from);
+    for (const [f, p] of pages) assert.ok(!p.includes(`/races/guides/${from}/`), `${f} still links to ${from}`);
+  }
+  const utmb = pages.get("missed-utmb-lottery-2027/index.html"), open = pages.get("100-mile-races-still-open-2027/index.html");
+  const rows = (s) => (s.match(/<h2 id="open">[\s\S]*?<\/table>/)[0].match(/<tr><td>/g) || []).length;
+  assert.equal(rows(utmb), rows(open), "test 165 runs on the page with its full list");
 });

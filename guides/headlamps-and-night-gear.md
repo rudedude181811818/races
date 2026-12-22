@@ -3,6 +3,7 @@ title: Headlamps and Night Gear for a 100-Mile Race
 category: gear
 description: In most 100-mile races you will spend 8 to 14 hours in the dark, and slower runners in long winter or mountain races can see two nights.
 source: headlamp-guide-draft.md
+published: 2026-12-18
 ---
 In most 100-mile races you will spend 8 to 14 hours in the dark, and slower runners in long winter or mountain races can see two nights. Your light is the one piece of gear that decides whether you can keep moving at all. This guide covers how to pick a headlamp, how to power it, and what else belongs in your night kit.
 

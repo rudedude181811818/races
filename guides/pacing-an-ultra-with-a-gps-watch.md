@@ -3,6 +3,8 @@ title: Pacing an Ultra With a GPS Watch
 category: race
 description: A GPS watch can keep an ultra on track or quietly wreck it. The difference is which numbers you watch and which you ignore.
 source: gps-watch-pacing-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 A GPS watch can keep an ultra on track or quietly wreck it. The difference is which numbers you watch and which you ignore.
 

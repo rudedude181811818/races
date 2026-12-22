@@ -4,6 +4,8 @@ category: start
 description: Answers to the 10 questions new ultrarunners ask most: what counts as an ultra, how long to train for a 50K, walking, fueling, gear and cutoffs.
 source: first-ultra-faq-draft.md
 faq: yes
+published: 2026-12-18
+updated: 2026-12-22
 ---
 ## 1. What counts as an ultramarathon?
 

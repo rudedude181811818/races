@@ -85,16 +85,23 @@ export function wsqPage(races, h) {
   const later = rows.filter((x) => !inWindow(x.r)).sort(byDate);
   const c100 = counts.filter((x) => cls(x) === "100m"), c100k = counts.filter((x) => cls(x) === "100k"), cLong = counts.filter((x) => cls(x) === "long");
   const openNow = counts.filter((x) => regType(x.r) === "open");
+  const soonest = openNow.filter((x) => x.r.edition_date >= today).slice(0, 5);
   const unconfirmed = rows.filter((x) => x.q.list !== "2028");
 
   const date = (r) => r.edition_date ? (r.date_estimated ? `~${fmtDate(r.edition_date)}` : fmtDate(r.edition_date)) : "Date TBA";
   const where = (r) => [r.city, r.state].filter(Boolean).join(", ");
   const regLink = (r) => { const u = r.facts?.registration?.source_url || r.facts?.official_website || r.website; return u ? ` <a href="${esc(u)}" rel="nofollow noopener" target="_blank">Official site</a>` : ""; };
-  const limitCell = (q) => `${q.limit ? `<b>${esc(q.limit)}</b>` : "See official list"}${q.list !== "2028" ? `<br><small class="note">On the ${WSQ_WINDOW.lottery - 1} list; confirm for ${W.lottery}</small>` : ""}${q.note ? `<br><small class="note">${esc(q.note)}</small>` : ""}`;
+  const limitCell = (q) => `${q.limit ? `<b>${esc(q.limit)}</b>${paceText(q) ? `<br><small>${paceText(q)} with stops</small>` : ""}` : "See official list"}${q.list !== "2028" ? `<br><small class="note">On the ${WSQ_WINDOW.lottery - 1} list; confirm for ${W.lottery}</small>` : ""}${q.note ? `<br><small class="note">${esc(q.note)}</small>` : ""}`;
+  // Pace the listed limit asks for, from the distance class on the official list.
+  const miles = (q) => { const m = parseFloat(q.d); return Number.isFinite(m) ? (/K$/.test(q.d) ? m * 0.621371 : m) : null; };
+  const mins = (q) => { const c = String(q.limit || "").match(/^(\d+):(\d\d)/), h = String(q.limit || "").match(/^([\d.]+) hours/); return c ? +c[1] * 60 + +c[2] : h ? +h[1] * 60 : null; };
+  const pace = (q) => { const m = miles(q), t = mins(q); return m && t ? t / m : null; };
+  const paceText = (q) => { const p = pace(q); if (p == null) return ""; const s = Math.floor(p * 60 + 1e-6); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}/mi`; };
   const table = (list) => `<div style="overflow-x:auto"><table class="regtable"><thead><tr><th>Race</th><th>Race date</th><th>Finish within</th><th>Registration</th></tr></thead><tbody>
 ${list.map(({ r, q }) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(r))}</b></a><br><small>${esc(q.d)} · ${esc(where(r))}</small></td>
 <td>${esc(date(r))}</td><td>${limitCell(q)}</td><td><b>${esc(entryStatus(r).text)}</b><br><small>${esc(entrySummary(r, 180))}</small>${regLink(r)}</td></tr>`).join("\n")}
 </tbody></table></div>`;
+  const roomiest = openNow.filter((x) => cls(x) === "100m" && pace(x.q)).sort((a, b) => pace(b.q) - pace(a.q)).slice(0, 3);
   const names = (list) => list.map((x) => shortName(x.r)).join(", ").replace(/, ([^,]*)$/, " and $1");
   const srcA = `<a href="${WSQ_SOURCE}" rel="noopener" target="_blank">official qualifying list</a>`;
 
@@ -124,6 +131,10 @@ ${list.map(({ r, q }) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(sho
 <div class="card"><h3>${openNow.length} open now</h3><p>Qualifiers in the window you can sign up for today, first come.</p></div>
 </div>
 <p class="note">Qualifier list and time limits: the ${srcA}, checked ${esc(fmtDate("2026-12-22"))}. The official list always wins. We're independent and not affiliated with Western States or any race.</p>
+
+${soonest.length ? `<h2 id="next">Soonest qualifiers you can still enter</h2>
+<ol>${soonest.map((x) => `<li><a href="${BASE}/${esc(x.r.slug)}/"><b>${esc(shortName(x.r))}</b></a>, ${esc(date(x.r))}: finish in ${esc(x.q.limit)}${paceText(x.q) ? ` (${paceText(x.q)})` : ""}</li>`).join("")}</ol>` : ""}
+${roomiest.length ? `<p><b>Most time per mile among the open 100-milers:</b> ${roomiest.map((x) => `${esc(shortName(x.r))} (${paceText(x.q)})`).join(", ")}. More time does not mean an easier race, so check the climb in each guide.</p>` : ""}
 
 <h2 id="q100">100-mile qualifiers (${c100.length})</h2>
 <p>Sorted by race date. The Finish within column is the Western States time limit, not always the race's own cutoff.</p>

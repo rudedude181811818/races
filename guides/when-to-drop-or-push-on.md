@@ -3,6 +3,8 @@ title: When to Drop and When to Push On in a 100-Miler
 category: race
 description: The warning signs that mean stop now, the problems you can often fix at an aid station, and a simple way to decide in a 100-mile race.
 source: drop-or-push-on-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 It is 3 AM, you are in a chair, and a voice in your head says, "I'm done." Sometimes that voice is right. Often it just needs soup. This guide gives you two lists, one for problems that mean stop now and one for problems you can fix, and a short process for telling them apart.
 

@@ -3,6 +3,8 @@ title: The 100-Mile Post-Race Recovery Checklist
 category: gear
 description: Finishing 100 miles is a big stress on the whole body, not just the legs. Recovery is not a reward you earn after the race.
 source: post-race-recovery-checklist.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 *A printable list from 100 Mile Supply. Print it before the race and hand a copy to your crew. You will not be thinking clearly at the finish line, so let the list think for you.*
 

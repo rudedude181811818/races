@@ -93,8 +93,8 @@ ${list.map((r) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(
 
   const body = `<section class="hero"><div class="kicker"><a href="${BASE}/" style="color:inherit;text-decoration:none">Race guides</a> · 100 milers</div>
 ${isU ? `<h1>Missed the UTMB lottery? US 100-milers you can still enter for 2027</h1>
-<p class="sub">${uPending ? `The 2027 UTMB lottery results come out ${esc(fmtDate(U.results))}. If you are one of the many who hear no, you don't have to wait a year.` : `The 2027 UTMB lottery results came out ${esc(fmtDate(U.results))}, and most entrants heard no.`} ${U.prereg2026} runners pre-registered for the 2026 race, for a field that hasn't grown since 2006.` : `<h1>Didn't get into Western States? 100-mile races still open for 2027</h1>
-<p class="sub">${n0(L.entrants)} runners entered the 2027 lottery for a race that starts ${L.starters}, so almost everyone heard no on ${esc(fmtDate(L.drawDate))}.`} Here are the ${open.length} US 100-milers you can still sign up for today, ${lotteries.length ? `the ${lotteries.length} lotteries still taking entries, ` : ""}and the best open picks for a first 100. Built from each race's official registration page. Updated ${esc(fmtDate(today))}.</p>
+<p class="sub">${uPending ? `The 2027 UTMB lottery results come out ${esc(fmtDate(U.results))}. If you are one of the many who hear no, you don't have to wait a year.` : `The 2027 UTMB lottery results came out ${esc(fmtDate(U.results))}, and most entrants heard no.`} ${U.prereg2026} runners pre-registered for the 2026 race, for a field that hasn't grown since 2006.` : `<h1>100-mile races still open for registration in 2027</h1>
+<p class="sub">Didn't get into Western States, or just late to pick a race?`} Here are the ${open.length} US 100-milers ${isU ? "" : "from our guides "}you can still sign up for today, ${lotteries.length ? `the ${lotteries.length} lotteries still taking entries, ` : ""}and the best open picks for a first 100. Built from each race's official registration page. Updated ${esc(fmtDate(today))}.</p>
 <p class="meta"><a class="chip" href="#open">Open now (${openFree.length})</a>${openQual.length ? `<a class="chip" href="#qualifier">Open with a qualifier (${openQual.length})</a>` : ""}${lotteries.length ? `<a class="chip" href="#lotteries">Lotteries still open (${lotteries.length})</a>` : ""}${just.length ? `<a class="chip" href="#opened">Opened, check (${just.length})</a>` : ""}${soon.length ? `<a class="chip" href="#soon">Opening soon (${soon.length})</a>` : ""}<a class="chip" href="#picks">First-100 picks</a></p>
 <div class="capture noprint"><p><b>Still choosing your 2027 100?</b> Get an email when registration opens, prices rise or lotteries close for the races we cover. Free.</p>${signupBox("", "Send me registration alerts", `hub:open100-${variant}:top`)}</div></section>
 
@@ -105,13 +105,7 @@ ${isU ? `<h2>The UTMB 2027 lottery dates</h2>
 <div class="card"><h3>${U.prereg2026}</h3><p>Runners who pre-registered for the 2026 UTMB, up 16% on 2025. Bib numbers are unchanged since 2006.</p></div>
 </div>
 <p class="note">Dates: ${uOff}. Entrant figure: ${uSrc}. We're independent and not affiliated with UTMB or any race.</p>
-<p class="noprint">Training for a 100 either way? Start with the <a href="${esc(planUrl("utmb_lottery_plan"))}" rel="noopener" target="_blank">free 100-mile training plan</a> and the <a href="${esc(crewUrl)}?utm_source=guides&amp;utm_medium=hub&amp;utm_content=utmb_lottery_crew" rel="noopener" target="_blank">free crew sheet</a>.</p>` : `<h2>The lottery in numbers</h2>
-<div class="cards">
-<div class="card"><h3>${n0(L.entrants)} entrants</h3><p>A record field for the 2027 race, holding ${n0(L.tickets)} tickets.</p></div>
-<div class="card"><h3>${L.starters} starters</h3><p>The full field, including automatic entries. Last year's draw filled ${L.drawnLastYear} places.</p></div>
-<div class="card"><h3>About ${L.odds}</h3><p>The chance for a first-timer with one ticket, by ${srcA}'s estimate.</p></div>
-</div>
-<p class="note">Source: ${srcA}. Ticket counts and entry rules are on the <a href="${L.official}" rel="noopener" target="_blank">official race site</a>. We're independent and not affiliated with any race.</p>`}
+<p class="noprint">Training for a 100 either way? Start with the <a href="${esc(planUrl("utmb_lottery_plan"))}" rel="noopener" target="_blank">free 100-mile training plan</a> and the <a href="${esc(crewUrl)}?utm_source=guides&amp;utm_medium=hub&amp;utm_content=utmb_lottery_crew" rel="noopener" target="_blank">free crew sheet</a>.</p>` : ""}
 
 <h2 id="open">Open now: no lottery, no qualifier (${openFree.length})</h2>
 <p>Sign up today, first come. Many raise prices on set dates, listed in each row.</p>
@@ -136,7 +130,16 @@ ${table(soon, "Opens", (r) => esc(fmtDate(reg(r).opens)))}` : ""}
 ${picks.length ? `<h2 id="picks">Best open picks for a first 100</h2>
 <p>From our <a href="${BASE}/first-100-mile-races/">first-100 ranking</a>, limited to races open now with no lottery or qualifier.</p>
 <div class="cards">${picks.map(pick).join("")}</div>` : ""}
-
+${isU ? "" : `
+<h2>If you missed the Western States lottery</h2>
+<p>A finish at one of the <a href="${BASE}/western-states-qualifiers/">Western States qualifying races</a>, inside its time limit, lets you enter the next lottery.</p>
+<div class="cards">
+<div class="card"><h3>${n0(L.entrants)} entrants</h3><p>A record field for the 2027 race, holding ${n0(L.tickets)} tickets.</p></div>
+<div class="card"><h3>${L.starters} starters</h3><p>The full field, including automatic entries. Last year's draw filled ${L.drawnLastYear} places.</p></div>
+<div class="card"><h3>About ${L.odds}</h3><p>The chance for a first-timer with one ticket, by ${srcA}'s estimate.</p></div>
+</div>
+<p class="note">Source: ${srcA}. Ticket counts and entry rules are on the <a href="${L.official}" rel="noopener" target="_blank">official race site</a>. We're independent and not affiliated with any race.</p>
+`}
 <h2>Questions</h2>
 ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("\n")}
 
@@ -147,8 +150,8 @@ ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></det
 <script src="${BASE}/assets/race.js?v=${today}" defer></script>`;
 
   return page({
-    title: isU ? "Missed the UTMB Lottery? US 100-Milers Open for 2027" : "Missed Western States? 100-Mile Races Still Open for 2027",
-    description: isU ? `UTMB 2027 lottery results land ${fmtDate(U.results)}. ${open.length} US 100-milers open now for 2027, lotteries still taking entries, and the best open first-100 picks, from official sites.` : `${n0(L.entrants)} runners entered for ${L.starters} spots. ${open.length} US 100-milers you can still enter for 2027, lotteries still open, and the best open first-100 picks, from official sites.`,
+    title: isU ? "Missed the UTMB Lottery? US 100-Milers Open for 2027" : "100-Mile Races Still Open for 2027 Registration",
+    description: isU ? `UTMB 2027 lottery results land ${fmtDate(U.results)}. ${open.length} US 100-milers open now for 2027, lotteries still taking entries, and the best open first-100 picks, from official sites.` : `${open.length} US 100-milers you can still enter for 2027, with closing dates, time limits and climb, plus ${lotteries.length} open lotteries. Built from the official race pages.`,
     path: `${BASE}${PATH}`, body, jsonld: [faqLd, listLd, crumbs],
   });
 }

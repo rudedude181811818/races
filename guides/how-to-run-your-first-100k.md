@@ -3,6 +3,7 @@ title: How to Run Your First 100K: a 20-Week Plan, Fueling and Pacing
 category: start
 description: A 100K is 62.2 miles. How to pick a first one you can finish, a 20-week training table, what to eat each hour and how to pace it in four parts.
 source: first-100k-guide-draft.md
+published: 2026-12-22
 ---
 A 100K is 62.2 miles. On paper it is 12 miles more than a 50 miler. On the trail those 12 miles tend to arrive late in the day, when your legs are done and your stomach has opinions. It is still one of the best steps you can take in ultrarunning. It is long enough to teach you how to eat, slow down and run in the dark, and short enough that many people finish without a second sunrise.
 

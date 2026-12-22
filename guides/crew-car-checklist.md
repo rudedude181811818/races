@@ -3,6 +3,8 @@ title: The Crew Car Checklist for 100-Mile Races
 category: gear
 description: Your runner carries what they need for the next few hours. The crew car carries everything else for the next 30.
 source: crew-car-checklist.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 *A printable packing and setup list from 100 Mile Supply. Print it, tape it inside the trunk lid, and check boxes as you load.*
 

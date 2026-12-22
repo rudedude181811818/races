@@ -3,6 +3,8 @@ title: How to Choose Trail Shoes for Ultras
 category: gear
 description: How to pick trail shoes for an ultra: fit for swollen feet, grip for your terrain, cushion, drop, and how to test a pair before race day.
 source: choosing-trail-shoes-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 The shoe that feels perfect in the store can be too small by mile 50, because your feet swell. That is why fit comes first here, and brand does not come up at all. This guide covers fit, grip, cushion and how to test a pair before you trust it for a whole day.
 

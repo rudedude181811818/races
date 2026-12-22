@@ -3,6 +3,8 @@ title: Common Ultra Injuries and When to Rest
 category: body
 description: Most ultra injuries are overuse injuries. They build slowly, give you warning, and get much worse if you ignore that warning.
 source: common-injuries-guide-draft.md
+published: 2026-12-18
+updated: 2026-12-22
 ---
 Most ultra injuries are overuse injuries. They build slowly, give you warning, and get much worse if you ignore that warning. This guide covers the three that runners ask about most, and a simple way to decide whether to run, back off or stop.
 

@@ -4,6 +4,7 @@ category: start
 description: How many miles a week, how long your longest run should be, how much you will walk, sleep, cutoffs and recovery: 12 first 100-mile race questions, answered.
 source: first-100-faq-ideas.md
 faq: yes
+published: 2026-12-22
 ---
 These are questions first-time 100-mile runners often ask. Each answer says what is backed by research and what is just common practice, and links to the full guide.
 

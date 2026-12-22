@@ -3,6 +3,7 @@ title: Ultra Race Lotteries and Qualifiers, Explained
 category: start
 description: Some of the most wanted ultras have far more applicants than spots. They use two tools to manage that: qualifiers and lotteries.
 source: lotteries-and-qualifiers-draft.md
+published: 2026-12-18
 ---
 Some of the most wanted ultras have far more applicants than spots. They use two tools to manage that: qualifiers and lotteries. Here is how both work and how to plan around them.
 

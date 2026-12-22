@@ -3,6 +3,7 @@ title: Your First 200-Mile Race: Sleep Plan, Crew Rules and Drop Bags
 category: race
 description: How long runners really sleep in a 200, how to plan your own sleep stops, and the crew and drop bag rules from the 2027 Bigfoot and Moab manuals.
 source: multiday-200-guide-draft.md
+published: 2026-12-22
 ---
 A 100 mile race asks if you can keep going through the night. A 200 mile race asks if you can do it again tomorrow, and maybe the night after that.
 

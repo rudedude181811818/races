@@ -4,6 +4,7 @@ category: race
 description: Free Cactus Rose 100 race week kit: pace chart with the official cutoffs, water-and-ice-only aid plan, drop bags, crew access, pacer rules and a race week countdown.
 source: race-week-kits/cactus-rose-100-mile.md
 race: cactus-rose-100-mile
+published: 2026-12-19
 ---
 *Free race week kit from 100 Mile Supply. Course guide, pace calculator and training plan: [Cactus Rose 100 Mile course guide](https://100milesupply.com/races/cactus-rose-100-mile/).*
 

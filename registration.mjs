@@ -13,7 +13,7 @@ const TYPES = {
 
 const CHIPS = { lottery: "Lotteries", opened: "Opened, check", notyet: "Not open yet", open: "Open now", full: "Full", closed: "Closed" }; // only for tables that are on the page
 export function registrationPage(races, h) {
-  const { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks, entrySoon } = h;
+  const { BASE, ORIGIN, esc, fmtDate, distGroup, shortName, signupBox, buildTime, page, calLinks, entrySoon, tablePath = "" } = h;
   const rows = races.filter((r) => r.facts?.entry || r.facts?.registration);
   const byType = new Map(Object.keys(TYPES).map((k) => [k, []]));
   for (const r of rows) byType.get(regType(r)).push(r);
@@ -61,7 +61,7 @@ ${calLinks("reg", "<b>Follow these dates in your calendar.</b> It updates itself
 ${sections}
 <h2>Questions</h2>
 ${faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n")}
-<div class="card capture noprint" style="margin-top:20px"><p><b>Training for one of these?</b> Each guide has the course, cutoffs, aid station gaps and a pace chart. Leave your email and we'll send registration reminders and new guides.</p>${signupBox("", "Remind me", "hub:registration:end")}</div>
+${tablePath ? `<p class="noprint"><b>Run a club, blog or newsletter?</b> <a href="${BASE}${tablePath}">Put these entry dates on your own site</a>: embed the table, copy it or download it, free.</p>\n` : ""}<div class="card capture noprint" style="margin-top:20px"><p><b>Training for one of these?</b> Each guide has the course, cutoffs, aid station gaps and a pace chart. Leave your email and we'll send registration reminders and new guides.</p>${signupBox("", "Remind me", "hub:registration:end")}</div>
 <p class="note">We're independent and not affiliated with any race. Details can change; the official race website always takes priority.</p>
 <style>.addcal{display:inline-flex;align-items:center;min-height:40px;font-weight:700}.regtable td{vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}.regtable th{text-align:left;padding:8px;color:var(--muted);font-weight:600}.regtable td:first-child{min-width:150px}.regtable td:nth-child(2),.regtable td:nth-child(3){white-space:nowrap}@media (max-width:560px){.regtable thead{display:none}.regtable tr{display:block;border-top:1px solid var(--line);padding:8px 0}.regtable td{display:block;border:0;padding:3px 0;white-space:normal!important}}</style>
 <script>(function(){var s=document.getElementById("regdist");if(!s)return;s.addEventListener("change",function(){var v=s.value;document.querySelectorAll(".regtable tbody tr").forEach(function(tr){tr.style.display=!v||tr.dataset.dist===v?"":"none"});if(window.axEv)window.axEv("filter","reg:"+(v||"all"))})})();</script>

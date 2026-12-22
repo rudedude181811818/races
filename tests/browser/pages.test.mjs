@@ -161,3 +161,21 @@ test("buyer's page: progress while it is written, a changed date is kept, an emp
     assert.deepEqual(await t.look(), []);
   } finally { REPLY[root] = keep; await t.close(); }
 });
+
+for (const size of Object.keys(SIZES)) test(`entry dates table at ${SIZES[size].width} px: choices change the code and the preview, every copy button works, the embed asks nobody else`, async () => {
+  const t = await open(size), { page } = t, asked = [];
+  page.on("request", (r) => asked.push(r.url())); await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(origin).origin });
+  await page.goto(`${origin}entry-dates-table/`); await page.selectOption("#et-d", "50k"); await page.selectOption("#et-o", "1"); await page.selectOption("#et-n", "5"); await page.selectOption("#et-t", "dark");
+  const code = await page.inputValue("#et-code"); assert.match(code, /src="https:\/\/100milesupply\.com\/races\/embed\/entry-dates\.html\?d=50k&amp;dates=1&amp;n=5&amp;theme=dark"/);
+  await page.locator("#et-view").scrollIntoViewIfNeeded();
+  const frame = page.frameLocator("#et-view"); await frame.locator("body.dark").waitFor(); assert.equal(await frame.locator("tbody tr:visible").count(), 3, "the three 50Ks that open in January");
+  const paste = async (what) => { await page.click(`[data-copy=${what}]`); await page.waitForFunction(() => /opied/.test(document.getElementById("et-msg").textContent)); return page.evaluate(() => navigator.clipboard.readText()); };
+  assert.equal(await paste("embed"), code); assert.equal((await paste("tsv")).split("\n").length, 4); assert.match(await paste("md"), /^\| Race \| Distance[\s\S]*\| \[Soon 50K\]\(https:\/\/entry\.example\/\) \|[\s\S]*Source: \[100 Mile Supply\]/);
+  const html = await paste("html"); assert.equal((html.match(/<tr>/g) || []).length, 4); assert.match(html, /2027-01-15/);
+  assert.match(await page.innerText("#et-msg"), /Copied 3 races/); assert.deepEqual(await t.look(), []);
+  // On its own, as another site shows it.
+  asked.length = 0; await page.goto(`${origin}embed/entry-dates.html`); assert.ok(await page.locator("tbody tr:visible").count() > 10); assert.deepEqual(asked.filter((u) => !/entry-dates\.html$|favicon/.test(u)), []);
+  assert.deepEqual((await t.look()).filter((b) => !/^tap:/.test(b)), []); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await page.goto(`${origin}embed/entry-dates.html?d=nothing`); assert.ok(await page.isVisible("#none"));
+  await t.close();
+});

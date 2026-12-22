@@ -3,6 +3,7 @@ title: What a First Ultra Really Costs, and How to Spend Less
 category: start
 description: Real 2027 entry fees, travel and gear prices, and three sample budgets for a first 50K, from about $220 close to home to about $1,450 for a big weekend.
 source: ultra-budget-guide-draft.md
+published: 2026-12-22
 ---
 Running looks like a cheap sport until you add it all up. The entry fee is the number you see first. It is often not the biggest one. A long drive and two hotel nights can cost more than the race itself.
 
