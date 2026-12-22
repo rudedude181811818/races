@@ -97,15 +97,15 @@ function saveStep(manifestText, { branch = "gh-pages", allow = "false", repo } =
   const script = yml.match(/name: Save the last published race list[\s\S]*?run: \|\n([\s\S]*?)\n {6}- /)[1].replace(/^ {10}/gm, "").replace("sleep 10", "sleep 0");
   writeFileSync(join(tmp, "output"), "");
   const r = spawnSync("bash", ["-e", "-c", script], { encoding: "utf8", env: { PATH: process.env.PATH, HOME: tmp, REPO: repo || `file://${src}`, RUNNER_TEMP: tmp, GITHUB_OUTPUT: join(tmp, "output"), ALLOW_SMALLER: allow } });
-  return { code: r.status, log: r.stdout + r.stderr, set: readFileSync(join(tmp, "output"), "utf8").trim().replace(tmp, "") };
+  return { code: r.status, log: r.stdout + r.stderr, set: readFileSync(join(tmp, "output"), "utf8").trim().replaceAll(tmp, ""), files: join(tmp, "last-files") };
 }
 test("workflow step: reads the live list, and only the override gets past a broken one", () => {
   const good = JSON.stringify({ races: rows(3).races });
-  const ok = saveStep(good); assert.equal(ok.code, 0, ok.log); assert.equal(ok.set, "manifest=/last-manifest.json");
+  const ok = saveStep(good); assert.equal(ok.code, 0, ok.log); assert.equal(ok.set, "files=/last-files\nmanifest=/last-manifest.json"); assert.equal(readFileSync(ok.files, "utf8"), "manifest.json\0x\0");
   const first = saveStep(good, { branch: "main" }); assert.equal(first.code, 0, first.log); assert.equal(first.set, "manifest=none");
   for (const broken of [null, "", "{}", '{"races":[]}', "<html>"]) {
-    const no = saveStep(broken); assert.equal(no.code, 1, no.log); assert.match(no.log, /::error::The live race list/); assert.equal(no.set, "");
-    const asked = saveStep(broken, { allow: "true" }); assert.equal(asked.code, 0, asked.log); assert.equal(asked.set, "manifest=none");
+    const no = saveStep(broken); assert.equal(no.code, 1, no.log); assert.match(no.log, /::error::The live race list/); assert.doesNotMatch(no.set, /manifest=/);
+    const asked = saveStep(broken, { allow: "true" }); assert.equal(asked.code, 0, asked.log); assert.equal(asked.set, "files=/last-files\nmanifest=none");
   }
   const down = saveStep(good, { repo: "file:///nowhere/x.git", allow: "true" }); assert.equal(down.code, 1); assert.match(down.log, /Could not read gh-pages/);
 });

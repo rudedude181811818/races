@@ -6,6 +6,7 @@ import { registrationPage } from "./registration.mjs";
 import { regType, entryStatus, buildTime, DAY } from "./entrystatus.mjs";
 import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
 import { refusal, usableRaces, skippedRaces, offerKeys, lastCount, lastOffers } from "./publishguard.mjs";
+import { raceDay, prices } from "./sitecheck.mjs";
 import { readJson, stop } from "./readdb.mjs";
 import { cleanRace, sourceNote } from "./racetext.mjs";
 import { fitTitle, fitDesc, guideTitle, guideDesc, realFaq, compareBlock, listDesc } from "./search.mjs";
@@ -896,6 +897,6 @@ ${["Course and aid stations", "Cutoffs and pacing", "Training plans", "2027 regi
 <rect x="90" y="1320" width="820" height="100" rx="18" fill="#92be2b"/>
 <text x="500" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#0a0a0a">100milesupply.com/races</text>
 </svg>`);
-// Also read by the next build (publishguard.mjs, and joinbuilds.mjs: built is taken before the export is read) and by indexnow.mjs right after publishing.
-writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, sha: process.env.BUILD_SHA || null, offers: offerKeys(data), indexnow_key: data.indexnow_key || null, races: races.map((r) => ({ slug: r.slug, name: r.name, published_at: r.published_at, updated_at: r.updated_at, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
+// Also read by the next build (publishguard.mjs, sitecheck.mjs, and joinbuilds.mjs: built is taken before the export is read) and by indexnow.mjs right after publishing.
+writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, sha: process.env.BUILD_SHA || null, offers: offerKeys(data), prices: prices(data.offers), indexnow_key: data.indexnow_key || null, races: races.map((r) => ({ slug: r.slug, name: r.name, ...raceDay(r), published_at: r.published_at, updated_at: r.updated_at, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
 console.log(`built ${races.length} race pages, ${urls.length} urls`);
