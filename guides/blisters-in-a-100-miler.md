@@ -1,14 +1,24 @@
 ---
-title: Ultramarathon Foot Care: How to Prevent and Fix Blisters
+title: Running Blisters: How to Treat and Prevent Them in an Ultra
 category: body
-description: Foot care for ultras: shoes, socks and tape before the race, wet feet and hot spots during it, how to treat a blister at an aid station, and care after the finish.
+description: Should you pop a blister from running? When to leave it, how to drain and cover it mid-race, blood blisters, and how to stop the next one. For marathons and ultras.
 source: blister-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 *The medical points in this guide were checked against the sources listed at the end. Where a tip is common ultrarunning practice and not proven, we say so.*
 
 Blisters are one of the most common reasons a 100-mile race turns into a slow walk. In [a survey of two big 100-milers](https://pubmed.ncbi.nlm.nih.gov/21487147/), 40 percent of finishers said blisters hurt their race. They are rarely dangerous, but a hot spot at mile 30 that gets ignored can become a race-ending problem by mile 70. Most blisters are predictable, and most can be managed without stopping for long. This guide covers what causes them, how to stop them before they start, and what to do at an aid station when one shows up anyway.
+
+## Quick answers
+
+- **Should you pop it?** Usually not. Unbroken skin keeps germs out, so cover it and leave it. The American Academy of Dermatology allows draining only when a blister is large and very painful. The steps are further down, under "Treating a blister mid-race".
+- **Under the ball of the foot or the heel?** Put a donut-shaped pad around it, so your weight is on the pad and not on the blister.
+- **Between the toes?** Cover it, and try toe socks on your next training runs.
+- **Blood blister?** Leave it sealed and pad around it.
+- **Red skin that spreads, pus, heat or growing pain?** Those are signs of infection. See a doctor.
+
+The care is the same after a marathon or a long training run. An ultra only gives a small hot spot more hours to grow.
 
 ## Why blisters happen
 

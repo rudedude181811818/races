@@ -1,0 +1,59 @@
+// The lottery answers on two guides (lotteryodds.mjs), the deadlines at the top of the entry dates page, and the blister guide's short answers.
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { build, read, words } from "./helpers.mjs";
+import { fixture, crowd, BUILD_TIME } from "./fixtures/export.mjs";
+process.env.BUILD_TIME = BUILD_TIME;
+const { WS27, chances, pctText, hlTickets, oddsBlock, searchDesc } = await import("../lotteryodds.mjs");
+const { guideDesc, fitDesc } = await import("../search.mjs");
+
+test("the Western States list adds up to the totals the race prints", () => {
+  assert.equal(WS27.list.reduce((s, [, n]) => s + n, 0), WS27.entrants);
+  assert.equal(WS27.list.reduce((s, [t, n]) => s + t * n, 0), WS27.tickets);
+});
+test("the chances give out exactly the drawn places, and a pretend draw agrees", () => {
+  const c = chances(WS27);
+  assert.ok(Math.abs(c.reduce((s, x) => s + (x.pct / 100) * x.runners, 0) - WS27.drawn) < 0.01);
+  let seed = 7; const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
+  const pool = WS27.list.flatMap(([t, n]) => Array(n).fill(t)), hit = new Map(), runs = 300;
+  for (let i = 0; i < runs; i++) for (const [, t] of pool.map((t) => [-Math.log(rnd()) / t, t]).sort((a, b) => a[0] - b[0]).slice(0, WS27.drawn)) hit.set(t, (hit.get(t) || 0) + 1);
+  for (const x of c) assert.ok(Math.abs((100 * (hit.get(x.tickets) || 0)) / runs / x.runners - x.pct) < 3, `${x.tickets} tickets`);
+  assert.deepEqual([0.245, 0.98, 3.85, 46.6].map(pctText), ["0.2%", "1.0%", "4%", "47%"]);
+});
+test("tickets: Western States by years entered, High Lonesome by the race's formula", () => {
+  assert.deepEqual(chances(WS27).map((c) => c.years), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.deepEqual([0, 1, 2, 3].map(hlTickets), [2, 4, 8, 16]);
+});
+test("only the two races we read get the block, and a description never invents a missing number", () => {
+  for (const slug of ["western-states-100", "high-lonesome-100"]) {
+    assert.match(oddsBlock({ slug }), /id="odds"/);
+    const d = searchDesc({ slug, facts: { elevation_gain_ft: 23500, time_limit_hours: 37 } });
+    assert.match(d, /23,500 ft/); assert.match(d, /37-hour/); assert.ok(d.length <= 160, `${d.length}`); assert.equal(fitDesc(d), d);
+    assert.equal(searchDesc({ slug, facts: {} }), "");
+    assert.equal(guideDesc({ slug, facts: {}, content: { meta_description: "Stored words." } }), "Stored words.");
+  }
+  assert.equal(oddsBlock({ slug: "bear-100" }), ""); assert.equal(searchDesc({ slug: "bear-100" }), "");
+});
+
+let site;
+before(async () => { site = await build(crowd()); assert.equal(site.code, 0, site.log); });
+test("the Western States page shows the table once, inside the entry section", () => {
+  const s = read(site.out, "western-states-100/index.html");
+  assert.equal(s.split('id="odds"').length, 2);
+  assert.ok(s.indexOf('id="entry"') < s.indexOf('id="odds"') && s.indexOf('id="odds"') < s.indexOf("<h2>The course</h2>"));
+  assert.doesNotMatch(read(site.out, "bear-100/index.html"), /id="odds"/);
+});
+test("entry dates page: the lotteries that close next, soonest first, none that has closed; no line without a lottery", async () => {
+  const f = fixture(), v = (slug) => f.races.find((r) => r.slug === slug);
+  Object.assign(v("bear-100").facts.registration, { type: "lottery", status: "open", opens: "2026-12-01", closes: "2027-01-08" });
+  Object.assign(v("lap-test-100").facts.registration, { type: "lottery", status: "open", opens: "2026-12-10", closes: "2026-12-30" });
+  const a = await build(f); assert.equal(a.code, 0, a.log);
+  const line = words(read(a.out, "registration-2027/index.html").match(/<p class="sub" id="next-deadlines">.*?<\/p>/)[0]);
+  assert.match(line, /Closing next: Lap Test 100 on December 30, 2026 ?, Bear 100 on January 8, 2027/); assert.doesNotMatch(line, /Vermont/);
+  const b = await build(fixture()); assert.doesNotMatch(read(b.out, "registration-2027/index.html"), /next-deadlines/);
+});
+test("the blister guide answers first and its three neighbours link to it", () => {
+  const s = read(site.out, "guides/blisters-in-a-100-miler/index.html");
+  assert.ok(s.indexOf("Quick answers") < s.indexOf("Why blisters happen")); assert.match(s, /<title>Running Blisters: How to Treat and Prevent Them in an Ultra/);
+  for (const g of ["running-ultras-in-rain-and-mud", "how-to-choose-trail-shoes-for-ultras", "recovering-after-a-100-mile-race"]) assert.match(read(site.out, `guides/${g}/index.html`), /href="\/races\/guides\/blisters-in-a-100-miler\/"/, g);
+});

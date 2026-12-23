@@ -1,5 +1,6 @@
 // What a search result shows for each page, worked out from the race data (Dec 22 2026): titles, descriptions, the table on the
 // distance and state pages, and questions whose answer is only "not published". Nothing in here writes a fact of its own.
+import { searchDesc } from "./lotteryodds.mjs";
 import { DAY, isDay, entryStatus, isLottery, regType } from "./entrystatus.mjs";
 
 const MAX_TITLE = 60, MAX_DESC = 160;
@@ -51,7 +52,7 @@ export function fitDesc(d, max = MAX_DESC) {
 }
 /** The stored description, with the race date added when it has no year and there is room. */
 export function guideDesc(r) {
-  const d = String(r.content?.meta_description || r.content?.intro || "").replace(/\s+/g, " ").trim(), year = guideYear(r);
+  const d = String(searchDesc(r) || r.content?.meta_description || r.content?.intro || "").replace(/\s+/g, " ").trim(), year = guideYear(r);
   if (!year || r.date_estimated || d.includes(year) || !d) return d;
   const x = `${d.replace(/([^.!?])$/, "$1.")} Race day: ${longDate(r.edition_date)}.`;
   return x.length <= MAX_DESC ? x : d;

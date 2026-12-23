@@ -42,6 +42,10 @@ export function registrationPage(races, h) {
 ${list.map(row).join("\n")}
 </tbody></table></div>`).join("\n");
 
+  // The dates people come for, in the first lines: the lotteries that end soonest (worked out again at each build).
+  const next = byType.get("lottery").filter((r) => entryStatus(r).closes >= DAY).slice(0, 3);
+  const nextLine = next.length ? `<p class="sub" id="next-deadlines"><b>Closing next:</b> ${next.map((r) => `<a href="${BASE}/${esc(r.slug)}/#entry">${esc(shortName(r))}</a> on ${esc(fmtDate(entryStatus(r).closes))}`).join(", ")}.</p>` : "";
+
   const faq = [
     { q: "When do ultramarathon lotteries open for 2027?", a: `Most big 2027 lotteries and application windows run from November 2026 to January 2027. This page lists ${counts.lottery} lottery or application ${counts.lottery === 1 ? "race" : "races"} still running or ahead, with the window each race has published; open each guide for the full details.` },
     { q: "Which ultras can I still sign up for without a lottery?", a: `${counts.open} races on this page have open, first-come registration right now. Prices usually rise on set dates, which are listed in each row when the race has published them.` },
@@ -53,6 +57,7 @@ ${list.map(row).join("\n")}
   const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div>
 <h1>2027 ultra registration and lottery dates</h1>
 <p class="sub">How to get into ${rows.length} trail races and ultras in 2027: which ones are lotteries, which are open now, which are full, and when registration opens. Updated ${esc(updated)}.</p>
+${nextLine}
 <div class="capture noprint"><p><b>Don't miss a lottery window.</b> Get an email when we add races and when registration news changes for the races we cover.</p>${signupBox("", "Remind me", "hub:registration:top")}</div>
 ${calLinks("reg", "<b>Follow these dates in your calendar.</b> It updates itself when we re-check a race:")}</section>
 <p class="noprint"><b>Missed a lottery?</b> <a href="${BASE}/100-mile-races-still-open-2027/">See the 100-mile races still open for 2027</a>.</p>
@@ -69,7 +74,7 @@ ${tablePath ? `<p class="noprint"><b>Run a club, blog or newsletter?</b> <a href
 
   return page({
     title: "2027 Ultra Registration & Lottery Dates | 100 Mile Supply",
-    description: `When registration and lotteries open for ${rows.length} 2027 ultras and trail races: lottery windows, open races, sold-out races, with official links.`,
+    description: `Entry dates for ${rows.length} ultras and trail races in 2027: which lotteries close next, when registration opens, what is open now and what is full.`,
     path: `${BASE}/registration-2027/`, body, jsonld: [faqLd, listLd],
   });
 }
