@@ -32,6 +32,7 @@ class Checker(unittest.TestCase):
         """Wasatch 2022: the race's story said 105 degrees, the weather station 107."""
         heat = {"claim": "It was 107 degrees", "source": "https://www.a.com/x", "read": "2026-12-22"}
         self.refuse(lambda s: s["facts"].append(heat), "temperature needs a second page")
+        self.refuse(lambda s: s["facts"].append({**heat, "claim": "87 F at the airport"}), "temperature needs a second page")
         self.refuse(lambda s: s["facts"].append({**heat, "second": "https://a.com/y"}), "temperature needs a second page")
         self.refuse(lambda s: s["facts"].append({**heat, "claim": "It was hot", "second": "http://b.org"}), "second must be")
         s = copy.deepcopy(GOOD)

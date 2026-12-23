@@ -236,6 +236,8 @@ def main():
             facts, bad, sheet = check(cfg, video, json.loads((RUN / "build/r2_job_t.json").read_text()))
             sheet.save(OUT / f"{job['id']}.jpg", quality=85)
             result.update(facts, bytes=video.stat().st_size)
+            if bad:
+                video.unlink()
         result.update(ok=not bad, problems=bad)
     except Exception as e:  # the job must always get an answer, or reel_tick() would wait for it forever
         result["problems"] = [f"{type(e).__name__}: {e}"[:400]]

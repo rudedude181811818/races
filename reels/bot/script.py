@@ -169,7 +169,7 @@ def problems_in(s, today=None):
         except (TypeError, ValueError):
             bad.append(f"fact {i}: needs the date its source was read")
         # A weather number is easy to get wrong: the race's own story said 105 degrees, the weather station 107 (Wasatch 2022).
-        if re.search(r"\b\d+ degrees\b", f.get("claim", "")) and not two_sites(f):
+        if re.search(r"\b\d+ ?(degrees|°|F\b)", f.get("claim", "")) and not two_sites(f):
             bad.append(f"fact {i}: a temperature needs a second page from another site, in \"second\"")
         elif "second" in f and not two_sites(f):
             bad.append(f"fact {i}: second must be an https page from another site")
