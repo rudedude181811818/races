@@ -10,6 +10,7 @@ import { raceDay, prices } from "./sitecheck.mjs";
 import { readJson, stop } from "./readdb.mjs";
 import { cleanRace, sourceNote } from "./racetext.mjs";
 import { correct } from "./corrections.mjs";
+import { climb, climbWarnings, perMile } from "./climbing.mjs";
 import { oddsBlock } from "./lotteryodds.mjs";
 import { backupLine } from "./backup.mjs";
 import { fitTitle, fitDesc, guideTitle, guideDesc, realFaq, compareBlock, listDesc } from "./search.mjs";
@@ -102,7 +103,9 @@ async function loadExport() {
   } catch (e) { stop(`Not publishing, the live site stays as it is. ${e.message}`); }
 }
 const data = await loadExport();
-const races = usableRaces(data).map((r) => cleanRace(correct(r, (l) => console.log(`::warning::${l}`))));
+const warn = (l) => console.log(`::warning::${l}`);
+const races = usableRaces(data).map((r) => cleanRace(climb(correct(r, warn), warn)));
+for (const l of climbWarnings(races)) warn(`Climbing. ${l}`);
 if (skippedRaces(data).length) console.log(`::warning::No page for ${skippedRaces(data).join(", ")}: the export has no title or no facts for it`);
 for (const l of guideWarnings(races, (r) => r.slug === "western-states-100" || isWsQualifier(r.slug))) console.log(`::warning::Guide check. ${l}`);
 const offers = data.offers || {};
@@ -528,7 +531,7 @@ function racePage(r0, all) {
     ["Distance", f.distance_label || (f.distance_mi ? `${f.distance_mi} mi` : null)],
     ["Elevation gain", f.elevation_gain_ft ? `${num(f.elevation_gain_ft)} ft` : null],
     ["Elevation loss", f.elevation_loss_ft ? `${num(f.elevation_loss_ft)} ft` : null],
-    ["Gain per mile", st.gain_per_mile_ft ? `${st.gain_per_mile_ft} ft` : null],
+    ["Gain per mile", perMile(f) ? `${perMile(f)} ft` : null],
     ["High point", f.high_point_ft ? `${num(f.high_point_ft)} ft` : null],
     ["Time limit", f.time_limit_hours ? `${f.time_limit_hours} hours` : null],
     ["Start time", f.start_time],

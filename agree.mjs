@@ -7,6 +7,7 @@
 import "./assets/pace.js";
 import { planData } from "./planner.mjs";
 import { toolFile } from "./toolpages.mjs";
+import { YEAR } from "./climbing.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 const P = globalThis.RacePace;
@@ -34,7 +35,8 @@ export function clashes(races, rowsOf, tools = toolRaces(), finish = finishRows(
   const out = [];
   for (const r of races) {
     const t = tools[r.slug], fr = finish[r.slug], f = r.facts || {}, say = (s) => out.push(`${r.slug}: ${s}`);
-    if (fr && f.elevation_gain_ft) for (const [where, n] of [["finish-rate download", fr.climb], ["finish-rate page", fr.onPage]]) if (n && n !== Number(f.elevation_gain_ft)) say(`${where} says ${n} ft of climbing, the guide ${f.elevation_gain_ft}`);
+    const ran = YEAR[r.slug]?.[2026] || Number(f.elevation_gain_ft); // the finish rates are from 2026: a race on another course that year keeps that climb there
+    if (fr && ran) for (const [where, n] of [["finish-rate download", fr.climb], ["finish-rate page", fr.onPage]]) if (n && n !== ran) say(`${where} says ${n} ft of climbing, ${YEAR[r.slug] ? "the 2026 course had" : "the guide"} ${ran}`);
     if (!t) continue;
     if (r.edition_date && t.s.slice(0, 10) !== r.edition_date) say(`${name} starts ${t.s.slice(0, 10)}, the guide says ${r.edition_date}`);
     if (f.time_limit_hours && t.l !== Number(f.time_limit_hours)) say(`${name} limit ${t.l} h, the guide ${f.time_limit_hours} h`);

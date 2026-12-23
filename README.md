@@ -40,6 +40,8 @@ A run with `allow_smaller` ticked does not wait itself; if it shows as cancelled
 and the build log names the lines that can go. Calendar feed and emails read the database, not this file, so put the same fix there too. `MORE`: races without a guide that open soon,
 shown on `/races/registration-2027/#more`; each one leaves by itself after its opening day or lottery close.
 
+`climbing.mjs` names the source of every climbing figure of the 95 to 110 mile races (race page, sign-up page, somebody else's list, or not found again), and the few figures it puts right while the database still has the old text. A new race or a changed figure: read it on the race's page and add or change its line, or the build prints a warning. Kit pages and the finish rates are compared with the same list by `tests/climbing.test.mjs`.
+
 ## Reading the database
 
 Each run reads the database once. `readdb.mjs` (and `get()` in `reels/bot/run.py`) asks a busy database again after 15, 30, 60, 120 and 240
