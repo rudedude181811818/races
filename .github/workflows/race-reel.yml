@@ -64,7 +64,7 @@ jobs:
             rm -rf pub
             if ! git clone -q --depth 1 --branch reel-out "$url" pub; then git init -q -b reel-out pub; fi
             cp out/*.json pub/; cp out/*.jpg pub/ 2>/dev/null || true
-            git -C pub add -A; git -C pub commit -q -m "Reel status"
+            git -C pub add -A; git -C pub commit -q --allow-empty -m "Reel status"
             if git -C pub push -q "$url" HEAD:reel-out; then exit 0; fi
             sleep $((try * 5))
           done
