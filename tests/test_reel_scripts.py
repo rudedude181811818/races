@@ -122,7 +122,7 @@ class Finished(unittest.TestCase):
         from unittest import mock
         word = types.SimpleNamespace(text=" Hello there runners", words=[])
         whisper = types.SimpleNamespace(WhisperModel=lambda *a, **k: types.SimpleNamespace(transcribe=lambda *a, **k: ([word], None)))
-        sound = types.SimpleNamespace(read=lambda *a, **k: (None, 16000))
+        sound = types.SimpleNamespace(read=lambda *a, **k: ([], 16000))
         self.film()
         cfg, work = {"scenes": [{"say": "Hello there runners"}]}, Path(self.dir.name)
         with mock.patch.dict(sys.modules, {"faster_whisper": whisper, "soundfile": sound}), mock.patch.object(run, "ROOT", work):
@@ -140,6 +140,11 @@ class Finished(unittest.TestCase):
         self.assertEqual(len(qc.voice_problems(scenes, times, heard)[1]), 1)
         self.assertEqual(len(qc.voice_problems(scenes, times, rest + heard)[1]), 0)
         self.assertEqual(len(qc.voice_problems(scenes[::-1], times, heard + rest)[1]), 2)
+        # Second listen, for a model that stopped early: it saves a scene that says its line, not a silent or wrong one.
+        said = lambda a, b: " ".join(w for x, y, w in heard + rest if a <= (x + y) / 2 < b)
+        self.assertEqual(qc.voice_problems(scenes, times, heard, said)[1], [])
+        self.assertEqual(len(qc.voice_problems(scenes, times, heard, lambda a, b: "")[1]), 1)
+        self.assertEqual(len(qc.voice_problems(scenes[::-1], times, heard, said)[1]), 2)
 
 
 if __name__ == "__main__":

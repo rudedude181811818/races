@@ -166,13 +166,15 @@ def check(cfg, video, times, flat_check=True, script=False):  # script = made fr
         bad.append(f"loudness {lufs}")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-ar", "16000", "-ac", "1", str(ROOT / "say.wav")], check=True)
     audio, _ = sf.read(ROOT / "say.wav", dtype="float32")
-    spoken = list(WhisperModel("base.en", compute_type="int8").transcribe(audio, word_timestamps=True)[0])
+    ears = WhisperModel("base.en", compute_type="int8")
+    spoken = list(ears.transcribe(audio, word_timestamps=True)[0])
     heard = " ".join(s.text for s in spoken).strip()
     lines = " ".join(s["say"] for s in cfg["scenes"])
     match = difflib.SequenceMatcher(None, words(lines), words(heard)).ratio()
     if script:
         import qc
-        said, wrong = qc.voice_problems(cfg["scenes"], times, [(w.start, w.end, w.word) for s in spoken for w in s.words or []])
+        said, wrong = qc.voice_problems(cfg["scenes"], times, [(w.start, w.end, w.word) for s in spoken for w in s.words or []],
+                                       again=lambda a, b: " ".join(s.text for s in ears.transcribe(audio[int(a * 16000):int(b * 16000)])[0]))
         match = min(said)
         bad += wrong + [p for p in qc.picture_problems(video, times, cfg["length_s"]) if p not in bad]
     elif match < 0.75:
