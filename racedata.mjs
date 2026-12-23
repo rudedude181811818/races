@@ -58,15 +58,17 @@ export function finishRates(csv = toolFile("100-mile-finish-rates-2026.csv")) {
 
 // ---------- rows ----------
 const num = (v) => (Number(v) > 0 ? Number(v) : null);
+/** The measured miles of the course (facts, "102.3"), as the guide uses for feet per mile; the race's own column is often the name's round number. */
+const miles = (r) => num(r.facts?.distance_mi) || num(r.distance_mi) || 0;
 /** One row per ultra of the year, by race day. A value is null when no page we can name gives it. */
 export function dataRows(races, { ORIGIN, BASE, shortName }) {
   const rates = finishRates();
-  return races.filter((r) => Number(r.distance_mi || 0) >= MIN_MI && String(r.edition_date || "").startsWith(YEAR)).map((r) => {
+  return races.filter((r) => miles(r) >= MIN_MI && String(r.edition_date || "").startsWith(YEAR)).map((r) => {
     const f = r.facts || {}, c = CLIMB[r.slug], ft = num(f.elevation_gain_ft), hours = num(f.time_limit_hours), rate = rates.get(r.slug) || null;
     const date = sourceOf("date", r.edition_date, r), limit = sourceOf("limit", hours, r);
     // The 95 to 110 mile races have their climb checked by hand in climbing.mjs, so that page counts and nothing else.
     const climb = c ? (c.by !== "unproven" && c.ft === ft ? { url: c.url, type: sourceType(c.url, r) } : null) : sourceOf("climb", ft, r);
-    const mi = Number(r.distance_mi);
+    const mi = miles(r);
     return { slug: r.slug, name: shortName(r), city: r.city || "", state: r.state || "", mi, guide: `${ORIGIN}${BASE}/${r.slug}/`,
       date: date ? r.edition_date : null, dateStatus: r.date_estimated ? "expected" : "confirmed", dateSrc: date,
       climb: climb ? ft : null, perMile: climb ? Math.round(ft / mi) : null, climbSrc: climb,
@@ -81,7 +83,7 @@ export const COLUMNS = [
   ["race", (x) => x.name, "Name of the race"],
   ["city", (x) => x.city, "Nearest town, or where the race starts"],
   ["state", (x) => x.state, "US state"],
-  ["distance_mi", (x) => x.mi, "Distance of the race in miles. A race with several distances is listed once, with the one our guide covers"],
+  ["distance_mi", (x) => x.mi, "Length of the course in miles, which can differ from the number in the name. A race with several distances is listed once, with the one our guide covers"],
   ["race_date", (x) => x.date, `First day of the ${YEAR} race (year-month-day)`],
   ["race_date_status", (x) => (x.date ? x.dateStatus : ""), "confirmed = the race has published the day; expected = worked out from earlier years"],
   ["race_date_source", (x) => x.dateSrc?.url, "Page the day came from"],

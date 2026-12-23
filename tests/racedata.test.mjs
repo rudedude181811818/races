@@ -34,6 +34,10 @@ test("a value without a page is empty, and a climb marked unproven is never publ
   }
   assert.deepEqual(dataRows([race([], {}, { distance_mi: 26.2 })], H), [], "ultras only");
 });
+test("the miles are the measured course, not the round number in the name", () => {
+  const [x] = dataRows([race([src("https://x50.com/", "14-hour limit")], { distance_mi: 52.5, time_limit_hours: 14 })], H);
+  assert.deepEqual([x.mi, x.pace], [52.5, 16]);
+});
 test("finish rates: every race of the counted list has a guide name, and the rate is finishers over starters", () => {
   const rates = finishRates();
   assert.equal(rates.size, 11); assert.ok(!rates.has(undefined)); assert.deepEqual([...rates.keys()].sort(), Object.values(RATE_SLUGS).sort());
