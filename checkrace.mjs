@@ -33,6 +33,10 @@ export const READ = {
   "missoula-marathon": 2, "afton-50k": 3, "finger-lakes-50": 4, "silverheels-100-mile": 4, "brink-100": 3, "mount-hood-50": 4,
   "silver-rush-50": 4, "high-lonesome-100": 5, "cascade-crest-100": 3, "ouray-100": 4, "tahoe-rim-trail-100": 5, "vermont-100": 6,
   "speedgoat-50k": 4, "minnesota-voyageur-trail-ultramarathon": 3,
+  // Second reading by nd-0320-a, December 23, 2026
+  "outlaw-100": 4, "lovit-100": 3, "old-pueblo-50": 3, "pistol-ultra-100": 4, "potawatomi-trail-100": 3, "hyner-trail-challenge-50k": 4,
+  "cocodona-250": 5, "crazy-mountain-100": 5, "lean-horse-100": 3, "burning-river-100": 4, "never-summer-100k": 5, "loopy-looper-100-mile": 4,
+  "ute-100": 3, "waldo-100k": 4, "bigfoot-200": 5, "eastern-states-100": 5, "twisted-branch-100k": 3,
 };
 export const isRead = (r) => (Object.hasOwn(READ, r.slug) && (Array.isArray(r.facts?.must_do) ? r.facts.must_do.length : 0) >= READ[r.slug])
   // Guides from the newer writer carry an answer, or "looked and not found", with a source for each of these.
