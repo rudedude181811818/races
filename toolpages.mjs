@@ -1,0 +1,62 @@
+// Three runner tools at /races/<slug>/ (Dec 2026, moved from 100mile.ai-systems.cc): 100-mile pace calculator, 2027 training start
+// dates, and how many people finish a 100. Each is tools/<slug>.html: front matter, its own styles and search data, then the page
+// after "<!-- body -->" and its scripts after "<!-- scripts -->". Header, footer, plan box and counter come from build.mjs.
+// The race list and table of the start-date tool are filled in from the export ({{races}}, {{rows}}), so a moved race day moves here too.
+import { readFileSync } from "node:fs";
+
+export const PACE_TOOL_PATH = "/100-mile-pace-calculator/", START_TOOL_PATH = "/when-to-start-training-for-a-100-miler/", FINISH_RATES_PATH = "/100-mile-race-finish-rates/";
+/** Address and link text, for the hub and the guides page. */
+export const TOOLS = [[PACE_TOOL_PATH, "100-mile pace calculator"], [START_TOOL_PATH, "When to start training for a 100"], [FINISH_RATES_PATH, "How many people finish a 100?"]];
+export const TOOL_ASSETS = ["tool-pace.js", "tool-race-data.js"];
+export const TOOL_FILES = ["100-mile-finish-rates-2026.csv", "western-states-finish-rates.csv"].map((f) => [`${FINISH_RATES_PATH}${f}`, f]);
+export const toolFile = (f) => readFileSync(new URL(`./tools/${f}`, import.meta.url), "utf8");
+
+const CSS = `.tool{--card:#141414;--ink:#f5f5f5;--soft:#a3a3a3;--line:#262626;--brown:#d4d4d4;--sage:#92be2b;--orange:#92be2b;--orange-ink:#0a0a0a;--rest:#262626;--paper:#0a0a0a}
+.tool [hidden]{display:none!important}.tool .wrap{padding:0;max-width:none}.tool section{padding:10px 0 6px}.tool .hero{padding:4px 0 4px;display:block}.tool h2{margin:26px 0 12px}.tool .card h2,.tool .card h3{margin-top:0}.tool .card p{margin:0 0 12px}.tool .lead{font-size:18px;color:var(--soft);max-width:680px}
+.tool label{display:block;font-weight:700}.tool label small{display:block;font-weight:400;color:var(--soft);font-size:13px}.tool input,.tool select{width:100%;font-size:16px;margin-top:6px;min-height:48px}.tool .check{display:flex;gap:12px;align-items:flex-start;font-weight:400}.tool .check input{width:24px;min-height:24px;height:24px;flex:none;margin:2px 0 0}
+.tool .fields{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:680px){.tool .fields.two{grid-template-columns:1fr 1fr}}
+.tool .btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.tool .btn{min-height:48px;text-align:center}.tool .btn.alt{background:transparent;color:var(--ink);border:1px solid #525252}@media(max-width:640px){.tool .btnrow{flex-direction:column}.tool .btnrow .btn{width:100%}}
+.tool .msg{margin:14px 0 0;font-weight:600}.tool .msg.err{color:#ef5350}.tool .msg.ok{color:#92be2b}.tool .num,.tool .fr .num{white-space:nowrap;overflow-wrap:normal}.tool{color-scheme:dark}.tool button,.tool input,.tool select{font-family:inherit}.tool .hp{position:absolute;left:-9999px;height:1px;overflow:hidden}.tool summary{min-height:28px}
+:is(.tool input,.tool select,.tool button,.tool a):focus-visible{outline:3px solid #92be2b;outline-offset:2px}
+.tool .fr .num{flex:none;white-space:nowrap}.tool #tbl td:first-child{min-width:92px}
+@media print{.tool{color-scheme:light}:root{--bg:#fff;--panel:#fff;--text:#000;--muted:#444;--line:#bbb}.tool{--card:#fff;--ink:#000;--soft:#444;--line:#bbb;--rest:#eee}body{background:#fff;color:#000}}`;
+
+// ---------- start dates ----------
+const START_YEAR = "2027", DAY = 86400000, MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const shortDate = (d) => `${MON[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+/** Monday of week 1: the plan's weeks end the Sunday before race week. Same maths as the script on the page. */
+export function planStart(iso, weeks) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return new Date(d.getTime() - (((d.getUTCDay() + 6) % 7) + weeks * 7) * DAY);
+}
+/** Races of 95 miles and up in START_YEAR that have not been run yet, by date. */
+export const startRaces = (races, today) => races.filter((r) => Number(r.distance_mi) >= 95 && String(r.edition_date || "").startsWith(START_YEAR) && r.edition_date >= today)
+  .sort((a, b) => a.edition_date.localeCompare(b.edition_date) || a.slug.localeCompare(b.slug));
+
+function startData(races, { BASE, esc, shortName, buildTime }) {
+  const name = (r) => shortName(r).replace(/ 100 Miler?(?: Endurance Run)?$/, " 100"); // the miles stand next to it
+  const list = startRaces(races, buildTime.slice(0, 10));
+  return {
+    races: JSON.stringify(list.map((r) => [r.slug, name(r), r.edition_date, r.state || "", Number(r.distance_mi), r.date_estimated ? 1 : 0])).replace(/</g, "\\u003c"),
+    none: list.length ? "" : " hidden",
+    rows: list.map((r) => `<tr data-d="${r.edition_date}"><td><a href="${BASE}/${r.slug}/">${esc(name(r))}</a><small>${[r.state, `${Number(r.distance_mi)} mi`].filter(Boolean).map(esc).join(" · ")}</small></td><td>${shortDate(new Date(`${r.edition_date}T00:00:00Z`))}${r.date_estimated ? " <small>date not final</small>" : ""}</td>${[24, 20, 16].map((w) => `<td>${shortDate(planStart(r.edition_date, w))}</td>`).join("")}</tr>`).join("\n"),
+  };
+}
+
+/** The pages as { path, html }. h.has(path) says whether an address is in this build; a link to a guide that is not becomes plain text. */
+export function toolPages(races, h) {
+  const { BASE, ORIGIN, page, planBox, buildTime, has } = h;
+  return TOOLS.map(([path]) => {
+    const slug = path.slice(1, -1), raw = toolFile(`${slug}.html`), data = { day: buildTime.slice(0, 10), ...(path === START_TOOL_PATH ? startData(races, h) : {}) };
+    const [, front, head, main, scripts] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*?)<!-- body -->\n([\s\S]*?)<!-- scripts -->\n([\s\S]*)$/);
+    const meta = Object.fromEntries(front.split("\n").map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1).trim()]));
+    const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => data[k]);
+    const linked = fill(main).replace(/<a href="\/races(\/[^"?#]*)"[^>]*>([\s\S]*?)<\/a>/g, (a, p, text) => p === "/" || /\.csv$/.test(p) || has(p) ? a : text);
+    return { path, html: page({
+      title: meta.title, description: meta.description, path: `${BASE}${path}`, plan: false, extraHead: `<style>\n${CSS}\n</style>\n${head.trim()}`,
+      jsonld: [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Race guides", item: `${ORIGIN}${BASE}/` }, { "@type": "ListItem", position: 2, name: meta.title, item: `${ORIGIN}${BASE}${path}` }] }],
+      body: `<p class="note noprint"><a href="${BASE}/">Race guides</a> › ${meta.crumb}</p>\n<div class="tool">${linked.trim()}</div>\n<div id="plan">${planBox(`tool:${slug}:end`)}</div>\n${fill(scripts).trim()}`,
+    }) };
+  });
+}

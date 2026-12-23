@@ -2,6 +2,7 @@
 // Source: guides/<slug>.md (front matter: title, category, description, source = draft file name in project files 100ms/).
 // No AI text at build time: the markdown is rendered as written. Every guide carries the free 12-week plan signup (planBox).
 import { readdirSync, readFileSync } from "node:fs";
+import { TOOLS } from "./toolpages.mjs";
 
 export const GUIDES_PATH = "/guides/";
 const DIR = new URL("./guides/", import.meta.url);
@@ -149,6 +150,7 @@ ${related.length ? `<h2 class="noprint">More ${esc((catName[g.category] || "guid
   const index = `<section class="hero"><div class="kicker">Free ultra guides</div><h1>Ultrarunning guides, from your first 50K to your first 100</h1>
 <p class="sub">Training, pacing, fueling, feet, night running, crewing and printable checklists. Plain advice, with the research cited where there is some.</p></section>
 ${planBox("guides:index:top", { top: true })}
+<h2>Free tools</h2><ul class="glist">${TOOLS.map(([p, t]) => `<li><a href="${BASE}${p}">${esc(t)}</a></li>`).join("")}</ul>
 ${CATS.map(([k, name]) => { const list = guides.filter((g) => g.category === k); return list.length ? `<h2>${esc(name)}</h2><ul class="glist">${list.map((g) => `<li><a href="${url(g)}">${esc(g.title)}</a></li>`).join("")}</ul>` : ""; }).join("\n")}
 <p>Looking for a specific race? <a href="${BASE}/">See the race-by-race course guides</a>.</p>`;
   out.push({ path: `${BASE}${GUIDES_PATH}`, html: page({ title: "Free Ultrarunning Guides: Training, Pacing, Fueling | 100 Mile Supply",
