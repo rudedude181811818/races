@@ -10,6 +10,7 @@ import { raceDay, prices } from "./sitecheck.mjs";
 import { readJson, stop } from "./readdb.mjs";
 import { cleanRace, sourceNote } from "./racetext.mjs";
 import { correct } from "./corrections.mjs";
+import { climb, climbWarnings, perMile } from "./climbing.mjs";
 import { oddsBlock } from "./lotteryodds.mjs";
 import { backupLine } from "./backup.mjs";
 import { fitTitle, fitDesc, guideTitle, guideDesc, realFaq, compareBlock, listDesc } from "./search.mjs";
@@ -45,12 +46,13 @@ import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides, stageGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
+import { raceDataPage, dataCsv, DATA_PATH, DATA_CSV } from "./racedata.mjs";
 import { toolPages, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
-import { appLine, hubStart, smartBar, janLine, HUB_APP, APP_LINE, APP_FACT } from "./appline.mjs";
+import { appLine, hubStart, smartBar, janLine, raceLead, stateLead, HUB_APP, APP_LINE, APP_FACT } from "./appline.mjs";
 import { clashes, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
@@ -102,7 +104,9 @@ async function loadExport() {
   } catch (e) { stop(`Not publishing, the live site stays as it is. ${e.message}`); }
 }
 const data = await loadExport();
-const races = usableRaces(data).map((r) => cleanRace(correct(r, (l) => console.log(`::warning::${l}`))));
+const warn = (l) => console.log(`::warning::${l}`);
+const races = usableRaces(data).map((r) => cleanRace(climb(correct(r, warn), warn)));
+for (const l of climbWarnings(races)) warn(`Climbing. ${l}`);
 if (skippedRaces(data).length) console.log(`::warning::No page for ${skippedRaces(data).join(", ")}: the export has no title or no facts for it`);
 for (const l of guideWarnings(races, (r) => r.slug === "western-states-100" || isWsQualifier(r.slug))) console.log(`::warning::Guide check. ${l}`);
 const offers = data.offers || {};
@@ -238,7 +242,7 @@ const SCROLLS = 'role="group" aria-label="Table, scrolls sideways" tabindex="0"'
 const easyTaps = (html) => html.split(/(<script[\s\S]*?<\/script>)/).map((part) => part.startsWith("<script") ? part : part // page scripts hold HTML in strings: leave them alone
   .replace(ONLY_LINKS, (_, at, links) => `<p${/ class="/.test(at) ? at.replace(' class="', ' class="taps ') : ` class="taps"${at}`}>${links}</p>`)
   .replace(/<div (class="(?:scroll|tbl|mt|tw)"|style="overflow-x:auto")>(?=<table)/g, `<div $1 ${SCROLLS}>`)).join("");
-function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false, image = "", plan = !noindex }) {
+function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false, image = "", plan = !noindex, smart = !noindex }) {
   const canonical = `${ORIGIN}${path}`;
   title = seoTitle(title); description = seoDesc(description);
   const img = image || `${ORIGIN}${BASE}/pins/_races.png`;
@@ -249,7 +253,7 @@ function page({ title, description, path, body, jsonld = [], extraHead = "", noi
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="${BASE}/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${BASE}/apple-touch-icon.png">
-${noindex ? '<meta name="robots" content="noindex">' : smartBar({ appId: APP_ID, pt: APP_PT })}
+${[noindex ? '<meta name="robots" content="noindex">' : "", smart ? smartBar({ appId: APP_ID, pt: APP_PT }) : ""].filter(Boolean).join("\n")}
 <meta name="generator" content="100ms-races">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1000"><meta property="og:image:height" content="1500"><meta property="og:site_name" content="100 Mile Supply"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -528,7 +532,7 @@ function racePage(r0, all) {
     ["Distance", f.distance_label || (f.distance_mi ? `${f.distance_mi} mi` : null)],
     ["Elevation gain", f.elevation_gain_ft ? `${num(f.elevation_gain_ft)} ft` : null],
     ["Elevation loss", f.elevation_loss_ft ? `${num(f.elevation_loss_ft)} ft` : null],
-    ["Gain per mile", st.gain_per_mile_ft ? `${st.gain_per_mile_ft} ft` : null],
+    ["Gain per mile", perMile(f) ? `${perMile(f)} ft` : null],
     ["High point", f.high_point_ft ? `${num(f.high_point_ft)} ft` : null],
     ["Time limit", f.time_limit_hours ? `${f.time_limit_hours} hours` : null],
     ["Start time", f.start_time],
@@ -638,7 +642,7 @@ ${shopLine(r, { esc, fmtDate, today: buildTime.slice(0, 10) })}` : ""}
 
 <h2>How to train for ${esc(r.name)}</h2>
 <div class="cards">${(c.training_focus || []).map((k) => `<div class="card"><h3>${esc(k.title)}</h3><p>${esc(k.detail)}</p></div>`).join("")}</div>
-${appLine({ esc, appUrl, ct: "raceguide", label: `line:${r.slug}`, lead: `Training for ${shortName(r)} and running all year?` })}
+${appLine({ esc, appUrl, ct: "raceguide", label: `line:${r.slug}`, lead: raceLead(r, shortName(r), buildTime.slice(0, 10)) })}
 ${prepGuidesBlock(r)}
 ${sample ? "" : `<h2>Free preview: the first two weeks</h2>
 ${c.preview?.note ? `<p class="note">${esc(c.preview.note)}</p>` : ""}
@@ -755,17 +759,17 @@ function similarRaces(r, all) {
   return similarMap.get(r.slug) || [];
 }
 
-function listPage({ path, title, h1, intro, description = intro, items, extra = "", start = "", noindex = false, compare = false }) {
+function listPage({ path, title, h1, intro, description = intro, items, extra = "", start = "", noindex = false, compare = false, app = "" }) {
   const byMonth = new Map();
   for (const r of items) { const k = r.edition_date ? monthKey(r.edition_date) : "Date to be announced"; if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(r); }
   const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div><h1>${esc(h1)}</h1><p class="sub">${esc(intro)}</p>
 ${start}<div class="capture noprint${start ? " later" : ""}"><p><b>New race guides every week.</b> Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:top")}</div></section>
 ${compare ? "" : extra}
-${compare ? `${compareBlock(items, { BASE, esc, shortName })}\n<h2>More lists and tools</h2>\n${extra}` : [...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards list">${rs.map(cardHtml).join("")}</div>`).join("")}
+${compare ? `${compareBlock(items, { BASE, esc, shortName })}\n${app}<h2>More lists and tools</h2>\n${extra}` : [...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards list">${rs.map(cardHtml).join("")}</div>`).join("")}
 <h2>New race guides every week</h2><p>Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:end")}
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
   const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: items.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}${BASE}/${r.slug}/`, name: r.name })) };
-  return page({ title, description, path, body, jsonld: [ld], noindex });
+  return page({ title, description, path, body, jsonld: [ld], noindex, smart: true });
 }
 
 // ---------- pages ----------
@@ -783,6 +787,7 @@ const hubChips = (withStates) => `<div class="meta">${[...groups.values()].filte
 ${withStates ? [...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("") : ""}
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
 <a class="chip" href="${BASE}${CALENDAR_PATH}"><b>2027 calendar by month</b></a>${TABLE_ON ? `\n<a class="chip" href="${BASE}${TABLE_PATH}"><b>Entry dates table for your site</b></a>` : ""}
+<a class="chip" href="${BASE}${DATA_PATH}"><b>Race data (CSV)</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${esc(SCORE_URL)}"><b>${SCORE_TEXT}</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
@@ -825,7 +830,8 @@ for (const [s, items] of states) {
   const head = `${name} ${what === "ultramarathons" ? "Ultramarathons" : "Races"} 2027`;
   writeDir(p.slice(0, -1), listPage({ path: p, compare: true, noindex: !stateIndexed(items), title: `${head}: Dates, Climb, Limits, Entry`, h1: `${name} ${what} in 2027`,
     description: listDesc(`${count} in ${name} for 2027`, byNext(items), "Dates, climb, time limits and entry status."),
-    intro: `The ${count} in ${name} we have a full guide for, side by side: 2027 date, usual weather, climb, the pace each time limit asks for, and the entry status from our last check.`, items, extra: listLinks }));
+    intro: `The ${count} in ${name} we have a full guide for, side by side: 2027 date, usual weather, climb, the pace each time limit asks for, and the entry status from our last check.`, items, extra: listLinks,
+    app: stateLead(s, name) && appLine({ esc, appUrl, ct: "races-hub", label: `line:state-${s.toLowerCase()}`, lead: stateLead(s, name) }) }));
   if (stateIndexed(items)) listed(p, items);
 }
 // 2027 ultra calendar plus one page per busy month (months.mjs, job 311). Thin months redirect to the calendar.
@@ -876,6 +882,9 @@ urls.push(`${ORIGIN}${BASE}/share-your-race/`);
 if (TABLE_ON) { writeDir(`${BASE}${TABLE_PATH.slice(0, -1)}`, entryTablePage(races, tableHelp)); urls.push(`${ORIGIN}${BASE}${TABLE_PATH}`); }
 else { const stub = slashStub(`${BASE}/registration-2027`); write(`${BASE}${TABLE_PATH}index.html`, stub); write(`${BASE}${TABLE_PATH.slice(0, -1)}.html`, stub); }
 write(`${BASE}${EMBED_PATH}`, entryEmbed(races, tableHelp)); write(`${BASE}${CSV_PATH}`, entryCsv(races, tableHelp));
+// Open race data (racedata.mjs, test 433): every ultra with the page each figure came from. Before the runner tools, which link to it.
+writeDir(`${BASE}${DATA_PATH.slice(0, -1)}`, raceDataPage(races, { ...tableHelp, table: TABLE_ON })); urls.push(`${ORIGIN}${BASE}${DATA_PATH}`);
+write(`${BASE}${DATA_CSV}`, dataCsv(races, tableHelp));
 
 // Runner tools (toolpages.mjs, tools/*.html): pace calculator, training start dates, finish rates with two CSV files.
 for (const c of [...clashes(races, aidRows), ...dateClashes(races), ...emailClash(), ...(process.env.CHECK_COPIES === "true" ? await outsideClashes(races, aidRows) : [])]) console.log(`::warning::Two of our pages disagree. ${c.replace(/\s+/g, " ")}`);

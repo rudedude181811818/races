@@ -40,6 +40,8 @@ A run with `allow_smaller` ticked does not wait itself; if it shows as cancelled
 and the build log names the lines that can go. Calendar feed and emails read the database, not this file, so put the same fix there too. `MORE`: races without a guide that open soon,
 shown on `/races/registration-2027/#more`; each one leaves by itself after its opening day or lottery close.
 
+`climbing.mjs` names the source of every climbing figure of the 95 to 110 mile races (race page, sign-up page, somebody else's list, or not found again), and the few figures it puts right while the database still has the old text. A new race or a changed figure: read it on the race's page and add or change its line, or the build prints a warning. Kit pages and the finish rates are compared with the same list by `tests/climbing.test.mjs`.
+
 ## Reading the database
 
 Each run reads the database once. `readdb.mjs` (and `get()` in `reels/bot/run.py`) asks a busy database again after 15, 30, 60, 120 and 240
@@ -110,6 +112,12 @@ got wrong or left out. The note goes when the guide is in `READ` there and its c
 `/races/entry-dates-table/` (`entrytable.mjs`) offers the 2027 entry dates as an embed, a copy or a CSV. Other sites point at `/races/embed/entry-dates.html` and
 `/races/data/ultra-entry-dates-2027.csv`: never remove or rename those two. The embed must stay free of trackers, forms and requests to other servers.
 
+## Open race data
+
+`/races/data/` (`racedata.mjs`, test 433) offers every ultra we cover as a table and as `/races/data/ultra-race-data-2027.csv`, under CC BY 4.0. Never remove or rename that file: other sites may point at it.
+Race day, climb, time limit and finish rate are only published with the page they came from: the race's own page first, then its sign-up page, then another list (`facts.sources`; for 95 to 110 miles the list in `climbing.mjs`;
+finish rates from `tools/100-mile-finish-rates-2026.csv`). A source note that names another figure is no source, and a figure without one stays empty.
+
 ## Tests
 
 `guidecheck.mjs` warns in the build log about guides that contradict themselves, show an earlier year's cutoffs as this year's, or never answer refunds, gear, poles, headphones, crew, pacers and drop bags. The guide writer (`races-engine`) carries a copy of the part between the `<guide-rules>` marks.
@@ -125,7 +133,7 @@ headings out of order and controls without a name. It needs `npm install --no-sa
 `appline.mjs` puts one sentence and one App Store link for 100 Mile Coach after the training part of every race guide, on the first 50K list, and on each how-to guide with
 `app_lead:` in its front matter. Clicks are counted as `line:<slug>`. Android phones don't see it. **Switch it off:** set `on: false` in `appline.mjs`.
 
-`smartBar` in the same file is Apple's install bar at the top of Safari on an iPhone (one head tag, test 431), on every page that search engines may show. `janLine` is the
+`smartBar` in the same file is Apple's install bar at the top of Safari on an iPhone (one head tag, test 431), on every page with the site's header except the paid plan, help, unsubscribed and not-found pages (list: `tests/appline.test.mjs`). We can't count its taps: read App Store Connect > Analytics > Acquisition > Campaigns > `smartbanner`, which shows from 5 downloads on. `raceLead`, `stateLead` and `HUB_LEAD` hold the words before the app's name on the most opened pages. `janLine` is the
 "100 miles in January" line on race guides; it leaves by itself after January 10, 2027. Four race guides have a hand-picked search title (`TITLES` in `search.mjs`, test 434).
 
 ## Shop help
