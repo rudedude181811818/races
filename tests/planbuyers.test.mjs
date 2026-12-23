@@ -11,6 +11,7 @@ test("the kit promises only the table the buyer's page can draw", async () => {
   const full = await build(shop()), none = await build(shop(null, (f) => { bear(f).facts.aid_stations = []; })), part = await build(shop(null, (f) => { bear(f).facts.aid_list_note = "Only two stops are confirmed."; }));
   for (const s of [full, none, part]) assert.equal(s.code, 0, s.log);
   const t = (s) => { const g = read(s.out, "bear-100/index.html"); return [words(g), JSON.parse(g.match(/id="yp-data">([\s\S]*?)<\/script>/)[1]).times]; };
+  for (const x of [full, await build(shop(), { env: { PLAN_OFFER: "off" } })]) assert.equal(read(x.out, "bear-100/index.html").split('id="kit"').length, 2, "the race emails link to #kit");
   assert.match(t(full)[0], /Your time at each aid station.*for any goal you type/); assert.match(t(full)[1], /^your time at each aid station/);
   assert.match(t(none)[0], /at the mile marks \(this race has no station list yet\)/); assert.doesNotMatch(t(none)[1], /each aid station/); assert.match(t(part)[1], /the stations we know/);
   assert.match(read(full.out, "plan/index.html"), /assets\/pace\.js/); assert.match(read(full.out, "plan/index.html"), /RACES_BASE="\/races"/); // the table needs both
