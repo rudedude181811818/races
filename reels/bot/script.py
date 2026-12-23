@@ -20,6 +20,7 @@ FORBIDDEN = [
     (r"\b(comment|reply|type|dm|message)\b[^.!?\n]{0,30}\bplan\b", 'asks people to comment "PLAN": nothing answers those comments'),
     (r"\b(miss|missed|skip|skipped|missing)\b[^.!?\n]{0,30}\b(run|runs|workout|day|long run)\b", "says something about a missed run: the app does not change the plan after one"),
     (r"\bplan\b[^.!?\n]{0,30}\b(adapts?|adjusts?|rebuilds?|reshuffles?|changes)\b", "says the plan changes by itself"),
+    (r"\blink\b[^.!?\n]{0,12}\bbio\b", 'says "link in bio": captions name the app on the App Store instead'),
     (r"\bunlimited\b", "promises something unlimited: the chat has a daily limit"),
     (r"\b(guarantee[ds]?|risk[- ]free|100% free)\b", "makes a guarantee"),
     (r"[$€£]\s?\d", "names a price: prices change"),
@@ -195,8 +196,8 @@ def problems_in(s, today=None):
         bad.append("the caption must say we are not affiliated with the race")
     if len(cap) > 2200 or cap.count("#") > 5:
         bad.append("caption: up to 2200 letters and 5 hashtags")
-    if p.get("cta") not in ("bio", "follow"):
-        bad.append("cta must be bio or follow")
+    if p.get("cta") not in ("app", "follow"):
+        bad.append("cta must be app or follow")
     if not bad:
         import run3d
         bad = run3d.problems_in(expand(s))
@@ -234,8 +235,9 @@ def rows(names):
     for n in names:
         s = load(n)
         p = s["post"]
-        post = {**p, "experiment": {"format": s["format"], "style": "3d", "cta": p["cta"], "race_slug": s["course"], "script": n,
-                                    "closing": "app_card" if s["end_card"] else "no_app"}}
+        post = {**p, "experiment": {"story_format": s["format"], "style": "race_data", "cta": p["cta"], "race_slug": s["course"], "script": n, "hook": p["hook"],
+                                    "test": "reel-autofeed: small scripts", "explore": False, "cta_plan_dm": False, "ultra_hook": True, "platforms": ["instagram"],
+                                    "made_by": "reel autofeed", "closing": "app_card" if s["end_card"] else "no_app"}}
         post.pop("cta")
         out.append(f"({lit(n)}, {lit(s['format'])}, {lit(s['course'])}, {lit(s['use_by'])}, {lit(json.dumps(post))})")
     print(",\n".join(out) + "\non conflict (name) do update set format=excluded.format, course=excluded.course, use_by=excluded.use_by, post=excluded.post where reel_scripts.used_at is null;")

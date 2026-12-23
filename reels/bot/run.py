@@ -145,7 +145,7 @@ def words(s):
     return re.sub(r"[^a-z ]", " ", s.lower().replace("-", " ").replace("'", "")).split()
 
 
-def check(cfg, video, times, flat_check=True, script=False):
+def check(cfg, video, times, flat_check=True, script=False):  # script = made from a small script: the stricter checks
     """Returns (facts about the video, list of problems, contact sheet)."""
     import numpy as np
     import soundfile as sf
@@ -168,8 +168,8 @@ def check(cfg, video, times, flat_check=True, script=False):
     audio, _ = sf.read(ROOT / "say.wav", dtype="float32")
     spoken = list(WhisperModel("base.en", compute_type="int8").transcribe(audio, word_timestamps=True)[0])
     heard = " ".join(s.text for s in spoken).strip()
-    script = " ".join(s["say"] for s in cfg["scenes"])
-    match = difflib.SequenceMatcher(None, words(script), words(heard)).ratio()
+    lines = " ".join(s["say"] for s in cfg["scenes"])
+    match = difflib.SequenceMatcher(None, words(lines), words(heard)).ratio()
     if script:
         import qc
         said, wrong = qc.voice_problems(cfg["scenes"], times, [(w.start, w.end, w.word) for s in spoken for w in s.words or []])

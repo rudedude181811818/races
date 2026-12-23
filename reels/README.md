@@ -18,18 +18,18 @@
  "scenes": [{"type": "climb", "say": "...", "from": "Governor", "to": "Kroger", "lines": [["1 in 3 finishers", 118], ["was 50", 150, 1]]}],
  "end_card": true,
  "fine_print": "Not affiliated with the race. 2026 numbers: UltraSignup.",
- "post": {"hook": "...", "caption": "...", "first_comment": "...", "cta": "bio"}
+ "post": {"hook": "...", "caption": "...", "first_comment": "...", "cta": "app"}
 }
 ```
 - `scenes`: 3 to 7, the kinds in `kit3d/README.md`. The first is `climb`, the last two are `finish` and `end`. The app card is not a scene: `end_card` adds it or leaves it out.
 - `format`: race story, weather, cutoff clock, who makes it or pace math. The automatic choice compares these.
 - `use_by`: the day before the next race can change the facts. After it the script is refused until somebody reads the sources again.
-- `cta`: `bio` or `follow`, for the numbers only.
+- `cta`: `app` or `follow`, for the numbers only.
 
 `python3 reels/bot/script.py check` (needs Pillow) says yes or no in seconds, and runs on every pull request.
 
 **It refuses:** a fact without a source page or reading date; a number, on screen or spoken, that is in none of the facts;
-"comment PLAN"; a plan that changes after a missed run or by itself; anything unlimited; prices and guarantees; Western States;
+"comment PLAN"; "link in bio"; a plan that changes after a missed run or by itself; anything unlimited; prices and guarantees; Western States;
 words that would shrink too far to fit; a caption that does not say we are not affiliated; a length outside 20 to 28 seconds.
 It cannot tell whether a source really says what the claim says. A person or Claude reads the page when writing the script.
 
@@ -47,25 +47,27 @@ Render one by hand first, without any switch:
 `insert into reel_jobs (name, config, post) values ('2027-..-hardrock-over-50-s1', '{"style":"3d","script":"hardrock-over-50"}', '{"status":"hold", "scheduled_for":"...", "caption":"...", "hook":"..."}');`
 
 Then the automatic feed:
-1. Open `bot/autofeed.sql`. Fill in the view `reel_results`: one row per Reel posted at least 48 hours ago, with its script name
-   (`experiment.script`), format, race and views at 48 hours. Compare it with last week's numbers by eye.
-2. Check that the job status names match `reel_tick()`: the file expects `ready` while waiting and `failed` after a failed check.
-3. Run the file. Then run the output of `python3 reels/bot/script.py rows` to load the scripts.
-4. `select * from reel_pick();` shows the next Reel and the reason. Nothing is made yet.
-5. `update reel_feed set on_air = true;` and `select cron.schedule('reel-autofeed', '17 13 * * *', 'select reel_autofeed()');`
-6. New Reels are saved on `hold`. When two have come out well: `update reel_feed set post_status = 'queued';` and nobody needs to look.
+1. Run `bot/autofeed.sql`. `select * from reel_results;` and `select * from reel_calendar where at > now() order by at;` must look like the real numbers and the real queue.
+2. Run the output of `python3 reels/bot/script.py rows` to load the scripts. Mark the ones already made by hand:
+   `update reel_scripts set used_at = now() where name in (...);`
+3. `select * from reel_pick();` shows the next Reel and the reason. Nothing is made yet.
+4. `update reel_feed set on_air = true where one;` and the `cron.schedule` line at the end of the file. Every run writes its answer in `aimax_runs`.
+5. New Reels are saved on `hold`, and the daily look check of the Instagram bot releases them. After some good ones:
+   `update reel_feed set post_status = 'queued' where one;` and nobody needs to look.
 
-**Off:** `update reel_feed set on_air = false;` It also switches itself off after two failed Reels in a row.
+**Off:** `update reel_feed set on_air = false where one;` It also switches itself off after two failed Reels in a row, or when its last 6 Reels average under 400 views.
 **Remove:** the last lines of `autofeed.sql`. Old jobs with a full race.json keep working either way.
 
 ## How it chooses the next one
-1. Every format gets a score: its average views at 48 hours, counted as if it also had 3 ordinary posts. So one lucky video does not decide.
-2. The best score goes next, but not the same race twice in a row.
-3. Every 4th Reel is the format with the fewest results, so new ideas get a chance.
-4. A format with 3 or more posts under 400 views on average is dropped (`stop_below`).
-5. The reason is saved with the post, in `experiment.picked_because`.
+1. The day: the first of the next 14 days with a free place (4:40 PM, then 7:10 AM Central). Never more than 2 Reels a day, counting everybody's and the ones on hold.
+   At least 2 days between two automatic ones (`every_days`).
+2. Never a race that is also on the calendar that day, the day before or the day after.
+3. Every format gets a score: its average views at 48 hours, counted as if it also had 3 ordinary posts. So one lucky video does not decide. The best score goes next.
+4. Every 4th Reel is the format with the fewest results, so new ideas get a chance.
+5. A format with 3 or more posts under 400 views on average is dropped (`stop_below`).
+6. The reason is saved with the post, in `experiment.picked_because`.
 
-It keeps a week filled, one Reel every 2 days (`every_days`). Twelve scripts last about 24 days, so add new ones before that.
+When every script is used it says "the bank is empty". New scripts are new files here, then step 2 again.
 
 ## Cost
 This repository is public, so GitHub Actions is free on standard machines, without a monthly limit. If it is ever made private the

@@ -35,6 +35,7 @@ class Checker(unittest.TestCase):
         self.refuse(cap("Comment the word PLAN below."), "PLAN")
         self.refuse(cap("Miss a run and the plan changes."), "missed run")
         self.refuse(cap("Your plan adapts to you."), "changes by itself")
+        self.refuse(cap("The link is in our bio."), "App Store")
         self.refuse(cap("Unlimited chat with your coach."), "daily limit")
         self.refuse(cap("Now $4.99."), "price")
         self.refuse(lambda s: s["post"].update(first_comment="Like Western States?"), "permission")
@@ -114,6 +115,22 @@ class Finished(unittest.TestCase):
         self.assertIn("must be 1080x1920", self.film(",scale=540:960"))
         self.assertIn("must be 20 to 28", self.film(",trim=duration=12", "sine=f=300:d=12"))
         self.assertIn("no sound from 8", self.film("", self.SOUND + ",volume=0:enable='gt(t,8)'"))
+
+    def test_a_full_config_keeps_the_loose_checks(self):
+        """Jobs that are not made from a small script have no length_s and read their own speech less strictly."""
+        import types
+        from unittest import mock
+        word = types.SimpleNamespace(text=" Hello there runners", words=[])
+        whisper = types.SimpleNamespace(WhisperModel=lambda *a, **k: types.SimpleNamespace(transcribe=lambda *a, **k: ([word], None)))
+        sound = types.SimpleNamespace(read=lambda *a, **k: (None, 16000))
+        self.film()
+        cfg, work = {"scenes": [{"say": "Hello there runners"}]}, Path(self.dir.name)
+        with mock.patch.dict(sys.modules, {"faster_whisper": whisper, "soundfile": sound}), mock.patch.object(run, "ROOT", work):
+            facts, bad, _ = run.check(cfg, work / "v.mp4", [[0, 21]], flat_check=False)
+            self.assertEqual(facts["speech_match"], 1)
+            self.assertFalse([b for b in bad if "loudness" not in b], bad)
+            strict = run.check({**cfg, "length_s": [22, 28]}, work / "v.mp4", [[0, 21]], flat_check=False, script=True)[1]
+            self.assertIn("must be 22 to 28", " ".join(strict))
 
     def test_voice(self):
         scenes, times = [{"say": "In nineteen eighty-one, nobody finished."}, {"say": "Would you have packed a light?"}], [[0, 3], [3, 5]]
