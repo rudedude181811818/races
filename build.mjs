@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
+import { raceWeather } from "./raceweather.mjs";
 import { regType, entryStatus, buildTime, DAY } from "./entrystatus.mjs";
 import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
 import { refusal, usableRaces, skippedRaces, offerKeys, lastCount, lastOffers } from "./publishguard.mjs";
@@ -635,6 +636,7 @@ ${w ? `<h2>Race-day weather history</h2>
 <div class="stat"><small>Coldest night</small><b>${w.coldest_f}°F</b></div>
 <div class="stat"><small>Days with rain</small><b>${w.rain_day_pct}%</b></div></div>
 <p class="note">Daily highs and lows in ${esc(r.city || "the start town")} for the 7 days around race day, ${esc(w.years)} (${w.days} days, Open-Meteo historical data). Conditions on the course can be very different from the start town, especially in canyons and at altitude.</p>
+${raceWeather(r, { esc })}
 ${shopLine(r, { esc, fmtDate, today: buildTime.slice(0, 10) })}` : ""}
 
 <h2>What makes this race hard</h2>

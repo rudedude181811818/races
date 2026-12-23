@@ -19,7 +19,7 @@ export const bonusLine = (label) => label ? `${label}. It is up to you: if you t
 export function planRace(r, name = r.name) {
   const f = r.facts || {}, w = r.weather || {}, n = (v) => Number(v) || null, gap = n(r.content?.stats?.longest_gap?.miles), hard = (r.content?.key_challenges || []).map((k) => k.title).join(" ");
   return { name, date: r.edition_date || null, distance: Number(f.distance_mi || r.distance_mi || 0), gain: n(f.elevation_gain_ft), loss: n(f.elevation_loss_ft), limit: n(f.time_limit_hours),
-    ...(r.date_estimated ? { est: 1 } : {}), ...(gap >= 7 && gap < 25 && !f.aid_list_note ? { gap } : {}), ...(w.avg_high_f >= 80 || w.hottest_f >= 95 || /\bheat\b|\bhot\b/i.test(hard) ? { hot: 1 } : {}), ...(nightStart(f.start_time) ? { night: 1 } : {}), ...(n(f.high_point_ft) >= 8000 ? { high: n(f.high_point_ft) } : {}) };
+    ...(r.date_estimated ? { est: 1 } : {}), ...(gap >= 7 && gap < 25 && !f.aid_list_note ? { gap } : {}), ...(w.avg_high_f >= 80 || w.hottest_f >= 95 || f.race_weather?.hot === true || /\bheat\b|\bhot\b/i.test(hard) ? { hot: 1 } : {}), ...(nightStart(f.start_time) ? { night: 1 } : {}), ...(n(f.high_point_ft) >= 8000 ? { high: n(f.high_point_ft) } : {}) };
 }
 
 /** Does the race start in the afternoon, evening or deep night? Reads the first clock time in "7:00 PM Friday" or "16:00". */
