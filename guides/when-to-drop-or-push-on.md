@@ -81,4 +81,4 @@ A did-not-finish is one of the best teachers in running. When you are rested, wr
 
 **Try to fix first:** low energy, stomach issues, cold, sleepiness, blisters, sore legs, missed time goals.
 
-**Before you drop:** reach an aid station, eat, drink, warm up, check the cutoff math, ask someone you trust.
+**Before you drop:** reach an aid station, eat, drink if you are thirsty, warm up, check the cutoff math, ask someone you trust.

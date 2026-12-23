@@ -26,7 +26,7 @@ Eat a little every 20 to 30 minutes instead of a lot once an hour.
 
 ## Sample schedule
 
-**Hour 1:** Start easy and drink. Take your first gel or snack around 30 to 45 minutes in. It is easy to skip food when you feel great, so don't.
+**Hour 1:** Start easy, and drink when you are thirsty. Take your first gel or snack around 30 to 45 minutes in. It is easy to skip food when you feel great, so don't.
 
 **Hours 2 to 4:** Settle into the rhythm. Something every 20 to 30 minutes: a gel, a few chews, or a bite of a bar. Drink when you are thirsty and add electrolytes.
 

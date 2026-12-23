@@ -62,7 +62,7 @@ Pacers and crew should watch for these signs, because a cold runner is often the
 - Stay dry. Vent early and change wet layers before dark.
 - Three layers: wicking base, warm middle, wind and water shell.
 - Pack for hiking pace, with a dry kit and a puffy in your sunset drop bag.
-- Eat on schedule, take a few sips when you eat, do not force fluids, and take the hot broth.
+- Eat on schedule, check your thirst each time you eat, do not force fluids, and take the hot broth.
 - Keep aid station stops short and put a jacket on first.
 - Fumbling, stumbling, and mumbling mean stop and rewarm now.
 
