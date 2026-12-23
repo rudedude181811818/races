@@ -120,15 +120,15 @@
   },
   {
    "type": "end",
-   "say": "Which year would you have been in?",
+   "say": "Which year would you have picked?",
    "hold": 0.4,
    "lines": [
     [
-     "Would you be in",
-     120
+     "Which year would",
+     118
     ],
     [
-     "the 93?",
+     "you pick?",
      160,
      1
     ]
@@ -139,8 +139,8 @@
  "fine_print": "Not affiliated with the race. Facts: badwater.com results.",
  "post": {
   "hook": "23 runners out. A year later, only 6.",
-  "caption": "23 runners out. A year later, only 6. Which year would you have been in?\n\nBadwater 135, California\n2024: 97 started, 74 finished\n2025: 99 started, 93 finished\n\nFollow for more race stories, up close.\n\nWe're not affiliated with the race. Facts are from the results list on badwater.com. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
-  "first_comment": "Which year would you have been in?",
+  "caption": "23 runners out. A year later, only 6. Which year would you have picked?\n\nBadwater 135, California\n2024: 97 started, 74 finished\n2025: 99 started, 93 finished\n\nFollow for more race stories, up close.\n\nWe're not affiliated with the race. Facts are from the results list on badwater.com. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
+  "first_comment": "Which year would you have picked?",
   "cta": "follow"
  }
 }
