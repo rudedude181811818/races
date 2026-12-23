@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "course": "badwater-135",
+ "format": "who makes it",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "2024: 97 starters, 74 official finishers (76.3%), so 23 did not finish. 2025: 99 starters, 93 official finishers (94%), so 6 did not finish. July races",
+   "source": "https://www.badwater.com/?p=6",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "The race is 135 miles and starts at -282 ft",
+   "source": "https://www.badwater.com/event/badwater-135/",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "One summer, Death Valley stopped twenty-three runners. The next summer, only six.",
+   "from": "Panamint Springs",
+   "to": "Father Crowley",
+   "yaw": [
+    250,
+    280
+   ],
+   "hour": [
+    5.6,
+    6.8
+   ],
+   "lines": [
+    [
+     "One year: 23 out",
+     116
+    ],
+    [
+     "Next year:",
+     116
+    ],
+    [
+     "only 6",
+     160,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "This is Badwater. A hundred and thirty-five miles, in July.",
+   "at": "Towne Pass",
+   "label": "Towne Pass",
+   "yaw": [
+    200,
+    250
+   ],
+   "hour": [
+    17,
+    18
+   ],
+   "lines": [
+    [
+     "Badwater 135",
+     146
+    ],
+    [
+     "miles, in July",
+     124,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "field",
+   "say": "Twenty twenty-four. Ninety-seven started. Seventy-four finished.",
+   "start": 97,
+   "finish": 74,
+   "started": "started in 2024",
+   "finished": "finished in 2024",
+   "yaw": [
+    288,
+    292
+   ],
+   "drop_at": 2.4
+  },
+  {
+   "type": "finish",
+   "say": "Twenty twenty-five. Ninety-nine started. Ninety-three made it.",
+   "label": "Whitney Portal",
+   "yaw": [
+    262,
+    284
+   ],
+   "hour": [
+    16.6,
+    18.0
+   ],
+   "dist": [
+    6400,
+    8600
+   ],
+   "up": [
+    2000,
+    2900
+   ],
+   "lines": [
+    [
+     "2025: 99 started",
+     116
+    ],
+    [
+     "93 finished",
+     150,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Which year would you have picked?",
+   "hold": 0.4,
+   "lines": [
+    [
+     "Which year would",
+     118
+    ],
+    [
+     "you pick?",
+     160,
+     1
+    ]
+   ]
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. Facts: badwater.com results.",
+ "post": {
+  "hook": "23 runners out. A year later, only 6.",
+  "caption": "23 runners out. A year later, only 6. Which year would you have picked?\n\nBadwater 135, California\n2024: 97 started, 74 finished\n2025: 99 started, 93 finished\n\nFollow for more race stories, up close.\n\nWe're not affiliated with the race. Facts are from the results list on badwater.com. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
+  "first_comment": "Which year would you have picked?",
+  "cta": "follow"
+ }
+}

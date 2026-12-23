@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "course": "pikes-peak-marathon",
+ "format": "cutoff clock",
+ "use_by": "2027-09-10",
+ "facts": [
+  {
+   "claim": "Course info page, December 2026, marathon time limits from the start: A-Frame, mile 10.2, 4:30 (4 hours 30 minutes, four and a half). Summit 6:15 (6 hours 15 minutes, six and a quarter). Finish 10 hours",
+   "source": "https://www.pikespeakmarathon.org/course-info.html",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "The summit is 14,115 ft up and 13.32 miles (13.3, about 13) from the start in Manitou Springs. The race turns around there",
+   "source": "https://www.pikespeakmarathon.org/course-info.html",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "Six and a quarter hours to the top. Or your marathon is over.",
+   "from": "Barr Camp",
+   "to": "Summit",
+   "yaw": [285, 250],
+   "hour": [6.2, 7.6],
+   "dist": [8200, 6200],
+   "up": [2700, 2000],
+   "lines": [
+    ["6 hours 15", 150, 1],
+    ["to the top, or", 110],
+    ["you're out", 130]
+   ]
+  },
+  {
+   "type": "stat",
+   "say": "It is thirteen miles, and almost all of it goes up.",
+   "number": 13,
+   "size": 330,
+   "from": "Barr Trail",
+   "to": "Barr Camp",
+   "yaw": [262, 238],
+   "hour": [7.4, 8.2],
+   "dist": [6600, 6000],
+   "up": [2300, 2000],
+   "lines": [
+    ["miles, almost", 84],
+    ["all of it up", 84]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "Near the tree line, at mile ten, you have four and a half hours.",
+   "at": "A-Frame",
+   "label": "A-Frame shelter",
+   "yaw": [235, 265],
+   "hour": [8.0, 8.8],
+   "dist": [6200, 5000],
+   "up": [1900, 1500],
+   "lines": [
+    ["Mile 10.2", 112],
+    ["4 hours 30", 150, 1]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "Then the summit. Six fifteen. And you are only halfway.",
+   "at": "Summit",
+   "label": "Pikes Peak, 14,115 ft",
+   "yaw": [300, 250],
+   "hour": [8.6, 9.4],
+   "dist": [7600, 5600],
+   "up": [2100, 1500],
+   "lines": [
+    ["The top: 6:15", 120],
+    ["and only halfway", 118, 1]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "You have ten hours for the whole race.",
+   "label": "Manitou Springs",
+   "yaw": [236, 250],
+   "hour": [16.6, 18.0],
+   "dist": [6400, 8200],
+   "up": [1700, 2300],
+   "lines": [
+    ["Back down by", 112],
+    ["10 hours", 160, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Would you make the top in time?",
+   "lines": [
+    ["Would you make", 124],
+    ["it in time?", 150, 1]
+   ]
+  }
+ ],
+ "end_card": false,
+ "fine_print": "Not affiliated with the race. Facts: pikespeakmarathon.org.",
+ "post": {
+  "hook": "6 hours 15 minutes to the top, or your marathon is over. Would you make it?",
+  "caption": "6 hours 15 minutes to the top, or your marathon is over. Would you make it?\n\nFollow for more mountain races, up close.\n\nPikes Peak Marathon, Colorado\nA-Frame, mile 10.2: 4:30\nSummit, 14,115 ft: 6:15\nThe whole race: 10 hours\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Time limits are from pikespeakmarathon.org, December 2026. The course line is approximate.\n\n#marathon #trailrunning #running",
+  "first_comment": "Would you make the top in time?",
+  "cta": "follow"
+ }
+}

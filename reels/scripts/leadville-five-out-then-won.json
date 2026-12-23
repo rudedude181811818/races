@@ -1,0 +1,154 @@
+{
+ "version": 1,
+ "course": "leadville-100",
+ "format": "race story",
+ "use_by": "2027-08-10",
+ "facts": [
+  {
+   "claim": "1992: five (5) Raramuri (Tarahumara) runners from Mexico were entered in the Leadville 100, and all of them dropped out in mid-race: 0 of 5 finished. 1993: a team of six came back. Spokesman-Review, April 23, 1995",
+   "source": "https://www.spokesman.com/stories/1995/apr/23/hard-life-has-made-runners-formidable",
+   "second": "https://en.wikipedia.org/wiki/Leadville_Trail_100",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "1993: the team finished 1, 2 and 5 (1st, 2nd and 5th). No runner is named in the video",
+   "source": "https://www.leadvilleraceseries.com/?p=5017",
+   "second": "https://www.irunfar.com/unforgettable-moments-in-ultrarunning-1994-leadville-100-mile",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "1992: the trail was new to them. 1993: the winning time was 20:03:33. Wikipedia: all five of 1992 were out before halfway. The race series tells of lights, shoes, food and language problems, but under 1993, so the video names only the new trail",
+   "source": "https://en.wikipedia.org/wiki/Leadville_Trail_100",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "All five dropped out. A year later, the team came back and won.",
+   "from": "Winfield",
+   "to": "Hope Pass",
+   "yaw": [
+    25,
+    -15
+   ],
+   "hour": [
+    6.2,
+    7.4
+   ],
+   "lines": [
+    [
+     "All 5 dropped OUT.",
+     108
+    ],
+    [
+     "A year later, the",
+     104
+    ],
+    [
+     "team WON.",
+     150,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "This is the Leadville One Hundred. In nineteen ninety-two, five runners came from Mexico.",
+   "sub": "Today's usual course shown",
+   "yaw": [
+    170,
+    184
+   ],
+   "hour": [
+    7,
+    8.4
+   ],
+   "start_label": "Leadville",
+   "lines": [
+    [
+     "Leadville 100",
+     150
+    ],
+    [
+     "1992",
+     130,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "The trail was new to them. None of the five reached the finish.",
+   "at": "Hope Pass",
+   "label": "Hope Pass",
+   "yaw": [
+    200,
+    250
+   ],
+   "hour": [
+    17.8,
+    19.0
+   ],
+   "lines": [
+    [
+     "Finished in 1992:",
+     112
+    ],
+    [
+     "0 of 5",
+     170,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "In nineteen ninety-three, the team took first, second and fifth.",
+   "label": "Leadville",
+   "yaw": [
+    232,
+    262
+   ],
+   "hour": [
+    5.7,
+    7.0
+   ],
+   "lines": [
+    [
+     "In 1993 they came",
+     108
+    ],
+    [
+     "1st, 2nd, 5th",
+     140,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "What would you try again?",
+   "hold": 0.4,
+   "lines": [
+    [
+     "What would you",
+     120
+    ],
+    [
+     "try again?",
+     150,
+     1
+    ]
+   ]
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Facts: race series, Spokesman-Review.",
+ "post": {
+  "hook": "All 5 dropped OUT. A year later, the team WON.",
+  "caption": "All 5 dropped OUT. A year later, the team WON. What would you try again?\n\nLeadville 100, Colorado\n1992: five Rarámuri (Tarahumara) runners came from Mexico. The trail was new to them, and none finished\n1993: the team came back with six runners. They came 1st, 2nd and 5th\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from leadvilleraceseries.com, the Spokesman-Review (1995) and Wikipedia. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
+  "first_comment": "What would you try again?",
+  "cta": "app"
+ }
+}

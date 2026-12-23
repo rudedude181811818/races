@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "course": "badwater-135",
+ "format": "race story",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "1989: 7 started, 4 finished, one runner disqualified for using cross-country skis on part of the course",
+   "source": "https://www.badwater.com/?p=6",
+   "read": "2026-12-22"
+  },
+  {
+   "claim": "Towne Pass is about 4,956 ft high, read from the elevation data",
+   "source": "https://registry.opendata.aws/terrain-tiles/",
+   "read": "2026-12-22"
+  },
+  {
+   "claim": "The start is at -282 ft",
+   "source": "https://en.wikipedia.org/wiki/Badwater_Ultramarathon",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "Someone tried to cross Death Valley on skis.",
+   "from": "Furnace Creek",
+   "to": "Stovepipe Wells",
+   "yaw": [330, 296],
+   "hour": [6.0, 7.2],
+   "dist": [8200, 6400],
+   "up": [2000, 1500],
+   "lines": [
+    ["Someone tried to", 110],
+    ["cross Death Valley", 104],
+    ["on SKIS", 170, 1]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "It was the Badwater race, in nineteen eighty-nine.",
+   "sub": "Death Valley, California. Today's route",
+   "yaw": [300, 288],
+   "hour": [16.4, 17.6],
+   "start_label": "Badwater, -282 ft",
+   "lines": [
+    ["Badwater, 1989", 140]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "He used cross-country skis for part of the course. The race disqualified him.",
+   "at": "Towne Pass",
+   "label": "Towne Pass, 4,956 ft",
+   "yaw": [200, 250],
+   "hour": [7.0, 8.0],
+   "lines": [
+    ["Cross-country skis", 104],
+    ["Disqualified", 140, 1]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "Seven people started that year, and four finished.",
+   "label": "Whitney Portal",
+   "yaw": [262, 284],
+   "hour": [16.6, 18.0],
+   "dist": [6400, 8600],
+   "up": [2000, 2900],
+   "lines": [
+    ["7 started", 130],
+    ["4 finished", 150, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Smart, or cheating?",
+   "lines": [
+    ["Smart, or", 150],
+    ["cheating?", 150, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. Facts: badwater.com.",
+ "post": {
+  "hook": "Someone tried to cross Death Valley on SKIS.",
+  "caption": "Someone tried to cross Death Valley on SKIS.\n\nFollow for more race stories, up close.\n\nBadwater, 1989\nCross-country skis on part of the course: disqualified\n7 started, 4 finished\n\nWe're not affiliated with the race. Facts are from badwater.com. The course line is approximate.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "Smart, or cheating?",
+  "cta": "follow"
+ }
+}

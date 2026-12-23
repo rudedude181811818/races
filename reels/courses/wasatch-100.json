@@ -1,0 +1,53 @@
+{
+ "name": "Wasatch Front 100",
+ "bounds": [41.09, 40.44, -112.0, -111.38],
+ "zoom": 13,
+ "route_step": 2,
+ "snap_m": 1200,
+ "waypoints": [
+  ["Start", 41.0467, -111.9049, 4887, "x", 0],
+  ["Ridge", 41.04, -111.846, 9000, "p", null],
+  ["Grobben's", 41.005, -111.825, null, "a", 11.5],
+  ["Bountiful B", 40.953, -111.802, 8160, "a", 16.6],
+  ["Sessions", 40.905, -111.775, 8320, "a", 20.9],
+  ["Big Mountain", 40.8278, -111.6536, 7420, "x", 31.9],
+  ["Alexander", 40.768, -111.612, null, "a", 40.7],
+  ["Lamb's Canyon", 40.7545, -111.65, 6000, "a", 47.5],
+  ["Lambs pass", 40.7, -111.662, 8100, "p", null],
+  ["Upper Big Water", 40.684, -111.647, 7600, "a", 56.4],
+  ["Desolation Lake", 40.657, -111.606, 9240, "a", 61.3],
+  ["Scotts", 40.622, -111.562, 9900, "a", 65.3],
+  ["Brighton", 40.598, -111.5835, 8770, "x", 69.3],
+  ["Point Supreme", 40.578, -111.598, 10462, "a", null],
+  ["Ant Knolls", 40.557, -111.587, 9050, "a", 74.1],
+  ["Pole Line", 40.539, -111.57, 8925, "p", 77.2],
+  ["Rock Springs", 40.522, -111.553, 9400, "a", 81.2],
+  ["Little Deer Creek", 40.485, -111.56, null, "a", 88.3],
+  ["Decker", 40.462, -111.525, null, "a", 94.8],
+  ["Soldier Hollow", 40.4815, -111.4985, 5600, "x", 100]
+ ],
+ "start_hour": 5,
+ "look": {
+  "treeline_ft": 10700,
+  "snow": 0,
+  "fall": 0.45,
+  "dry": 0.7,
+  "sun_declination": 5,
+  "far_m": 110000,
+  "fog_base_m": 2300,
+  "pad": 11000
+ },
+ "over": {
+  "yaw": 0,
+  "dist": 60000,
+  "up": 47000,
+  "fog": 0.012,
+  "shift_m": [4500, 0]
+ },
+ "towns": [
+  ["Start", 1500, 150],
+  ["Brighton", 350, 60],
+  ["Soldier Hollow", 1500, 90]
+ ],
+ "music": "tip-4-tokyo-dreams"
+}

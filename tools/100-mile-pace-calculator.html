@@ -1,0 +1,176 @@
+---
+title: 100 Mile Pace Calculator: Aid Station Times and Cutoffs
+description: Free 100-mile pace calculator. Pick a goal time and see your pace for every section, each aid station arrival, cutoff margins and hours in the dark.
+crumb: Tools
+---
+<style>
+.tool .pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tool .pre button{min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--brown);background:#141414;color:var(--ink);font:600 16px "Source Sans 3",system-ui,sans-serif;cursor:pointer}.tool .pre button[aria-pressed=true]{background:var(--brown);color:#0a0a0a}.tool .sum{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:18px 0 6px}@media(min-width:760px){.tool .sum{grid-template-columns:repeat(4,1fr)}}.tool .sum div{background:var(--rest);border-radius:8px;padding:10px 12px}.tool .sum b{display:block;font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.tool .sum span{font-size:14px;color:var(--soft)}.tool .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#141414}.tool table{border-collapse:collapse;width:100%;font-size:15px}.tool th,.tool td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.tool th{background:#1c1c1c;font-size:14px;white-space:nowrap}.tool td small{display:block;color:var(--soft);font-size:13px}.tool tr.dark td{background:#101722}.tool tr.fin td{font-weight:700}.tool .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:1px 6px;margin-top:3px}.tool .tag.n{background:#9db7e6;color:#0a0a0a}.tool .tag.w{background:#3a2a08;color:#f5c26b}.tool .tag.x{background:#ef5350;color:#0a0a0a}.tool .tag.o{background:#1f2b0d;color:#b9dd6a}.tool .note{font-size:15px;color:var(--soft)}.tool .two3{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:760px){.tool .two3{grid-template-columns:repeat(3,1fr)}}.tool .static td,.tool .static th{font-size:16px}@media print{.tool .noprint{display:none}.tool .tw{overflow:visible;border:0}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"100 Mile Pace Calculator","url":"https://100milesupply.com/races/100-mile-pace-calculator/","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"100 Mile Supply","url":"https://100milesupply.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What pace is a 24-hour 100 miler?","acceptedAnswer":{"@type":"Answer","text":"14:24 per mile on average (8:57 per kilometer), counting every minute at aid stations. Because almost everyone slows down, the first half usually has to be faster than that and the second half slower."}},
+{"@type":"Question","name":"What pace do I need to finish a 100 miler in 30 hours?","acceptedAnswer":{"@type":"Answer","text":"18:00 per mile on average (11:11 per kilometer), including aid station stops."}},
+{"@type":"Question","name":"What pace is a 36-hour 100 miler?","acceptedAnswer":{"@type":"Answer","text":"21:36 per mile on average (13:25 per kilometer), including aid station stops."}},
+{"@type":"Question","name":"How does the calculator handle slowing down?","acceptedAnswer":{"@type":"Answer","text":"It spreads your goal time so each mile takes a little longer than the one before. With the default setting about 47 percent of your time goes to the first half and 53 percent to the second. It does not know about climbs, heat, altitude or how long you sit at aid stations."}}]}</script>
+<!-- body -->
+<section class="hero"><div class="wrap"><h1>100 mile pace calculator</h1>
+<p class="lead">Pick a goal time. See your pace for every section, when you reach each aid station, how much time you have on each cutoff, and how many hours you'll be running with a headlamp.</p></div></section>
+
+<section class="noprint"><div class="wrap"><div class="card">
+<div class="fields two">
+<div><label for="race">Race</label><select id="race"></select><p id="rn" class="note" style="margin:6px 0 0" hidden>Miles and cutoffs copied from the race's public pages, some from earlier years. Check the official race website before you rely on them.<span id="rz" hidden> The clocks go back an hour at 2:00 AM on Sunday during this race. Arrival times after that are on the new time. Ask the race if its cutoffs include the extra hour: we do not count on it.</span></p></div>
+<div><label for="dist">Distance in miles</label><input id="dist" type="number" inputmode="decimal" min="20" max="250" step="0.1" value="100"></div>
+</div>
+<div style="margin-top:16px"><label for="goal">Goal time in hours <small>For example 23.5 is 23 hours 30 minutes.</small></label><input id="goal" type="number" inputmode="decimal" min="10" max="60" step="0.25" value="30">
+<div class="pre" role="group" aria-label="Goal time presets"><button type="button" data-g="24">Sub-24 hours</button><button type="button" data-g="30">30 hours</button><button type="button" data-g="36">36 hours</button><button type="button" data-g="cut" id="gcut" hidden>The cutoff</button></div></div>
+<div class="fields two" style="margin-top:16px">
+<div><label for="fade">How much you slow down</label><select id="fade"><option value="e">Not at all (even pace)</option><option value="l" selected>Some (most runners)</option><option value="m">A lot (hot, hilly or first 100)</option></select></div>
+<div><label for="start">Start time</label><input id="start" type="time" value="06:00"></div>
+</div>
+<div class="fields two" style="margin-top:16px">
+<div><label for="dusk">Dark from <small>When you'll need a headlamp</small></label><input id="dusk" type="time" value="19:30"></div>
+<div><label for="dawn">Light again at</label><input id="dawn" type="time" value="06:30"></div>
+</div>
+<p class="msg err" id="err" role="status" hidden></p>
+</div></div></section>
+
+<section><div class="wrap">
+<h2 id="ttl">Your pace plan</h2>
+<div class="sum" id="sum"></div>
+<div class="tw"><table id="tbl"><thead><tr><th>Point</th><th>Arrive</th><th>Race clock</th><th>Section pace</th><th>Cutoff</th></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:10px">Times include time at aid stations. The calculator doesn't know about climbs, heat, altitude or how long you stop, so treat it as a starting plan and adjust it with your race's course profile.</p>
+<div class="btnrow noprint"><button class="btn" id="share" type="button">Copy a link to this plan</button><button class="btn alt" id="print" type="button">Print it</button><span id="sm" class="msg ok" role="status" hidden></span></div>
+</div></section>
+
+<section class="noprint" id="getchart"><div class="wrap"><div class="card">
+<h2 id="eh" style="margin-top:0">Get this race's pace chart by email</h2>
+<p id="ep">We'll email you the aid station chart for three finish goals with the spare time before each cutoff, then a few short emails: what decides the race, our paid race plan if you want one, and taper, fueling, drop bag and race-week reminders counted back from race day.</p>
+<form id="ef" novalidate><label for="em">Your email</label><input id="em" type="email" name="email" required autocomplete="email" placeholder="you@email.com">
+<div class="btnrow"><button class="btn" id="eb" type="submit">Email me the pace chart</button></div></form>
+<p class="msg" id="emsg" role="status" hidden></p>
+<p class="note" style="margin:10px 0 0">Free. One-click unsubscribe in every email. We only use your email for these race emails (<a href="/races/legal/">privacy</a>).</p>
+</div></div></section>
+
+<section><div class="wrap"><h2>Average pace for common 100-mile goal times</h2>
+<p>Average pace over 100 miles, with every minute at aid stations counted. Because almost everyone slows down, you'll run the first half faster than this and the second half slower.</p>
+<div class="tw"><table class="static"><thead><tr><th>Finish time</th><th>Per mile</th><th>Per km</th><th>Halfway at (some slowdown)</th></tr></thead><tbody>
+<tr><td>20 hours</td><td>12:00</td><td>7:27</td><td>9h 28m</td></tr>
+<tr><td>22 hours</td><td>13:12</td><td>8:12</td><td>10h 24m</td></tr>
+<tr><td><b>24 hours</b></td><td><b>14:24</b></td><td><b>8:57</b></td><td>11h 21m</td></tr>
+<tr><td>26 hours</td><td>15:36</td><td>9:42</td><td>12h 18m</td></tr>
+<tr><td>28 hours</td><td>16:48</td><td>10:26</td><td>13h 15m</td></tr>
+<tr><td><b>30 hours</b></td><td><b>18:00</b></td><td><b>11:11</b></td><td>14h 11m</td></tr>
+<tr><td>32 hours</td><td>19:12</td><td>11:56</td><td>15h 8m</td></tr>
+<tr><td>34 hours</td><td>20:24</td><td>12:41</td><td>16h 5m</td></tr>
+<tr><td><b>36 hours</b></td><td><b>21:36</b></td><td><b>13:25</b></td><td>17h 2m</td></tr>
+</tbody></table></div></div></section>
+
+<section><div class="wrap"><h2>How to use the numbers</h2><div class="two3">
+<div class="card"><h3>Bank time in daylight, not speed</h3><p>The plan puts a little more of your race in the first half because you will slow down. That margin should come from short aid stops and steady hiking, not from running the early miles hard.</p></div>
+<div class="card"><h3>Watch the closest cutoff</h3><p>The cutoff that matters is the one with the smallest buffer, and it's often in the middle of the night, not at the finish. Know which one it is before you start, and tell your crew.</p></div>
+<div class="card"><h3>Plan the dark hours</h3><p>Night slows most people down. Look at which sections you run with a headlamp, pack a spare light, and expect those section paces to be your slowest.</p></div>
+</div></div></section>
+
+<section class="noprint"><div class="wrap"><div class="card"><h2>Hand it to your crew</h2><p>The free crew sheet turns the same race into a page your crew can open on race day: when to be at each stop, what to bring, and an update button that shifts the times if you're ahead or behind.</p><div class="btnrow"><a class="btn" id="crewl" href="https://100mile.ai-systems.cc/crew-sheet/?utm_source=races&amp;utm_medium=tool">Make a crew sheet</a><a class="btn alt" href="/races/guides/how-to-pace-a-100-mile-race/">Read: how to pace a 100-mile race</a></div></div></div></section>
+
+<section><div class="wrap"><h2>Questions runners ask</h2>
+<details><summary>What pace is a 24-hour 100 miler?</summary><p>14:24 per mile on average (8:57 per kilometer), counting every minute at aid stations. With some slowdown you'd reach halfway in about 11 hours 21 minutes and need about 12 hours 39 minutes for the second half.</p></details>
+<details><summary>What pace do I need for a 30-hour finish?</summary><p>18:00 per mile on average (11:11 per kilometer). Thirty hours is the finish cutoff at several well-known 100s, including Western States, Leadville and Vermont, so many first-timers plan around it. Plan to finish with time to spare, not right at it.</p></details>
+<details><summary>How does the calculator handle slowing down?</summary><p>It spreads your goal time so each mile takes a little longer than the one before. On "some", about 47 percent of your time goes to the first half and 53 percent to the second. On "a lot" it's 44 and 56. That's our modeling choice, not a law, so if you know your race has a big climb late, set it to "a lot".</p></details>
+<details><summary>Why are the section paces so slow?</summary><p>They include everything: eating, refilling, changing socks, the climbs. A 100 is mostly a long walk-and-run day, and the section pace is the total time between two points divided by the miles.</p></details>
+<details><summary>My race isn't on the list</summary><p>Choose "Any 100-mile race" and change the distance if you need to. You'll get a point every 10 miles. Race directors can put a <a href="https://100mile.ai-systems.cc/for-race-directors/?utm_source=races&amp;utm_medium=tool">free pace calculator with their own aid stations</a> on their race website.</p></details>
+<details><summary>Do you store what I type?</summary><p>No. Everything runs in your browser. The share link carries your settings in the address itself.</p></details></div></section>
+
+<section class="noprint"><div class="wrap"><div class="card"><h2>Still training for it?</h2><p>The 100 Mile Coach app builds a plan from your race date and the miles you run now, and eases it off after two hard runs. It's on iPhone and free to start. Premium is a paid subscription.</p><a class="btn" href="https://apps.apple.com/us/app/100-mile-coach/id6773119878?pt=128939698&ct=plansite&mt=8">See 100 Mile Coach on the App Store</a></div></div></section>
+<!-- scripts -->
+<script>window.PC_TEST=/utm_source=aimax_check|[?&]test=1/.test(location.search)||/AIMaxSiteCheck/.test(navigator.userAgent);</script>
+<script src="/races/assets/tool-race-data.js?v={{day}}"></script>
+<script src="/races/assets/tool-pace.js?v={{day}}"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)},F={e:1,l:1.08,m:1.18};
+var KEYS=Object.keys(RACES).filter(function(k){return RACES[k].d>=90});
+$("race").innerHTML='<option value="any">Any 100-mile race</option>'+KEYS.map(function(k){return'<option value="'+k+'">'+RACES[k].n.replace(/&/g,"&amp;")+"</option>"}).join("");
+function mins(t){var p=(t||"").split(":");return p.length<2?null:(+p[0])*60+(+p[1])}
+function clock(m){m=((Math.round(m)%1440)+1440)%1440;var H=Math.floor(m/60),M=m%60;return(H%12||12)+":"+(M<10?"0":"")+M+(H<12?" AM":" PM")}
+// R.z: minutes after 0:00 on race day when the clocks go back an hour (only Rio Del Lago runs through it)
+function wl(o,m){return o.R&&o.R.z&&o.st<o.R.z&&m>=o.R.z?m-60:m}
+function dur(h){var m=Math.round(h*60);return m<60?m+" min":Math.floor(m/60)+"h "+(m%60)+"m"}
+function pace(h,d){var s=Math.round(h*3600/d);return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+function isDark(m,dk,dw){m=((m%1440)+1440)%1440;return dk>dw?(m>=dk||m<dw):(m>=dk&&m<dw)}
+function get(){
+  var k=$("race").value,R=RACES[k],d=parseFloat($("dist").value),g=parseFloat($("goal").value),f=$("fade").value,err="";
+  var st=mins($("start").value),dk=mins($("dusk").value),dw=mins($("dawn").value);
+  if(R){d=R.d}
+  if(!(d>=20&&d<=250))err="Enter a distance between 20 and 250 miles.";
+  else if(!(g>=d*.1&&g<=Math.max(60,d*.6)))err="That goal time doesn't fit "+d+" miles. Try between "+Math.ceil(d*.1)+" and "+Math.round(Math.max(60,d*.6))+" hours.";
+  if(st==null)st=360;if(dk==null)dk=1170;if(dw==null)dw=390;
+  return{k:k,R:R,d:d,g:g,f:f,st:st,dk:dk,dw:dw,err:err};
+}
+function points(o){
+  var a=[];
+  if(o.R){o.R.a.forEach(function(x){a.push({n:x[0],m:x[1],c:PACE.cut(o.R.s,x[2])})});a.push({n:"Finish",m:o.d,c:o.R.l||null,fin:1})}
+  else{for(var m=10;m<o.d-0.5;m+=10)a.push({n:"Mile "+m,m:m,c:null});a.push({n:"Finish",m:o.d,c:null,fin:1})}
+  a.forEach(function(p){p.h=o.g*Math.pow(p.m/o.d,F[o.f])});return a;
+}
+function draw(){
+  var o=get();$("err").hidden=!o.err;$("err").textContent=o.err;if(o.err)return;
+  $("rn").hidden=!o.R;$("rz").hidden=!(o.R&&o.R.z);$("dist").disabled=!!o.R;if(o.R)$("dist").value=o.R.d;
+  if(o.R){$("start").value=o.R.s.slice(11,16);o.st=mins(o.R.s.slice(11,16))}
+  $("gcut").hidden=!(o.R&&o.R.l);
+  [].forEach.call(document.querySelectorAll(".pre button"),function(b){var v=b.dataset.g==="cut"?(o.R&&o.R.l):+b.dataset.g;b.setAttribute("aria-pressed",String(Math.abs(v-o.g)<.01))});
+  var P=points(o),prev={m:0,h:0},rows="",low=null,darkMin=0;
+  for(var t=0;t<o.g*60;t+=5)if(isDark(wl(o,o.st+t),o.dk,o.dw))darkMin+=5;
+  P.forEach(function(p){
+    var seg=(p.h-prev.h),sm=p.m-prev.m,arr=wl(o,o.st+p.h*60),dark=isDark(arr,o.dk,o.dw)||isDark(wl(o,o.st+prev.h*60+seg*30),o.dk,o.dw),day=Math.floor(arr/1440),cut="";
+    if(p.c!=null){var b=p.c-p.h;if(low==null||b<low.b)low={b:b,n:p.n};cut=(b<0?'<span class="tag x">Misses it by '+dur(-b)+'</span>':b<1?'<span class="tag w">'+dur(b)+' ahead</span>':'<span class="tag o">'+dur(b)+' ahead</span>')+'<small>Cutoff '+clock(o.st+p.c*60)+'</small>'}
+    rows+='<tr class="'+(dark?"dark":"")+(p.fin?" fin":"")+'"><td>'+p.n.replace(/&/g,"&amp;")+'<small>Mile '+p.m+'</small></td><td>'+clock(arr)+(day?' <small>Day '+(day+1)+'</small>':"")+(dark?'<br><span class="tag n">Headlamp</span>':"")+'</td><td>'+dur(p.h)+'</td><td>'+pace(seg,sm)+' /mi<small>'+sm.toFixed(1).replace(/\.0$/,"")+' mi in '+dur(seg)+'</small></td><td>'+(cut||'<small>None listed</small>')+'</td></tr>';
+    prev=p;
+  });
+  $("tbl").tBodies[0].innerHTML=rows;
+  var half=o.g*Math.pow(.5,F[o.f]);
+  $("ttl").textContent=(o.R?o.R.n:o.d+" miles")+" in "+dur(o.g).replace(" 0m","");
+  $("sum").innerHTML='<div><b>'+pace(o.g,o.d)+'</b><span>average per mile</span></div><div><b>'+dur(half)+'</b><span>at halfway</span></div><div><b>'+dur(darkMin/60).replace(" 0m","")+'</b><span>in the dark</span></div><div><b>'+(low?(low.b<0?"Missed":dur(low.b)):"Finish "+clock(wl(o,o.st+o.g*60)))+'</b><span>'+(low?"smallest buffer, at "+low.n.replace(/&/g,"&amp;"):"finish time of day")+'</span></div>';
+  var q="?race="+o.k+"&g="+o.g+"&f="+o.f+(o.R?"":"&d="+o.d+"&s="+$("start").value)+"&dk="+$("dusk").value+"&dw="+$("dawn").value;
+  try{history.replaceState(null,"",location.pathname+q)}catch(_){}
+  $("crewl").href="https://100mile.ai-systems.cc/crew-sheet/"+(o.R?"?race="+o.k:"");
+}
+[].forEach.call(document.querySelectorAll(".pre button"),function(b){b.addEventListener("click",function(){var o=get();$("goal").value=b.dataset.g==="cut"?(o.R&&o.R.l):b.dataset.g;draw()})});
+["race","fade","start","dusk","dawn"].forEach(function(i){$(i).addEventListener("change",draw)});
+var tm;["goal","dist"].forEach(function(i){$(i).addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(draw,350)})});
+$("race").addEventListener("change",function(){var R=RACES[this.value];if(!R)$("dist").value=100;if(R&&R.l&&+$("goal").value>R.l){$("goal").value=R.l}});
+$("print").onclick=function(){window.print()};
+$("share").onclick=function(){var u=location.href,ok=function(){$("sm").hidden=false;$("sm").textContent="Link copied."};if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt("Copy this link",u)});else prompt("Copy this link",u)};
+var Q=new URLSearchParams(location.search);
+if(RACES[Q.get("race")]&&KEYS.indexOf(Q.get("race"))>-1)$("race").value=Q.get("race");
+if(+Q.get("g"))$("goal").value=+Q.get("g");if(F[Q.get("f")])$("fade").value=Q.get("f");if(+Q.get("d"))$("dist").value=+Q.get("d");
+["s:start","dk:dusk","dw:dawn"].forEach(function(x){var p=x.split(":"),v=Q.get(p[0]);if(/^\d\d:\d\d$/.test(v||""))$(p[1]).value=v});
+draw();
+})();
+
+// Email capture (builder 2212 Dec 19, test 279): calculator race key -> race-guide slug used by races-engine/races-mail.
+(function(){
+var SLUG={ws:"western-states-100",hr:"hardrock-100",bear:"bear-100",was:"wasatch-100",sup:"superior-100",big:"bighorn-100",lead:"leadville-100",jav:"javelina-jundred",ver:"vermont-100",eas:"eastern-states-100",ac:"angeles-crest-100-mile-endurance-run-ac100",hl:"high-lonesome-100",lh:"lean-horse-100",rr:"rocky-raccoon-100",sf:"salt-flats-100",hen:"hennepin-hundred",mmt:"massanutten-mountain-trails-100-mile-run-mmt-100",moh:"mohican-100",rdl:"rio-del-lago-100",trt:"tahoe-rim-trail-100",ums:"umstead-100",zum:"zumbro-100",scout:"scout-mountain-ultras-100-mile"};
+var API="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=subscribe";
+var TEST=!!window.PC_TEST; // read before draw() rewrites the query string
+var $=function(i){return document.getElementById(i)},sel=$("race");
+function nm(k){return(RACES[k]?RACES[k].n:"").replace(/^The /,"")}
+function sync(){var k=sel.value,s=SLUG[k];
+  if(s){$("eh").textContent="Get the "+nm(k)+" pace chart by email";$("ep").textContent="We'll email you the "+nm(k)+" aid station chart for three finish goals with the spare time before each cutoff, then a few short emails: what decides the race, our paid race plan if you want one, and taper, fueling, drop bag and race-week reminders counted back from race day.";$("eb").textContent="Email me the pace chart"}
+  else{$("eh").textContent="Hear when 2027 100-mile entries open";$("ep").textContent="Pick a race above to get its pace chart. Or join the list for a short heads-up a few days before registration or a lottery opens for a 100-miler we cover, with the dates and the official link.";$("eb").textContent="Join the list"}}
+sel.addEventListener("change",sync);sync();
+function say(t,ok){var m=$("emsg");m.hidden=false;m.textContent=t;m.className="msg "+(ok?"ok":"err")}
+function ev(l){try{if(window.axEv)window.axEv("signup",(TEST?"test:":"")+"pacecalc:"+l)}catch(_){}}
+$("ef").addEventListener("submit",function(e){e.preventDefault();
+  var em=$("em").value.trim(),k=sel.value,s=SLUG[k]||null,b=$("eb");
+  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){say("Please enter a valid email address.",false);return}
+  if(TEST){say("Test mode: nothing was sent.",true);ev(s||"list");return}
+  b.disabled=true;
+  fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,slug:s})})
+  .then(function(r){return r.json()}).then(function(j){if(j.already)say(j.say,true);else if(j.ok){say(s?"Sent! Your "+nm(k)+" pace chart arrives in a few minutes (check promotions too).":"You're on the list. Check your inbox for a short welcome email.",true);$("ef").reset();ev(s||"list")}else say(j.say||(j.error==="bad email"?"That email didn't work. Try again?":"Something went wrong. Try again in a minute."),false)})
+  .catch(function(){say("We couldn't reach the server. Check your connection and try again.",false)})
+  .finally(function(){b.disabled=false});
+});
+})();
+</script>

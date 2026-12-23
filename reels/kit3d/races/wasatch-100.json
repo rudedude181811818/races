@@ -1,0 +1,377 @@
+{
+ "style": "3d",
+ "name": "Wasatch Front 100",
+ "bounds": [
+  41.09,
+  40.44,
+  -112.0,
+  -111.38
+ ],
+ "zoom": 14,
+ "route_step": 4,
+ "snap_m": 1200,
+ "waypoints": [
+  [
+   "Start",
+   41.0467,
+   -111.9049,
+   4887,
+   "x",
+   0
+  ],
+  [
+   "Ridge",
+   41.04,
+   -111.846,
+   9000,
+   "p",
+   null
+  ],
+  [
+   "Grobben's",
+   41.005,
+   -111.825,
+   null,
+   "a",
+   11.5
+  ],
+  [
+   "Bountiful B",
+   40.953,
+   -111.802,
+   8160,
+   "a",
+   16.6
+  ],
+  [
+   "Sessions",
+   40.905,
+   -111.775,
+   8320,
+   "a",
+   20.9
+  ],
+  [
+   "Big Mountain",
+   40.8278,
+   -111.6536,
+   7420,
+   "x",
+   31.9
+  ],
+  [
+   "Alexander",
+   40.768,
+   -111.612,
+   null,
+   "a",
+   40.7
+  ],
+  [
+   "Lamb's Canyon",
+   40.7545,
+   -111.65,
+   6000,
+   "a",
+   47.5
+  ],
+  [
+   "Lambs pass",
+   40.7,
+   -111.662,
+   8100,
+   "p",
+   null
+  ],
+  [
+   "Upper Big Water",
+   40.684,
+   -111.647,
+   7600,
+   "a",
+   56.4
+  ],
+  [
+   "Desolation Lake",
+   40.657,
+   -111.606,
+   9240,
+   "a",
+   61.3
+  ],
+  [
+   "Scotts",
+   40.622,
+   -111.562,
+   9900,
+   "a",
+   65.3
+  ],
+  [
+   "Brighton",
+   40.598,
+   -111.5835,
+   8770,
+   "x",
+   69.3
+  ],
+  [
+   "Point Supreme",
+   40.578,
+   -111.598,
+   10462,
+   "a",
+   null
+  ],
+  [
+   "Ant Knolls",
+   40.557,
+   -111.587,
+   9050,
+   "a",
+   74.1
+  ],
+  [
+   "Pole Line",
+   40.539,
+   -111.57,
+   8925,
+   "p",
+   77.2
+  ],
+  [
+   "Rock Springs",
+   40.522,
+   -111.553,
+   9400,
+   "a",
+   81.2
+  ],
+  [
+   "Little Deer Creek",
+   40.485,
+   -111.56,
+   null,
+   "a",
+   88.3
+  ],
+  [
+   "Decker",
+   40.462,
+   -111.525,
+   null,
+   "a",
+   94.8
+  ],
+  [
+   "Soldier Hollow",
+   40.4815,
+   -111.4985,
+   5600,
+   "x",
+   100
+  ]
+ ],
+ "start_hour": 5,
+ "look": {
+  "treeline_ft": 10700,
+  "snow": 0,
+  "fall": 0.45,
+  "dry": 0.7,
+  "sun_declination": 5,
+  "far_m": 110000,
+  "fog_base_m": 2300,
+  "pad": 11000
+ },
+ "over": {
+  "yaw": 0,
+  "dist": 60000,
+  "up": 47000,
+  "fog": 0.012,
+  "shift_m": [
+   4500,
+   0
+  ]
+ },
+ "towns": [
+  [
+   "Start",
+   1500,
+   150
+  ],
+  [
+   "Brighton",
+   350,
+   60
+  ],
+  [
+   "Soldier Hollow",
+   1500,
+   90
+  ]
+ ],
+ "music": "tip-4-tokyo-dreams",
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "You can run a hundred miles through the mountains above Salt Lake City. And you have until January fourth to get in.",
+   "lines": [
+    [
+     "100 miles through",
+     100
+    ],
+    [
+     "the mountains above",
+     100
+    ],
+    [
+     "Salt Lake City",
+     134,
+     1
+    ]
+   ],
+   "count": {
+    "to": 24000,
+    "unit": "ft up"
+   },
+   "from": "Brighton",
+   "to": "Point Supreme",
+   "yaw": [
+    215,
+    180
+   ],
+   "hour": [
+    6.6,
+    7.6
+   ],
+   "dist": [
+    7800,
+    6000
+   ],
+   "hold": 0.3
+  },
+  {
+   "type": "reveal",
+   "say": "It's the Wasatch Front One Hundred. It starts near Kaysville, Utah, and it doesn't loop back.",
+   "lines": [
+    [
+     "Wasatch Front 100",
+     150
+    ]
+   ],
+   "sub": "Utah, September 10, 2027",
+   "yaw": [
+    20,
+    2
+   ],
+   "hour": [
+    7.6,
+    9
+   ],
+   "start_label": "Kaysville",
+   "finish_label": "Soldier Hollow"
+  },
+  {
+   "type": "peak",
+   "say": "The highest point is Point Supreme. Ten thousand, four hundred and sixty-two feet.",
+   "at": "Point Supreme",
+   "label": "Point Supreme",
+   "lines": [
+    [
+     "The top is",
+     100
+    ],
+    [
+     "10,462 ft",
+     150,
+     1
+    ]
+   ],
+   "yaw": [
+    70,
+    130
+   ],
+   "hour": [
+    16.5,
+    17.5
+   ],
+   "dist": [
+    8200,
+    6000
+   ]
+  },
+  {
+   "type": "clock",
+   "say": "You get thirty-six hours, and that includes a whole night.",
+   "hours": 36,
+   "nights": 1,
+   "yaw": [
+    3,
+    10
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "The finish closes at five P M on Saturday, down in Soldier Hollow.",
+   "lines": [
+    [
+     "Finish by",
+     112
+    ],
+    [
+     "5 PM Saturday",
+     134,
+     1
+    ]
+   ],
+   "label": "Soldier Hollow",
+   "yaw": [
+    60,
+    85
+   ],
+   "hour": [
+    16.2,
+    17.3
+   ]
+  },
+  {
+   "type": "end",
+   "say": "The lottery closes January fourth. Are you in?",
+   "lines": [
+    [
+     "Lottery closes",
+     130
+    ],
+    [
+     "January 4",
+     150,
+     1
+    ]
+   ],
+   "fine_print": [
+    "Not affiliated with the race. Facts: wasatch100.com, Dec 2026.",
+    "Real elevation data, hills drawn 1.2x taller. Course line and",
+    "ground colors are approximate."
+   ],
+   "hold": 0.35
+  },
+  {
+   "type": "app",
+   "say": "See how ready you are. Search One Hundred Mile Coach, on the App Store.",
+   "lines": [
+    [
+     "How ready",
+     124
+    ],
+    [
+     "are you?",
+     124,
+     1
+    ]
+   ],
+   "search": "100 Mile Coach",
+   "type_at": 1.5,
+   "hold": 1.5
+  }
+ ]
+}

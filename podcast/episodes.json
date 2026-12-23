@@ -1,0 +1,46 @@
+[
+  {
+    "n": 1,
+    "title": "Quad Rock 50: registration is open, plus the long run rule",
+    "summary": "Issue one of The Long Run: why a first ultra is about hours, not miles, why a spare headlamp battery matters, and a full look at the Quad Rock 50 in Colorado, whose registration just opened. Voiced by AI.",
+    "file": "001-r10.mp3",
+    "transcript": "001.txt",
+    "pub": "2026-12-20T15:37:00Z",
+    "duration_s": 462,
+    "bytes": 3693757,
+    "race_slug": "quad-rock-50",
+    "kind": "weekly",
+    "db_id": 10,
+    "hosts": "Jess and Mike (AI voices)",
+    "newsletter_issue": 1,
+    "correction": "Correction, December 23, 2026: this episode says the 100 Mile Coach app changes your next runs when you miss one. It doesn't. The app builds your plan week by week and eases it off after two hard runs."
+  },
+  {
+    "n": 2,
+    "title": "Western States 100: getting in, the course and the cutoffs",
+    "summary": "A deep dive on the Western States 100-Mile Endurance Run: the course, the lottery, cutoffs and finish rate, and race-day practicals, plus one training takeaway you can use this week. Voiced by AI.",
+    "file": "002-r9.mp3",
+    "transcript": "002.txt",
+    "pub": "2026-12-20T16:59:03Z",
+    "duration_s": 540,
+    "bytes": 4323830,
+    "race_slug": "western-states-100",
+    "kind": "race",
+    "db_id": 9,
+    "hosts": "Jess and Mike (AI voices)"
+  },
+  {
+    "n": 3,
+    "title": "Moab 240 Endurance Run: 2027 lottery, course and cutoffs",
+    "summary": "How the Moab 240 works, from the lottery dates and course to cutoffs, sleep stations, required gear and one workout to try this week. This episode is voiced by AI.",
+    "file": "003.mp3",
+    "transcript": "003.txt",
+    "pub": "2026-12-22T22:02:55Z",
+    "duration_s": 549,
+    "bytes": 4388823,
+    "race_slug": "moab-240",
+    "kind": "race",
+    "db_id": 11,
+    "hosts": "Jess and Mike (AI voices)"
+  }
+]

@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "course": "badwater-135",
+ "format": "race story",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "1974: stopped at mile 18. 1975: knee, stopped at mile 50. 1977: from Death Valley to the top of Mount Whitney in 84 hours. Wikipedia gives 1975 for both failed tries, which is a slip",
+   "source": "https://www.badwater.com/wp-content/uploads/2014/07/arnoldreprint.pdf",
+   "second": "https://www.californiasun.co/miles-triple-digit-heat-and-a-bit-of-insanity-how-al-arnold-invented-the-toughest-run-on-earth/",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "The start is at -282 ft",
+   "source": "https://en.wikipedia.org/wiki/Badwater_Ultramarathon",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "The first man to run this failed at mile eighteen.",
+   "from": "Badwater",
+   "to": "Furnace Creek",
+   "yaw": [352, 330],
+   "hour": [6.0, 7.2],
+   "dist": [8200, 6400],
+   "up": [1900, 1400],
+   "lines": [
+    ["The first to run", 110],
+    ["this FAILED at", 110],
+    ["mile 18", 160, 1]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "It is the road from Death Valley to Mount Whitney.",
+   "sub": "Today's 135-mile race route",
+   "yaw": [300, 288],
+   "hour": [16.4, 17.6],
+   "start_label": "Badwater, -282 ft",
+   "lines": [
+    ["Death Valley to", 118],
+    ["Mount Whitney", 130, 1]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "He tried again, and his knee stopped him at mile fifty.",
+   "at": "Towne Pass",
+   "label": "Towne Pass",
+   "yaw": [200, 250],
+   "hour": [7.0, 8.0],
+   "lines": [
+    ["Second try:", 118],
+    ["out at mile 50", 134, 1]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "In nineteen seventy-seven, he made it to the top of Mount Whitney. It took eighty-four hours.",
+   "label": "Whitney Portal",
+   "yaw": [262, 284],
+   "hour": [16.6, 18.0],
+   "dist": [6400, 8600],
+   "up": [2000, 2900],
+   "lines": [
+    ["1977: he made it", 112],
+    ["84 hours", 160, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "How many tries would you give it?",
+   "lines": [
+    ["How many tries", 124],
+    ["would you give?", 134, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. Facts: Wikipedia, badwater.com.",
+ "post": {
+  "hook": "The first man to run this FAILED at mile 18.",
+  "caption": "The first man to run this FAILED at mile 18.\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nDeath Valley to the top of Mount Whitney\n1974: stopped at mile 18\n1975: stopped at mile 50\n1977: made it in 84 hours\n\nWe're not affiliated with the race. Facts are from badwater.com and the California Sun. The course line is approximate.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "How many tries would you give it?",
+  "cta": "app"
+ }
+}

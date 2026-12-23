@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "course": "hardrock-100",
+ "format": "race story",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "Race manual 2026: stretches between aid stations can last 6 hours or more, and runners are expected to be largely self-supporting between the towns. Average elevation over 11,000 ft, high point 14,048 ft. Wikipedia's 8 hours is not in the 2025 or 2026 manual",
+   "source": "https://www.hardrock100.com/files/manuals/HR100-2026-Hardrock-Runners-Manual.pdf",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "2026: 147 started, 116 finished, so 31 did not finish",
+   "source": "https://trailhead.ultrasignup.com/?p=16761",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "Handies Peak, 14,048 ft, is the high point of the course",
+   "source": "https://hardrock100.com/hardrock-about.php",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "In this race, the next aid station can be six hours away. Or more.",
+   "from": "Animas Forks",
+   "to": "Engineer Pass",
+   "skip": 0.4,
+   "yaw": [
+    0,
+    -30
+   ],
+   "hour": [
+    21.2,
+    22.2
+   ],
+   "dist": [
+    5200,
+    4200
+   ],
+   "up": [
+    1400,
+    1000
+   ],
+   "fog": 0.03,
+   "lines": [
+    [
+     "The next aid station",
+     100
+    ],
+    [
+     "can be 6 HOURS",
+     118
+    ],
+    [
+     "away. Or more.",
+     120,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "It is Hardrock, in Colorado. You carry layers, food and water, over peaks like this.",
+   "at": "Handies Peak",
+   "label": "Handies Peak, 14,048 ft",
+   "yaw": [
+    120,
+    165
+   ],
+   "hour": [
+    5.3,
+    6.4
+   ],
+   "lines": [
+    [
+     "You carry layers,",
+     112
+    ],
+    [
+     "food and water",
+     118,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "field",
+   "say": "In twenty twenty-six, a hundred and forty-seven started. A hundred and sixteen finished.",
+   "start": 147,
+   "finish": 116,
+   "started": "started in 2026",
+   "finished": "finished in 2026",
+   "yaw": [
+    90,
+    97
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "The course averages over eleven thousand feet.",
+   "label": "Silverton",
+   "yaw": [
+    92,
+    108
+   ],
+   "hour": [
+    4.9,
+    6.5
+   ],
+   "lines": [
+    [
+     "Average height:",
+     112
+    ],
+    [
+     "over 11,000 ft",
+     130,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "What would you pack first?",
+   "lines": [
+    [
+     "What would you",
+     124
+    ],
+    [
+     "pack first?",
+     150,
+     1
+    ]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Facts: race manual 2026, UltraSignup.",
+ "post": {
+  "hook": "The next aid station can be 6 HOURS away. Or more.",
+  "caption": "The next aid station can be 6 HOURS away. Or more. What would you pack first?\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nHardrock 100, Colorado\nAverage height of the course: over 11,000 ft\n2026: 147 started, 116 finished\n\nWe're not affiliated with the race. Facts are from the race's 2026 runners manual and UltraSignup. The course line is approximate.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "What would you pack first?",
+  "cta": "app"
+ }
+}

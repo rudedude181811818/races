@@ -1,0 +1,188 @@
+{
+ "version": 1,
+ "course": "pikes-peak-marathon",
+ "format": "race story",
+ "use_by": "2027-09-10",
+ "facts": [
+  {
+   "claim": "1959: Arlene Pieper, 29, finished the Pikes Peak Marathon in 9:16:00 (9 hours 16 minutes). Her daughter reached the summit in 5:44:52",
+   "source": "https://results.pikespeakmarathon.org/archive/1959.htm",
+   "second": "https://en.wikipedia.org/wiki/Arlene_Pieper",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "She was the first (1st) woman to officially finish a marathon in the United States. She did not know until she was contacted in 2009, 50 years later. Her daughter was 9",
+   "source": "https://en.wikipedia.org/wiki/Arlene_Pieper",
+   "second": "https://www.wbur.org/onlyagame/2017/04/21/arlene-pieper-marathon",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "The summit is 14,115 ft up and 13.32 miles (about 13) from the start. The race turns around there",
+   "source": "https://www.pikespeakmarathon.org/course-info.html",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "The 1959 race started and ended at the Cog Railway depot. It was 1.85 miles (about 2 miles) shorter than today's marathon; the start moved in 1976. The race's own page calls her the first woman to officially finish a marathon in the United States. Others give the first to Merry Lepper (1963), so the video always says officially",
+   "source": "https://results.pikespeakmarathon.org/archive/1959.htm",
+   "second": "https://en.wikipedia.org/wiki/Merry_Lepper",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "She made history on this mountain. Nobody told her for fifty years.",
+   "from": "Barr Trail",
+   "to": "No Name",
+   "yaw": [
+    288,
+    262
+   ],
+   "hour": [
+    6.0,
+    7.0
+   ],
+   "dist": [
+    6200,
+    5200
+   ],
+   "up": [
+    1900,
+    1500
+   ],
+   "lines": [
+    [
+     "She made HISTORY.",
+     108
+    ],
+    [
+     "Nobody told her",
+     108
+    ],
+    [
+     "for 50 YEARS.",
+     136,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "The Pikes Peak Marathon, nineteen fifty-nine. Up the mountain, and all the way back down.",
+   "sub": "Today's course. 1959: about 2 mi shorter",
+   "yaw": [
+    262,
+    244
+   ],
+   "hour": [
+    7.4,
+    8.8
+   ],
+   "start_label": "Manitou Springs",
+   "lines": [
+    [
+     "Pikes Peak",
+     150
+    ],
+    [
+     "Marathon, 1959",
+     118,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "Her nine-year-old daughter made it to the top that day, too.",
+   "at": "Summit",
+   "label": "Pikes Peak, 14,115 ft",
+   "yaw": [
+    255,
+    305
+   ],
+   "hour": [
+    10.0,
+    11.0
+   ],
+   "dist": [
+    7600,
+    5600
+   ],
+   "up": [
+    2100,
+    1500
+   ],
+   "lines": [
+    [
+     "Her daughter, 9,",
+     116
+    ],
+    [
+     "made the top too",
+     112,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "She was the first woman to officially finish a marathon in the United States.",
+   "label": "Manitou Springs",
+   "yaw": [
+    266,
+    232
+   ],
+   "hour": [
+    16.8,
+    18.2
+   ],
+   "dist": [
+    6000,
+    8800
+   ],
+   "up": [
+    1600,
+    2700
+   ],
+   "lines": [
+    [
+     "First woman to",
+     100
+    ],
+    [
+     "OFFICIALLY finish",
+     108
+    ],
+    [
+     "a U.S. marathon",
+     112,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "She only found out in two thousand and nine.",
+   "hold": 0.5,
+   "lines": [
+    [
+     "She found out",
+     124
+    ],
+    [
+     "in 2009.",
+     140,
+     1
+    ]
+   ]
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Facts: 1959 race results, Wikipedia, WBUR.",
+ "post": {
+  "hook": "She made HISTORY. Nobody told her for 50 YEARS.",
+  "caption": "She made HISTORY. Nobody told her for 50 YEARS. Who got you into running?\n\nShe was 29. Pikes Peak Marathon, Colorado, 1959\nFinished in 9 hours 16 minutes\nThe first woman to officially finish a marathon in the United States\nHer daughter, 9, made it to the summit\nShe found out in 2009\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from the race's 1959 results, WBUR and Wikipedia. The video shows today's course; the 1959 one was about 2 miles shorter. The course line is approximate.\n\n#marathon #trailrunning #running",
+  "first_comment": "Who got you into running?",
+  "cta": "app"
+ }
+}
