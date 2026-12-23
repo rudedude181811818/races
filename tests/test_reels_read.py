@@ -23,6 +23,22 @@ class Read(unittest.TestCase):
         self.assertEqual(self.ask([[{"id": 7}]], run.next_job)["id"], 7)
         self.assertEqual((self.net.call_count, self.waits), (1, []))
 
+    def test_one_urgent_job_goes_before_older_ones(self):
+        jobs = [{"id": 7}, {"id": 20}]
+        with mock.patch.dict("os.environ", {"REEL_JOB": "20"}):
+            self.assertEqual(self.ask([jobs], run.next_job)["id"], 20)
+        with mock.patch.dict("os.environ", {"REEL_JOB": "21"}):
+            self.assertIsNone(self.ask([jobs], run.next_job))
+        with mock.patch.dict("os.environ", {"REEL_JOB": ""}):
+            self.assertEqual(self.ask([jobs], run.next_job)["id"], 7)
+
+    def test_listening_only_takes_plain_file_names(self):
+        import listen
+        self.assertEqual(listen.names(["2026-12-24-seasons-fly7.mp4"]), ["2026-12-24-seasons-fly7.mp4"])
+        for bad in ([], ["../library/x.mp4"], ["https://x.example/a.mp4"], ["a..mp4"], ["a.mp4?x=1"], ["a.json"]):
+            with self.assertRaises(ValueError):
+                listen.names(bad)
+
     def test_waits_longer_each_time(self):
         job = self.ask([http(503), TimeoutError("slow"), http(429), ConnectionResetError("cut"), [{"id": 7}]], run.next_job)
         self.assertEqual(job["id"], 7)

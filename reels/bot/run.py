@@ -45,7 +45,8 @@ def next_job():
     except (RuntimeError, ValueError) as e:
         sys.exit(f"::error::No Reel was looked for, the next run tries again. {e}")
     done = {p.stem for p in Path(os.environ.get("DONE_DIR", "done")).glob("*.json")}
-    return next((r for r in rows if str(r["id"]) not in done), None)
+    only = os.environ.get("REEL_JOB", "").strip()  # one urgent job may go before older ones
+    return next((r for r in rows if str(r["id"]) not in done and only in ("", str(r["id"]))), None)
 
 
 def problems_in(cfg):
