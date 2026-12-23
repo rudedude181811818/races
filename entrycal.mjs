@@ -2,11 +2,14 @@
 // plus the same event as a Google Calendar link. Everything comes from facts.registration; nothing is guessed:
 // a clock time is used only when the note gives it, with its time zone, right after the opening date. Without a zone
 // ("12:00 PM on UltraSignup") or with two times the event is an all-day one on the opening date and the note says the rest.
-import { entryStatus, DAY } from "./entrystatus.mjs";
+import { entryStatus, dayOf, buildTime, DAY } from "./entrystatus.mjs";
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const ZONES = { E: "America/New_York", C: "America/Chicago", M: "America/Denver", P: "America/Los_Angeles" };
 
 export const entrySoon = (r, day = DAY) => { const s = entryStatus(r, day); return s.key === "not_open" && !!s.opens && s.opens > day; };
+/** Will someone who signs up on this page still get the entry reminder? races-regmail sends it once a day at 15:10 UTC, last on the day before entry opens.
+ *  Six hours to spare, because a built page stays up until the next build (every 3 hours, sometimes late). */
+export const reminderComing = (r, now = buildTime) => entrySoon(r, dayOf(now)) && Date.parse(now) + 6 * 36e5 <= Date.parse(`${entryStatus(r, dayOf(now)).opens}T15:10:00Z`) - 864e5;
 
 /** The opening time in the note, as {h, m, zone}, or null. */
 export function openTime(reg, state) {
