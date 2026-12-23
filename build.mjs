@@ -37,6 +37,7 @@ import { open100Page, OPEN100_PATH, UTMB100_PATH } from "./open100.mjs";
 import { sharePage } from "./share.mjs";
 import { wsqPage, WSQ_PATH, WSQ_WINDOW, isWsQualifier, qualifierLine } from "./wsq.mjs";
 import { guideWarnings } from "./guidecheck.mjs";
+import { shopLine } from "./shopline.mjs";
 import { hrqPage, HRQ_PATH, isHrQualifier } from "./hrq.mjs";
 import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
@@ -623,7 +624,8 @@ ${w ? `<h2>Race-day weather history</h2>
 <div class="stat"><small>Hottest day</small><b>${w.hottest_f}°F</b></div>
 <div class="stat"><small>Coldest night</small><b>${w.coldest_f}°F</b></div>
 <div class="stat"><small>Days with rain</small><b>${w.rain_day_pct}%</b></div></div>
-<p class="note">Daily highs and lows in ${esc(r.city || "the start town")} for the 7 days around race day, ${esc(w.years)} (${w.days} days, Open-Meteo historical data). Conditions on the course can be very different from the start town, especially in canyons and at altitude.</p>` : ""}
+<p class="note">Daily highs and lows in ${esc(r.city || "the start town")} for the 7 days around race day, ${esc(w.years)} (${w.days} days, Open-Meteo historical data). Conditions on the course can be very different from the start town, especially in canyons and at altitude.</p>
+${shopLine(r, { esc, fmtDate, today: buildTime.slice(0, 10) })}` : ""}
 
 <h2>What makes this race hard</h2>
 <div class="cards">${(c.key_challenges || []).map((k) => `<div class="card"><h3>${esc(k.title)}</h3><p>${esc(k.detail)}</p></div>`).join("")}</div>
@@ -906,7 +908,7 @@ writeDir(`${BASE}/legal`, page({
   title: "Terms, refunds & privacy | 100 Mile Supply race guides", description: "Terms, refund policy and privacy for 100 Mile Supply race plans.", path: `${BASE}/legal/`,
   body: `<section class="hero"><h1>Terms, refunds &amp; privacy</h1><p class="sub">For race guides and race plans sold at 100milesupply.com/races.</p></section>
 <h2>What you're buying</h2><p>Race plans and race day kits are digital training guides generated for the race and the details you choose at checkout. They are ready on a private page a few minutes after payment, and we email you the link. Keep it; you can print it to PDF and download a calendar file with a plan.${seller(offers?.plan?.link || offers?.kit?.link)}</p>
-<h2>Refunds</h2><p>If you're not happy with your plan, <a href="${BASE}/help/?topic=refund">tell us here</a> or email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> within 30 days of purchase and we'll refund you in full. No questions asked.</p>
+<h2>Refunds</h2><p>If you're not happy with your plan, <a href="${BASE}/help/?topic=refund">tell us here</a> or email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> within 30 days of purchase and we'll refund you in full. No questions asked. Shirts, caps and other items from our shop have <a href="/returns/">their own return rules</a>.</p>
 <h2>Health and safety</h2><p>Plans are general training guidance, not medical advice. Check with a doctor before starting a new training program, and stop and get help if you feel unwell. You are responsible for your own safety in training and racing.</p>
 <h2>Race information</h2><p>We're independent and not affiliated with or endorsed by any race. Race names belong to their owners and are used only to describe which race a guide is for. Details come from each race's published information and can change; the official race website and participant guide always take priority.</p>
 <h2>Privacy</h2><p>At checkout, Stripe processes your payment; we receive your email address, the race you chose and your training answers so we can build your plan. We email you a link to your plan so you can always get back to it. If you ask for a pace chart, we store your email address to send it, and every email has a link to stop further emails; you can also ask us to delete your address at any time. Emails are sent through our email provider, Resend. If you send us a message on the help page, we keep it with your email address so we can answer. We don't sell your information.</p>
@@ -917,14 +919,16 @@ urls.push(`${ORIGIN}${BASE}/legal/`);
 // Help and refunds. A message is saved by races-engine route=contact, which puts it on the to-do list and on the phone. The address alone is not enough: no system of ours reads that mailbox.
 writeDir(`${BASE}/help`, page({
   title: "Help and refunds | 100 Mile Supply race guides", description: "Ask for a refund, report a missing email or ask a question about your race plan or race day kit.", path: `${BASE}/help/`, noindex: true,
-  body: `<section class="hero"><h1>Help and refunds</h1><p class="sub">For race plans, race day kits and race guides. We answer by email.</p></section>
+  body: `<section class="hero"><h1>Help and refunds</h1><p class="sub">For race plans, race day kits, race guides and orders from our shop. We answer by email.</p></section>
 <style>#help label{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;max-width:560px;color:var(--muted);font-size:14px}#help :is(input,select,textarea){width:100%;min-height:44px;font:inherit;font-size:16px;box-sizing:border-box}#help .hp{position:absolute;left:-9999px}@media screen{#help{color-scheme:dark}}</style>
-<form id="help"><label>What is it about?<select name="topic"><option value="refund">I want a refund</option><option value="email">I paid but got no email, or typed the wrong address</option><option value="plan">A question about my plan or kit</option><option value="other">Something else</option></select></label>
+<form id="help"><label>What is it about?<select name="topic"><option value="refund">I want a refund</option><option value="email">I paid but got no email, or typed the wrong address</option><option value="plan">A question about my plan or kit</option><option value="other">A shop order, or something else</option></select></label>
 <label>Your email address<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
 <label>Your message<textarea name="message" rows="5" maxlength="4000" required></textarea></label>
 <label class="hp" aria-hidden="true">Leave this empty<input name="site" tabindex="-1" autocomplete="off"></label>
 <button class="btn" type="submit">Send</button><p id="help-say" role="status"></p></form>
-<p class="note">For a refund, use the email address you paid with, or add the name of your race. Within 30 days you get all of it back. You can also write to <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>
+<p class="note"><b>Race plans and kits:</b> for a refund, use the email address you paid with, or add the name of your race. Within 30 days you get all of it back.</p>
+<p class="note" id="shop-orders"><b>Shirts, hoodies, caps and gaiters:</b> these are made for you, so we don't take them back for size or a change of mind. Damaged, misprinted or the wrong item? Tell us within 30 days of delivery and pick a free replacement or your money back for that item. We will ask you for a photo by email. To cancel, write within 12 hours of ordering. Add your order reference. <a href="/returns/">Full return rules</a></p>
+<p class="note">You can also write to <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>
 <script>window.RACES_API=${JSON.stringify(API)};</script><script src="${BASE}/assets/help.js?v=${buildTime.slice(0, 10)}" defer></script>`,
 }));
 
@@ -947,7 +951,7 @@ write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xm
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
-for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planview.js", "planoffer.js", "help.js", ...TOOL_ASSETS]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
+for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planview.js", "planoffer.js", "help.js", "shop.js", ...TOOL_ASSETS]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
 write(`${BASE}/assets/planbox.js`, readFileSync(new URL("./assets/planbox.js", import.meta.url), "utf8"));
 for (const f of ["favicon.ico", "apple-touch-icon.png"]) write(`${BASE}/${f}`, readFileSync(new URL(`./assets/icons/${f}`, import.meta.url)));

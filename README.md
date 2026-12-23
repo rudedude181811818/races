@@ -116,3 +116,9 @@ headings out of order and controls without a name. It needs `npm install --no-sa
 
 `appline.mjs` puts one sentence and one App Store link for 100 Mile Coach after the training part of every race guide, on the first 50K list, and on each how-to guide with
 `app_lead:` in its front matter. Clicks are counted as `line:<slug>`. Android phones don't see it. **Switch it off:** set `on: false` in `appline.mjs`.
+
+## Shop help
+
+`assets/shop.js` adds an arrival date, a size check against a shirt you own and a way to write to us on the shop's product pages. Those pages are on Netlify and in no repo;
+they load `planbox.js` from here, which loads this file when there is a buy form. Days and sizes are read from the page itself. `shopline.mjs` puts one line on a race guide
+when a shirt fits that race's weather and can arrive a week before it (`on: false` takes it away). Shirts never carry a race's name or logo.
