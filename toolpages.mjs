@@ -7,6 +7,8 @@ import { readFileSync } from "node:fs";
 export const PACE_TOOL_PATH = "/100-mile-pace-calculator/", START_TOOL_PATH = "/when-to-start-training-for-a-100-miler/", FINISH_RATES_PATH = "/100-mile-race-finish-rates/";
 /** Address and link text, for the hub and the guides page. */
 export const TOOLS = [[PACE_TOOL_PATH, "100-mile pace calculator"], [START_TOOL_PATH, "When to start training for a 100"], [FINISH_RATES_PATH, "How many people finish a 100?"]];
+/** Free score that lives on 100mile.ai-systems.cc, not a page of this site: linked from the hub and the guides page, never copied here. */
+export const SCORE_URL = "https://100mile.ai-systems.cc/how-far-can-i-run/?utm_source=guides&utm_medium=tool", SCORE_TEXT = "How far could you run today?";
 export const TOOL_ASSETS = ["tool-pace.js", "tool-race-data.js"];
 export const TOOL_FILES = ["100-mile-finish-rates-2026.csv", "western-states-finish-rates.csv"].map((f) => [`${FINISH_RATES_PATH}${f}`, f]);
 export const toolFile = (f) => readFileSync(new URL(`./tools/${f}`, import.meta.url), "utf8");
