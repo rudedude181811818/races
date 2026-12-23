@@ -88,7 +88,9 @@ def render(cfg, video):
         r = subprocess.run(args, cwd=job, env=env, stderr=subprocess.PIPE, text=True)
         if r.returncode:
             print(r.stderr, file=sys.stderr)
-            raise RuntimeError(f"{Path(args[1]).name}: {(r.stderr.strip().splitlines() or ['failed'])[-1]}")
+            what = "ground and light" if args[1] == "-c" else Path(args[1]).name
+            why = "stopped by the machine, most likely out of memory" if r.returncode < 0 else (r.stderr.strip().splitlines() or ["failed"])[-1]
+            raise RuntimeError(f"{what}: {why}")
 
     step(sys.executable, str(KIT / "voice.py"))  # first, because a wrong length costs a minute here and ten at the end
     t = json.loads((job / "build/t.json").read_text())
