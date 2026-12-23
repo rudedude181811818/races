@@ -1,0 +1,8 @@
+{
+ "id": 30,
+ "name": "2027-02-05-badwater-everyone-finished-s2",
+ "ok": false,
+ "problems": [
+  "scene 1: 'Start' runs out of the safe area (4.8 to 7.4 s)"
+ ]
+}
