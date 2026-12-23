@@ -81,7 +81,7 @@
         '<p class="note">Or open the App Store, tap your photo, then "Redeem Gift Card or Code" and enter <b>' + esc(state.app.code) + '</b>. After 3 months it renews at the normal yearly price unless you cancel in Settings.</p></div>' + html;
     }
     html += '<h2 class="noprint">Your next race</h2><p class="noprint">Another race after this one? <a href="' + (window.RACES_BASE || "/races") + '/">Find its guide</a>: each race needs its own plan. If you run all year and have an iPhone, <a href="https://apps.apple.com/app/id6773119878?pt=128939698&amp;ct=kit&amp;mt=8">get 100 Mile Coach</a>.</p>' +
-      '<p class="note">Training guidance, not medical advice. Questions or a refund: <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>';
+      '<p class="note">Training guidance, not medical advice. Questions or a refund: <a href="' + (window.RACES_BASE || "/races") + '/help/?topic=refund">write to us here</a>.</p>';
     if (!weeks.length) html = '<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print / save PDF</button></p>' + html;
     root.innerHTML = html; times();
     if (weeks.length) {
@@ -203,5 +203,7 @@
     return '<span class="note">' + (odd ? "<b>Is this address right?</b> We send" : "We send") + " the link to this page to <b>" + esc(m) + "</b>. " + (odd ? "It looks like a typing mistake. " : "Wrong address? ") + "What you bought is safe on this page: bookmark it, and write to <a href=\"mailto:support@100milesupply.com\">support@100milesupply.com</a> with your receipt so we can fix it.</span>";
   }
 
+  // The help page adds this order to a message, so we find it even when the email address was mistyped. It stays in this tab.
+  try { if (sid) sessionStorage.setItem("ms_help_order", sid); } catch (e) { /* private window */ }
   poll();
 })();
