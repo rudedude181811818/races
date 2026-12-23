@@ -10,6 +10,7 @@ import { raceDay, prices } from "./sitecheck.mjs";
 import { readJson, stop } from "./readdb.mjs";
 import { cleanRace, sourceNote } from "./racetext.mjs";
 import { oddsBlock } from "./lotteryodds.mjs";
+import { backupLine } from "./backup.mjs";
 import { fitTitle, fitDesc, guideTitle, guideDesc, realFaq, compareBlock, listDesc } from "./search.mjs";
 import { entryTablePage, hasEntryTable, entryEmbed, entryCsv, TABLE_PATH, EMBED_PATH, CSV_PATH } from "./entrytable.mjs";
 // Live race-dates calendar feed (edge function races-cal, test 240). race.js adds a per-browser &s= token to these hrefs.
@@ -576,8 +577,10 @@ ${f.entry ? `<p class="note"${f.registration ? "" : ` style="margin-top:12px"`}>
 ${oddsBlock(r)}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a>${months.linkFor(r) ? ` · <a href="${months.linkFor(r).href}">${months.linkFor(r).text}</a>` : ""}</p>` : ""}
 ${calFuture(reg, buildTime) ? calLinks("guide", "<b>Follow the 2027 entry dates in your calendar.</b> It updates itself when we re-check a race:") : ""}
+${backupLine(r, rankSimilar(r, all).map((x) => x.race), { BASE, esc, distGroup, shortName })}
 ${distGroup(r).slug === "100-mile" && regType(r) !== "open" ? `<p class="note noprint">Can't get in, or not open yet? <a href="${BASE}${OPEN100_PATH}">100-mile races still open for 2027</a></p>` : ""}
 ${isWsQualifier(r.slug) ? `<p class="note" id="ws-qualifier">${esc(qualifierLine(r))} <a class="noprint" href="${BASE}${WSQ_PATH}">See all ${WSQ_WINDOW.lottery} qualifying races, time limits and dates</a></p>` : ""}
+${r.slug === "western-states-100" ? `<p class="note noprint"><a href="${BASE}${WSQ_PATH}">Want in next time? See every race that qualifies you for the ${WSQ_WINDOW.lottery} lottery</a></p>` : ""}
 ${isHrQualifier(r.slug) || r.slug === "hardrock-100" ? `<p class="note noprint"><a href="${BASE}${HRQ_PATH}">${r.slug === "hardrock-100" ? "Missed the draw? See the Hardrock qualifiers you can still enter for 2027" : "A Hardrock 100 qualifier: see which qualifiers are still open for 2027"}</a></p>` : ""}
 ${distGroup(r).slug === "100-mile" ? `<p class="note noprint"><a href="${BASE}/first-100-mile-races/">Planning your first 100? See the best first 100-mile races, ranked</a></p>` : ""}
 ${["50-mile", "100k"].includes(distGroup(r).slug) ? `<p class="note noprint"><a href="${BASE}/first-50-mile-races/">Planning your first 50 or 100K? See the best first 50-mile races, ranked</a></p>` : ""}
