@@ -34,5 +34,19 @@
     ".pv-all th small{display:block;font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0}.pv-all th[scope=row]{color:var(--text)}.pv-all i{display:block;height:6px;margin-top:5px;border-radius:3px;background:var(--accent);-webkit-print-color-adjust:exact;print-color-adjust:exact}.pv-key{margin:0;display:grid;gap:8px}.pv-key dt{font-weight:700;display:inline}.pv-key dt:after{content:\": \"}.pv-key dd{display:inline;margin:0}" +
     "@media (max-width:560px){.pv-all td,.pv-all th{padding:8px 6px}.week.pv{padding:14px 12px}}" +
     "@media print{.week.pv li{grid-template-columns:66px 42px 1fr;gap:6px;padding:2px 0;font-size:8.5pt;line-height:1.3;border-bottom:1px solid #ddd}.pv-d small{display:inline;font-size:7pt}.pv-d{white-space:nowrap}.pv-sum{font-size:8.5pt}#weeks{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}#weeks .week{margin:0}.pv-all td,.pv-all th{padding:2px 6px}.pv-all th small{display:inline;margin-left:6px}.pv-all i{height:4px;margin-top:2px}.pv-key{grid-template-columns:1fr 1fr;font-size:9pt;gap:3px 14px}}";
-  root.PlanView = { week: week, glance: glance, notes: notes, key: key, row: row, short: short, CSS: CSS };
+  /** Kit lines without an amount to drink per hour: thirst decides, and a number is read as a target. Kits written before Dec 23 2026 have one ("Fill bottles for
+   * 450-750 ml an hour"). Only that part of the line goes, and the first one becomes FILL. Used for the buyer's page and for the sample on the guides. */
+  var AMOUNT = /\b(?:ml|millilit(?:er|re)s?|oz|ounces?|lit(?:er|re)s?|cups?|bottles?|flasks?)\b[^.;]*?(?:\b(?:an|a|per|each|every)\b|\/) ?(?:h|hr|hour)\b|\b(?:hourly|(?:an|per|each|every) hour)\b[^.;]*?\d ?(?:ml|oz|ounces?|lit(?:er|re)s?)\b/i;
+  var FILL = "Fill your bottles at each aid station and carry enough to reach the next one";
+  function noAmount(list) {
+    var put = false, out = [];
+    (list || []).forEach(function (line) {
+      var bits = String(line).match(/[^.;]+(?:[.;](?!\s)[^.;]*)*[.;]?\s*/g) || [];
+      if (!bits.some(function (b) { return AMOUNT.test(b); })) { out.push(line); return; }
+      var s = bits.map(function (b) { if (!AMOUNT.test(b)) return b; if (put) return ""; put = true; return FILL + ". "; }).join("").trim().replace(/;$/, ".");
+      if (s) out.push(up(s));
+    });
+    return out;
+  }
+  root.PlanView = { noAmount: noAmount, AMOUNT: AMOUNT, week: week, glance: glance, notes: notes, key: key, row: row, short: short, CSS: CSS };
 })(typeof globalThis !== "undefined" ? globalThis : this);

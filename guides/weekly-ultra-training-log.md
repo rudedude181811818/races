@@ -85,7 +85,7 @@ Fill this in for the longest run of the week. This is your race day rehearsal, s
 | | Amount | Notes |
 |---|---|---|
 | Calories per hour | ______ | What you ate: ______________________ |
-| Fluid per hour | ______ oz | |
+| Water used between refills | ______ | Hot or cool day: ______ |
 | Sodium or electrolytes | ______ | |
 | Caffeine | ______ mg | When: ______ |
 

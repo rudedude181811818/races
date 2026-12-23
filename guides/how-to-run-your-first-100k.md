@@ -79,11 +79,10 @@ How to use it:
 
 ## Fueling
 
-The International Society of Sports Nutrition reviewed the research on long single stage ultras in 2019. These are its race day numbers ([Tiller and colleagues, 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6839090/)):
+The International Society of Sports Nutrition reviewed the research on long single stage ultras in 2019. These are its race day numbers for food and sodium ([Tiller and colleagues, 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6839090/)):
 
 - **Carbohydrate:** {{carbs}} an hour.
 - **Calories:** about {{calories}} an hour. For races longer than 50 miles the paper narrows it to about {{calories_50mi}}.
-- **Fluid:** about {{fluid}} an hour, or {{fluid_oz}}.
 - **Protein:** {{protein}} an hour.
 - **Sodium on hot days:** about {{sodium_hot}} an hour. On other days we use {{sodium}}.
 
@@ -91,7 +90,7 @@ The International Society of Sports Nutrition reviewed the research on long sing
 
 **Expect some stomach trouble.** The same review says a careful estimate is that 30 to 50 percent of ultrarunners have gut problems during a race. It advises practicing your race food in training, well ahead of time. Use every long run from week 5 on. If your stomach turns, slow down first, sip, and go back to small plain bites.
 
-**Drink to thirst.** The fluid range above is a planning number for filling bottles, not a target to force down. Drinking far more than you need can lead to dangerously low blood sodium. The Wilderness Medical Society's advice is to let thirst guide you, and it says salty food will not protect someone who drinks too much ([summary in American Family Physician, 2021](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html)). Bloating, nausea, a headache and weight gain are early warnings. Confusion, collapse or a seizure is an emergency: call 911 or the race medical team, and do not give more water.
+**Drink to thirst.** We give no amount to drink: it is different for every runner and every day. Fill your bottles at each aid station, and carry enough for the way to the next one. Your long runs show how much that is for you. Drinking far more than you need can lead to dangerously low blood sodium. The Wilderness Medical Society's advice is to let thirst guide you, and it says salty food will not protect someone who drinks too much ([summary in American Family Physician, 2021](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html)). Bloating, nausea, a headache and weight gain are early warnings. Confusion, collapse or a seizure is an emergency: call 911 or the race medical team, and do not give more water.
 
 **Skip the ibuprofen.** The nutrition review says runners should not use anti inflammatory pain pills such as ibuprofen or aspirin in a race, partly because they add to the load on your kidneys. If you take one for a medical reason, ask your doctor before race day.
 

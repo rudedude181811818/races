@@ -42,12 +42,12 @@ Six miles at the start of a race might take you an hour. The same six miles at 2
 
 1. Find the longest gap between water stops.
 2. Guess your slowest likely pace for that stretch, in the heat, at that point in the race.
-3. Multiply by what you really drink per hour in the heat. Find that number in training.
+3. Work out how many bottles you empty in that much time in the heat. Your long runs show it.
 4. Add a reserve for a wrong turn, a rolled ankle or a slow patch.
 
-Here is an example. You have a 9 mile gap in the afternoon and expect to move at 18 minutes a mile. That is 2 hours and 42 minutes. If you drink 20 ounces an hour in the heat, you will want about 54 ounces, before any reserve. Two 17 ounce soft flasks hold 34. You need a bladder or more bottles.
+Here is an example. You have a 9 mile gap in the afternoon and expect to move at 18 minutes a mile. That is 2 hours and 42 minutes. Say your hot long runs showed that a 17 ounce soft flask lasts you about 50 minutes. Then you will want a bit more than three flasks, before any reserve. Two are not enough. You need a bladder or more bottles.
 
-The 20 ounces is only for the math. It is not a target. No single amount per hour suits everyone, and drinking to a fixed schedule can be risky, as you will see below.
+That flask is only for the math. It is not a target. No single amount suits everyone, and drinking to a fixed schedule can be risky, as you will see below.
 
 ### What races tell you to carry
 
@@ -57,7 +57,7 @@ Race guides are a useful reality check, because the people who write them have s
 - **Moab 240** runners must leave Base Camp, at mile 29.1, with at least 3 liters. The next full aid station is 24.4 miles away, with only a self serve water stop at mile 33.5 on the way.
 - **Cocodona 250** required room for 4 liters from the start in 2025. The guide said the stretch from mile 7 to mile 32 takes middle of the pack runners about 10 hours. Two water stops along the way allowed only 1 liter per person each.
 
-Do the math on that last one. Four liters plus two refills of 1 liter is 6 liters over about 10 hours, or 0.6 liters an hour. That is not a lot in the sun. It tells you to start that section calm and slow.
+Do the math on that last one. Four liters plus two refills of 1 liter is 6 liters for about 10 hours, much of it in the sun. If your own hot long runs say you need more than that, start calm and slow, so you need less.
 
 These rules change from year to year. Always go by the current runner guide.
 

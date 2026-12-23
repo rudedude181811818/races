@@ -6,20 +6,21 @@ import { FUEL, fillFuel } from "../fuel.mjs";
 import { loadGuides } from "../guides.mjs";
 import "../assets/firstweek.js";
 import "../assets/planmaker.js";
+import "../assets/planview.js";
 const at = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const span = (s) => s.match(/\d+/g).map(Number);
 const guides = loadGuides(), SRC = guides.find((g) => g.slug === "where-our-fueling-numbers-come-from");
 
-test("the numbers are the ones the app uses, and ounces match millilitres", () => {
-  assert.deepEqual([FUEL.carbs, FUEL.sodium, FUEL.sodium_hot, FUEL.fluid_hot], ["30 to 50 grams", "200 to 500 mg", "300 to 600 mg", "500 to 800 ml"]);
-  for (const k of ["fluid", "fluid_hot"]) assert.deepEqual(span(FUEL[k]).map((n) => Math.round(n / 29.5735)), span(FUEL[`${k}_oz`]), k);
+test("the numbers are the ones the app uses, and there is none for drinking", () => {
+  assert.deepEqual([FUEL.carbs, FUEL.sodium, FUEL.sodium_hot], ["30 to 50 grams", "200 to 500 mg", "300 to 600 mg"]);
+  assert.ok(!Object.keys(FUEL).some((k) => /fluid|water|drink/.test(k)));
 });
 
 test("names are filled in everywhere, and an unknown one stops the build", () => {
   for (const g of guides) assert.ok(!/\{\{|\}\}/.test(g.md + g.description), g.slug);
   assert.throws(() => fillFuel("{{carb}}", "x.md"), /x\.md: \{\{carb\}\}/);
   assert.throws(() => fillFuel("{{toString}}"), /not in fuel/);
-  for (const k of ["carbs", "sodium", "sodium_hot", "fluid", "fluid_hot", "fluid_hot_oz"]) assert.ok(SRC.md.includes(FUEL[k]), `sources page: ${k}`);
+  for (const k of ["carbs", "sodium", "sodium_hot"]) assert.ok(SRC.md.includes(FUEL[k]), `sources page: ${k}`);
 });
 
 test("the plan maker and the free week give the same calories as the guides", () => {
@@ -40,6 +41,25 @@ test("no guide, plan text or newsletter line pushes a runner to drink past thirs
   for (const g of guides) for (const s of pushes(g.md.replace(told, ""))) bad.push(`${g.slug}: ${s}`);
   for (const f of ["newsletter/longrun-bank.sql", "assets/planmaker.js", "assets/firstweek.js", "assets/planoffer.js"]) for (const s of pushes(at(f).replace(/<[^>]+>/g, "\n"))) bad.push(`${f}: ${s.slice(0, 200)}`);
   assert.deepEqual(bad, []);
+});
+// Thirst decides, so no text names an amount to drink per hour, not for filling bottles either (Dec 23 2026).
+const { AMOUNT, noAmount } = globalThis.PlanView;
+test("no guide, plan text or newsletter line names an amount to drink per hour", () => {
+  for (const s of ["Fill bottles for 450-750 ml (15-25 oz) per hour", "about 500 to 800 ml an hour", "20 ounces an hour", "0.6 liters an hour", "two bottles every hour", "Per hour: 500 ml"]) assert.match(s, AMOUNT);
+  for (const s of ["30 to 50 grams of carbs an hour", "50 ounces on loop 1", "an 8 hour gap", "500 to 700 mg of sodium in each liter"]) assert.doesNotMatch(s, AMOUNT);
+  // The 100-mile fuel guide quotes a paper on sodium per liter in one sentence; it is no amount to drink. The shift guide quotes work rules (NIOSH) and then says a run is different.
+  const ok = [/suggests drinks containing roughly 500 to 700 mg of sodium per liter/, /^NIOSH tells people doing moderate work/], bad = [];
+  const look = (where, text) => { for (const s of text.split(/(?<=[.!?])\s+|\n/)) if (AMOUNT.test(s) && !ok.some((re) => re.test(s))) bad.push(`${where}: ${s.slice(0, 200)}`); };
+  for (const g of guides) look(g.slug, `${g.description}\n${g.md}`);
+  for (const f of ["newsletter/longrun-bank.sql", "assets/planmaker.js", "assets/firstweek.js", "assets/planoffer.js"]) look(f, at(f).replace(/<[^>]+>/g, "\n"));
+  assert.deepEqual(bad, []);
+});
+test("a kit written with an amount shows none, and keeps the rest of its lines", () => {
+  const FILL = "Fill your bottles at each aid station and carry enough to reach the next one.";
+  assert.deepEqual(noAmount(["Aim for 30-50 g of carbohydrate per hour.", "Sodium 200-500 mg per hour in the cold early hours, rising to 300-600 mg per hour.", "Fill bottles for 450-750 ml (15-25 oz) per hour; on hot days, 500-800 ml (17-27 oz) per hour.", "Thirst decides how much you drink; do not drink on a timer."]),
+    ["Aim for 30-50 g of carbohydrate per hour.", "Sodium 200-500 mg per hour in the cold early hours, rising to 300-600 mg per hour.", FILL, "Thirst decides how much you drink; do not drink on a timer."]);
+  assert.deepEqual(noAmount(["Fill bottles for 450-750 ml (15-25 oz) an hour. Thirst decides how much of it you drink."]), [`${FILL} Thirst decides how much of it you drink.`]);
+  assert.deepEqual(noAmount(["Carbs 30-50 g an hour; about 0.5 liters an hour.", "On hot days drink 800 ml every hour."]), [`Carbs 30-50 g an hour; ${FILL}`]); assert.deepEqual(noAmount(undefined), []);
 });
 test("every guide that names ibuprofen says to leave it out of the race, or to ask a doctor", () => {
   const NAMES = /ibuprofen|NSAID/i, WARN = /\b(?:skip|avoid|no|not|don't|leave|careful|caution)\b/i, named = guides.filter((g) => NAMES.test(g.md));
