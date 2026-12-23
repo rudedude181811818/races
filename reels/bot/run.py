@@ -172,7 +172,7 @@ def check(cfg, video, times, flat_check=True, script=False):
     match = difflib.SequenceMatcher(None, words(script), words(heard)).ratio()
     if script:
         import qc
-        said, wrong = qc.voice_problems(cfg["scenes"], times, [(w.start, w.end, w.word) for s in spoken for w in s.words])
+        said, wrong = qc.voice_problems(cfg["scenes"], times, [(w.start, w.end, w.word) for s in spoken for w in s.words or []])
         match = min(said)
         bad += wrong + [p for p in qc.picture_problems(video, times, cfg["length_s"]) if p not in bad]
     elif match < 0.75:
