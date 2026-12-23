@@ -65,7 +65,7 @@
       if (canRemake()) html = remakeForm() + html;
     }
     var k = p.kit || {};
-    html += '<h2>Race Day Kit</h2><div id="pt" class="card" style="margin-bottom:10px" hidden></div>';
+    html += '<h2>Race Day Kit</h2><div id="pt" style="margin-bottom:10px"></div>';
     [["Pacing", k.pacing], ["Fueling and hydration", k.fueling], ["Drop bags", k.drop_bags], ["Gear", k.gear], ["Crew", k.crew], ["Running at night", k.night]].forEach(function (s) {
       if (s[1] && s[1].length) html += '<div class="card" style="margin-bottom:10px"><h3>' + s[0] + "</h3>" + list(s[1]) + "</div>";
     });
@@ -179,7 +179,7 @@
       if (!(D.distance > 0)) return;
       try { mine = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { /* private window */ }
       var first = (mine && P.goal(mine.goal)) || run || P.startGoal(D) || Math.round(D.distance * 18);
-      box.hidden = false; box.innerHTML = '<style>#pt td,#pt th{padding:8px 6px}#pt .n,#pt .pt-at{white-space:nowrap;overflow-wrap:normal}</style><h3>Your time at each aid station</h3><div class="calc noprint"><label>Goal finish time <input id="pt-goal" inputmode="numeric" size="6" maxlength="6" value="' + P.dur(first) + '"></label><label>Slowdown <select id="pt-fade">' + P.fades.map(function (f) { return '<option value="' + f[0] + '">' + esc(f[1]) + "</option>"; }).join("") + '</select></label><button class="btn" type="button" id="pt-go">Change my goal</button></div><div id="pt-out" role="status"></div>';
+      box.className = "card"; box.innerHTML = '<style>#pt td,#pt th{padding:8px 6px}#pt .n,#pt .pt-at{white-space:nowrap;overflow-wrap:normal}</style><h3>Your time at each aid station</h3><div class="calc noprint"><label>Goal finish time <input id="pt-goal" inputmode="numeric" size="6" maxlength="6" value="' + P.dur(first) + '"></label><label>Slowdown <select id="pt-fade">' + P.fades.map(function (f) { return '<option value="' + f[0] + '">' + esc(f[1]) + "</option>"; }).join("") + '</select></label><button class="btn" type="button" id="pt-go">Change my goal</button></div><div id="pt-out" role="status"></div>';
       var goal = document.getElementById("pt-goal"), fade = document.getElementById("pt-fade"), out = document.getElementById("pt-out"); if (mine && P.fades.some(function (f) { return f[0] === mine.fade; })) fade.value = mine.fade; else fade.value = 20;
       var draw = function (typed) {
         var g = P.goal(goal.value); if (!g || g / D.distance < 4.5) { out.innerHTML = '<p class="note">Type a finish time like 28:30 (hours:minutes).</p>'; return; }
