@@ -826,7 +826,7 @@ else { const stub = slashStub(`${BASE}/registration-2027`); write(`${BASE}${TABL
 write(`${BASE}${EMBED_PATH}`, entryEmbed(races, tableHelp)); write(`${BASE}${CSV_PATH}`, entryCsv(races, tableHelp));
 
 // Runner tools (toolpages.mjs, tools/*.html): pace calculator, training start dates, finish rates with two CSV files.
-for (const c of [...clashes(races, aidRows), ...dateClashes(races), ...emailClash(), ...(process.env.CHECK_COPIES === "true" ? await outsideClashes(races, aidRows) : [])]) console.log(`::warning::Two of our pages disagree. ${c}`);
+for (const c of [...clashes(races, aidRows), ...dateClashes(races), ...emailClash(), ...(process.env.CHECK_COPIES === "true" ? await outsideClashes(races, aidRows) : [])]) console.log(`::warning::Two of our pages disagree. ${c.replace(/\s+/g, " ")}`);
 for (const t of toolPages(races, { BASE, ORIGIN, esc, page, planBox, shortName, buildTime, has: (p) => urls.includes(`${ORIGIN}${BASE}${p}`) || p === GUIDES_PATH || HOWTO.some((g) => p === `${GUIDES_PATH}${g.slug}/`) || TOOLS.some(([t]) => p === t) })) { writeDir(`${BASE}${t.path.slice(0, -1)}`, t.html); urls.push(`${ORIGIN}${BASE}${t.path}`); }
 for (const [path, f] of TOOL_FILES) write(`${BASE}${path}`, toolFile(f));
 
