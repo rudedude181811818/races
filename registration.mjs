@@ -84,7 +84,7 @@ ${tablePath ? `<p class="noprint"><b>Run a club, blog or newsletter?</b> <a href
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
 
   return page({
-    title: "2027 Ultra Registration & Lottery Dates | 100 Mile Supply",
+    title: "Ultramarathon Lottery Dates 2027: Open, Closing and Full",
     description: `Entry dates for ${rows.length} ultras and trail races in 2027: which lotteries close next, when registration opens, what is open now and what is full.`,
     path: `${BASE}/registration-2027/`, body, jsonld: [faqLd, listLd],
   });

@@ -64,9 +64,9 @@ test("the blister guide answers first and its three neighbours link to it", () =
   assert.ok(s.indexOf("Quick answers") < s.indexOf("Why blisters happen")); assert.match(s, /<title>Running Blisters: How to Treat and Prevent Them in an Ultra/);
   for (const g of ["running-ultras-in-rain-and-mud", "how-to-choose-trail-shoes-for-ultras", "recovering-after-a-100-mile-race"]) assert.match(read(site.out, `guides/${g}/index.html`), /href="\/races\/guides\/blisters-in-a-100-miler\/"/, g);
 });
-test("Wasatch and Gorge descriptions use the race's own numbers and stay silent without them", () => {
-  for (const slug of ["wasatch-100", "gorge-waterfalls-100k"]) {
-    const d = searchDesc({ slug, facts: { elevation_gain_ft: 24000, time_limit_hours: 36, aid_stations: [{ mile: 5, name: "A" }] } });
+test("Wasatch, Gorge and Zion descriptions use the race's own numbers and stay silent without them", () => {
+  for (const slug of ["wasatch-100", "gorge-waterfalls-100k", "zion-100"]) {
+    const d = searchDesc({ slug, facts: { entry: "Open.", elevation_gain_ft: 24000, time_limit_hours: 36, aid_stations: [{ mile: 5, name: "A" }] } });
     assert.match(d, /24,000 ft/); assert.match(d, /36-hour/); assert.ok(d.length <= 160, `${d.length}`); assert.equal(fitDesc(d), d);
     assert.equal(searchDesc({ slug, facts: { elevation_gain_ft: 24000, time_limit_hours: 36 } }), "");
   }

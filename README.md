@@ -125,6 +125,9 @@ headings out of order and controls without a name. It needs `npm install --no-sa
 `appline.mjs` puts one sentence and one App Store link for 100 Mile Coach after the training part of every race guide, on the first 50K list, and on each how-to guide with
 `app_lead:` in its front matter. Clicks are counted as `line:<slug>`. Android phones don't see it. **Switch it off:** set `on: false` in `appline.mjs`.
 
+`smartBar` in the same file is Apple's install bar at the top of Safari on an iPhone (one head tag, test 431), on every page that search engines may show. `janLine` is the
+"100 miles in January" line on race guides; it leaves by itself after January 10, 2027. Four race guides have a hand-picked search title (`TITLES` in `search.mjs`, test 434).
+
 ## Shop help
 
 `assets/shop.js` adds an arrival date, a size check against a shirt you own and a way to write to us on the shop's product pages. Those pages are on Netlify and in no repo;

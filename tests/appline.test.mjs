@@ -66,3 +66,18 @@ test("the podcast page and every episode's notes offer the app with their own ca
   const off = await build(crowd(), { env: { APP_LINE: "off" } }); assert.equal(off.code, 0, off.log);
   for (const p of ["podcast/index.html", "podcast/feed.xml"]) assert.doesNotMatch(read(off.out, p), /ct=podcast/, p);
 });
+test("Safari's install bar is on every page people can find in search and on no other, once, and stops with either switch", async () => {
+  const TAG = '<meta name="apple-itunes-app" content="app-id=6773119878, affiliate-data=pt=128939698&amp;ct=smartbanner">';
+  let on = 0, not = 0;
+  for (const p of files(site.out)) if (p.endsWith("index.html")) {
+    const h = get(p), n = h.split('name="apple-itunes-app"').length - 1;
+    if (!h.includes('content="100ms-races"')) { assert.equal(n, 0, p); continue; } // redirect stubs and embeds are not built by page()
+    if (/name="robots" content="noindex"/.test(h)) { assert.equal(n, 0, p); not++; } else { assert.equal(n, 1, p); assert.ok(h.slice(0, h.indexOf("</head>")).includes(TAG), p); on++; }
+  }
+  assert.ok(on > 20 && not > 2, `${on} with, ${not} without`); assert.ok(get("bear-100/index.html").includes(TAG)); assert.ok(get("registration-2027/index.html").includes(TAG));
+  for (const env of [{ APP_LINE: "off" }, { SMART_BAR: "off" }]) { const off = await build(crowd(), { env }); assert.equal(off.code, 0, off.log); assert.doesNotMatch(read(off.out, "bear-100/index.html"), /apple-itunes-app/); }
+});
+test("the January line is on every race guide until Jan 10 and gone the day after", async () => {
+  assert.match(get("bear-100/index.html"), /<a href="https:\/\/100mile\.ai-systems\.cc\/100-miles-in-january\/\?utm_source=races&amp;utm_medium=guide&amp;utm_campaign=jan100">/);
+  for (const [day, there] of [["2027-01-10", true], ["2027-01-11", false]]) { const b = await build(crowd(), { env: { BUILD_TIME: `${day}T15:00:00Z` } }); assert.equal(b.code, 0, b.log); assert.equal(read(b.out, "bear-100/index.html").includes("100-miles-in-january"), there, day); }
+});
