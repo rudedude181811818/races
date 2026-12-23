@@ -44,7 +44,7 @@ import { prepGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { toolPages, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
-import { planSection, planCard, offerOn } from "./planoffer.mjs";
+import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
 import { clashes, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
@@ -338,12 +338,13 @@ function kitSample() {
   const parts = [["Pacing", k.pacing], ["Fueling and hydration", k.fueling], ["Crew", k.crew]].filter(([, l]) => Array.isArray(l) && l.length);
   return parts.length ? `<details><summary>See a real one: from the ${esc(s.race)} kit</summary>${parts.map(([h, l]) => `<h4>${h}</h4><ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}<p class="note">Copied from a finished kit as it is. Yours is written for your race.</p></details>` : "";
 }
+const seller = (link) => sellerNote(link) ? ` ${esc(sellerNote(link))}` : "";
 // The kit on its own, for guides where the plan is already offered next to the calculator.
 function kitOnly(r) {
   const kit = buyLink("kit", r.slug);
   return kit ? `<div class="card" id="kit" style="scroll-margin-top:76px"><h3>${esc(shortName(r))} Race Day Kit</h3><div class="price">${esc(offers.kit.price)}</div>
 <p>For runners who are already trained. It is part of the race plan, so don't buy both.</p><ul><li>${kitTimes(r)[0].toUpperCase() + kitTimes(r).slice(1)}, for any goal you type</li><li>Fueling and hydration for the race-day weather</li><li>Drop bag, crew and gear checklists</li><li>Night running notes if you'll be out after dark</li></ul>
-${kitSample()}<a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a><p class="note">Ready a few minutes after you pay, in your browser and by email. You pay once, for this one race. 30-day no-questions refund: <a href="${BASE}/help/?topic=refund">ask here</a>.</p></div>` : "";
+${kitSample()}<a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a><p class="note">Ready a few minutes after you pay, in your browser and by email. You pay once, for this one race. 30-day no-questions refund: <a href="${BASE}/help/?topic=refund">ask here</a>.${seller(offers.kit.link)}</p></div>` : "";
 }
 function offerBlock(r) {
   const plan = buyLink("plan", r.slug), kit = buyLink("kit", r.slug);
@@ -362,14 +363,14 @@ ${late ? `<div class="card"><h3>Too late for a training plan</h3><p>There are le
 ${span ? `<p class="note">${span.weeks} weeks, ending on race day${r.date_estimated ? " (expected date)" : ""}. ${span.start > buildTime.slice(0, 10) ? `Week 1 starts Monday, ${esc(fmtDate(span.start))}.` : ""}</p>
 ` : ""}<ul><li>A week-by-week plan counted back from race day</li><li>Scaled to the hours you can train each week and your experience</li>
 <li>Workouts matched to this course: ${r.content?.stats?.profile ? esc(r.content.stats.profile) + " terrain, " : ""}climbing, descents and cutoffs</li>
-<li>Calendar file for your phone, and a printable PDF</li><li>Includes the full Race Day Kit</li>${offers.plan.app_bonus ? `<li><b>Bonus:</b> ${esc(offers.plan.app_bonus)}</li>` : ""}</ul>
+<li>Calendar file for your phone, and a printable PDF</li><li>Includes the full Race Day Kit</li>${offers.plan.app_bonus ? `<li><b>Bonus:</b> ${esc(bonusLine(offers.plan.app_bonus))}</li>` : ""}</ul>
 <a class="btn" data-ax-buy="plan" href="${plan}" rel="nofollow">Get the race plan</a></div>` : ""}
 ${kit ? `<div class="card" id="kit" style="scroll-margin-top:76px"><h3>${esc(short)} Race Day Kit</h3><div class="price">${esc(offers.kit.price)}</div>
 <ul><li>Pacing plan by aid station with cutoff buffers</li><li>Fueling and hydration for the race-day weather</li>
 <li>Drop bag, crew and gear checklists</li><li>Night running notes if you'll be out after dark</li></ul>
 <a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a></div>` : ""}
 </div>
-<p class="note">Delivered instantly after checkout. 30-day no-questions refund: <a href="${BASE}/help/?topic=refund">ask here</a>.</p>`;
+<p class="note">Ready a few minutes after you pay, in your browser and by email. 30-day no-questions refund: <a href="${BASE}/help/?topic=refund">ask here</a>.${seller(offers.plan?.link || offers.kit?.link)}</p>`;
 }
 
 // ---------- crew sheet (test 112, job 208) ----------
@@ -486,7 +487,8 @@ function appCta(r, withPlan) {
   const when = r.edition_date && !r.date_estimated ? fmtDate(r.edition_date) : null;
   const info = [d, when].filter(Boolean).join(", ");
   if (withPlan) return `${NO_IPHONE}<style>.android #app .ios{display:none}#app .droid{display:none}.android #app .droid{display:block}</style><div class="card noprint" id="app" style="margin-top:28px"><h2 style="margin-top:0">The race plan or our app?</h2>
-<p><b>Training for ${esc(n)}, and that's it:</b> take the race plan. You pay ${esc(offers.plan.price)} once, and it works on any phone, on a computer and on paper. <a href="#plan">See its first two weeks, free</a>.</p>
+<p><b>Training for ${esc(n)}, and that's it:</b> take the race plan. You pay ${esc(offers.plan.price)} once, and it works on any phone, on a computer and on paper. <a href="#plan">See its first two weeks, free</a>.</p>${offers.plan.app_bonus ? `
+<p class="ios"><b>Want both?</b> The race plan comes with ${esc(bonusLine(offers.plan.app_bonus))}.</p>` : ""}
 <p class="ios"><b>Running all year, with an iPhone:</b> take 100 Mile Coach. It builds a week-by-week plan from your current running and how many days a week you can train, for the goal race you set, and eases it off after two hard runs. The app is free to download. The full plan needs a paid subscription; the App Store shows the price before you pay.</p>
 <p class="droid">Our app, 100 Mile Coach, is for iPhone only, so on this phone the race plan is the one for you.</p>
 <p class="ios" style="margin:14px 0 0"><a class="btn ghost" data-ax-app="${esc(r.slug)}" href="${esc(appUrl("raceguide"))}" rel="noopener">See the iPhone app</a></p></div>`;
@@ -887,7 +889,7 @@ writeDir(`${BASE}/plan`, page({
 writeDir(`${BASE}/legal`, page({
   title: "Terms, refunds & privacy | 100 Mile Supply race guides", description: "Terms, refund policy and privacy for 100 Mile Supply race plans.", path: `${BASE}/legal/`,
   body: `<section class="hero"><h1>Terms, refunds &amp; privacy</h1><p class="sub">For race guides and race plans sold at 100milesupply.com/races.</p></section>
-<h2>What you're buying</h2><p>Race plans and race day kits are digital training guides generated for the race and the details you choose at checkout. They are delivered on a private page right after payment. Keep the link; you can print it to PDF and download a calendar file.</p>
+<h2>What you're buying</h2><p>Race plans and race day kits are digital training guides generated for the race and the details you choose at checkout. They are ready on a private page a few minutes after payment, and we email you the link. Keep it; you can print it to PDF and download a calendar file with a plan.${seller(offers?.plan?.link || offers?.kit?.link)}</p>
 <h2>Refunds</h2><p>If you're not happy with your plan, <a href="${BASE}/help/?topic=refund">tell us here</a> or email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> within 30 days of purchase and we'll refund you in full. No questions asked.</p>
 <h2>Health and safety</h2><p>Plans are general training guidance, not medical advice. Check with a doctor before starting a new training program, and stop and get help if you feel unwell. You are responsible for your own safety in training and racing.</p>
 <h2>Race information</h2><p>We're independent and not affiliated with or endorsed by any race. Race names belong to their owners and are used only to describe which race a guide is for. Details come from each race's published information and can change; the official race website and participant guide always take priority.</p>

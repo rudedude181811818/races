@@ -1,6 +1,7 @@
 // What a buyer of the $39 plan or the race day kit is told before and after paying (nd-0000-d). Made-up races, no requests.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { build, read, words } from "./helpers.mjs";
 import { crowd } from "./fixtures/export.mjs";
 const KIT = { race: "Made-up 50", kit: { pacing: ["Walk the first climb."], fueling: ["Thirst decides <how much>."], crew: [] } };
@@ -24,4 +25,13 @@ test("a real kit is shown when the shop has one, word for word and safe; without
 test("plan or app: next to a plan the box says who each is for; without a plan the app stands alone, and Android never gets its button", async () => {
   const s = await build(shop()), g = read(s.out, "bear-100/index.html"), box = g.slice(g.indexOf('id="app"')); assert.match(box, /The race plan or our app\?/); assert.match(box, /You pay \$39 once/); assert.match(box, /class="[^"]*\bios\b[^"]*"[^>]*><a class="btn ghost" data-ax-app="bear-100"/); assert.match(g, /\.android #app \.ios\{display:none\}/);
   const off = read((await build(shop(), { env: { PLAN_OFFER: "off" } })).out, "bear-100/index.html"); assert.match(off, /Build your Bear 100 training plan in the 100 Mile Coach app/); assert.match(off, /\.android #app\{display:none\}/);
+});
+test("before paying: the store that sells it is named, and the app bonus says that it renews", async () => {
+  const LINK = "https://shop.example/functions/v1/races-engine?route=checkout&tier=", with_ = (link) => { const f = shop(KIT); f.offers.plan = { ...f.offers.plan, link: link + "plan", app_bonus: "3 months of the app free" }; f.offers.kit.link = link + "kit"; return f; };
+  const g = (s, p = "bear-100/index.html") => { assert.equal(s.code, 0, s.log); return read(s.out, p); }, data = (h) => JSON.parse(h.match(/id="yp-data">([\s\S]*?)<\/script>/)[1]), NAMED = /sold through our store, Pocket Props\. That name may appear/, RENEWS = /if you turn it on, the app renews at its normal yearly price after 3 months unless you cancel/;
+  const on = await build(with_(LINK)), h = g(on); assert.match(data(h).seller, NAMED); assert.match(data(h).bonus, RENEWS); assert.match(words(h.slice(h.indexOf('id="kit"'))), NAMED); assert.match(words(g(on, "legal/index.html")), NAMED); assert.match(words(h.slice(h.indexOf('id="app"'))), /Want both\? The race plan comes with 3 months of the app free\. It is up to you: if you turn it on/);
+  const js = (f) => readFileSync(new URL("../assets/" + f, import.meta.url), "utf8"); assert.match(js("plan.js"), /After 3 months it renews at the normal yearly price unless you cancel/, "the buyer's page says the same"); assert.match(js("planoffer.js"), /esc\(D\.seller\)/);
+  const old = g(await build(with_(LINK), { env: { PLAN_OFFER: "off" } })); assert.match(words(old), NAMED); assert.match(words(old), RENEWS); assert.doesNotMatch(old, /Delivered instantly/);
+  const other = await build(with_("https://buy.example/")), o = g(other); assert.equal(data(o).seller, ""); assert.doesNotMatch(words(o), /Pocket Props/); assert.doesNotMatch(words(g(other, "legal/index.html")), /Pocket Props/);
+  assert.equal(data(g(await build(shop()))).bonus, "", "no codes left, no bonus");
 });
