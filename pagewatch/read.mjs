@@ -12,9 +12,9 @@ export function lines(html) {
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<(script|style|noscript|svg|template|iframe|select)\b[\s\S]*?<\/\1\s*>/gi, " ")
     .replace(/[\r\n\t]+/g, " ")
-    .replace(/<\/?(td|th)\b[^>]*>/gi, " | ")
-    .replace(new RegExp(`</?(?:${BLOCK})\\b[^>]*>`, "gi"), "\n")
-    .replace(/<\/?[a-z][^>]*>/gi, ""))
+    .replace(/<\/?(td|th)\b[^<>]*>/gi, " | ")
+    .replace(new RegExp(`</?(?:${BLOCK})\\b[^<>]*>`, "gi"), "\n")
+    .replace(/<\/?[a-z][^<>]*>/gi, ""))
     .replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u200b-\u200d\u00ad\ufeff]/g, "")
     .split("\n").map((l) => l.replace(/[^\S\n]+/g, " ").replace(/(?:\| )+\|/g, "|").replace(/^[ |]+|[ |]+$/g, "")).filter(Boolean);
 }
@@ -63,7 +63,7 @@ const hash = (s) => { let h = 0xcbf29ce484222325n; for (const b of new TextEncod
 export function rules(html) {
   const all = lines(html), out = new Map();
   all.forEach((line, i) => {
-    if (NOISE.test(line) || line.length > 3000) return;
+    if (line.length > 3000 || NOISE.test(line)) return;
     // Paragraphs are cut into sentences, so that a change in one shows as one.
     for (let part of line.length > 90 ? line.split(/(?<=[a-z0-9)][.!?])(?<!\b[ap]\.m\.) (?=[A-Z"(])/) : [line]) {
       const f = facts(part); let low = part.toLowerCase(), kind = GEAR.test(low) ? "gear" : KIND.find(([, re]) => re.test(low))?.[0];
