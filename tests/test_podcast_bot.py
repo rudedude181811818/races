@@ -36,7 +36,7 @@ class Robot(unittest.TestCase):
         cls.addClassCleanup(shutil.rmtree, cls.all, True)
         seed = cls.all / "seed"
         shutil.copytree(ROOT / "podcast", seed / "podcast", ignore=shutil.ignore_patterns("__pycache__"))
-        for f in ("podcast.mjs", "readdb.mjs", ".gitignore"):
+        for f in ("podcast.mjs", "appline.mjs", "readdb.mjs", ".gitignore"):
             shutil.copy(ROOT / f, seed / f)
         # The robot adds a real episode every week. The tests start from the first two, so the next number is always 3.
         kept = [e for e in json.loads((seed / "podcast/episodes.json").read_text()) if e["n"] <= 2]
