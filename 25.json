@@ -1,0 +1,11 @@
+{
+ "id": 25,
+ "name": "2027-02-02-leadville-mile-62-cutoff-s1",
+ "ok": true,
+ "length_s": 23.0,
+ "lufs": -15.1,
+ "speech_match": 1.0,
+ "heard": "You have run 62 miles. You are one minute late. You are out. That is the Leadville 100  in Colorado. Leave the turnaround at 6 p.m. and hope pass is still in your way.  Four and a quarter hours later, Twin Lakes closes. Would you make it back in time?  See how ready you are? Search 100 Mile Coach on the App Store.",
+ "bytes": 11345211,
+ "problems": []
+}
