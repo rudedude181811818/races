@@ -34,6 +34,12 @@ builds the newest code and data, so they all go live together, at most about 15 
 without building ("Not building" in the run's notes). Starting the workflow by hand after a data change is still right: the last one is never lost.
 A run with `allow_smaller` ticked does not wait itself; if it shows as cancelled, a newer run took its place in the queue, so start it again.
 
+## Entry dates put right without the database
+
+`corrections.mjs` holds two short lists. `FIXES`: an entry note, old and new; used only while the database still has exactly the old note, so the database wins as soon as it changes,
+and the build log names the lines that can go. Calendar feed and emails read the database, not this file, so put the same fix there too. `MORE`: races without a guide that open soon,
+shown on `/races/registration-2027/#more`; each one leaves by itself after its opening day or lottery close.
+
 ## Reading the database
 
 Each run reads the database once. `readdb.mjs` (and `get()` in `reels/bot/run.py`) asks a busy database again after 15, 30, 60, 120 and 240
