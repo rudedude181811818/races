@@ -1,8 +1,80 @@
 {
  "id": 47,
  "name": "2027-01-17-hardrock-6-hours-to-aid-s1",
- "ok": false,
- "problems": [
-  "ValueError: no script called hardrock-6-hours-to-aid in reels/scripts"
- ]
+ "ok": true,
+ "length_s": 26.6,
+ "lufs": -15.1,
+ "peak_db": -1.5,
+ "end_db": -69,
+ "last_word_s": 24.86,
+ "speech_match": 0.94,
+ "heard": "In this race, the next aid station can be six hours away or more.  It is Hardrock in Colorado. You carry layers, food, and water over peaks like this.  In 2026, 147 started, 116 finished. The course averages over 11,000 feet.  What would you pack first? See how ready you are? Search 100 mile coach on the App Store.",
+ "bytes": 12091564,
+ "music": "tip-4-tokyo-dreams",
+ "music_note": "README.md: ## Music beds (music/, 48 s, stereo AAC, -16 LUFS, mixed from Apple Loops, royalty-free) / - tip: tip-1-still-life, tip-2-moving-pictures, tip-3-dreamers, tip-4-tokyo-dreams (chillwave)",
+ "numbers": [
+  {
+   "number": "6",
+   "where": [
+    "scene 0 voice",
+    "scene 0",
+    "hook",
+    "caption"
+   ],
+   "source": "https://www.hardrock100.com/files/manuals/HR100-2026-Hardrock-Runners-Manual.pdf"
+  },
+  {
+   "number": "100",
+   "where": [
+    "caption"
+   ],
+   "source": "name"
+  },
+  {
+   "number": "116",
+   "where": [
+    "scene 2 voice",
+    "scene 2 finish",
+    "caption"
+   ],
+   "source": "https://trailhead.ultrasignup.com/?p=16761"
+  },
+  {
+   "number": "147",
+   "where": [
+    "scene 2 voice",
+    "scene 2 start",
+    "caption"
+   ],
+   "source": "https://trailhead.ultrasignup.com/?p=16761"
+  },
+  {
+   "number": "2026",
+   "where": [
+    "scene 2 voice",
+    "scene 2 started",
+    "scene 2 finished",
+    "fine print",
+    "caption"
+   ],
+   "source": "https://www.hardrock100.com/files/manuals/HR100-2026-Hardrock-Runners-Manual.pdf"
+  },
+  {
+   "number": "11000",
+   "where": [
+    "scene 3 voice",
+    "scene 3",
+    "caption"
+   ],
+   "source": "https://www.hardrock100.com/files/manuals/HR100-2026-Hardrock-Runners-Manual.pdf"
+  },
+  {
+   "number": "14048",
+   "where": [
+    "scene 1 label"
+   ],
+   "source": "https://www.hardrock100.com/files/manuals/HR100-2026-Hardrock-Runners-Manual.pdf"
+  }
+ ],
+ "problems": []
 }
