@@ -20,6 +20,12 @@
    "claim": "The summit is 14,115 ft up and 13.32 miles (about 13) from the start. The race turns around there",
    "source": "https://www.pikespeakmarathon.org/course-info.html",
    "read": "2026-12-23"
+  },
+  {
+   "claim": "The 1959 race started and ended at the Cog Railway depot. It was 1.85 miles (about 2 miles) shorter than today's marathon; the start moved in 1976. The race's own page calls her the first woman to officially finish a marathon in the United States. Others give the first to Merry Lepper (1963), so the video always says officially",
+   "source": "https://results.pikespeakmarathon.org/archive/1959.htm",
+   "second": "https://en.wikipedia.org/wiki/Merry_Lepper",
+   "read": "2026-12-23"
   }
  ],
  "scenes": [
@@ -63,7 +69,7 @@
   {
    "type": "reveal",
    "say": "The Pikes Peak Marathon, nineteen fifty-nine. Up the mountain, and all the way back down.",
-   "sub": "Today's course shown",
+   "sub": "Today's course. 1959: about 2 mi shorter",
    "yaw": [
     262,
     244
@@ -140,8 +146,12 @@
    ],
    "lines": [
     [
-     "1st woman to finish",
+     "First woman to",
      100
+    ],
+    [
+     "OFFICIALLY finish",
+     108
     ],
     [
      "a U.S. marathon",
@@ -152,16 +162,16 @@
   },
   {
    "type": "end",
-   "say": "She found out in two thousand and nine.",
+   "say": "Arlene Pieper found out in two thousand and nine.",
    "hold": 0.5,
    "lines": [
     [
-     "She found out",
+     "Arlene Pieper",
      124
     ],
     [
-     "in 2009.",
-     150,
+     "found out in 2009.",
+     112,
      1
     ]
    ]
@@ -171,7 +181,7 @@
  "fine_print": "Not affiliated. Facts: 1959 race results, Wikipedia, WBUR.",
  "post": {
   "hook": "She made HISTORY. Nobody told her for 50 YEARS.",
-  "caption": "She made HISTORY. Nobody told her for 50 YEARS. Who got you into running?\n\nArlene Pieper, 29, Pikes Peak Marathon, Colorado, 1959\nFinished in 9 hours 16 minutes\nThe first woman to officially finish a marathon in the United States\nHer daughter, 9, made it to the summit\nShe found out in 2009\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from the race's 1959 results, WBUR and Wikipedia. The course line is approximate.\n\n#marathon #trailrunning #running",
+  "caption": "She made HISTORY. Nobody told her for 50 YEARS. Who got you into running?\n\nArlene Pieper, 29, Pikes Peak Marathon, Colorado, 1959\nFinished in 9 hours 16 minutes\nThe first woman to officially finish a marathon in the United States\nHer daughter, 9, made it to the summit\nShe found out in 2009\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from the race's 1959 results, WBUR and Wikipedia. The video shows today's course; the 1959 one was about 2 miles shorter. The course line is approximate.\n\n#marathon #trailrunning #running",
   "first_comment": "Who got you into running?",
   "cta": "app"
  }

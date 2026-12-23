@@ -24,7 +24,7 @@
  "scenes": [
   {
    "type": "climb",
-   "say": "Three miles from the top, the race was stopped.",
+   "say": "Three miles from the top, the runners were turned back.",
    "from": "Barr Camp",
    "to": "A-Frame",
    "yaw": [
@@ -94,8 +94,8 @@
     285
    ],
    "hour": [
-    17.6,
-    18.4
+    8.4,
+    9.2
    ],
    "dist": [
     7600,
@@ -115,7 +115,8 @@
      140,
      1
     ]
-   ]
+   ],
+   "fog": 0.16
   },
   {
    "type": "peak",
@@ -148,7 +149,8 @@
      116,
      1
     ]
-   ]
+   ],
+   "fog": 0.13
   },
   {
    "type": "finish",
