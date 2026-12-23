@@ -1,12 +1,12 @@
 // "Hardrock 100 qualifiers you can still enter" hub (sprint job 261, Dec 21 2026): the official Hardrock qualifier list
 // crossed with registration status, for runners who missed the 2027 draw and need a finish for the 2028 one.
 // Hand facts are only the lists below, copied from the official "HRH Qualifiers" sheet embedded on
-// https://hardrock100.com/hardrock-qualify.php (read Dec 21 2026). Dates, entry status and stats come from races.facts,
+// https://hardrock100.com/hardrock-qualify.php (read Dec 21 2026, again row by row on Dec 23: no change). Dates, entry status and stats come from races.facts,
 // so rows move between the tables by themselves as windows open and close. Plain text only: no logo, not affiliated.
 import { regType, entrySummary, DAY } from "./entrystatus.mjs";
 
 export const HRQ_PATH = "/hardrock-100-qualifiers/";
-const CHECKED = "2026-12-21";
+const CHECKED = "2026-12-23";
 const LIST_PAGE = "https://hardrock100.com/hardrock-qualify.php";
 const LOTTERY_PAGE = "https://hardrock100.com/hardrock-lottery.php";
 const LOTTERY = 2028, COUNT_FROM = "2026-01-01", COUNT_TO = "2027-12-31";

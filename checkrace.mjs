@@ -1,9 +1,9 @@
 // "Check these with the race": a short note on every guide that has not been read a second time against the race's own pages.
-// On Dec 23 2026, 42 guides were read that way. These are the kinds of facts and how many were wrong, out of date or missing:
+// On Dec 23 2026, 54 guides were read that way, and the qualifier lines of all 136 were compared with the official lists. These are the kinds of facts and how many were wrong, out of date or missing:
 // [checked, not right]. The guides were not picked at random (races in our videos, and guides a check had named), so treat the shares as rough.
 export const FOUND = {
-  date: [38, 0], start: [40, 2], cutoffs: [42, 7], price: [35, 1], entry: [32, 3], crew: [33, 6], drop_bags: [22, 3],
-  refund: [36, 21], gear: [28, 12], forms: [17, 11], qualifier: [14, 5],
+  date: [50, 0], start: [52, 2], cutoffs: [51, 7], price: [40, 1], entry: [35, 3], crew: [44, 9], drop_bags: [30, 4],
+  refund: [48, 25], gear: [35, 13], forms: [27, 19], qualifier: [44, 15],
 };
 /** A kind is named in the note when at least a third of what we checked was not right. */
 export const LIMIT = 1 / 3;
@@ -22,6 +22,9 @@ export const READ = {
   "pikes-peak-marathon": 4, "quad-rock-50": 2, "rocky-raccoon-100": 5, "run-rabbit-run-100": 3, "salt-flats-100": 3, "san-diego-100": 5,
   "sean-obrien-100k": 2, "siskiyou-out-back-100k": 1, "superior-100": 4, "tunnel-hill-100": 4, "umstead-100": 3, "wasatch-100": 4,
   "way-too-cool-50k": 3, "white-river-50-mile-endurance-run": 3, "worlds-end-100k": 3, "zion-100": 4, "zumbro-100": 4,
+  // Second reading by nd-0040-f
+  "quicksilver-100k": 3, "cruel-jewel-100": 4, "tillamook-burn-50": 3, "keys-100": 3, "berryman-50": 3, "highball-to-thurmond-ultra-and-relay": 3,
+  "bishop-high-sierra-100k": 2, "smith-rock-classic-50": 2, "scout-mountain-ultras-100-mile": 4, "cayuga-trails-50": 3, "rabid-raccoon-100": 3, "mohican-100": 3,
 };
 export const isRead = (r) => (Object.hasOwn(READ, r.slug) && (Array.isArray(r.facts?.must_do) ? r.facts.must_do.length : 0) >= READ[r.slug])
   // Guides from the newer writer carry an answer, or "looked and not found", with a source for each of these.

@@ -66,3 +66,11 @@ test("the build warns and still publishes", async () => {
   assert.match(b.log, /::warning::Guide check\. Guides that do not say, of \d+: /);
   assert.deepEqual(guideWarnings([], () => false), []);
 });
+
+test("a guide that tells the reader about the doubt is not warned about again", () => {
+  const r = (a) => ({ slug: "x-100", edition_date: "2027-07-10", facts: {}, content: { faq: [{ q: "Is it a Western States qualifier?", a }] } });
+  const w = (a) => guideWarnings([r(a)], () => false).filter((l) => /official list$/.test(l));
+  assert.equal(w("Yes. It is a Western States qualifier.").length, 1);
+  assert.equal(w("The race says it is a Western States qualifier. We could not find it on the official list on December 23, 2026.").length, 0);
+  assert.equal(w("The race says yes, it is a Western States qualifier, and we have not been able to confirm the 2027 race on that list.").length, 0);
+});

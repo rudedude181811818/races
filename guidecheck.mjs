@@ -70,7 +70,10 @@ export const writerCopy = () => readFileSync(new URL(import.meta.url), "utf8").s
 /** One line for each guide that contradicts itself, and one line in all for what the older guides never answer. */
 export function guideWarnings(races, qualifies) {
   const lines = [], silent = {};
+  // These guides already tell the reader what is open or that the finish counts for a later lottery, so there is nothing left to fix.
+  const told = /could not find it on the official list|not been able to confirm the 20\d\d race|can only count for a later lottery/;
   for (const r of races) for (const p of guideProblems(r, { qualifies: qualifies(r) })) {
+    if (p.kind === "qualifier" && (r.content?.faq ?? []).some((q) => told.test(q?.a ?? ""))) continue;
     if (p.kind === "silent") { const k = p.text.split(":")[0]; silent[k] = (silent[k] || 0) + 1; } else lines.push(`${r.slug}: ${p.text}`);
   }
   const s = Object.entries(silent).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k.replace("_", " ")} ${n}`).join(", ");
