@@ -61,6 +61,12 @@ test("a kit written with an amount shows none, and keeps the rest of its lines",
   assert.deepEqual(noAmount(["Fill bottles for 450-750 ml (15-25 oz) an hour. Thirst decides how much of it you drink."]), [`${FILL} Thirst decides how much of it you drink.`]);
   assert.deepEqual(noAmount(["Carbs 30-50 g an hour; about 0.5 liters an hour.", "On hot days drink 800 ml every hour."]), [`Carbs 30-50 g an hour; ${FILL}`]); assert.deepEqual(noAmount(undefined), []);
 });
+test("a line that says what to eat and what to drink keeps the food; a warning about a dry stretch stays", () => {
+  const FILL = "Fill your bottles at each aid station and carry enough to reach the next one.";
+  for (const [line, want] of [["Aim for 30-50 g of carbs, 450-750 ml of fluid and 200-500 mg of sodium per hour.", `Aim for 30-50 g of carbs and 200-500 mg of sodium per hour. ${FILL}`], ["30-50 g of carbs and 500 ml per hour.", `30-50 g of carbs per hour. ${FILL}`],
+    ["Per hour: 500 ml of water, 30-50 g carbs, 200-500 mg sodium.", `Per hour: 30-50 g carbs, 200-500 mg sodium. ${FILL}`], ["Drink 500 ml of water and eat 30-50 g of carbs per hour.", `Eat 30-50 g of carbs per hour. ${FILL}`], ["Take 200 mg caffeine before the start and drink 500 ml per hour.", `Take 200 mg caffeine before the start. ${FILL}`], ["Eat 60 g of carbs at breakfast, then 500 ml per hour.", `Eat 60 g of carbs at breakfast. ${FILL}`], ["450-750 ml (15-25 oz) an hour with 30-50 g of carbs an hour.", `30-50 g of carbs an hour. ${FILL}`]]) assert.deepEqual(noAmount([line]), [want]);
+  for (const line of ["Carry 3 bottles out of Twin Lakes: the climb takes more than an hour.", "Swap bottles and check he is eating every hour."]) assert.deepEqual(noAmount([line]), [line]);
+});
 test("every guide that names ibuprofen says to leave it out of the race, or to ask a doctor", () => {
   const NAMES = /ibuprofen|NSAID/i, WARN = /\b(?:skip|avoid|no|not|don't|leave|careful|caution)\b/i, named = guides.filter((g) => NAMES.test(g.md));
   assert.ok(named.length >= 8);

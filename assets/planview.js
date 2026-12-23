@@ -35,15 +35,31 @@
     "@media (max-width:560px){.pv-all td,.pv-all th{padding:8px 6px}.week.pv{padding:14px 12px}}" +
     "@media print{.week.pv li{grid-template-columns:66px 42px 1fr;gap:6px;padding:2px 0;font-size:8.5pt;line-height:1.3;border-bottom:1px solid #ddd}.pv-d small{display:inline;font-size:7pt}.pv-d{white-space:nowrap}.pv-sum{font-size:8.5pt}#weeks{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}#weeks .week{margin:0}.pv-all td,.pv-all th{padding:2px 6px}.pv-all th small{display:inline;margin-left:6px}.pv-all i{height:4px;margin-top:2px}.pv-key{grid-template-columns:1fr 1fr;font-size:9pt;gap:3px 14px}}";
   /** Kit lines without an amount to drink per hour: thirst decides, and a number is read as a target. Kits written before Dec 23 2026 have one ("Fill bottles for
-   * 450-750 ml an hour"). Only that part of the line goes, and the first one becomes FILL. Used for the buyer's page and for the sample on the guides. */
-  var AMOUNT = /\b(?:ml|millilit(?:er|re)s?|oz|ounces?|lit(?:er|re)s?|cups?|bottles?|flasks?)\b[^.;]*?(?:\b(?:an|a|per|each|every)\b|\/) ?(?:h|hr|hour)\b|\b(?:hourly|(?:an|per|each|every) hour)\b[^.;]*?\d ?(?:ml|oz|ounces?|lit(?:er|re)s?)\b/i;
+   * 450-750 ml an hour"). Only that amount goes, and the first one becomes FILL. A line that also says how much to EAT keeps its carbs and sodium (nd-0800-f: "Aim for
+   * 60-90 g of carbs, 500 ml and 400 mg of sodium per hour" used to lose all three). "Carry 3 bottles: the climb takes more than an hour" is no amount per hour.
+   * Used for the buyer's page and for the sample on the guides. The same words stand in races-engine, cleanKit (outreach repo). */
+  var UNIT = "(?:ml|millilit(?:er|re)s?|fl\\.? oz|oz|ounces?|lit(?:er|re)s?|cups?|bottles?|flasks?)\\b", RATE = "(?:\\b(?:an|a|per|each|every)\\b|\\/) ?(?:h|hr|hour)\\b";
+  var COUNT = "(?:\\d[ -]?|\\b(?:an?|one|two|three|four|half|full|couple of|few)[ -](?:(?:a|an|full|small|large|soft|\\w+[ -]ounce)[ -])?)";
+  var AMOUNT = new RegExp(COUNT + UNIT + "(?:(?!\\b(?:takes?|taking|than|over|half|until|within|next|ask|check|(?:eat|eats|eating)(?! (?:about |around )?\\d))\\b)[^.;])*?" + RATE +
+    "|\\b(?:hourly|(?:an|per|each|every) hour)\\b(?:(?!\\b(?:eat(?! (?:about |around )?\\d)|until|to reach)\\b)[^.;])*?\\d ?" + UNIT, "i");
+  // "450-750 ml (15-25 oz) of water per hour" and the "and", "with" or comma before it.
+  var DRINK = new RegExp("(?:[,+]? ?\\b(?:and|with|plus|or)\\b ?|[,+] ?)?(?:\\b(?:drink|sip|fill (?:your )?bottles (?:for|with)|about|around|roughly|up to) )*(?:\\d[\\d.,]*(?: ?(?:-|\\u2013|to) ?\\d[\\d.,]*)?[ -]?|\\b(?:an?|one|two|three|half an?) )" + UNIT +
+    "(?: ?\\([^)]*\\))?(?: (?:of )?(?:plain |cold )?(?:water|fluids?|liquid|sports drink)| ?" + RATE + ")*", "gi");
+  var FOOD = /\d ?(?:g|grams?|mg|milligrams?|k?cal|calories)\b/i;
   var FILL = "Fill your bottles at each aid station and carry enough to reach the next one";
+  function foodOnly(bit) {
+    if (!FOOD.test(bit)) return "";
+    var s = bit.replace(DRINK, "").replace(/([:(]) ?, ?/g, "$1 ").replace(/^[\s,]+/, "").replace(/\s+([,.;])/g, "$1").replace(/ {2,}/g, " ").replace(/^(?:and|with|plus) /i, "").replace(/[.;,\s]+$/, "").replace(/(?:,? (?:and|then|or|with|plus|drink))+$/i, "");
+    // The hour goes back only to plain carbs, sodium or calories. "200 mg caffeine before the start" is taken once: it must never read "per hour".
+    if (!new RegExp(RATE + "|\\bhourly\\b", "i").test(s) && /\b(?:carb\w*|sodium|salt|calories|k?cal)\b/i.test(s) && !/\b(?:caffeine|before|after|start|finish|once|first|last|at|when|then|if|until|during|breakfast|dinner|gels?|bars?|tablets?|capsules?|pills?)\b/i.test(s)) s += " per hour";
+    return FOOD.test(s) && !AMOUNT.test(s) ? up(s) + ". " : "";
+  }
   function noAmount(list) {
     var put = false, out = [];
     (list || []).forEach(function (line) {
       var bits = String(line).match(/[^.;]+(?:[.;](?!\s)[^.;]*)*[.;]?\s*/g) || [];
       if (!bits.some(function (b) { return AMOUNT.test(b); })) { out.push(line); return; }
-      var s = bits.map(function (b) { if (!AMOUNT.test(b)) return b; if (put) return ""; put = true; return FILL + ". "; }).join("").trim().replace(/;$/, ".");
+      var s = bits.map(function (b, i) { if (!AMOUNT.test(b)) return i && AMOUNT.test(bits[i - 1]) ? up(b) : b; var food = foodOnly(b); if (put) return food; put = true; return food + FILL + ". "; }).join("").trim().replace(/;$/, ".");
       if (s) out.push(up(s));
     });
     return out;
