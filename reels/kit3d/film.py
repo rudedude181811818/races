@@ -86,6 +86,13 @@ def head_lines(L,t,a,lines,y=330,anim=True):
         if q: y+=int(z*1.04)
         rise(L,t,a+.05+q*.12 if anim else -9,72,y,s,f,ORANGE if o else CREAM)
     return y
+BADGE=None
+def app_badge(L,a):
+    """the app's icon and name, small, low on the left while the story runs: most viewers are gone before the app card"""
+    global BADGE
+    if a<=0: return
+    if BADGE is None: BADGE=Image.open(HERE+'/app/icon.png').convert('RGBA').resize((88,88),Image.LANCZOS); BADGE.putalpha(rrect(88,88,20))
+    ic=BADGE.copy(); ic.putalpha(ic.getchannel('A').point(lambda c:int(c*a))); L.im.alpha_composite(ic,(72,1400)); L.t(178,1438,'100 Mile Coach',font(42,96,750),CREAM,a); L.t(178,1482,'iPhone training app',font(34,100,600),CREAM,a)
 APP=None
 def rrect(w,h,r,q=4):
     m=Image.new('L',(w*q,h*q),0); ImageDraw.Draw(m).rounded_rectangle([0,0,w*q-1,h*q-1],r*q,fill=255); return m.resize((w,h),Image.LANCZOS)
@@ -165,6 +172,7 @@ def frame(t):
         else:
             y=head_lines(L,t,a,s['lines'],350); [rise(L,t,a+.45+.05*q,76,y+104+62*q,x,font(50,100,700)) for q,x in enumerate(s.get('small',[]))]
             q=seg(t,a+.6,a+.9); [L.t(76,1440+c*38,x,font(28,100,500),CREAM,q) for c,x in enumerate(s['fine_print'])]
+    if RACE.get('badge') and i>0 and ty in ('reveal','climb','peak','finish'): app_badge(L,seg(t,T[1][0]+1.2,T[1][0]+1.6))
     return shadow_comp(img,L,dark)
 def init():
     global F,GR

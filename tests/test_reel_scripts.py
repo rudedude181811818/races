@@ -82,6 +82,13 @@ class Checker(unittest.TestCase):
         self.assertEqual(script.problems_in(s, DAY), [])
         self.assertEqual(script.expand(s)["scenes"][-1]["type"], "end")
 
+    def test_app_badge_only_when_asked(self):
+        self.refuse(lambda s: s.update(badge="yes"), "badge must be true or false")
+        self.assertNotIn("badge", script.expand(GOOD))
+        s = {**copy.deepcopy(GOOD), "badge": True}
+        self.assertEqual(script.problems_in(s, DAY), [])
+        self.assertEqual(script.expand(s), {**script.expand(GOOD), "badge": True})
+
     def test_job_by_name(self):
         small, cfg, bad = script.from_job({"style": "3d", "script": "hardrock-over-50"})
         self.assertEqual((bad, cfg["name"], cfg["length_s"]), ([], "Hardrock 100", [20, 28]))
