@@ -7,7 +7,8 @@ Static site for **https://100milesupply.com/races/**, rebuilt every 3 hours by G
 - Build: `node build.mjs` → `out/` → pushed to the `gh-pages` branch (GitHub Pages, served at /races/).
 - 100milesupply.com serves it through one Netlify rewrite on the main site:
   `/races/*  https://rudedude181811818.github.io/races/:splat  200`
-- Buyer plans: Stripe Payment Links (client_reference_id = race slug) → webhook → plan page `/races/plan/?sid=...`.
+- Buyer plans: the buy links go to `races-engine?route=checkout` (client_reference_id = race slug), which opens a Stripe checkout named 100 Mile Supply → plan page
+  `/races/plan/?sid=...`. The plan page and a job that runs every minute look up paid orders in Stripe, so no webhook is needed.
 
 ## Publishing rule
 

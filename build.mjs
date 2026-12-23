@@ -345,11 +345,11 @@ ${span ? `<p class="note">${span.weeks} weeks, ending on race day${r.date_estima
 ` : ""}<ul><li>A week-by-week plan counted back from race day</li><li>Scaled to the hours you can train each week and your experience</li>
 <li>Workouts matched to this course: ${r.content?.stats?.profile ? esc(r.content.stats.profile) + " terrain, " : ""}climbing, descents and cutoffs</li>
 <li>Calendar file for your phone, and a printable PDF</li><li>Includes the full Race Day Kit</li>${offers.plan.app_bonus ? `<li><b>Bonus:</b> ${esc(offers.plan.app_bonus)}</li>` : ""}</ul>
-<a class="btn" href="${plan}" rel="nofollow">Get the race plan</a></div>` : ""}
+<a class="btn" data-ax-buy="plan" href="${plan}" rel="nofollow">Get the race plan</a></div>` : ""}
 ${kit ? `<div class="card"><h3>${esc(short)} Race Day Kit</h3><div class="price">${esc(offers.kit.price)}</div>
 <ul><li>Pacing plan by aid station with cutoff buffers</li><li>Fueling and hydration for the race-day weather</li>
 <li>Drop bag, crew and gear checklists</li><li>Night running notes if you'll be out after dark</li></ul>
-<a class="btn ghost" href="${kit}" rel="nofollow">Get the race day kit</a></div>` : ""}
+<a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a></div>` : ""}
 </div>
 <p class="note">Delivered instantly after checkout. 30-day no-questions refund: email support@100milesupply.com.</p>`;
 }
