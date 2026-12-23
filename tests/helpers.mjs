@@ -1,14 +1,14 @@
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, existsSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { tempDir } from "./tmp.mjs";
 import { BUILD_TIME } from "./fixtures/export.mjs";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
 /** Runs the real build.mjs against a made-up export served from this computer. answers: one export (or {status, body}) per try; the last one repeats. */
-export async function build(answers, { env = {}, root = ROOT, out = join(mkdtempSync(join(tmpdir(), "races-")), "out") } = {}) {
+export async function build(answers, { env = {}, root = ROOT, out = join(tempDir("races"), "out") } = {}) {
   const list = [answers].flat();
   let calls = 0;
   const server = createServer((_, res) => {

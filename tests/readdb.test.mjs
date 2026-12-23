@@ -3,8 +3,8 @@ import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { tempDir } from "./tmp.mjs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readJson, waitFor, worthRetry, askedFor } from "../readdb.mjs";
@@ -13,7 +13,7 @@ import { build, read } from "./helpers.mjs";
 import { fixture, INDEXNOW_KEY } from "./fixtures/export.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url)), SITE = "https://100milesupply.com/races";
-const dir = () => mkdtempSync(join(tmpdir(), "net-"));
+const dir = () => tempDir("net");
 /** Runs a script with made-up answers for every address it asks. */
 function run(script, net, env = {}) {
   const FAKE_LOG = join(dir(), "log"); writeFileSync(FAKE_LOG, "");

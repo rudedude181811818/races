@@ -2,15 +2,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { tempDir } from "./tmp.mjs";
 import { join } from "node:path";
 import { refusal, lastCount, lastOffers } from "../publishguard.mjs";
 import { fixture } from "./fixtures/export.mjs";
 import { build, has, read } from "./helpers.mjs";
 
 const rows = (n) => ({ races: Array.from({ length: n }, (_, i) => ({ slug: `r${i}`, content: { title: `Race ${i}` }, facts: { distance_mi: 50 } })) });
-const dir = () => mkdtempSync(join(tmpdir(), "guard-"));
+const dir = () => tempDir("guard");
 const manifest = (n) => { const f = join(dir(), "last.json"); writeFileSync(f, JSON.stringify({ races: rows(n).races })); return f; };
 /** A folder with a site already in it: a refused build must leave it exactly as it was. */
 const oldSite = () => { const out = join(dir(), "out"); mkdirSync(out); writeFileSync(join(out, "index.html"), "old site"); return out; };

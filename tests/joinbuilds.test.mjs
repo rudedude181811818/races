@@ -2,8 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tempDir } from "./tmp.mjs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { plan, facts, GAP_MS } from "../joinbuilds.mjs";
@@ -80,7 +80,7 @@ test("a night with a dead database: triggers every minute give 4 tries an hour, 
 // ---------- the script and the workflow ----------
 const env = (o) => ({ GITHUB_API_URL: "https://api.github.example", GITHUB_REPOSITORY: "o/r", GITHUB_RUN_ID: "5", GITHUB_REF_NAME: "main", GITHUB_RUN_ATTEMPT: "1", GH_TOKEN: "x", HEAD_SHA: "a", ALLOW_SMALLER: "false", LAST_MANIFEST: "none", ...o });
 test("facts: the run's time, the last failure and the live manifest; an unanswered question never skips a build", async () => {
-  const f = join(mkdtempSync(join(tmpdir(), "join-")), "m.json"); writeFileSync(f, JSON.stringify({ built: "2026-12-22T05:56:00Z", sha: "a", races: [] }));
+  const f = join(tempDir("join"), "m.json"); writeFileSync(f, JSON.stringify({ built: "2026-12-22T05:56:00Z", sha: "a", races: [] }));
   const ask = async (u) => (u.endsWith("/runs/5") ? { created_at: "2026-12-22T05:55:00Z" } : /build\.yml\/runs\?status=failure&branch=main&per_page=1$/.test(u) ? { workflow_runs: [{ updated_at: "2026-12-22T05:50:00Z" }] } : assert.fail(u));
   const x = await facts(env({ LAST_MANIFEST: f }), ask);
   assert.deepEqual([x.asked, x.built, x.failed, x.sha, x.head, x.force], [NOW - 5 * MIN, NOW - 4 * MIN, NOW - 10 * MIN, "a", "a", false]);
@@ -91,7 +91,7 @@ test("facts: the run's time, the last failure and the live manifest; an unanswer
   assert.equal(plan({ ...await facts(env({}), async () => ({ message: "odd" })), now: NOW }).waitMs, 0);
 });
 test("the script tells the workflow what to do", () => {
-  const d = mkdtempSync(join(tmpdir(), "join-")), m = join(d, "m.json"), go = (created, head) => {
+  const d = tempDir("join"), m = join(d, "m.json"), go = (created, head) => {
     writeFileSync(join(d, "out"), ""); writeFileSync(m, JSON.stringify({ built: new Date(Date.now() - 2 * MIN).toISOString(), sha: "a" }));
     const r = spawnSync(process.execPath, ["--import", new URL("./fakenet.mjs", import.meta.url).href, "joinbuilds.mjs"], { cwd: ROOT, encoding: "utf8", env: { PATH: process.env.PATH, JOIN_DRY: "true", GITHUB_OUTPUT: join(d, "out"), FAKE_LOG: join(d, "log"), FAKE_NET: JSON.stringify({ "https://api.github.example/repos/o/r/actions/runs/5": [{ body: { created_at: created } }], "https://api.github.example/repos/o/r/actions/workflows/": [{ body: { workflow_runs: [] } }] }), ...env({ LAST_MANIFEST: m, HEAD_SHA: head }) } });
     assert.equal(r.status, 0, r.stdout + r.stderr); return [readFileSync(join(d, "out"), "utf8").trim(), r.stdout.trim()];
@@ -110,7 +110,7 @@ test("workflow: newest code after the wait, its sha in the manifest, and nothing
   assert.equal(m.sha, "abc"); assert.ok(Date.parse(m.built));
 });
 test("files that start no build really are in no page: the site is the same without them", async () => {
-  const skip = JSON.parse(yml.match(/paths-ignore: (\[.*\])/)[1]), root = join(mkdtempSync(join(tmpdir(), "paths-")), "repo");
+  const skip = JSON.parse(yml.match(/paths-ignore: (\[.*\])/)[1]), root = join(tempDir("paths"), "repo");
   cpSync(ROOT, root, { recursive: true, filter: (f) => !/(^|\/)(\.git|node_modules|out)$/.test(f) });
   for (const p of skip) { if (p === "*.test.mjs") { for (const f of readdirSync(root)) if (f.endsWith(".test.mjs")) rmSync(join(root, f)); } else { assert.ok(!p.slice(0, -3).includes("*"), p); rmSync(join(root, p.replace(/\/\*\*$/, "")), { recursive: true }); } }
   const [a, b] = await Promise.all([build(fixture()), build(fixture(), { root })]);
