@@ -15,7 +15,7 @@ test("every ultra distance gets guides, each one real and listed once", () => {
   }
 });
 test("every guide named in the list exists, so a renamed guide is noticed", () => {
-  assert.equal(new Set(GROUPS.flatMap((g) => slugs(g))).size, 18);
+  assert.equal(new Set(GROUPS.flatMap((g) => slugs(g))).size, 19);
 });
 test("marathons and shorter get none", () => {
   for (const g of ["marathon", "half-and-shorter"]) assert.deepEqual(stageGuides(g, guides), []);

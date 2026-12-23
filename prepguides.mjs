@@ -40,6 +40,7 @@ export function prepGuides(r, group, guides, townName) {
 const ULTRA = ["50k", "50-mile", "100k", "100-mile", "200-plus"], LONG = ["100-mile", "200-plus"];
 const STAGES = [
   ["Before", [
+    ["first-100-mile-training-plan", "100-mile training plan", ["100-mile"]],
     ["how-to-taper-for-a-100-mile-race", "How to taper", ["100k", ...LONG]],
     ["how-to-choose-trail-shoes-for-ultras", "Choosing trail shoes", ["50k", "50-mile", "100k"]],
     ["first-100-mile-race-faq", "First 100-miler questions", ["100-mile"]],
