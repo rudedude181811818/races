@@ -5,6 +5,7 @@ description: Why downhills wreck your quads, how one session protects you for we
 source: downhill-running-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-22
+app_lead: Need the rest of the week around your downhill run?
 ---
 Climbs get the attention, but descents do the damage. Downhills feel easy on the lungs and brutal on the legs, and the damage shows up hours later as quads that will not bend. Your legs do learn: a single downhill session protects them for weeks. Here is what the research says and how to prepare.
 

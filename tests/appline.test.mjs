@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { build, read, files, words } from "./helpers.mjs";
 import { crowd } from "./fixtures/export.mjs";
 import { loadGuides } from "../guides.mjs";
-import { APP_FACT } from "../appline.mjs";
+import { APP_FACT, HUB_LEAD, raceLead, stateLead } from "../appline.mjs";
 const LINE = /<div class="appline noprint">[\s\S]*?<\/div>/g;
 const site = await build(crowd()), get = (p) => read(site.out, p);
 
@@ -66,16 +66,40 @@ test("the podcast page and every episode's notes offer the app with their own ca
   const off = await build(crowd(), { env: { APP_LINE: "off" } }); assert.equal(off.code, 0, off.log);
   for (const p of ["podcast/index.html", "podcast/feed.xml"]) assert.doesNotMatch(read(off.out, p), /ct=podcast/, p);
 });
-test("Safari's install bar is on every page people can find in search and on no other, once, and stops with either switch", async () => {
-  const TAG = '<meta name="apple-itunes-app" content="app-id=6773119878, affiliate-data=pt=128939698&amp;ct=smartbanner">';
-  let on = 0, not = 0;
-  for (const p of files(site.out)) if (p.endsWith("index.html")) {
+// Every kind of page and whether Safari's install bar (test 431) is on it. A new page built by page() with noindex and without smart: true lands in WITHOUT and must be named here.
+const TAG = '<meta name="apple-itunes-app" content="app-id=6773119878, affiliate-data=pt=128939698&amp;ct=smartbanner&amp;mt=8">';
+const WITH = { "the race list": "index.html", "a race guide": "bear-100/index.html", "a crew card": "bear-100/crew-card/index.html", "a distance list": "distance/50k/index.html", "a state list, also a small one": "state/ut/index.html",
+  "entry dates": "registration-2027/index.html", "first 100s": "first-100-mile-races/index.html", "first 50Ks": "first-50k-races/index.html", "the planner": "planner/index.html", "the pace calculator": "100-mile-pace-calculator/index.html",
+  "the first week tool": "first-week/index.html", "a how-to": "guides/how-to-run-downhill-in-an-ultra/index.html", "a race week kit": "guides/cactus-rose-100-race-week-kit/index.html", "a crew sheet": "guides/leadville-100-crew-sheet/index.html" };
+const WITHOUT = ["404.html", "help/index.html", "plan/index.html", "unsubscribed/index.html"]; // not found, refunds, the paid plan, goodbye
+test("Safari's install bar: which pages have it, which don't, once, in the head, and off with either switch", async () => {
+  const without = [];
+  for (const p of files(site.out)) if (p.endsWith(".html")) {
     const h = get(p), n = h.split('name="apple-itunes-app"').length - 1;
-    if (!h.includes('content="100ms-races"')) { assert.equal(n, 0, p); continue; } // redirect stubs and embeds are not built by page()
-    if (/name="robots" content="noindex"/.test(h)) { assert.equal(n, 0, p); not++; } else { assert.equal(n, 1, p); assert.ok(h.slice(0, h.indexOf("</head>")).includes(TAG), p); on++; }
+    if (!h.includes('content="100ms-races"')) { assert.equal(n, 0, `${p}: a redirect or a table for other sites`); continue; }
+    if (!n) { without.push(p); continue; }
+    assert.equal(n, 1, p); assert.ok(h.slice(0, h.indexOf("</head>")).includes(TAG), p);
   }
-  assert.ok(on > 20 && not > 2, `${on} with, ${not} without`); assert.ok(get("bear-100/index.html").includes(TAG)); assert.ok(get("registration-2027/index.html").includes(TAG));
-  for (const env of [{ APP_LINE: "off" }, { SMART_BAR: "off" }]) { const off = await build(crowd(), { env }); assert.equal(off.code, 0, off.log); assert.doesNotMatch(read(off.out, "bear-100/index.html"), /apple-itunes-app/); }
+  assert.deepEqual(without.sort(), WITHOUT);
+  for (const [what, p] of Object.entries(WITH)) assert.ok(get(p).includes(TAG), what);
+  for (const env of [{ APP_LINE: "off" }, { SMART_BAR: "off" }]) { const off = await build(crowd(), { env }); assert.equal(off.code, 0, off.log); for (const p of files(off.out)) if (p.endsWith(".html")) assert.doesNotMatch(read(off.out, p), /apple-itunes-app/, p); }
+});
+test("the most opened pages say what they are about before the app's name, only while the race's facts say so", () => {
+  const rr = { slug: "rocky-raccoon-100", edition_date: "2027-02-06", facts: { registration: { status: "full" } } }, n = "Rocky Raccoon 100", general = `Training for ${n} and running all year?`;
+  assert.equal(raceLead(rr, n, "2026-12-23"), "Didn't get into Rocky Raccoon 100 for 2027? It is full, so start on your next race.");
+  assert.equal(raceLead(rr, n, "2027-02-07"), general, "race day is over"); assert.equal(raceLead({ ...rr, facts: { registration: { status: "open" } } }, n, "2026-12-23"), general);
+  assert.equal(raceLead({ ...rr, date_estimated: true }, n, "2026-12-23"), general); assert.equal(raceLead({ slug: rr.slug }, n, "2026-12-23"), general, "no facts, no crash");
+  const sd = (facts) => raceLead({ slug: "san-diego-100", edition_date: "2027-04-30", facts }, "San Diego 100", "2026-12-23");
+  assert.equal(sd({ time_limit_hours: 32, entry: "Open, with a qualifier required (a 50-mile race)." }), "San Diego 100 asks for a qualifying race first and gives you 32 hours. Training for either one?");
+  assert.equal(sd({ time_limit_hours: 32, entry: "Open." }), "Training for San Diego 100 and running all year?");
+  assert.ok(words(get("index.html")).includes(`${HUB_LEAD} Our iPhone app, 100 Mile Coach, ${APP_FACT}`)); assert.ok(words(get("bear-100/index.html")).includes("Training for Bear 100 and running all year?"));
+  assert.doesNotMatch(get("state/ut/index.html"), LINE, "other states keep their page as it is");
+  assert.ok(loadGuides().find((g) => g.slug === "how-to-run-downhill-in-an-ultra").appLead);
+});
+test("the California list names the app once, after its table", async () => {
+  const c = crowd(); for (const r of c.races) if (r.state === "UT") r.state = "CA";
+  const s = await build(c); assert.equal(s.code, 0, s.log); const h = read(s.out, "state/ca/index.html"), at = h.indexOf('data-ax-app="line:state-ca"');
+  assert.equal(h.match(LINE)?.length, 1); assert.ok(h.lastIndexOf("</table>") < at && at < h.indexOf("<h2>More lists and tools</h2>")); assert.ok(words(h).includes(stateLead("CA", "California"))); assert.match(h, /ct=races-hub&amp;mt=8/);
 });
 test("the January line is on every race guide until Jan 10 and gone the day after", async () => {
   assert.match(get("bear-100/index.html"), /<a href="https:\/\/100mile\.ai-systems\.cc\/100-miles-in-january\/\?utm_source=races&amp;utm_medium=guide&amp;utm_campaign=jan100">/);

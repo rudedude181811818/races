@@ -127,7 +127,7 @@ headings out of order and controls without a name. It needs `npm install --no-sa
 `appline.mjs` puts one sentence and one App Store link for 100 Mile Coach after the training part of every race guide, on the first 50K list, and on each how-to guide with
 `app_lead:` in its front matter. Clicks are counted as `line:<slug>`. Android phones don't see it. **Switch it off:** set `on: false` in `appline.mjs`.
 
-`smartBar` in the same file is Apple's install bar at the top of Safari on an iPhone (one head tag, test 431), on every page that search engines may show. `janLine` is the
+`smartBar` in the same file is Apple's install bar at the top of Safari on an iPhone (one head tag, test 431), on every page with the site's header except the paid plan, help, unsubscribed and not-found pages (list: `tests/appline.test.mjs`). We can't count its taps: read App Store Connect > Analytics > Acquisition > Campaigns > `smartbanner`, which shows from 5 downloads on. `raceLead`, `stateLead` and `HUB_LEAD` hold the words before the app's name on the most opened pages. `janLine` is the
 "100 miles in January" line on race guides; it leaves by itself after January 10, 2027. Four race guides have a hand-picked search title (`TITLES` in `search.mjs`, test 434).
 
 ## Shop help

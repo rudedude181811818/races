@@ -16,14 +16,28 @@ export const HUB_APP = { on: APP_LINE.on && process.env.HUB_APP !== "off", check
 /** First card of the race list. Everybody gets the free score (scoreUrl); everybody but Android phones also gets the app. */
 export const hubStart = ({ esc, appUrl, scoreUrl, scoreText }) => !HUB_APP.on ? "" : `<div class="capture noprint hubstart"><p><b>Picked a race, or still wondering if you can?</b></p>
 <p><a href="${esc(scoreUrl)}">${esc(scoreText)}</a><br>Three questions about your running, free, no email. An estimate, not a promise.</p>
-${appLine({ esc, appUrl, ct: "races-hub", label: "hub:app", lead: "Training for one of these races?" })}</div>`;
+${appLine({ esc, appUrl, ct: "races-hub", label: "hub:app", lead: HUB_LEAD })}</div>`;
 
 // Apple's own install bar at the top of Safari on an iPhone (test 431, job 1151, Dec 23 2026). Safari draws it above the page, so it covers nothing;
-// other browsers and Android ignore the tag. Only on pages people can find in search, never on the paid plan, help or thank-you pages. It goes off with APP_LINE too.
+// other browsers and Android ignore the tag. On every page made by page() in build.mjs, except the ones with noindex (paid plan, help, unsubscribed, not found). Crew cards and
+// small state pages are noindex too but real readers use them, so they ask for it with smart: true. tests/appline.test.mjs lists both groups. It goes off with APP_LINE too.
+// Apple says to add the pt and ct tokens but not where; affiliate-data comes from its developer forum (thread 803466). Our site can't see a tap on the bar. Read it in App Store
+// Connect > Analytics > Acquisition > Campaigns > "smartbanner" (first-time downloads); Apple shows a campaign only from 5 downloads on, so nothing there does not mean zero.
 // SWITCH IT OFF: set on to false (or build with SMART_BAR=off).
 export const SMART_BAR = { on: APP_LINE.on && process.env.SMART_BAR !== "off", check: "2027-03-31" };
-export const smartBar = ({ appId, pt }) => !SMART_BAR.on ? "" : `<meta name="apple-itunes-app" content="app-id=${appId}, affiliate-data=pt=${pt}&amp;ct=smartbanner">`;
+export const smartBar = ({ appId, pt }) => !SMART_BAR.on ? "" : `<meta name="apple-itunes-app" content="app-id=${appId}, affiliate-data=pt=${pt}&amp;ct=smartbanner&amp;mt=8">`;
 
 // "100 miles in January" (test 436): one line on every race guide while there is still time to join in. Gone by itself after the last day.
 export const JAN100 = { until: "2027-01-10", url: "https://100mile.ai-systems.cc/100-miles-in-january/?utm_source=races&utm_medium=guide&utm_campaign=jan100" };
 export const janLine = ({ esc, today }) => today > JAN100.until ? "" : `<p class="note noprint" style="margin-top:12px"><b>New Year:</b> run 100 miles in January. <a href="${esc(JAN100.url)}">Free day-by-day plan and tracker</a>, no sign-up.</p>`;
+
+// The words before the app's name on the pages most people opened (Dec 9 to 23 2026, db-2500-b): they say what THAT page is about and where the app takes over.
+// They promise nothing about the app; only APP_FACT does. A race's words come from its own facts, and without the fact the guide keeps the general line. Read with job 1125.
+export const HUB_LEAD = "Picked a race? Its guide has the entry dates and cutoffs. The weeks of training are the other half.";
+export const stateLead = (code, name) => code === "CA" ? `Picked a ${name} race? The table shows the pace its time limit asks for. The weeks of training come next.` : "";
+const RACE_LEADS = {
+  "rocky-raccoon-100": (n, f, year) => year && f.registration?.status === "full" ? `Didn't get into ${n} for ${year}? It is full, so start on your next race.` : "",
+  "san-diego-100": (n, f) => f.time_limit_hours && /qualifier required/i.test(f.entry || "") ? `${n} asks for a qualifying race first and gives you ${f.time_limit_hours} hours. Training for either one?` : "",
+};
+/** year: the edition's year while race day is still ahead, else "". */
+export const raceLead = (r, name, today) => RACE_LEADS[r.slug]?.(name, r.facts || {}, !r.date_estimated && r.edition_date >= today ? r.edition_date.slice(0, 4) : "") || `Training for ${name} and running all year?`;
