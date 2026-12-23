@@ -40,6 +40,9 @@ jobs:
           pip install -q pillow numpy
       - run: python reels/bot/script.py check
       - run: python tests/test_reel_scripts.py
+      - run: |
+          pip install -q numba scipy opencv-python-headless
+          python tests/test_reel_ground.py
       - run: bash tests/reel_autofeed.sh
         env:
           DB: postgresql://postgres@127.0.0.1:5432/postgres

@@ -73,7 +73,7 @@ def bl(a,y,x):
 @njit(parallel=True,**FM)
 def march(Z,h,F,fo,cx,cy,alt,az0,daz,el0,del_,mpp,zfar):
     H,W=Z.shape; mh,mw=h.shape; fh,fw=F.shape
-    T=np.array([math.tan(el0-j*del_) for j in range(H)])
+    T=np.array([math.tan(max(-1.5690,el0-j*del_)) for j in range(H)])  # past straight down (-pi/2) the tangent flips sign and the whole column would stay empty
     for i in prange(W):
         a=az0+i*daz; dx=math.sin(a)/mpp; dy=-math.cos(a)/mpp
         for j in range(H): Z[j,i]=1e9
@@ -128,7 +128,7 @@ def vn(x,y):
 def shade(out,Z,h,c,f,gx,gy,ao,SH,shs,F,fc,fgx,fgy,fo,D,S,cx,cy,alt,az0,daz,el0,del_,mpp,L,lc,amb,zen,hor,glow,sun,fogd,prog,ahead,lin,lamp,lampr,foc,stars):
     H,W=Z.shape;mh,mw=h.shape
     for j in prange(H):
-        el=el0-j*del_; ce=math.cos(el);se=math.sin(el); te=se/ce
+        el=max(-1.5690,el0-j*del_); ce=math.cos(el);se=math.sin(el); te=se/ce
         for i in range(W):
             a=az0+i*daz; sa=math.sin(a);ca=math.cos(a); d=Z[j,i]
             # sky / fog colour in this direction
