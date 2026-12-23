@@ -18,6 +18,11 @@ const SHOW = {
 };
 
 // The app was only the menu word "App" here, and nowhere in the episode notes (db-1700-e, Dec 23 2026). Own App Store campaign "podcast". Off with APP_LINE.
+// Where the show is listed. Both were opened and showed the episodes on Dec 23, 2026.
+const LISTEN = {
+  apple: "https://podcasts.apple.com/us/podcast/the-long-run-ultra-running-tips-races-and-gear/id6849943031",
+  pocketcasts: "https://pca.st/uvv9bu0s",
+};
 const APP_AD = "https://apps.apple.com/app/id6773119878?pt=128939698&ct=podcast&mt=8";
 
 const rfc822 = (iso) => new Date(iso).toUTCString().replace("GMT", "+0000");
@@ -90,14 +95,15 @@ ${e.race_slug ? `<p><a href="${BASE}/${e.race_slug}/">Read the race guide</a></p
 ${tx(e) ? `<details><summary>Transcript</summary>${tx(e).split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("")}</details>` : ""}</section>`).join("\n");
   writeDir(root.slice(0, -1), page({
     title: "The Long Run podcast: short weekly ultra running tips | 100 Mile Supply",
-    description: "A four-minute weekly show for trail and ultra runners: one training tip, one race worth knowing, one piece of gear. Free, with transcripts.",
+    description: "A short show for trail and ultra runners: one race at a time, the course, how to get in, the cutoffs and what to train for. Free, with transcripts.",
     path: root,
     noindex: !eps.length,
     extraHead: `<link rel="alternate" type="application/rss+xml" title="${esc(SHOW.short)}" href="${url}feed.xml">`,
     jsonld: [{ "@context": "https://schema.org", "@type": "PodcastSeries", name: SHOW.title, url, webFeed: `${url}feed.xml`, image: `${url}cover.jpg`, author: { "@type": "Organization", name: SHOW.author } }],
-    body: `<section class="hero"><h1>The Long Run podcast</h1><p class="sub">One training tip, one race worth knowing about, one piece of gear. About four minutes a week, the audio version of our free newsletter.</p>
+    body: `<section class="hero"><h1>The Long Run podcast</h1><p class="sub">One race at a time: the course, how to get in, the cutoffs and what to train for. Plus a weekly episode of our free newsletter.</p>
 <p class="note">Voiced by AI: synthetic voices read each episode. The content is written from official race information and checked before it goes out.</p>
-<p><a class="btn" href="${url}feed.xml">RSS feed</a></p></section>
+<p><a class="btn" href="${LISTEN.apple}">Apple Podcasts</a> <a class="btn" href="${LISTEN.pocketcasts}">Pocket Casts</a></p>
+<p class="note">Another app? Add this address: <a href="${url}feed.xml">${url}feed.xml</a></p></section>
 ${eps.length ? appLine({ esc, appUrl: () => APP_AD, label: "podcast:app", lead: "Training for a race of your own?" }) : ""}
 ${list || "<p>The first episode is on its way.</p>"}
 <p class="note">${esc(SHOW.credit)}</p>`,
