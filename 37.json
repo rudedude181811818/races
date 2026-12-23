@@ -1,0 +1,104 @@
+{
+ "id": 37,
+ "name": "2027-02-03-wasatch-smoke-142-out-s3",
+ "ok": true,
+ "length_s": 25.2,
+ "lufs": -15.0,
+ "peak_db": -1.5,
+ "end_db": -86,
+ "last_word_s": 23.44,
+ "speech_match": 0.93,
+ "heard": "First came the heat, then came the smoke, 107 degrees in Salt Lake City, two days before the start.  Wasatch 2022, 297 started, 142 did not make it. It was the lowest finish rate in 34 years.  Would you still have started? See how ready you are. Search 100 mile coach on the App Store.",
+ "bytes": 10948598,
+ "music": "tip-4-tokyo-dreams",
+ "music_note": "README.md: ## Music beds (music/, 48 s, stereo AAC, -16 LUFS, mixed from Apple Loops, royalty-free) / - tip: tip-1-still-life, tip-2-moving-pictures, tip-3-dreamers, tip-4-tokyo-dreams (chillwave)",
+ "numbers": [
+  {
+   "number": "2",
+   "where": [
+    "scene 1 voice",
+    "scene 1",
+    "caption"
+   ],
+   "source": "https://wasatch100.com/history/smoke-n-hot-race/"
+  },
+  {
+   "number": "34",
+   "where": [
+    "scene 3 voice",
+    "scene 3",
+    "caption"
+   ],
+   "source": "https://wasatch100.com/history/smoke-n-hot-race/"
+  },
+  {
+   "number": "36",
+   "where": [
+    "caption"
+   ],
+   "source": "https://wasatch100.com/history/smoke-n-hot-race/"
+  },
+  {
+   "number": "52",
+   "where": [
+    "caption"
+   ],
+   "source": "https://wasatch100.com/history/smoke-n-hot-race/"
+  },
+  {
+   "number": "100",
+   "where": [
+    "fine print",
+    "caption"
+   ],
+   "source": "name"
+  },
+  {
+   "number": "107",
+   "where": [
+    "scene 1 voice",
+    "scene 1 number",
+    "caption"
+   ],
+   "source": "https://www.ksl.com/article/news/utah/salt-lake-city-reaches-all-time-heat-record-again-wildfire-smoke-heads-toward-utah/50471845",
+   "second": "https://www.sltrib.com/news/2022/09/09/3-things-know-about-salt-lake/"
+  },
+  {
+   "number": "142",
+   "where": [
+    "scene 2 voice",
+    "hook",
+    "caption"
+   ],
+   "source": "https://wasatch100.com/history/smoke-n-hot-race/"
+  },
+  {
+   "number": "155",
+   "where": [
+    "scene 2 finish",
+    "caption"
+   ],
+   "source": "https://wasatch100.com/history/smoke-n-hot-race/"
+  },
+  {
+   "number": "297",
+   "where": [
+    "scene 2 voice",
+    "scene 2 start",
+    "caption"
+   ],
+   "source": "https://wasatch100.com/history/smoke-n-hot-race/"
+  },
+  {
+   "number": "2022",
+   "where": [
+    "scene 2 voice",
+    "scene 2 started",
+    "scene 2 finished",
+    "caption"
+   ],
+   "source": "https://wasatch100.com/history/smoke-n-hot-race/"
+  }
+ ],
+ "problems": []
+}
