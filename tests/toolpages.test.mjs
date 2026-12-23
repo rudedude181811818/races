@@ -1,0 +1,34 @@
+// The three runner tools (toolpages.mjs): start dates follow the race data, and links to guides that are not built become text.
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { planStart, startRaces, TOOLS, TOOL_FILES } from "../toolpages.mjs";
+import { build, has, read } from "./helpers.mjs";
+import { fixture } from "./fixtures/export.mjs";
+
+const START = "when-to-start-training-for-a-100-miler/index.html", iso = (d) => d.toISOString().slice(0, 10);
+let now, later;
+before(async () => { [now, later] = await Promise.all([build(fixture()), build(fixture(), { env: { BUILD_TIME: "2027-12-22T18:00:00Z" } })]); });
+
+test("week 1 is a Monday, counted back from the Monday of race week", () => {
+  assert.equal(iso(planStart("2027-06-26", 24)), "2027-01-04"); // Saturday, the example on the page
+  assert.equal(iso(planStart("2027-05-02", 16)), "2027-01-04"); // Sunday
+  assert.equal(iso(planStart("2027-06-21", 24)), "2027-01-04"); // Monday
+});
+test("only races of 95 miles and up in 2027 that are still to come", () => {
+  const r = (slug, distance_mi, edition_date) => ({ slug, distance_mi, edition_date });
+  assert.deepEqual(startRaces([r("late", 100, "2027-08-01"), r("short", 62, "2027-08-01"), r("run", 100, "2027-02-01"), r("next", 100, "2028-02-01"), r("none", 100, null), r("soon", 240, "2027-04-01")], "2027-03-01").map((x) => x.slug), ["soon", "late"]);
+});
+test("start dates come from the race data, in the table and in the picker", () => {
+  const s = read(now.out, START), row = s.match(/<tr data-d="2027-08-20">[\s\S]*?<\/tr>/)[0];
+  assert.match(row, /href="\/races\/bear-100\/">Bear 100<\/a><small>UT · 100 mi<\/small><\/td><td>Aug 20, 2027<\/td><td>Mar 1, 2027<\/td><td>Mar 29, 2027<\/td><td>Apr 26, 2027<\/td>/);
+  assert.match(s, /var R=\[.*\["bear-100","Bear 100","2027-08-20","UT",100,0\]/);
+  assert.match(s.match(/<tr data-d="2027-08-07">[\s\S]*?<\/tr>/)[0], /date not final/);
+  assert.match(read(later.out, START), /<section hidden>/, "no race left: no empty table");
+  assert.match(read(later.out, START), /var R=\[\];/);
+});
+test("tools and their files are built and linked from the front page and the guides page", () => {
+  for (const [p] of TOOLS) for (const f of ["index.html", "guides/index.html"]) assert.ok(read(now.out, f).includes(`href="/races${p}"`), `${f} ${p}`);
+  for (const [p] of TOOL_FILES) assert.ok(has(now.out, p.slice(1)), p);
+  const s = read(now.out, "100-mile-race-finish-rates/index.html");
+  assert.match(s, /href="\/races\/western-states-100\/"|Course guide/); assert.doesNotMatch(s, /\{\{\w+\}\}/);
+});

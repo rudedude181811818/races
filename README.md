@@ -44,6 +44,11 @@ seconds (or as long as the server asks), then stops with one clear error line. A
 `/races/planner/` (`planner.mjs`, `assets/planner.js`) and the calculator on every guide (`assets/race.js`) share one file of maths and warnings, `assets/pace.js`.
 The stations of all races are written into the page when it is built, so it needs no database. The year of a list comes from the source notes (`listYear`).
 
+## Runner tools
+
+`/races/100-mile-pace-calculator/`, `/races/when-to-start-training-for-a-100-miler/` and `/races/100-mile-race-finish-rates/` (`toolpages.mjs`, `tools/*.html`). The start dates
+come from the race data at every build. The pace calculator's stations (`assets/tool-race-data.js`) and the finish rates are fixed lists, checked in December 2026.
+
 ## Your free first week (a test)
 
 `/races/first-week/` (`firstweek.mjs`, `assets/firstweek.js` for the maths, `assets/firstweek-page.js`) turns a race, a goal and today's weekly miles into seven dated training days,
