@@ -1,0 +1,93 @@
+{
+ "id": 36,
+ "name": "2027-02-02-leadville-mile-62-cutoff-s2",
+ "ok": true,
+ "length_s": 23.0,
+ "lufs": -15.1,
+ "peak_db": -1.5,
+ "end_db": -73,
+ "last_word_s": 21.26,
+ "speech_match": 1.0,
+ "heard": "You have run 62 miles. You are one minute late. You are out. That is the Leadville 100  in Colorado. Leave the turnaround at 6 p.m. and hope pass is still in your way.  Four and a quarter hours later, Twin Lakes closes. Would you make it back in time?  See how ready you are? Search 100 Mile Coach on the App Store.",
+ "bytes": 11336960,
+ "music": "tip-4-tokyo-dreams",
+ "music_note": "README.md: ## Music beds (music/, 48 s, stereo AAC, -16 LUFS, mixed from Apple Loops, royalty-free) / - tip: tip-1-still-life, tip-2-moving-pictures, tip-3-dreamers, tip-4-tokyo-dreams (chillwave)",
+ "numbers": [
+  {
+   "number": "10:15",
+   "where": [
+    "scene 3",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/wp-content/uploads/2024/05/2024_EVCO-LRS_100Run_AthleteGuide-2.pdf"
+  },
+  {
+   "number": "6:00",
+   "where": [
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/wp-content/uploads/2024/05/2024_EVCO-LRS_100Run_AthleteGuide-2.pdf"
+  },
+  {
+   "number": "4",
+   "where": [
+    "scene 3 voice"
+   ],
+   "source": "https://www.leadvilleraceseries.com/wp-content/uploads/2024/05/2024_EVCO-LRS_100Run_AthleteGuide-2.pdf"
+  },
+  {
+   "number": "6",
+   "where": [
+    "scene 2 voice",
+    "scene 2"
+   ],
+   "source": "https://www.leadvilleraceseries.com/wp-content/uploads/2024/05/2024_EVCO-LRS_100Run_AthleteGuide-2.pdf"
+  },
+  {
+   "number": "62",
+   "where": [
+    "scene 0 voice",
+    "scene 0",
+    "scene 3",
+    "hook",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/wp-content/uploads/2024/05/2024_EVCO-LRS_100Run_AthleteGuide-2.pdf"
+  },
+  {
+   "number": "100",
+   "where": [
+    "scene 1 voice",
+    "scene 1",
+    "scene 3 label",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/wp-content/uploads/2024/05/2024_EVCO-LRS_100Run_AthleteGuide-2.pdf"
+  },
+  {
+   "number": "2024",
+   "where": [
+    "scene 1 sub",
+    "fine print",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/wp-content/uploads/2024/05/2024_EVCO-LRS_100Run_AthleteGuide-2.pdf"
+  },
+  {
+   "number": "2027",
+   "where": [
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/wp-content/uploads/2024/05/2024_EVCO-LRS_100Run_AthleteGuide-2.pdf"
+  },
+  {
+   "number": "12500",
+   "where": [
+    "scene 2",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  }
+ ],
+ "problems": []
+}
