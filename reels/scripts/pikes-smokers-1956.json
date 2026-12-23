@@ -121,20 +121,20 @@
    "say": "Eleven non-smokers started. Four finished. The doctor was one of them.",
    "label": "Manitou Springs",
    "yaw": [
-    236,
-    250
+    222,
+    266
    ],
    "hour": [
     16.6,
     18.0
    ],
    "dist": [
-    6400,
-    8200
+    6000,
+    8800
    ],
    "up": [
-    1700,
-    2300
+    1600,
+    2700
    ],
    "lines": [
     [
