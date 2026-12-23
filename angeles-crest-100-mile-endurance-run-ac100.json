@@ -1,0 +1,25 @@
+{
+ "url": "https://ac100.com",
+ "tried": "2026-12-23",
+ "read": "2026-12-23",
+ "misses": 0,
+ "keys": [
+  "cutoff y:2027",
+  "dates 15% d:9-30",
+  "dates d:10-26 t:11:59p y:2026 closes",
+  "dates d:10-3 y:2025 waitlist",
+  "dates d:10-3 y:2026",
+  "dates d:10-30 y:2026 waitlist",
+  "dates d:8-27",
+  "dates d:9-19 y:2025 opens",
+  "dates d:9-20 y:2025",
+  "dates d:9-29 y:2025 closes",
+  "dates n:100mi y:2027",
+  "dates n:100mi y:2027 closed",
+  "dates waitlist",
+  "dates y:2026",
+  "dates y:2027",
+  "dates y:2027 open",
+  "gear drop-bags #5701333b9a"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "url": "https://www.blackhills100.com/rules/",
+ "tried": "2026-12-23",
+ "read": "2026-12-23",
+ "misses": 0,
+ "keys": [
+  "cutoff n:11h",
+  "cutoff n:12h",
+  "cutoff n:14h",
+  "cutoff n:34h",
+  "cutoff not must",
+  "cutoff t:8:00p w:sat",
+  "dates d:6-1 y:2027 closes",
+  "dates d:6-25 d:6-26 y:2027",
+  "dates must",
+  "dates no",
+  "dates no not",
+  "dates open",
+  "dates opens",
+  "dates t:10:00a w:fri",
+  "dates t:6:00a w:sat",
+  "dates t:8:00a w:sat",
+  "dates t:9:00a w:sat",
+  "dates unless",
+  "fees not refunds",
+  "fees refunds",
+  "gear drop-bags #e4013c51a0",
+  "gear never must pets #bbaf479133",
+  "gear t:12:00p t:8:00p w:sat w:sun not must drop-bags #598ebd71f6"
+ ]
+}
