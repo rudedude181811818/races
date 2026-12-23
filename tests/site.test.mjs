@@ -178,6 +178,7 @@ test("gear: 'I could not find a list' never becomes 'the race has no list'", asy
 });
 
 // ---------- links ----------
+const SHOP = new Set(["/returns/", "/products/tech-tee/", "/products/tech-long-sleeve/"]); // shop pages on Netlify, read live on Dec 23 2026
 everySite("internal links, images and #anchors all lead somewhere", ({ all, pages, stubs }) => {
   const bad = [], ids = new Map([...pages].map(([f, s]) => [f, new Set([...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
   const pngs = new Set([...all].filter((f) => /^pins\/.*\.svg$/.test(f)).map((f) => f.replace(/svg$/, "png"))); // the workflow turns every pin SVG into a PNG
@@ -186,7 +187,7 @@ everySite("internal links, images and #anchors all lead somewhere", ({ all, page
     for (const u of [...found, ...ld]) {
       if (u === "") { if (/href=""/.test(s)) bad.push(`${from}: empty link`); continue; }
       const m = u.match(/^(?:https:\/\/100milesupply\.com)?\/races(\/[^?#]*)?(?:\?[^#]*)?(?:#(.*))?$/) || (u[0] === "#" ? [u, null, u.slice(1)] : null);
-      if (!m) { if (u.startsWith("/") && u !== "/favicon.svg") bad.push(`${from}: ${u} is outside /races`); continue; }
+      if (!m) { if (u.startsWith("/") && u !== "/favicon.svg" && !SHOP.has(u.split("?")[0])) bad.push(`${from}: ${u} is outside /races`); continue; }
       const p = m[1] == null && u[0] === "#" ? from : m[1] == null ? bad.push(`${from}: ${u} needs a slash at the end`) && null : m[1].slice(1);
       if (p === null) continue;
       const file = p === "" || p.endsWith("/") ? `${p}index.html` : p;

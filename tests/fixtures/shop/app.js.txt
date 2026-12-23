@@ -1,0 +1,181 @@
+// 100 Mile Supply storefront: cart (localStorage), product page, cart page, order page.
+// Prices shown here are for display only; the ms-checkout function re-prices everything server-side.
+(function () {
+  'use strict';
+  var KEY = 'ms_cart_v1';
+  var API = document.documentElement.getAttribute('data-api');
+  var mem = [];
+
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return mem; }
+  }
+  function save(c) {
+    mem = c;
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    badge();
+  }
+  function count(c) { return c.reduce(function (s, l) { return s + l.quantity; }, 0); }
+  function money(c) { return '$' + (c / 100).toFixed(2); }
+  function badge() {
+    var n = count(load());
+    document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = n; el.hidden = n === 0; });
+  }
+  function add(handle, variantId, qty) {
+    var c = load();
+    var hit = c.find(function (l) { return l.handle === handle && l.variantId === variantId; });
+    if (hit) hit.quantity = Math.min(20, hit.quantity + qty); else c.push({ handle: handle, variantId: variantId, quantity: qty });
+    save(c);
+  }
+  function toast(html) {
+    var t = document.getElementById('toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = html; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 4000);
+  }
+  var catalogP;
+  function catalog() {
+    if (!catalogP) catalogP = fetch('/assets/catalog.json', { cache: 'no-cache' }).then(function (r) { return r.json(); });
+    return catalogP;
+  }
+
+  // Old Coach support links pointed at anchors on the home page.
+  if (location.pathname === '/' && location.hash === '#privacy-policy') location.replace('/coach/privacy/');
+  if (location.pathname === '/' && location.hash === '#terms-of-service') location.replace('/coach/terms/');
+
+  badge();
+
+  // ---------- product page ----------
+  var form = document.getElementById('buy');
+  if (form) {
+    var qtyIn = form.querySelector('input[name=qty]');
+    form.querySelectorAll('[data-step]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = Math.max(1, Math.min(20, (parseInt(qtyIn.value, 10) || 1) + parseInt(b.getAttribute('data-step'), 10)));
+        qtyIn.value = v;
+      });
+    });
+    var priceEl = document.getElementById('price');
+    form.addEventListener('change', function (e) {
+      if (e.target.name === 'variant') form.querySelector('.err').textContent = '';
+      if (e.target.name === 'variant' && priceEl) priceEl.textContent = money(parseInt(e.target.getAttribute('data-price'), 10));
+      var vi = e.target.getAttribute && e.target.getAttribute('data-img');
+      if (e.target.name === 'variant' && vi) {
+        var mi = document.querySelector('.gallery .main img'); if (mi) { mi.src = vi; mi.alt = e.target.getAttribute('data-alt') || mi.alt; }
+        document.querySelectorAll('.thumbs button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-src') === vi ? 'true' : 'false'); });
+      }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = form.querySelector('input[name=variant]:checked') || form.querySelector('input[type=hidden][name=variant]');
+      var err = form.querySelector('.err');
+      if (!v) { var lg = form.querySelector('fieldset.opts legend'); err.textContent = 'Pick a ' + (lg ? lg.textContent.trim().toLowerCase() : 'size') + ' first.'; return; }
+      err.textContent = '';
+      var q = Math.max(1, Math.min(20, parseInt(qtyIn.value, 10) || 1));
+      add(form.getAttribute('data-handle'), v.value, q);
+      toast('Added to cart. <a href="/cart/">View cart →</a>');
+    });
+    // gallery
+    var main = document.querySelector('.gallery .main img');
+    document.querySelectorAll('.thumbs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        main.src = b.getAttribute('data-src'); main.alt = b.getAttribute('data-alt');
+        document.querySelectorAll('.thumbs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    });
+  }
+
+  // ---------- cart page ----------
+  var cartRoot = document.getElementById('cart');
+  if (cartRoot) {
+    var render = function (cat) {
+      var c = load();
+      // Drop lines whose product/variant no longer exists.
+      var lines = c.map(function (l) {
+        var p = cat.products.find(function (x) { return x.handle === l.handle; });
+        var v = p && p.variants.find(function (x) { return x.id === l.variantId; });
+        return p && v ? { l: l, p: p, v: v } : null;
+      }).filter(Boolean);
+      if (lines.length !== c.length) save(lines.map(function (x) { return x.l; }));
+      if (!lines.length) {
+        cartRoot.innerHTML = '<div class="empty"><p class="display" style="font-size:40px;margin:0 0 10px">Your cart is empty</p><p class="note">Nothing in here yet.</p><p><a class="btn" href="/#shop">Shop the drop</a></p></div>';
+        return;
+      }
+      var sub = lines.reduce(function (s, x) { return s + x.v.price_cents * x.l.quantity; }, 0);
+      var ship = sub >= cat.shipping.free_over_cents ? 0 : cat.shipping.standard_cents;
+      var html = '<div class="cart-lines">' + lines.map(function (x, i) {
+        return '<div class="line"><a href="/products/' + x.p.handle + '/"><img src="' + (x.v.image || x.p.image) + '" alt="" width="84" height="84"></a>' +
+          '<div><h3><a href="/products/' + x.p.handle + '/" style="color:inherit;text-decoration:none">' + x.p.title + '</a></h3><div class="v">' + x.v.title + ' · ' + money(x.v.price_cents) + '</div>' +
+          '<div class="qty" style="margin-top:6px"><button type="button" aria-label="Decrease quantity" data-i="' + i + '" data-d="-1">−</button><input aria-label="Quantity" inputmode="numeric" value="' + x.l.quantity + '" data-i="' + i + '"><button type="button" aria-label="Increase quantity" data-i="' + i + '" data-d="1">+</button></div></div>' +
+          '<div style="text-align:right"><b>' + money(x.v.price_cents * x.l.quantity) + '</b><br><button class="rm" data-rm="' + i + '">Remove</button></div></div>';
+      }).join('') + '</div>' +
+        '<div class="summary"><div class="r"><span>Subtotal</span><span>' + money(sub) + '</span></div>' +
+        '<div class="r"><span>Shipping (US)</span><span>' + (ship ? money(ship) : 'Free') + '</span></div>' +
+        (ship ? '<div class="note">Free US shipping on orders over ' + money(cat.shipping.free_over_cents) + '.</div>' : '') +
+        '<div class="r t"><span>Estimated total</span><span>' + money(sub + ship) + '</span></div>' +
+        '<p class="note">Discount codes and sales tax (if any) are applied at checkout.</p>' +
+        '<button class="btn block" id="checkout">Checkout</button><p class="err" role="alert"></p>' +
+        '<p class="note" style="margin:8px 0 0">Secure checkout by Stripe. Every item is made to order and usually arrives in ' + cat.shipping.min_business_days + '–' + cat.shipping.max_business_days + ' business days. Damaged or wrong items are replaced free; no returns for size. <a href="/returns/">Returns</a></p></div>';
+      cartRoot.innerHTML = html;
+
+      cartRoot.querySelectorAll('[data-d]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var cc = load(), i = +b.getAttribute('data-i');
+          cc[i].quantity = Math.max(1, Math.min(20, cc[i].quantity + +b.getAttribute('data-d'))); save(cc); render(cat);
+        });
+      });
+      cartRoot.querySelectorAll('.qty input').forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          var cc = load(), i = +inp.getAttribute('data-i');
+          cc[i].quantity = Math.max(1, Math.min(20, parseInt(inp.value, 10) || 1)); save(cc); render(cat);
+        });
+      });
+      cartRoot.querySelectorAll('[data-rm]').forEach(function (b) {
+        b.addEventListener('click', function () { var cc = load(); cc.splice(+b.getAttribute('data-rm'), 1); save(cc); render(cat); });
+      });
+      document.getElementById('checkout').addEventListener('click', function () {
+        var btn = this, err = cartRoot.querySelector('.err');
+        btn.disabled = true; btn.textContent = 'Opening secure checkout…'; err.textContent = '';
+        fetch(API + '/ms-store?route=checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: load() }) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (res.ok && res.j.url) { location.href = res.j.url; return; }
+            throw new Error(res.j.error || 'Checkout is unavailable right now.');
+          })
+          .catch(function (e) { err.textContent = e.message || 'Checkout is unavailable right now. Please try again in a minute.'; btn.disabled = false; btn.textContent = 'Checkout'; });
+      });
+    };
+    // Coming back from Stripe with the phone's Back button can restore this page with the button still locked.
+    window.addEventListener('pageshow', function (e) {
+      var b = document.getElementById('checkout');
+      if (e.persisted && b) { b.disabled = false; b.textContent = 'Checkout'; }
+    });
+    catalog().then(render).catch(function () { cartRoot.innerHTML = '<p class="err">Could not load the cart. Refresh the page.</p>'; });
+  }
+
+  // ---------- order confirmation ----------
+  var orderRoot = document.getElementById('order');
+  if (orderRoot) {
+    var sid = new URLSearchParams(location.search).get('session_id');
+    if (!sid) { orderRoot.innerHTML = '<p>No order found. Questions? Email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>'; }
+    else {
+      fetch(API + '/ms-store?route=confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: sid }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.status === 'paid') {
+            save([]);
+            orderRoot.innerHTML = '<p class="kicker">Order confirmed</p><h1 class="display">You’re in. Thanks' + (j.first_name ? ', ' + j.first_name : '') + '.</h1>' +
+              '<p>Your order total was <b>' + money(j.amount_total) + '</b>. A receipt is on its way to <b>' + (j.email || 'your email') + '</b>.</p>' +
+              '<ul>' + (j.items || []).map(function (i) { return '<li>' + i.quantity + ' × ' + i.description + '</li>'; }).join('') + '</ul>' +
+              '<p>Every piece is made to order: printing takes ' + j.production + ', then shipping takes ' + j.transit + '. We email tracking as soon as it ships.</p>' +
+              '<p class="note">Order reference: ' + j.ref + ' · Questions? <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>' +
+              '<p><a class="btn ghost" href="/races/">Find your next race →</a></p>';
+          } else if (j.status === 'unpaid') {
+            orderRoot.innerHTML = '<h1 class="display">Payment pending</h1><p>Your payment hasn’t cleared yet. You’ll get an email from Stripe once it does.</p>';
+          } else {
+            orderRoot.innerHTML = '<h1 class="display">Hmm.</h1><p>We couldn’t find that order. If you were charged, email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> and we’ll sort it out.</p>';
+          }
+        })
+        .catch(function () { orderRoot.innerHTML = '<h1 class="display">Thanks for your order</h1><p>We couldn’t load the details just now, but your payment is handled by Stripe and you’ll get a receipt by email.</p>'; });
+    }
+  }
+})();

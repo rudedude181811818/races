@@ -21,6 +21,10 @@
     st.textContent = "@media screen and (max-width:640px){.logo,nav.links a{display:inline-flex;align-items:center;min-height:44px}nav.links .hide-sm{display:none}footer.foot li{margin:0}footer.foot li a{display:inline-block;padding:11px 0}}";
     document.head.appendChild(st);
   }
+  // Product pages (Netlify): arrival date, size help and a way to reach us (nd-0915-g). A page that loads shop.js itself is left alone.
+  if (document.getElementById("buy") && !document.querySelector('script[src*="/assets/shop.js"]')) {
+    var sh = document.createElement("script"); sh.src = "/races/assets/shop.js"; document.head.appendChild(sh);
+  }
   function utm(src) {
     return { utm_source: q.get("utm_source") || seen.s || "races_site", utm_medium: q.get("utm_medium") || seen.m || "plan_box", utm_campaign: q.get("utm_campaign") || seen.c || "free_plan", utm_content: src };
   }
