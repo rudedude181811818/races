@@ -1,0 +1,120 @@
+{
+ "id": 44,
+ "name": "2027-02-02-leadville-mile-64-cutoff-s1",
+ "ok": true,
+ "length_s": 23.8,
+ "lufs": -15.2,
+ "peak_db": -1.4,
+ "end_db": -85,
+ "last_word_s": 22.06,
+ "speech_match": 1.0,
+ "heard": "You have run 64 miles. You are one minute late. You are out. That is the Leadville 100  in Colorado. Leave the turnaround at 6.50 pm and hope pass is still in your way.  Four hours and ten minutes later, Twin Lakes closes. Would you make it back in time?  See how ready you are? Search 100 mile coach on the App Store.",
+ "bytes": 11575945,
+ "music": "tip-4-tokyo-dreams",
+ "music_note": "README.md: ## Music beds (music/, 48 s, stereo AAC, -16 LUFS, mixed from Apple Loops, royalty-free) / - tip: tip-1-still-life, tip-2-moving-pictures, tip-3-dreamers, tip-4-tokyo-dreams (chillwave)",
+ "numbers": [
+  {
+   "number": "6:50",
+   "where": [
+    "scene 2",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "11:00",
+   "where": [
+    "scene 3",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "4",
+   "where": [
+    "scene 3 voice"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "6",
+   "where": [
+    "scene 2 voice"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "10",
+   "where": [
+    "scene 3 voice"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "23",
+   "where": [
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "50",
+   "where": [
+    "scene 2 voice"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "52",
+   "where": [
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "64",
+   "where": [
+    "scene 0 voice",
+    "scene 0",
+    "scene 3",
+    "hook",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "100",
+   "where": [
+    "scene 1 voice",
+    "scene 1",
+    "caption"
+   ],
+   "source": "name"
+  },
+  {
+   "number": "2026",
+   "where": [
+    "scene 1 sub",
+    "fine print",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "2027",
+   "where": [
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  },
+  {
+   "number": "12500",
+   "where": [
+    "scene 2",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run"
+  }
+ ],
+ "problems": []
+}
