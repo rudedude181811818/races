@@ -122,7 +122,7 @@ class Finished(unittest.TestCase):
         from unittest import mock
         word = types.SimpleNamespace(text=" Hello there runners", words=[])
         whisper = types.SimpleNamespace(WhisperModel=lambda *a, **k: types.SimpleNamespace(transcribe=lambda *a, **k: ([word], None)))
-        sound = types.SimpleNamespace(read=lambda *a, **k: (None, 16000))
+        sound = types.SimpleNamespace(read=lambda *a, **k: ([], 16000))
         self.film()
         cfg, work = {"scenes": [{"say": "Hello there runners"}]}, Path(self.dir.name)
         with mock.patch.dict(sys.modules, {"faster_whisper": whisper, "soundfile": sound}), mock.patch.object(run, "ROOT", work):
