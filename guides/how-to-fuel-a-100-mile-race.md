@@ -4,7 +4,7 @@ category: fuel
 description: How many carbs and calories to eat per hour in a 100-mile race, what sodium does and does not do, and why you should drink to thirst.
 source: ultra-nutrition-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 A bad stomach ends more 100-mile races than most first-timers expect. In [a survey of two big 100s](https://pubmed.ncbi.nlm.nih.gov/21487147/), nausea or vomiting was the top reason people dropped out. In another study at the Western States Endurance Run, 57% of surveyed runners reported nausea or vomiting during the race [2]. A fueling plan will not make 100 miles easy, but it gives you numbers to aim for when your brain stops being useful around mile 60.
 
@@ -15,12 +15,12 @@ This guide covers the three numbers that matter most: carbohydrate per hour, sod
 | What | Evidence-based starting range | Source |
 |---|---|---|
 | Calories | 150 to 400 kcal per hour (200 to 400 for races over 50 miles) | [1] |
-| Carbohydrate | 30 to 50 g per hour as a floor, up to about 90 g per hour if your gut is trained | [1], [3] |
+| Carbohydrate | {{carbs}} per hour to start with, up to about {{carbs_trained}} per hour if your gut is trained | [1], [3] |
 | Protein | 5 to 10 g per hour | [1] |
-| Fluid | 450 to 750 mL per hour (about 150 to 250 mL every 20 minutes), adjusted to thirst | [1], [5] |
-| Sodium | 500 to 700 mg per liter of fluid, or roughly 300 to 600 mg per hour in the heat | [1] |
+| Fluid | {{fluid}} per hour, or {{fluid_hot}} on hot days. This is for filling bottles: thirst decides what you drink | [1], [5] |
+| Sodium | About {{sodium}} per hour, or {{sodium_hot}} on hot days | [1] |
 
-Treat these as starting points to test in training, not as rules.
+Treat these as starting points to test in training, not as rules. [Where these numbers come from](/races/guides/where-our-fueling-numbers-come-from/) goes through them one by one.
 
 ## Carbs per hour: where the numbers come from
 
@@ -34,7 +34,7 @@ There are two sets of numbers in the research, and they are aimed at slightly di
 
 **A practical way to use both numbers:**
 
-- Treat 30 to 50 g per hour as the floor you never drop below, even when nothing sounds good.
+- Start with {{carbs}} per hour. People do finish on less: in [one mountain 100 with 22 runners](https://pmc.ncbi.nlm.nih.gov/articles/PMC10784534/), the average was about 26 g per hour. So a bad hour is not a failed race. Slow down, let your stomach settle, and start again with small bites.
 - If you tolerate it in long training runs, build toward 60 to 90 g per hour using products or foods that mix glucose and fructose.
 - Expect your intake to fall in the second half. Front-load while your stomach still works.
 
@@ -44,7 +44,7 @@ For reference, 30 to 50 g of carbohydrate is only 120 to 200 kcal. To reach 200 
 
 Sodium advice is where marketing gets furthest ahead of the evidence.
 
-**What the guidelines say.** The ISSN position stand suggests drinks containing roughly 500 to 700 mg of sodium per liter, and about 300 to 600 mg of sodium per hour in hot or humid conditions [1]. If you drink 450 to 750 mL per hour at that concentration, you land at roughly 225 to 525 mg of sodium per hour from fluid alone.
+**What the guidelines say.** The ISSN position stand suggests drinks containing roughly 500 to 700 mg of sodium per liter, and about 300 to 600 mg of sodium per hour in hot or humid conditions [1]. If you drink 450 to 750 mL per hour at that concentration, you land at roughly 225 to 525 mg of sodium per hour. That is where our {{sodium}} range for ordinary days comes from.
 
 **What runners actually do.** In a study of runners at the 2014 Western States Endurance Run, where the temperature on course peaked at 39 °C (102 °F), 93% of the runners studied used electrolyte capsules, and average sodium intake was 438 mg per hour. On average, about 60% of that sodium came from ordinary food and drink, not capsules [2].
 
@@ -62,7 +62,7 @@ Exercise-associated hyponatremia is a dangerous drop in blood sodium. The intern
 
 In practice:
 
-- Start around 450 to 750 mL per hour and let thirst and conditions move you up or down [1], [5].
+- Fill your bottles for about {{fluid}} per hour, or {{fluid_hot}} on hot days. Then let thirst decide how much of it you drink [1], [5].
 - Do not force fluid on a schedule when you are not thirsty.
 - Gaining weight during a race is a warning sign, not a success.
 - Swollen hands, a sloshing stomach, headache, or confusion deserve attention from medical staff.
@@ -80,7 +80,7 @@ A simple approach:
 
 ## A sample hour at mile 40
 
-This is one way to hit about 60 g of carbohydrate, 250 kcal, and 400 mg of sodium:
+This is one way to hit about 60 g of carbohydrate, 250 kcal, and 400 mg of sodium. It is above the {{carbs}} starting range, so it suits a stomach that has practiced it. New to this? Skip the gel every other hour.
 
 - 500 mL of sports drink (about 30 g of carbohydrate, 300 mg of sodium)
 - One gel (about 25 g of carbohydrate)
@@ -93,7 +93,7 @@ Check your own labels, because products vary a lot.
 - Do not try a new product on race day.
 - Do not chase a 90 or 120 g per hour target you have never hit in training.
 - Do not take salt capsules as a fix for cramps and assume the problem is solved.
-- Do not stop eating because you feel sick. Slow down, switch to something plain, and keep small amounts going in.
+- Do not give up on food after one bad patch. Slow down, let your stomach settle, then try small bites of something plain. If you keep vomiting, or feel bloated with a headache, see the medical team first.
 
 *This guide is general information, not medical advice. If you have a heart, kidney, or blood pressure condition, talk to a doctor before changing your sodium intake.*
 

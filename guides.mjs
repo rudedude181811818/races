@@ -3,6 +3,7 @@
 // No AI text at build time: the markdown is rendered as written. Every guide carries the free 12-week plan signup (planBox).
 import { readdirSync, readFileSync } from "node:fs";
 import { TOOLS } from "./toolpages.mjs";
+import { fillFuel } from "./fuel.mjs";
 
 export const GUIDES_PATH = "/guides/";
 const DIR = new URL("./guides/", import.meta.url);
@@ -15,7 +16,7 @@ export function loadGuides() {
   let files = [];
   try { files = readdirSync(DIR).filter((f) => f.endsWith(".md")); } catch { return []; }
   return files.map((f) => {
-    const raw = readFileSync(new URL(f, DIR), "utf8").replace(/\r/g, "");
+    const raw = fillFuel(readFileSync(new URL(f, DIR), "utf8").replace(/\r/g, ""), `guides/${f}`);
     const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     const meta = {};
     if (m) for (const line of m[1].split("\n")) { const i = line.indexOf(":"); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }

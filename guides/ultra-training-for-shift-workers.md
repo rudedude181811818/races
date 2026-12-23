@@ -4,6 +4,7 @@ category: training
 description: Nights, 12s, rotating shifts or ten hours on a roof: how to train for an ultra around the job, with three sample schedules and sleep-first rules.
 source: shift-worker-training-guide-draft.md
 published: 2026-12-22
+updated: 2026-12-23
 ---
 Most ultra plans assume you sleep at night, sit most of the day and have every Saturday free. If you work nights, rotate shifts, pull 12s or spend ten hours on a roof, that plan breaks in the first week.
 
@@ -69,7 +70,7 @@ That work does not replace running. It does use up some of the recovery you need
 
 ### If you work in the heat
 
-Heat at work and heat on a run add up. NIOSH tells people doing moderate work in the heat for less than two hours to drink about 1 cup (8 ounces) of water every 15 to 20 minutes, and generally no more than 6 cups an hour. For several hours of sweating, it suggests a sports drink with electrolytes [11].
+Heat at work and heat on a run add up. NIOSH tells people doing moderate work in the heat for less than two hours to drink about 1 cup (8 ounces) of water every 15 to 20 minutes, and generally no more than 6 cups an hour. For several hours of sweating, it suggests a sports drink with electrolytes [11]. That is advice for work in the heat. On a run, [drink when you are thirsty](/races/guides/hydration-and-sodium-for-a-100/), not by the clock.
 
 After a hot shift, drink to thirst, eat and cool down before you decide to run. If you have a headache, feel dizzy or feel sick, you are done for the day. Confusion, fainting or a seizure in the heat is an emergency: call 911 and start cooling the person. Do not add heat training on top of a hot job without a lighter week. Our [heat training guide](/races/guides/heat-training-for-ultras/) explains how much heat you need before a race.
 
