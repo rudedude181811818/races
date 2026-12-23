@@ -88,6 +88,8 @@ class Checker(unittest.TestCase):
         s = {**copy.deepcopy(GOOD), "badge": True}
         self.assertEqual(script.problems_in(s, DAY), [])
         self.assertEqual(script.expand(s), {**script.expand(GOOD), "badge": True})
+        self.assertTrue(script.from_job({"style": "3d", "script": "hardrock-over-50", "badge": True})[1]["badge"])
+        self.assertNotIn("badge", script.from_job({"style": "3d", "script": "hardrock-over-50"})[1])
 
     def test_job_by_name(self):
         small, cfg, bad = script.from_job({"style": "3d", "script": "hardrock-over-50"})

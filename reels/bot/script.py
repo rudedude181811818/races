@@ -245,6 +245,8 @@ def from_job(cfg):
     """A job may carry the script itself or only its name. Returns (script or None, full config, problems)."""
     if "script" in cfg:
         s = load(cfg["script"])
+        if "badge" in cfg:
+            s["badge"] = cfg["badge"]
     elif "course" in cfg:
         s = cfg
     else:
