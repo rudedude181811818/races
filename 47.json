@@ -1,0 +1,8 @@
+{
+ "id": 47,
+ "name": "2027-01-17-hardrock-6-hours-to-aid-s1",
+ "ok": false,
+ "problems": [
+  "ValueError: no script called hardrock-6-hours-to-aid in reels/scripts"
+ ]
+}
