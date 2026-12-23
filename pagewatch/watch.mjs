@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { rules, compare } from "./read.mjs";
+import { rules, compare, firm } from "./read.mjs";
 import { robots } from "./robots.mjs";
 
 export const NAME = "RacePageCheck";
@@ -97,6 +97,7 @@ export function judge(slug, url, state, got, now) {
   if (!old?.keys) return { state: next, job: null, first: true };
   const { added, removed } = compare(old.keys, now_);
   if (!added.length && !removed.length) return { state: next, job: null };
+  const sure = [...added.map((r) => r.key), ...removed].some(firm);
   const kinds = Object.keys(NAMES).filter((k) => added.some((r) => r.kind === k) || removed.some((r) => r.startsWith(`${k} `)));
   const plain = (k) => k.split(" ").slice(1).filter((x) => x[0] !== "#").map((x) => x.replace(/^[dynwt]:/, "")).join(", ") || "a line without numbers";
   const text = [`The race's page changed since ${old.read}. Compare it with our guide and correct the guide if it says something else.`, "", `Page: ${url}`, `Guide: https://100milesupply.com/races/${slug}/`, ""];
@@ -105,7 +106,7 @@ export function judge(slug, url, state, got, now) {
     text.push(`### ${NAMES[k]}`, ...a.slice(0, 12).map((x) => `- now: \`${plain(x.key)}\``), ...(a.length > 12 ? [`- and ${a.length - 12} more new lines`] : []),
       ...r.slice(0, 12).map((x) => `- gone, a line with: \`${plain(x)}\``), ...(r.length > 12 ? [`- and ${r.length - 12} more`] : []), "");
   }
-  return { state: next, job: { title: `Race page changed: ${slug} (${kinds.join(", ")})`, body: text.join("\n") } };
+  return { state: next, job: { title: `${sure ? "Race page changed" : "Perhaps only new wording"}: ${slug} (${kinds.join(", ")})`, body: text.join("\n") } };
 }
 
 /** The report is a file next to the readings, one per month: no issue, no mail, no page. The same entry is not written twice. */
