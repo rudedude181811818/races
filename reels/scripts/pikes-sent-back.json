@@ -1,0 +1,210 @@
+{
+ "version": 1,
+ "course": "pikes-peak-marathon",
+ "format": "weather",
+ "use_by": "2027-09-10",
+ "facts": [
+  {
+   "claim": "Pikes Peak Ascent, Saturday August 16, 2008 (2008). Hail, snow and a frigid wind. Just after 10 a.m. (10 AM), with a threat of lightning, the race director stopped runners at the A-Frame, about 3 miles from the top. More than half of the starters were turned back. The Gazette, August 17, 2008",
+   "source": "https://skyrunner.com/story/2008a2.htm",
+   "second": "https://www.pikespeakmarathon.org/course-info.html",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "1,972 people had registered. The Gazette counted 760 finishers, the Pikes Peak Bulletin 630; both say more than half were sent back, so the video gives no count",
+   "source": "https://skyrunner.com/story/2008a1.htm",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "The A-Frame is at mile 10.2, about 12,000 ft. The Ascent is 13.32 miles, about 13, to the summit at 14,115 ft",
+   "source": "https://www.pikespeakmarathon.org/course-info.html",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "Three miles from the top, the race was stopped.",
+   "from": "Barr Camp",
+   "to": "A-Frame",
+   "yaw": [
+    205,
+    240
+   ],
+   "hour": [
+    7.0,
+    8.0
+   ],
+   "dist": [
+    7600,
+    5800
+   ],
+   "up": [
+    2300,
+    1700
+   ],
+   "lines": [
+    [
+     "3 miles to go.",
+     124
+    ],
+    [
+     "Then they had to",
+     104
+    ],
+    [
+     "TURN BACK.",
+     150,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "The Pikes Peak Ascent, in Colorado. Thirteen miles, up to the summit.",
+   "sub": "Today's course shown",
+   "yaw": [
+    240,
+    258
+   ],
+   "hour": [
+    7.2,
+    8.6
+   ],
+   "start_label": "Manitou Springs",
+   "lines": [
+    [
+     "Pikes Peak",
+     150
+    ],
+    [
+     "Ascent, 2008",
+     124,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "It was August. And there was hail, snow and freezing wind.",
+   "at": "Summit",
+   "label": "Pikes Peak, 14,115 ft",
+   "yaw": [
+    330,
+    285
+   ],
+   "hour": [
+    17.6,
+    18.4
+   ],
+   "dist": [
+    7600,
+    5600
+   ],
+   "up": [
+    2100,
+    1500
+   ],
+   "lines": [
+    [
+     "Hail. Snow.",
+     140
+    ],
+    [
+     "In AUGUST.",
+     140,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "Just after ten A M, with lightning a threat, they stopped the runners here.",
+   "at": "A-Frame",
+   "label": "A-Frame, mile 10.2",
+   "yaw": [
+    215,
+    245
+   ],
+   "hour": [
+    9.4,
+    10.2
+   ],
+   "dist": [
+    6200,
+    5000
+   ],
+   "up": [
+    1900,
+    1500
+   ],
+   "lines": [
+    [
+     "Stopped here,",
+     120
+    ],
+    [
+     "just after 10 AM",
+     116,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "More than half of the starters were sent back down.",
+   "label": "Manitou Springs",
+   "yaw": [
+    222,
+    250
+   ],
+   "hour": [
+    16.6,
+    17.8
+   ],
+   "dist": [
+    6200,
+    8600
+   ],
+   "up": [
+    1700,
+    2600
+   ],
+   "lines": [
+    [
+     "More than HALF",
+     116
+    ],
+    [
+     "were sent back",
+     116,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Would you have turned around?",
+   "hold": 0.4,
+   "lines": [
+    [
+     "Would you have",
+     120
+    ],
+    [
+     "turned around?",
+     124,
+     1
+    ]
+   ]
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Facts: The Gazette, Aug 17, 2008.",
+ "post": {
+  "hook": "3 miles to go. Then they had to TURN BACK.",
+  "caption": "3 miles to go. Then they had to TURN BACK. Would you have turned around?\n\nPikes Peak Ascent, Colorado, August 2008\nHail, snow and a freezing wind up high\nJust after 10 AM, with lightning a threat, runners were stopped at mile 10.2\nMore than half of the starters were sent back down\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from The Gazette, August 17, 2008, and pikespeakmarathon.org. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
+  "first_comment": "Would you have turned around?",
+  "cta": "app"
+ }
+}
