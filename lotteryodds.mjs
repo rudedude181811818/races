@@ -47,5 +47,7 @@ export const oddsBlock = (r) => BLOCKS[r.slug]?.() || "";
 const DESC = {
   "western-states-100": (f) => f.elevation_gain_ft && f.time_limit_hours ? `How to get into Western States 100: lottery odds by ticket count and qualifiers. Plus every cutoff, ${n0(f.elevation_gain_ft)} ft of climb and the ${f.time_limit_hours}-hour limit.` : "",
   "high-lonesome-100": (f) => f.elevation_gain_ft && f.time_limit_hours ? `High Lonesome 100: how lottery tickets and the wait list work, all aid stations and cutoffs, ${n0(f.elevation_gain_ft)} ft of climb and a ${f.time_limit_hours}-hour limit.` : "",
+  "wasatch-100": (f) => f.elevation_gain_ft && f.time_limit_hours && (f.aid_stations || []).length ? `Wasatch 100: how the entry lottery works, every aid station and cutoff, crew and pacer points, ${n0(f.elevation_gain_ft)} ft of climb and the ${f.time_limit_hours}-hour limit.` : "",
+  "gorge-waterfalls-100k": (f) => f.elevation_gain_ft && f.time_limit_hours && (f.aid_stations || []).length ? `Gorge Waterfalls 100K: aid stations and cutoffs by mile, where crew can meet you, the no-pacer rule, ${n0(f.elevation_gain_ft)} ft of climb and a ${f.time_limit_hours}-hour limit.` : "",
 };
 export const searchDesc = (r) => DESC[r.slug]?.(r.facts || {}) || "";

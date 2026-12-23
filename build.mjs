@@ -783,6 +783,7 @@ ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free firs
 <a class="chip" href="${BASE}/missed-utmb-lottery-2027/"><b>Missed the UTMB lottery?</b></a>
 <a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a>
 <a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a>
+<a class="chip" href="${BASE}${GUIDES_PATH}first-100-mile-training-plan/"><b>100-mile training plan</b></a>
 <a class="chip" href="${BASE}${GUIDES_PATH}"><b>Free ultra guides &amp; checklists</b></a>
 ${EPISODES.length ? `<a class="chip" href="${BASE}${PODCAST_PATH}">The Long Run podcast</a>\n` : ""}<a class="chip" href="${STORY_URL}">Share your race report</a></div>`;
 const hubLinks = hubChips(true), listLinks = hubChips(false);

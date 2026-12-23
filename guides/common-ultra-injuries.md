@@ -1,12 +1,12 @@
 ---
-title: Common Ultra Injuries and When to Rest
+title: Common Ultramarathon Injuries: Run, Rest or Stop?
 category: body
-description: Most ultra injuries are overuse injuries. They build slowly, give you warning, and get much worse if you ignore that warning.
+description: IT band syndrome, Achilles tendinopathy and plantar fasciitis: how each one feels, what to do, and a 0 to 10 pain table that tells you to run, rest or stop.
 source: common-injuries-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
-Most ultra injuries are overuse injuries. They build slowly, give you warning, and get much worse if you ignore that warning. This guide covers the three that runners ask about most, and a simple way to decide whether to run, back off or stop.
+The most common ultramarathon injuries are overuse injuries, such as Achilles tendinopathy, IT band syndrome and plantar fasciitis. They build slowly, give you warning, and get much worse if you ignore that warning. This guide covers those three, and a simple way to decide whether to run, back off or stop.
 
 *This guide is general information, not medical advice. A physical therapist or sports doctor who can examine you beats any article.*
 

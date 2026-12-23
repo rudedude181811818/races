@@ -1,12 +1,14 @@
 ---
-title: How to Choose Trail Shoes for Ultras
+title: Trail Running Shoes for Ultramarathons: How to Choose
 category: gear
-description: How to pick trail shoes for an ultra: fit for swollen feet, grip for your terrain, cushion, drop, and how to test a pair before race day.
+description: Which trail running shoes are best for an ultramarathon? The pair with room for swollen feet and the right grip for your course. How to check and test them.
 source: choosing-trail-shoes-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
-The shoe that feels perfect in the store can be too small by mile 50, because your feet swell. That is why fit comes first here, and brand does not come up at all. This guide covers fit, grip, cushion and how to test a pair before you trust it for a whole day.
+The best trail running shoes for an ultramarathon are the ones that still fit when your feet swell and grip the ground your race is on. No single brand or model is best for everyone, so we don't rank any here. Look for about a thumb's width in front of your longest toe, a heel that does not slip, and lugs that suit your course. Then test the pair on long runs.
+
+The shoe that feels perfect in the store can be too small by mile 50. That is why fit comes first here. This guide covers fit, grip, cushion and how to test a pair before you trust it for a whole day.
 
 ## Start with fit
 
