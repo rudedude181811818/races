@@ -9,7 +9,7 @@ Turns one row of the Supabase table `reel_jobs` into a finished 1080x1920 Reel. 
    Instagram post from `post`. A failed check sets the job to `failed` with the reason. Fix the config in a new row.
 
 Start a render now: `gh api -X POST repos/rudedude181811818/races/actions/workflows/race-reel.yml/dispatches -f ref=main`
-One job before the older ones: add `-f 'inputs[job]=20'`.
+One job before the older ones: add `-f 'inputs[job]=20'`. Runs with a job number render side by side; the queue without one stays one at a time.
 
 Listen to finished videos in storage: `gh api -X POST repos/rudedude181811818/races/actions/workflows/reel-listen.yml/dispatches -f ref=main -f 'inputs[clips]=a.mp4 b.mp4'`.
 The run's log has one HEARD line per video: what two speech models hear, length, loudness, silences. It changes nothing.

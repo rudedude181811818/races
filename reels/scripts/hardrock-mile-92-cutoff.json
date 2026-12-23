@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "course": "hardrock-100",
+ "format": "cutoff clock",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "2026 aid station chart, clockwise: Cunningham, mile 92.5 (mile 92), closes Sunday 2:00 AM (2 AM). Finish in Silverton, mile 101.8, Sunday 6:00 AM. So 9.3 miles (about 9) in 4 hours. Start Friday 6 AM, so 44 hours in. The next race is in 2027",
+   "source": "https://hardrock100.com/files/course/HR100-2026-Course-Aid-Stations.pdf",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "The limit is 48 hours",
+   "source": "https://hardrock100.com/hardrock-about.php",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "You are at mile ninety-two. And they can still stop you.",
+   "from": "Cunningham",
+   "to": "Green Mtn",
+   "yaw": [
+    60,
+    95
+   ],
+   "hour": [
+    17.4,
+    18.6
+   ],
+   "lines": [
+    [
+     "Mile 92.",
+     150
+    ],
+    [
+     "They can still",
+     116
+    ],
+    [
+     "STOP you.",
+     150,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "This is Hardrock, in Colorado. Forty-eight hours, all of it in the mountains.",
+   "sub": "48-hour limit, start 6 AM Friday",
+   "yaw": [
+    84,
+    96
+   ],
+   "hour": [
+    6.4,
+    7.8
+   ],
+   "start_label": "Silverton",
+   "lines": [
+    [
+     "Hardrock 100",
+     150
+    ]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "In twenty twenty-six, the last stop closed at two A M on Sunday.",
+   "at": "Cunningham",
+   "label": "Cunningham",
+   "yaw": [
+    250,
+    290
+   ],
+   "hour": [
+    18.6,
+    19.8
+   ],
+   "lines": [
+    [
+     "Last stop, mile 92.5",
+     100
+    ],
+    [
+     "closed at 2 AM",
+     134,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "Get out in time, and you have four hours for the last nine miles.",
+   "label": "Silverton",
+   "yaw": [
+    92,
+    108
+   ],
+   "hour": [
+    4.9,
+    6.5
+   ],
+   "lines": [
+    [
+     "Last 9.3 miles:",
+     118
+    ],
+    [
+     "4 hours",
+     160,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Tired. Dark. Would you go?",
+   "hold": 0.4,
+   "lines": [
+    [
+     "Tired. Dark.",
+     140
+    ],
+    [
+     "Would you go?",
+     140,
+     1
+    ]
+   ]
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Cutoffs: hardrock100.com, 2026 chart.",
+ "post": {
+  "hook": "Mile 92. And they can still STOP you.",
+  "caption": "Mile 92. And they can still STOP you. Tired. Dark. Would you go?\n\nHardrock 100, Colorado, 2026 cutoffs\nStart: Friday 6 AM\nCunningham, mile 92.5: closed Sunday 2 AM\nFinish in Silverton: Sunday 6 AM\nThat leaves 4 hours for the last 9.3 miles\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Cutoffs are from hardrock100.com, 2026 chart. The race changes direction every year, so 2027 will be different. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
+  "first_comment": "Tired. Dark. Would you go?",
+  "cta": "app"
+ }
+}
