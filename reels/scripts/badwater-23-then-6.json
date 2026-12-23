@@ -54,22 +54,27 @@
    ]
   },
   {
-   "type": "reveal",
+   "type": "peak",
    "say": "This is Badwater. A hundred and thirty-five miles, in July.",
-   "sub": "Death Valley to Mount Whitney",
+   "at": "Father Crowley",
+   "label": "Father Crowley",
    "yaw": [
-    300,
-    288
+    250,
+    300
    ],
    "hour": [
-    16.4,
-    17.6
+    17,
+    18
    ],
-   "start_label": "Start",
    "lines": [
     [
      "Badwater 135",
-     150
+     146
+    ],
+    [
+     "miles, in July",
+     124,
+     1
     ]
    ]
   },

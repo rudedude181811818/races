@@ -54,22 +54,27 @@
    ]
   },
   {
-   "type": "reveal",
+   "type": "peak",
    "say": "And it runs a hundred and thirty-five miles, out of Death Valley.",
-   "sub": "Death Valley to Mount Whitney",
+   "at": "Towne Pass",
+   "label": "Towne Pass",
    "yaw": [
-    300,
-    288
+    200,
+    250
    ],
    "hour": [
-    16.4,
-    17.6
+    7.0,
+    8.0
    ],
-   "start_label": "Start",
    "lines": [
     [
      "Badwater 135",
-     150
+     146
+    ],
+    [
+     "miles, on foot",
+     124,
+     1
     ]
    ]
   },
