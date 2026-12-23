@@ -5,7 +5,7 @@
  "use_by": "2027-08-10",
  "facts": [
   {
-   "claim": "2024 athlete guide, cutoffs: Winfield, the turnaround, 6:00 PM. Hope Pass is in between. Twin Lakes on the way back, mile 62, 10:15 PM, so 10:16 is too late. That is 4 hours 15 minutes (four and a quarter hours) after 6 PM. The limit is 30 hours. The next race is in 2027",
+   "claim": "2024 athlete guide, cutoffs: Winfield, the turnaround, 6:00 PM. Hope Pass is in between. Twin Lakes on the way back, mile 62, 10:15 PM, so 10:16 is too late. That is 4 hours 15 minutes (four and a quarter hours) after 6 PM. The finish in Leadville is mile 100. The limit is 30 hours. The next race is in 2027",
    "source": "https://www.leadvilleraceseries.com/wp-content/uploads/2024/05/2024_EVCO-LRS_100Run_AthleteGuide-2.pdf",
    "read": "2026-12-23"
   },
@@ -93,7 +93,7 @@
   {
    "type": "finish",
    "say": "Four and a quarter hours later, Twin Lakes closes.",
-   "label": "Leadville",
+   "label": "Leadville, mile 100",
    "yaw": [
     232,
     262

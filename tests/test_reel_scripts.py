@@ -28,6 +28,30 @@ class Checker(unittest.TestCase):
         self.refuse(lambda s: s["scenes"][3].update(say="And twelve were at least sixty."), "the number 12")
         self.refuse(lambda s: s.update(use_by="2026-12-01"), "has passed")
 
+    def test_a_temperature_needs_two_pages(self):
+        """Wasatch 2022: the race's story said 105 degrees, the weather station 107."""
+        heat = {"claim": "It was 107 degrees", "source": "https://www.a.com/x", "read": "2026-12-22"}
+        self.refuse(lambda s: s["facts"].append(heat), "temperature needs a second page")
+        self.refuse(lambda s: s["facts"].append({**heat, "claim": "87 F at the airport"}), "temperature needs a second page")
+        self.refuse(lambda s: s["facts"].append({**heat, "second": "https://a.com/y"}), "temperature needs a second page")
+        self.refuse(lambda s: s["facts"].append({**heat, "claim": "It was hot", "second": "http://b.org"}), "second must be")
+        s = copy.deepcopy(GOOD)
+        s["facts"].append({**heat, "second": "https://b.org/y"})
+        self.assertEqual(script.problems_in(s, DAY), [])
+
+    def test_every_number_has_its_page(self):
+        for f in script.SCRIPTS.glob("*.json"):
+            rows = script.number_sources(script.load(f.stem))
+            self.assertTrue(rows)
+            self.assertEqual([r for r in rows if not r["source"]], [], f.stem)
+        heat = next(r for r in script.number_sources(script.load("wasatch-smoke-142-out")) if r["number"] == "107")
+        self.assertIn("ksl.com", heat["source"])
+        self.assertIn("scene 1 voice", heat["where"])
+        self.assertIn("caption", heat["where"])
+        s = copy.deepcopy(GOOD)
+        s["scenes"][2]["number"] = 4321
+        self.assertIsNone(next(r for r in script.number_sources(s) if r["number"] == "4321")["source"])
+
     def test_promises(self):
         def cap(t):
             return lambda s: s["post"].update(caption=s["post"]["caption"] + " " + t)
@@ -87,6 +111,18 @@ class Checker(unittest.TestCase):
             self.assertEqual(script.numbers(said), {want}, said)
         self.assertEqual(script.numbers("Fifty-four of a hundred and sixty-six"), {"54", "166"})
 
+    def test_words_under_the_buttons(self):
+        """textcheck.look alone, without the film kit."""
+        import numpy, types  # numpy first: patch.dict forgets what was imported inside it
+        from unittest import mock
+        sys.path.insert(0, str(script.HERE.parent / "kit3d"))
+        film = types.SimpleNamespace(Text=types.SimpleNamespace(t=None, num=None), CREAM=0)
+        with mock.patch.dict(sys.modules, {"film": film}):
+            import textcheck
+        self.assertEqual(textcheck.look([("a", (60, 300, 1040, 400)), ("b", (60, 1500, 950, 1530))]), [])
+        self.assertIn("Instagram's buttons", textcheck.look([("c", (60, 1200, 990, 1240))])[0])
+        self.assertIn("safe area", textcheck.look([("d", (60, 1590, 500, 1630))])[0])
+
 
 class Finished(unittest.TestCase):
     """Made-up 21 second films, each with one thing wrong."""
@@ -116,6 +152,22 @@ class Finished(unittest.TestCase):
         self.assertIn("must be 20 to 28", self.film(",trim=duration=12", "sine=f=300:d=12"))
         self.assertIn("no sound from 8", self.film("", self.SOUND + ",volume=0:enable='gt(t,8)'"))
 
+    def test_sound(self):
+        GOOD_SOUND = "sine=f=300:d=21,volume=7dB,afade=t=out:st=20:d=1"  # about -15 LUFS
+        f = Path(self.dir.name, "v.mp4")
+        self.film(sound=GOOD_SOUND)
+        self.assertEqual(qc.sound_problems(f, 19.5)[1], [])
+        self.assertFalse(qc.main([f]))
+        self.assertIn("the voice ends at 20.9", " ".join(qc.sound_problems(f, 20.9)[1]))
+        for sound, why in {"sine=f=300:d=21,volume=-9dB,afade=t=out:st=20:d=1": "loudness", GOOD_SOUND.split(",afade")[0]: "cut off at the end",
+                           "sine=f=300:d=21,volume=18dB,volume=enable='gt(t,1)':volume=-14dB,afade=t=out:st=20:d=1": "crackle",
+                           "anullsrc=d=21": "loudness"}.items():
+            self.film(sound=sound)
+            self.assertIn(why, " ".join(qc.sound_problems(f)[1]), sound)
+            self.assertTrue(qc.main([f]))
+        self.assertEqual(json.loads(json.dumps(qc.sound_problems(f)[0], allow_nan=False))["peak_db"], None)
+        self.assertTrue(qc.main([]))
+
     def test_listening_reads_the_sound_of_a_film(self):
         import listen
         self.film()
@@ -136,7 +188,7 @@ class Finished(unittest.TestCase):
         with mock.patch.dict(sys.modules, {"faster_whisper": whisper, "soundfile": sound}), mock.patch.object(run, "ROOT", work):
             facts, bad, _ = run.check(cfg, work / "v.mp4", [[0, 21]], flat_check=False)
             self.assertEqual(facts["speech_match"], 1)
-            self.assertFalse([b for b in bad if "loudness" not in b], bad)
+            self.assertFalse([b for b in bad if "loudness" not in b and "cut off" not in b], bad)
             strict = run.check({**cfg, "length_s": [22, 28]}, work / "v.mp4", [[0, 21]], flat_check=False, script=True)[1]
             self.assertIn("must be 22 to 28", " ".join(strict))
 

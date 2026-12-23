@@ -111,6 +111,25 @@ def words_of(s):
         yield k, str((s.get("post") or {}).get(k, ""))
 
 
+def two_sites(f):
+    site = lambda u: (re.match(r"https://(?:www\.)?([\w.-]+\.[a-z]{2,})(?:/|$)", str(u)) or [None, None])[1]
+    return bool(site(f.get("second"))) and site(f.get("second")) != site(f.get("source"))
+
+
+def number_sources(s):
+    """Every number people see or hear, where it is, and the page behind it. Saved with the finished video, so a person can check it line by line.
+    source is None for a number that no fact has: problems_in refuses that script. A number out of the race's own name has the source "name"."""
+    name, out = numbers(course(s["course"])["name"]), {}
+    for place, t in words_of(s):
+        for n in numbers(t):
+            out.setdefault(n, []).append(place)
+    rows = []
+    for n, places in sorted(out.items(), key=lambda x: float(x[0]) if re.fullmatch(r"[\d.]+", x[0]) else 0):
+        f = next((f for f in s["facts"] if n in numbers(f.get("claim", ""))), None)
+        rows.append({"number": n, "where": places, "source": f["source"] if f else "name" if n in name else None, **({"second": f["second"]} if f and "second" in f else {})})
+    return rows
+
+
 def problems_in(s, today=None):
     """Every reason not to render this script, in plain words. Empty list = good."""
     from PIL import ImageFont
@@ -149,6 +168,11 @@ def problems_in(s, today=None):
                 bad.append(f"fact {i}: read on a day in the future")
         except (TypeError, ValueError):
             bad.append(f"fact {i}: needs the date its source was read")
+        # A weather number is easy to get wrong: the race's own story said 105 degrees, the weather station 107 (Wasatch 2022).
+        if re.search(r"\b\d+ ?(degrees|°|F\b)", f.get("claim", "")) and not two_sites(f):
+            bad.append(f"fact {i}: a temperature needs a second page from another site, in \"second\"")
+        elif "second" in f and not two_sites(f):
+            bad.append(f"fact {i}: second must be an https page from another site")
         known |= numbers(f.get("claim", ""))
     texts = list(words_of(s))
     for place, t in texts:

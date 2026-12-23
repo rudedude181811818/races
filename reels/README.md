@@ -31,14 +31,19 @@
 **It refuses:** a fact without a source page or reading date; a number, on screen or spoken, that is in none of the facts;
 "comment PLAN"; "link in bio"; a plan that changes after a missed run or by itself; anything unlimited; prices and guarantees; Western States;
 words that would shrink too far to fit; a caption that does not say we are not affiliated; a length outside 20 to 28 seconds.
+A temperature needs a `second` page from another site: a race story once said 105 degrees, the weather station 107.
 It cannot tell whether a source really says what the claim says. A person or Claude reads the page when writing the script.
 
 ## What is checked while rendering
 A failure stops the job, the video is not published, and `problems` in `<id>.json` says why.
 1. Before the long render: the script again, the real length of the voice, every stop's elevation and distance, and every word on screen
    drawn with the real code (inside the safe area, no two on top of each other).
-2. On the finished file: size, 30 pictures a second, 20 to 28 seconds, loudness, silence, black or frozen pictures, an empty first
+   No word may sit under Instagram's like and share buttons (right of 960, below 1000 pixels).
+2. On the finished file: loudness (-17 to -13 LUFS), clipping, a sound or voice that runs past the picture, size, 30 pictures a second, 20 to 28 seconds, silence, black or frozen pictures, an empty first
    picture, a blank scene, and the voice: a small speech model listens, and every scene must say its own line at its own time.
+
+`<id>.json` also gets `numbers`: every number people see or hear, where, and the page behind it. And `music_note`: what the kit says about the licence.
+A film made elsewhere: `python3 reels/bot/qc.py film.mp4` checks its sound and picture. Exit 1 means do not queue it.
 
 It does not judge taste, or a mountain that hides the course. The contact sheet `<id>.jpg` is for that.
 
