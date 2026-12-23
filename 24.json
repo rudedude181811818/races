@@ -1,0 +1,8 @@
+{
+ "id": 24,
+ "name": "2027-02-01-badwater-23-then-6-s1",
+ "ok": false,
+ "problems": [
+  "scene 1: 'Badwater, -282 ft' runs out of the safe area (6.3 to 9.1 s)"
+ ]
+}
