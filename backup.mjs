@@ -9,6 +9,8 @@ const LEAD = {
   lottery: "Plan B if you aren't drawn. Similar races still open:",
 };
 
+const needsQualifier = (r) => /qualif/i.test(r.facts?.registration?.type || "");
+
 /** The races to offer, in the order given: same class, confirmed date far enough ahead, first-come entry open at our last check. */
 export function backupPicks(r, ranked, distGroup, day = DAY) {
   if (!LEAD[regType(r, day)] || entryStatus(r, day).key === "done") return [];
@@ -20,6 +22,6 @@ export function backupPicks(r, ranked, distGroup, day = DAY) {
 export function backupLine(r, ranked, { BASE, esc, distGroup, shortName }) {
   const picks = backupPicks(r, ranked, distGroup);
   if (!picks.length) return "";
-  const links = picks.map((x) => `<a href="${BASE}/${x.slug}/">${esc(shortName(x))}</a> (${esc([shortDay(x.edition_date), x.state].filter(Boolean).join(", "))})`).join(" · ");
+  const links = picks.map((x) => `<a href="${BASE}/${x.slug}/">${esc(shortName(x))}</a> (${esc([shortDay(x.edition_date), x.state, needsQualifier(x) && "you need a qualifying race"].filter(Boolean).join(", "))})`).join(" · ");
   return `<p class="note noprint" id="plan-b"><b>${esc(LEAD[regType(r)])}</b> ${links}. Open when we last checked, so confirm on the race's own page.</p>`;
 }

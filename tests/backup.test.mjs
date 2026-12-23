@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { build, read, words } from "./helpers.mjs";
 import { fixture } from "./fixtures/export.mjs";
-import { backupPicks } from "../backup.mjs";
+import { backupLine, backupPicks } from "../backup.mjs";
 
 const day = "2026-12-23", group = (r) => ({ slug: r.group || "100k" });
 const race = (slug, registration, more = {}) => ({ slug, edition_date: "2027-05-01", facts: { registration: { type: "first-come", source_url: "https://x.example/", ...registration } }, ...more });
@@ -22,6 +22,11 @@ test("only races that can really be entered are offered", () => {
   const full = race("x", { status: "full" });
   assert.deepEqual(slugs(full, [...bad, open("a"), full, open("b")]), ["a", "b"]);
   assert.deepEqual(slugs(full, [...bad, open("a")]), [], "one race alone is not a choice");
+});
+test("a race that asks for a qualifier says so", () => {
+  const line = words(backupLine(race("x", { status: "full" }), [race("q", { type: "qualifier", status: "open" }), open("a")], { BASE: "/races", esc: (t) => t, distGroup: group, shortName: (r) => r.slug }));
+  assert.match(line, /q \(May 1[^)]*, you need a qualifying race\) · a \(May 1[^)]*\)\. Open/);
+  assert.equal(line.match(/qualifying/g).length, 1);
 });
 test("the line is on the built guide with links, and not on an open race", async () => {
   const x = fixture(), { code, log, out } = await build(x);
