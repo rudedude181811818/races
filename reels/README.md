@@ -25,6 +25,7 @@
 - `format`: race story, weather, cutoff clock, who makes it or pace math. The automatic choice compares these.
 - `use_by`: the day before the next race can change the facts. After it the script is refused until somebody reads the sources again.
 - `cta`: `app` or `follow`, for the numbers only.
+- `badge`: optional, `true` shows the app's icon and name low on the left from the second scene to the question. Left out, the film is the same as before. A job can also say it: `{"style":"3d","script":"...","badge":true}`.
 
 `python3 reels/bot/script.py check` (needs Pillow) says yes or no in seconds, and runs on every pull request.
 

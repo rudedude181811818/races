@@ -138,8 +138,10 @@ def problems_in(s, today=None):
     need = {"version", "course", "format", "use_by", "facts", "scenes", "end_card", "fine_print", "post"}
     if need - set(s):
         return [f"missing: {', '.join(sorted(need - set(s)))}"]
-    if set(s) - need - {"style"}:
-        bad.append(f"unknown: {', '.join(sorted(set(s) - need - {'style'}))}")
+    if set(s) - need - {"style", "badge"}:
+        bad.append(f"unknown: {', '.join(sorted(set(s) - need - {'style', 'badge'}))}")
+    if not isinstance(s.get("badge", False), bool):
+        bad.append("badge must be true or false")
     if s["version"] != 1:
         bad.append("version must be 1")
     if s["format"] not in FORMATS:
@@ -236,13 +238,15 @@ def expand(s):
         scenes.append(dict(END_CARD))
     else:
         scenes[-1]["hold"] = max(1.4, scenes[-1].get("hold", 0))  # the music needs room to fade
-    return {**course(s["course"]), "style": "3d", "length_s": LENGTH, "scenes": scenes}
+    return {**course(s["course"]), "style": "3d", "length_s": LENGTH, "scenes": scenes, **({"badge": True} if s.get("badge") else {})}
 
 
 def from_job(cfg):
     """A job may carry the script itself or only its name. Returns (script or None, full config, problems)."""
     if "script" in cfg:
         s = load(cfg["script"])
+        if "badge" in cfg:
+            s["badge"] = cfg["badge"]
     elif "course" in cfg:
         s = cfg
     else:
