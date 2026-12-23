@@ -20,7 +20,7 @@ Rain plus wind is a cold problem even on a mild day, because wet clothing pulls 
 
 ## Look after your feet
 
-Wet feet for hours means soft skin, and soft skin blisters and tears. You cannot keep your feet dry in real rain, so the goal is to limit the damage.
+Wet feet for hours means soft skin, and soft skin blisters and tears. You cannot keep your feet dry in real rain, so the goal is to limit the damage. If one shows up, see [how to treat a blister mid-race](/races/guides/blisters-in-a-100-miler/).
 
 - Choose shoes that drain well. Waterproof shoes fill up over the top and hold the water in.
 - Wear thin wool or synthetic socks that do not bunch when wet.

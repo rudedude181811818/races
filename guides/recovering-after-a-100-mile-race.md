@@ -31,7 +31,7 @@ Shower, eat and sleep, in whatever order you can manage. Your appetite may be go
 
 When you wake up, you will be stiff. Get up and walk for a few minutes several times an hour. If you have a long drive or flight home, wear compression socks and move your legs often.
 
-Look after your feet early. Clean and cover open blisters, and watch them over the next few days for spreading redness, heat or pus.
+Look after your feet early. [Clean and cover open blisters](/races/guides/blisters-in-a-100-miler/), and watch them over the next few days for spreading redness, heat or pus.
 
 ## Days 1 to 7
 

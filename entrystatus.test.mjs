@@ -32,6 +32,11 @@ for (const status of ["open", "full"]) assert.equal(key(race({ status, source_ur
 // Already run
 assert.equal(key(race({ status: "open" }, { edition_date: "2027-01-02" }), "2027-01-02"), "open");
 assert.equal(key(race({ status: "open" }, { edition_date: "2027-01-02" }), "2027-01-03"), "done");
+// A day more than six months ahead carries its year, so "Open until Nov 11" is not read as already passed; near days stay short
+const until = (closes, d) => entryStatus(race({ status: "open", closes }, { edition_date: "2027-12-01" }), d).text;
+assert.equal(until("2027-11-11", "2026-12-23"), "Open until Nov 11, 2027");
+assert.equal(until("2027-11-11", "2027-06-01"), "Open until Nov 11");
+assert.equal(until("2027-05-01", "2026-12-23"), "Open until May 1");
 // Evening in the US is still that day: 11:30 PM in Chicago on Dec 30 is Dec 31 in UTC
 assert.equal(dayOf("2026-12-31T05:30:00Z"), "2026-12-30");
 assert.equal(dayOf("2027-01-01T08:30:00Z"), "2027-01-01");

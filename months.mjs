@@ -130,7 +130,7 @@ ${more}${style}${script}`;
   const firsts = ultras.filter((r) => distGroup(r).slug === "100-mile");
   const faq = [
     { q: `When is ultramarathon season in the US?`, a: `Among the ${ultras.length} US ultras we cover for ${YEAR}, the busiest months are ${busy.slice(0, 4).map((x) => `${x.M} (${x.c})`).join(", ").replace(/, ([^,]*)$/, " and $1")}. The quietest are ${busy.slice(-3).map((x) => `${x.M} (${x.c})`).join(", ").replace(/, ([^,]*)$/, " and $1")}.` },
-    { q: `Which ${YEAR} ultras are still open?`, a: `${openAll.length} of the ${ultras.length} are open for first-come entry today (${fmtDate(today)}). The Entry column shows the status of every race, and each month page lists how to enter.` },
+    { q: `Which ${YEAR} ultras are still open?`, a: `As of ${fmtDate(today)}, ${openAll.length} of the ${ultras.length} are open for first-come entry. The Entry column shows the status of every race, and each month page lists how to enter.` },
     { q: `How many 100-mile races are there in ${YEAR}?`, a: `We cover ${firsts.length} US races of about 100 miles in ${YEAR}, from ${shortName(firsts[0])} on ${fmtDate(firsts[0].edition_date)} to ${shortName(firsts[firsts.length - 1])} in ${MONTHS[Number(firsts[firsts.length - 1].edition_date.slice(5, 7)) - 1]}. There are more in the country; these are the ones with a full guide here.` },
   ];
   const calBody = `<section class="hero"><div class="kicker"><a href="${BASE}/" style="color:inherit;text-decoration:none">Race guides</a> · ${YEAR}</div>
