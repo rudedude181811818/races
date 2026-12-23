@@ -35,6 +35,7 @@ import { monthPages, CALENDAR_PATH } from "./months.mjs";
 import { open100Page, OPEN100_PATH, UTMB100_PATH } from "./open100.mjs";
 import { sharePage } from "./share.mjs";
 import { wsqPage, WSQ_PATH, WSQ_WINDOW, isWsQualifier } from "./wsq.mjs";
+import { guideWarnings } from "./guidecheck.mjs";
 import { hrqPage, HRQ_PATH, isHrQualifier } from "./hrq.mjs";
 import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
@@ -94,6 +95,7 @@ async function loadExport() {
 const data = await loadExport();
 const races = usableRaces(data).map(cleanRace);
 if (skippedRaces(data).length) console.log(`::warning::No page for ${skippedRaces(data).join(", ")}: the export has no title or no facts for it`);
+for (const l of guideWarnings(races, (r) => r.slug === "western-states-100" || isWsQualifier(r.slug))) console.log(`::warning::Guide check. ${l}`);
 const offers = data.offers || {};
 
 rmSync(OUT, { recursive: true, force: true });

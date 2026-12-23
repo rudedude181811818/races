@@ -81,6 +81,7 @@ State pages with under 4 races stay for visitors but out of the sitemap. A how-t
 
 ## Tests
 
+`guidecheck.mjs` warns in the build log about guides that contradict themselves, show an earlier year's cutoffs as this year's, or never answer refunds, gear, poles, headphones, crew, pacers and drop bags. The guide writer (`races-engine`) carries a copy of the part between the `<guide-rules>` marks.
 `node --test entrystatus.test.mjs tests/*.test.mjs` builds the whole site from made-up races (`tests/fixtures/export.mjs`) and checks the pages.
 `python3 tests/test_reels_read.py` checks how the Reel robot reads its job list.
 It never calls the live export: any request that leaves the computer stops the test. GitHub runs it on every pull request.
