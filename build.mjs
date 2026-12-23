@@ -43,6 +43,8 @@ import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { toolPages, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn } from "./planoffer.mjs";
+import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
+import { clashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
@@ -190,7 +192,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;colo
 .pill{display:inline-block;background:rgba(146,190,43,.12);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 /* Long source links and stat text wrap on phones instead of making the page scroll sideways (sitecheck Dec 16). */
 a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min-width:0}
-/* Free 12-week plan box (lead magnet, Dec 18): on every indexable page. */
+${ANSWERS_CSS}/* Free 12-week plan box (lead magnet, Dec 18): on every indexable page. */
 html{scroll-padding-top:76px}.planbox{background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:16px;margin:28px 0}.planbox.top{margin:6px 0 22px}
 .planbox h2,.planbox h3{font-size:18px;margin:0 0 4px}.planbox p{margin:0 0 10px;color:#d4d4d4;font-size:15px;line-height:1.45}
 .planbox form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.planbox label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
@@ -502,7 +504,8 @@ function racePage(r0, all) {
     ["Course", f.course_type],
   ].filter(([, v]) => v != null && v !== "");
   const related = similarRaces(r, all);
-  const calcData = planData(r, rows), faq = realFaq(c.faq);
+  const calcData = planData(r, rows), faq = realFaq(c.faq), { crew, rest } = splitCrew(faq), gear = gearSection(r);
+  const has = { "must-do": mustDo(r).length > 0, cutoffs: !!(rows.length || f.aid_list_note), entry: !!(f.registration || f.entry), crew: crew.length > 0, gear: !!gear };
   // The true two-week sample and its offer, only once the shop delivers exactly that plan (planoffer.mjs).
   const sample = offerOn(offers) ? planSection(r, { BASE, esc, shortName, offers, later: FIRST_WEEK.on ? weekLink(BASE, r.slug, "guide_plan") : "" }) : "";
   const dist = distGroup(r), distPath = groups.get(dist.slug)?.items.length >= 2 ? `${BASE}/distance/${dist.slug}/` : "", statePath = states.get(r.state)?.length >= 2 ? `${BASE}/state/${r.state.toLowerCase()}/` : "";
@@ -522,6 +525,7 @@ function racePage(r0, all) {
 <section class="hero">
 <div class="kicker"><a href="${BASE}/" style="color:inherit;text-decoration:none">Race guides</a> · ${up(distPath, dist.label)}${r.state ? ` · ${up(statePath, stateName(r.state))}` : ""}</div>
 <h1>${esc(c.title)}</h1>
+${answersBlock(r, { esc }, has)}
 <p class="sub">${esc(c.intro)}</p>
 <div class="meta"><span class="chip">${esc(dateLabel(r))}</span><span class="chip">${esc(place(r))}</span>${f.distance_label ? `<span class="chip">${esc(f.distance_label)}</span>` : ""}${f.elevation_gain_ft ? `<span class="chip">${num(f.elevation_gain_ft)} ft gain</span>` : ""}</div>
 <div class="capture noprint"><p>${heroHook}</p>
@@ -534,6 +538,7 @@ ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
 ${sample ? planCard(r, { esc, shortName, offers }) : ""}
 ${f.finish_rate_pct && distGroup(r).slug === "100-mile" ? `<p class="note noprint" style="margin-top:12px"><a href="${FINISH_URL}">${STARTERS_2026[r.slug] ? "Compare this finish rate with 10 other 100-mile races" : "Compare with the finish rates of 11 US 100-mile races"}</a></p>` : ""}
+${has.entry ? `<h2 id="entry">How to get into ${esc(r.name)}</h2>` : ""}
 ${f.registration ? `<p class="note" id="entry-status" data-status="${es.key}" style="margin-top:12px"><b>Entry status:</b> ${esc(es.long)}${es.source ? ` <a href="${esc(es.source)}" rel="nofollow noopener" target="_blank">Race page</a>` : ""}</p>` : ""}
 ${f.entry ? `<p class="note"${f.registration ? "" : ` style="margin-top:12px"`}><b>${f.registration ? "How entry works" : "Entry"}:</b> ${esc(f.entry)}</p>` : ""}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a>${months.linkFor(r) ? ` · <a href="${months.linkFor(r).href}">${months.linkFor(r).text}</a>` : ""}</p>` : ""}
@@ -546,19 +551,21 @@ ${["50-mile", "100k"].includes(distGroup(r).slug) ? `<p class="note noprint"><a 
 ${distGroup(r).slug === "50k" ? `<p class="note noprint"><a href="${BASE}/first-50k-races/">Picking a first ultra? See the best first 50K races, ranked</a></p>` : ""}
 ${f.date_note ? `<p class="note"><b>Date:</b> ${esc(f.date_note)}</p>` : ""}
 
+${mustDoBlock(r, { esc })}
 <h2>The course</h2>
 <p>${esc(c.course_summary)}</p>
 ${f.terrain ? `<p class="note">${esc(f.terrain)}</p>` : ""}
 
-${rows.length || f.aid_list_note ? `<h2>Aid stations and cutoffs</h2>
+${rows.length || f.aid_list_note ? `<h2 id="cutoffs">Aid stations and cutoffs</h2>
 ${f.aid_list_note ? `<p class="note">${esc(f.aid_list_note)}</p>` : gapChart(rows)}
 ${rows.length ? `<div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th>${f.aid_list_note ? "" : '<th class="n">Gap</th>'}<th>Cutoff</th></tr></thead><tbody>
 ${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td>${f.aid_list_note ? "" : `<td class="n">${a.gap}</td>`}<td>${esc(a.cutoff || "—")}</td></tr>`).join("")}
 </tbody></table></div>` : ""}
 <p class="note">As published by the race. Cutoffs and mileages can change; confirm them in the official participant guide before race day.</p>` : ""}
 ${crewSheetNote(r, rows)}
+${crewBlock(crew, { esc })}
 ${raceKitNote(r)}
-${gearSection(r)}
+${gear}
 
 <h2 id="pacing">Free ${esc(r.name)} pace calculator</h2>
 <p>${rows.length ? "Enter a goal finish time and how much you expect to slow down. You see when you'd reach each aid station and how much buffer you'd have on each cutoff." : "Enter a goal finish time and how much you expect to slow down. You see when you'd reach each part of the course."}</p>
@@ -604,7 +611,7 @@ ${sample ? kitOnly(r) : offerBlock(r)}
 <ul>${(c.race_day || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
 
 <h2>${esc(r.name)} FAQ</h2>
-${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("")}
+${rest.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("")}
 
 <div class="card capture noprint" id="signup-end" style="margin-top:20px"><p>${hook}</p>
 ${signupBox(r.slug, hookBtn)}</div>
@@ -819,6 +826,7 @@ else { const stub = slashStub(`${BASE}/registration-2027`); write(`${BASE}${TABL
 write(`${BASE}${EMBED_PATH}`, entryEmbed(races, tableHelp)); write(`${BASE}${CSV_PATH}`, entryCsv(races, tableHelp));
 
 // Runner tools (toolpages.mjs, tools/*.html): pace calculator, training start dates, finish rates with two CSV files.
+for (const c of clashes(races, aidRows)) console.log(`::warning::Two of our pages disagree. ${c}`);
 for (const t of toolPages(races, { BASE, ORIGIN, esc, page, planBox, shortName, buildTime, has: (p) => urls.includes(`${ORIGIN}${BASE}${p}`) || p === GUIDES_PATH || HOWTO.some((g) => p === `${GUIDES_PATH}${g.slug}/`) || TOOLS.some(([t]) => p === t) })) { writeDir(`${BASE}${t.path.slice(0, -1)}`, t.html); urls.push(`${ORIGIN}${BASE}${t.path}`); }
 for (const [path, f] of TOOL_FILES) write(`${BASE}${path}`, toolFile(f));
 

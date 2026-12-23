@@ -74,6 +74,13 @@ gets what the page has (lottery, cutoffs, aid stations); every title gets the ye
 State pages with under 4 races stay for visitors but out of the sitemap. A how-to guide needs `published: YYYY-MM-DD` in its front matter; add `updated:` when you change it.
 `/races/missed-utmb-lottery-2027/` is in test 165: its text comes from the shared `open100.mjs`, so compare that page before and after a change there.
 
+## The answers at the top of a guide
+
+`answers.mjs` puts race day, start, time limit and entry under the title, then links to the cutoffs, entry rules, crew and pacers and gear. A start time that only an earlier
+year published reads "Not published yet". `facts.must_do` (`[{ by: "2027-06-21" or null, text, source_url }]`) lists what can cost a runner the place or the fee; a passed date
+drops out by itself, an item without a source is not shown. Questions about crew or pacers stand in their own section by the cutoffs instead of the FAQ.
+`agree.mjs` compares the hand-copied race lists of the runner tools with the guides at every build and prints a warning for each difference.
+
 ## Entry dates for other sites
 
 `/races/entry-dates-table/` (`entrytable.mjs`) offers the 2027 entry dates as an embed, a copy or a CSV. Other sites point at `/races/embed/entry-dates.html` and
