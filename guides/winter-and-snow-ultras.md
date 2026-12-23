@@ -4,6 +4,7 @@ category: race
 description: What serious snow races like Arrowhead 135 and Susitna 100 make you carry, which spikes suit which ground, and the frostbite numbers worth knowing.
 source: winter-ultras-guide-draft.md
 published: 2026-12-22
+updated: 2026-12-23
 ---
 A winter ultra can mean two very different days. One is a 50K in February with frost on the grass, aid stations every few miles and a warm car at the finish. The other is 135 miles of snowmobile trail in northern Minnesota, pulling a sled with a sleeping bag in it because the rules say you have to.
 
@@ -24,7 +25,7 @@ For these, wet and wind matter more than snow. You need good layers and dry clot
 
 **Type 2: a race that might get snow.** [Zumbro 100](/races/zumbro-100/) in Minnesota runs in April. The start town has been as cold as 10°F that week, and the race itself warns that a snow cancellation is possible. Pack for the good day and own the gear for the bad one.
 
-**Type 3: a self supported snow race.** Arrowhead 135, Susitna 100 and Tuscobia are the well known ones. You may be alone for hours in deep cold, and the organizers expect you to be able to stop and survive without help. These are not the place to find out whether you like winter running.
+**Type 3: a self supported snow race.** Arrowhead 135, Susitna 100 and Tuscobia are the well known ones. You may be alone for hours in deep cold, and the organizers expect you to be able to stop and survive without help. In a typical year, fewer than half of the people in the Arrowhead 135 finish, counting everyone on foot, bike and skis [13]. These are not the place to find out whether you like winter running.
 
 Read your race's own rules before you buy anything. Everything below is general.
 
@@ -179,6 +180,7 @@ Read in December 2026. Race gear lists change, so check the current one.
 10. Study of running in cold with simulated rain, seven men (abstract). https://pubmed.ncbi.nlm.nih.gov/23371827/
 11. McKiernan FE. A simple gait-stabilizing device reduces outdoor falls in fall-prone older people during the winter, 2005 (abstract, with fall counts from the [news release](https://www.eurekalert.org/news-releases/892920)). https://pubmed.ncbi.nlm.nih.gov/15935015/
 12. GearJunkie, winter traction (sponsored by Kahtoola). https://gearjunkie.com/winter/winter-traction-kahtoola-spike-right
+13. Wikipedia, Arrowhead 135 (checked December 23, 2026). https://en.wikipedia.org/wiki/Arrowhead_135
 
 Race week temperatures come from our own published race guides.
 

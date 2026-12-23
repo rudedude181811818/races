@@ -57,5 +57,13 @@
   el("form").addEventListener("submit", function (e) { e.preventDefault(); draw(); });
   el("form").addEventListener("input", function () { clearTimeout(wait); wait = setTimeout(draw, 350); });
   if (goalBox) goalBox.addEventListener("change", draw);
+  // The short card near the top (planCard in planoffer.mjs): its miles go into the form here, and the page moves down to the weeks.
+  var card = el("card"), quick = el("quick");
+  if (card) card.addEventListener("submit", function (e) {
+    e.preventDefault(); if (quick.value.trim()) { el("unit").value = "mi"; el("miles").value = quick.value.trim(); } tell("plan_card", quick.value.trim() ? "miles" : "empty"); draw();
+    var ask = !quick.value.trim() || el("hint").textContent; (ask ? document.getElementById("plan") : el("out")).scrollIntoView(); if (ask) el("miles").focus({ preventScroll: true }); // to the weeks themselves, or to the question that is still open
+  });
+  function seen(x, what) { if (!x || !window.IntersectionObserver) return; var o = new IntersectionObserver(function (e) { if (e.some(function (y) { return y.isIntersecting; })) { tell(what, "seen"); o.disconnect(); } }, { threshold: 0.3 }); o.observe(x); }
+  seen(card, "plan_card_seen"); seen(el("form"), "plan_seen");
   draw();
 })();

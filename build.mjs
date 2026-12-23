@@ -42,7 +42,7 @@ import { prepGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { toolPages, toolFile, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
-import { planSection, offerOn } from "./planoffer.mjs";
+import { planSection, planCard, offerOn } from "./planoffer.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
@@ -498,7 +498,7 @@ function racePage(r0, all) {
     ["Aid stations", aidCount(r, rows)],
     ["Longest aid gap", Number(st.longest_gap?.miles) ? `${st.longest_gap.miles} mi` : null],
     ["Finish rate", f.finish_rate_pct ? `${f.finish_rate_pct}%` : null],
-    [f.field_size && Number(f.field_size) === STARTERS_2026[r.slug] ? "Starters in 2026" : "Field size", f.field_size ? num(f.field_size) : null],
+    [f.field_size && Number(f.field_size) === STARTERS_2026[r.slug] ? "Starters in 2026" : "Field size", f.field_size ? num(f.field_size) + (f.field_size_note ? ` (${f.field_size_note})` : "") : null],
     ["Course", f.course_type],
   ].filter(([, v]) => v != null && v !== "");
   const related = similarRaces(r, all);
@@ -532,6 +532,7 @@ ${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
 <h2>${esc(r.name)} at a glance</h2>
 ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
+${sample ? planCard(r, { esc, shortName, offers }) : ""}
 ${f.finish_rate_pct && distGroup(r).slug === "100-mile" ? `<p class="note noprint" style="margin-top:12px"><a href="${FINISH_URL}">${STARTERS_2026[r.slug] ? "Compare this finish rate with 10 other 100-mile races" : "Compare with the finish rates of 11 US 100-mile races"}</a></p>` : ""}
 ${f.registration ? `<p class="note" id="entry-status" data-status="${es.key}" style="margin-top:12px"><b>Entry status:</b> ${esc(es.long)}${es.source ? ` <a href="${esc(es.source)}" rel="nofollow noopener" target="_blank">Race page</a>` : ""}</p>` : ""}
 ${f.entry ? `<p class="note"${f.registration ? "" : ` style="margin-top:12px"`}><b>${f.registration ? "How entry works" : "Entry"}:</b> ${esc(f.entry)}</p>` : ""}
