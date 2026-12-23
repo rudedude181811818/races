@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "course": "leadville-100",
+ "format": "cutoff clock",
+ "use_by": "2027-08-10",
+ "facts": [
+  {
+   "claim": "2001 results: 166 finishers, 30-hour limit. Ranks 113 to 166, so 54 runners (32.5%, 1 in 3), finished after 29 hours (29:00:00). The last one in 29:55:45, about 4 minutes before the limit",
+   "source": "https://statistik.d-u-v.org/getresultevent.php?event=8230",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "One in three finishers made it in the very last hour.",
+   "from": "Twin Lakes",
+   "to": "Hope Pass",
+   "yaw": [232, 196],
+   "hour": [17.2, 18.4],
+   "lines": [
+    ["1 in 3 finishers", 118, 1],
+    ["made it in the", 100],
+    ["LAST HOUR", 140]
+   ]
+  },
+  {
+   "type": "clock",
+   "say": "At the Leadville One Hundred, you get thirty hours.",
+   "hours": 30,
+   "nights": 1,
+   "yaw": [186, 191]
+  },
+  {
+   "type": "stat",
+   "say": "We counted the two thousand and one results. Fifty-four of a hundred and sixty-six finished after hour twenty-nine.",
+   "number": 54,
+   "from": "Winfield",
+   "to": "Hope Pass",
+   "yaw": [20, -14],
+   "hour": [15.8, 17.0],
+   "lines": [
+    ["of 166 finishers", 84],
+    ["in the last hour", 84]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "The last one had about four minutes to spare.",
+   "label": "Leadville",
+   "yaw": [232, 262],
+   "hour": [5.7, 7.0],
+   "lines": [
+    ["Last one in:", 118],
+    ["4 minutes left", 140, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Would you cut it that close?",
+   "lines": [
+    ["Would you cut it", 124],
+    ["that close?", 150, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. 2001 results: DUV database.",
+ "post": {
+  "hook": "1 in 3 finishers made it in the LAST HOUR.",
+  "caption": "1 in 3 finishers made it in the LAST HOUR.\n\nTraining for your own race? The 100 Mile Coach app builds the plan. The link is in our bio.\n\nLeadville 100, Colorado, 2001 results\n166 finishers, 30-hour limit\n54 finished after 29:00:00\nLast one in: 29:55:45\n\nWe're not affiliated with the race. Facts are from the DUV ultramarathon database.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "Would you cut it that close?",
+  "cta": "bio"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "name": "Badwater 135",
+ "bounds": [36.72, 36.14, -118.36, -116.68],
+ "zoom": 13,
+ "route_step": 2,
+ "snap_m": 900,
+ "waypoints": [
+  ["Badwater", 36.2502, -116.8258, -282, "x", 0],
+  ["Furnace Creek", 36.4574, -116.8653, -165, "a", 17.4],
+  ["Beatty Junction", 36.587, -116.944, null, "a", null],
+  ["Stovepipe Wells", 36.6063, -117.1463, 5, "a", 42.2],
+  ["Towne Pass", 36.3852, -117.2869, 4956, "p", 59],
+  ["Panamint Springs", 36.3397, -117.4673, 1970, "a", 72.8],
+  ["Father Crowley", 36.3524, -117.5517, 4000, "a", 80.2],
+  ["Darwin", 36.333, -117.683, 5050, "a", 90.7],
+  ["Keeler", 36.4872, -117.8739, 3610, "a", 108.1],
+  ["Lone Pine", 36.606, -118.0629, 3727, "a", 122.8],
+  ["Whitney Portal", 36.5869, -118.2401, 8360, "x", 135]
+ ],
+ "start_hour": 20,
+ "look": {
+  "treeline_ft": 10800,
+  "snow": 0.15,
+  "fall": 0,
+  "dry": 1,
+  "sun_declination": 21,
+  "far_m": 300000,
+  "fog_base_m": 1500,
+  "pad": 11000
+ },
+ "over": {
+  "yaw": 290,
+  "dist": 88000,
+  "up": 135000,
+  "shift_m": [-9000, 0],
+  "fog": 0.006
+ },
+ "towns": [
+  ["Furnace Creek", 500, 60],
+  ["Lone Pine", 700, 150]
+ ],
+ "music": "tip-4-tokyo-dreams"
+}

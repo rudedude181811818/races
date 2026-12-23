@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "course": "badwater-135",
+ "format": "who makes it",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "Badwater 2026: 95 started, 88 finished (93%), so 7 did not. By invitation, with your own crew",
+   "source": "https://www.badwater.com/?p=6",
+   "read": "2026-12-22"
+  },
+  {
+   "claim": "Leadville 100, 2026: 656 started, 387 finished (59%)",
+   "source": "https://ultramarathondatabase.com/",
+   "read": "2026-12-22"
+  },
+  {
+   "claim": "The start is at -282 ft",
+   "source": "https://en.wikipedia.org/wiki/Badwater_Ultramarathon",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "You run across Death Valley, in July. And ninety-three percent finished.",
+   "from": "Stovepipe Wells",
+   "to": "Towne Pass",
+   "yaw": [214, 186],
+   "hour": [5.6, 6.8],
+   "dist": [9000, 7000],
+   "up": [2300, 1700],
+   "lines": [
+    ["Death Valley.", 118],
+    ["In July.", 118],
+    ["93% finished.", 140, 1]
+   ]
+  },
+  {
+   "type": "field",
+   "say": "Badwater, twenty twenty-six. Ninety-five people started. Only seven did not make it.",
+   "start": 95,
+   "finish": 88,
+   "started": "started in 2026",
+   "finished": "finished in 2026",
+   "yaw": [288, 292]
+  },
+  {
+   "type": "stat",
+   "say": "At Leadville, in the same summer, it was only fifty-nine.",
+   "number": 59,
+   "from": "Darwin",
+   "to": "Keeler",
+   "yaw": [320, 300],
+   "hour": [17, 17.9],
+   "lines": [
+    ["percent finished", 84],
+    ["Leadville in 2026", 84]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "One reason: at Badwater, you have to be invited.",
+   "label": "Whitney Portal",
+   "yaw": [262, 284],
+   "hour": [16.6, 18.0],
+   "dist": [6400, 8600],
+   "up": [2000, 2900],
+   "lines": [
+    ["Why? You have to", 110],
+    ["be invited", 140, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Which one would you try?",
+   "lines": [
+    ["Which would", 140],
+    ["you try?", 150, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Facts: badwater.com, Ultramarathon Database.",
+ "post": {
+  "hook": "Death Valley. In July. And 93% FINISHED.",
+  "caption": "Death Valley. In July. And 93% FINISHED.\n\nTraining for your own race? The 100 Mile Coach app builds the plan. The link is in our bio.\n\nBadwater 135, 2026: 95 started, 88 finished\nLeadville 100, 2026: 656 started, 387 finished (59%)\nBadwater runners are invited and bring their own crew\n\nWe're not affiliated with the race. Facts are from badwater.com and ultramarathondatabase.com.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "Which one would you try?",
+  "cta": "bio"
+ }
+}

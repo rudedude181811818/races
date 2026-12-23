@@ -145,7 +145,7 @@ def words(s):
     return re.sub(r"[^a-z ]", " ", s.lower().replace("-", " ").replace("'", "")).split()
 
 
-def check(cfg, video, times, flat_check=True):
+def check(cfg, video, times, flat_check=True, script=False):
     """Returns (facts about the video, list of problems, contact sheet)."""
     import numpy as np
     import soundfile as sf
@@ -158,7 +158,7 @@ def check(cfg, video, times, flat_check=True):
     secs = float(info["format"]["duration"])
     if size != [1080, 1920]:
         bad.append(f"size {size}")
-    if not 15 <= secs <= 45:
+    if not script and not 15 <= secs <= 45:
         bad.append(f"length {secs:.1f}s")
     log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
@@ -166,10 +166,16 @@ def check(cfg, video, times, flat_check=True):
         bad.append(f"loudness {lufs}")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-ar", "16000", "-ac", "1", str(ROOT / "say.wav")], check=True)
     audio, _ = sf.read(ROOT / "say.wav", dtype="float32")
-    heard = " ".join(s.text for s in WhisperModel("base.en", compute_type="int8").transcribe(audio)[0]).strip()
+    spoken = list(WhisperModel("base.en", compute_type="int8").transcribe(audio, word_timestamps=True)[0])
+    heard = " ".join(s.text for s in spoken).strip()
     script = " ".join(s["say"] for s in cfg["scenes"])
     match = difflib.SequenceMatcher(None, words(script), words(heard)).ratio()
-    if match < 0.75:
+    if script:
+        import qc
+        said, wrong = qc.voice_problems(cfg["scenes"], times, [(w.start, w.end, w.word) for s in spoken for w in s.words])
+        match = min(said)
+        bad += wrong + [p for p in qc.picture_problems(video, times, cfg["length_s"]) if p not in bad]
+    elif match < 0.75:
         bad.append(f"speech read-back only {match:.0%} like the script")
     # Contact sheet: the middle of every scene, with a white-out / black-out check on the picture itself.
     shots = []
@@ -196,15 +202,22 @@ def main():
     cfg, result = job["config"], {"id": job["id"], "name": job["name"], "ok": False}
     try:
         video = OUT / f"{job['id']}.mp4"
+        import script
+        small, cfg, bad = script.from_job(cfg)  # a small script (reels/scripts) becomes a full config here
+        if bad:
+            result.update(problems=bad)
+            return
         if cfg.get("style") == "3d":
             import run3d
             times, bad = [], run3d.problems_in(cfg)
             if not bad:
                 times, bad = run3d.render(cfg, video)
             if not bad:
-                facts, bad, sheet = check(cfg, video, times, flat_check=False)
+                facts, bad, sheet = check(cfg, video, times, flat_check=False, script=bool(small))
                 sheet.save(OUT / f"{job['id']}.jpg", quality=85)
                 result.update(facts, bytes=video.stat().st_size)
+                if bad and small:
+                    video.unlink()  # a video that failed its checks is never published; the contact sheet stays
             result.update(ok=not bad, problems=bad)
             return
         bad = problems_in(cfg)

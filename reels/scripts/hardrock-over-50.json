@@ -1,0 +1,78 @@
+{
+ "version": 1,
+ "course": "hardrock-100",
+ "format": "who makes it",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "2026: 147 started, 116 finished. 42 finishers (36%, more than 1 in 3) were 50 or older, 10 were 60 or older",
+   "source": "https://trailhead.ultrasignup.com/?p=16761",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "More than a third of the people who finished this were fifty or older.",
+   "from": "Governor",
+   "to": "Kroger",
+   "yaw": [262, 226],
+   "hour": [17, 18.2],
+   "lines": [
+    ["1 in 3 finishers", 118],
+    ["was 50", 150, 1],
+    ["or older", 118]
+   ]
+  },
+  {
+   "type": "field",
+   "say": "This is Hardrock, in Colorado. In twenty twenty-six, a hundred and forty-seven started, and a hundred and sixteen finished.",
+   "start": 147,
+   "finish": 116,
+   "started": "started in 2026",
+   "finished": "finished in 2026",
+   "yaw": [95, 99]
+  },
+  {
+   "type": "stat",
+   "say": "Forty-two of them were at least fifty.",
+   "number": 42,
+   "from": "Oscar's Pass",
+   "to": "Chapman",
+   "yaw": [196, 232],
+   "hour": [17, 17.7],
+   "lines": [
+    ["finishers were", 84],
+    ["50 or older", 84]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "And ten were at least sixty.",
+   "label": "Silverton",
+   "yaw": [92, 108],
+   "hour": [4.9, 6.5],
+   "lines": [
+    ["And 10 were", 118],
+    ["60 or older", 140, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "So, how old is too old?",
+   "lines": [
+    ["How old is", 140],
+    ["too old?", 150, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. 2026 numbers: UltraSignup.",
+ "post": {
+  "hook": "More than 1 in 3 finishers here were 50 OR OLDER.",
+  "caption": "More than 1 in 3 finishers here were 50 OR OLDER.\n\nTraining for your own race? The 100 Mile Coach app builds the plan. The link is in our bio.\n\nHardrock 100, Colorado, 2026\n147 started, 116 finished\n42 finishers were 50 or older. 10 were 60 or older\n\nWe're not affiliated with the race. Facts are from UltraSignup.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "How old is too old?",
+  "cta": "bio"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "course": "badwater-135",
+ "format": "race story",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "At 77 he reached the finish 17 minutes past the 48-hour limit, crawling",
+   "source": "https://marathonhandbook.com/bob-becker-becomes-oldest-finisher-in-badwater-135-history-at-age-80/",
+   "read": "2026-12-22"
+  },
+  {
+   "claim": "At 80, in July 2025, he finished in about 45 hours, just under 3 hours to spare. Oldest official finisher",
+   "source": "https://www.irunfar.com/bob-becker-becomes-oldest-badwater-135-mile-finisher-at-age-80",
+   "read": "2026-12-22"
+  },
+  {
+   "claim": "The start is at -282 ft",
+   "source": "https://en.wikipedia.org/wiki/Badwater_Ultramarathon",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "He missed this finish by seventeen minutes. So he came back, at eighty.",
+   "from": "Lone Pine",
+   "to": "Whitney Portal",
+   "yaw": [262, 236],
+   "hour": [6.0, 7.2],
+   "dist": [8600, 6600],
+   "up": [2000, 1500],
+   "dark": 0.5,
+   "lines": [
+    ["He missed it by", 112],
+    ["17 minutes.", 140],
+    ["Came back at 80.", 118, 1]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "It is Badwater. A hundred and thirty-five miles, out of Death Valley, in July.",
+   "sub": "Death Valley, California, July",
+   "yaw": [300, 288],
+   "hour": [16.4, 17.6],
+   "start_label": "Badwater, -282 ft",
+   "lines": [
+    ["Badwater 135", 150]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "At seventy-seven, his back gave out. He crawled to the finish, too late to count.",
+   "at": "Whitney Portal",
+   "label": "The finish",
+   "yaw": [230, 275],
+   "hour": [18.2, 19.2],
+   "dist": [7600, 6000],
+   "lines": [
+    ["Age 77: crawled in", 104],
+    ["Too late", 150, 1]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "At eighty, he made it with almost three hours to spare.",
+   "label": "Whitney Portal",
+   "yaw": [262, 284],
+   "hour": [16.6, 18.0],
+   "dist": [6400, 8600],
+   "up": [2000, 2900],
+   "lines": [
+    ["Age 80:", 130],
+    ["3 hours to spare", 124, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "What would you go back for?",
+   "lines": [
+    ["What would you", 130],
+    ["go back for?", 140, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. Facts: iRunFar, Marathon Handbook.",
+ "post": {
+  "hook": "He missed the finish by 17 minutes. So he came back at 80.",
+  "caption": "He missed the finish by 17 minutes. So he came back at 80.\n\nTraining for your own race? The 100 Mile Coach app builds the plan. The link is in our bio.\n\nBadwater 135, Death Valley, California\nAge 77: 17 minutes past the 48-hour limit\nAge 80, in July 2025: about 45 hours\nOldest official finisher of the race\n\nWe're not affiliated with the race. Facts are from irunfar.com and marathonhandbook.com.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "What race would you go back for?",
+  "cta": "bio"
+ }
+}

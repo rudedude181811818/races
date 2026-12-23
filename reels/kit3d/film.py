@@ -154,8 +154,8 @@ def frame(t):
             if p:
                 fl=1 if p[3] else .30; splat(img,p[0],p[1],rad,dim**.6*(np.array([13,9,5.0]) if al==1 else np.array([5+12*al,2.2*al,1.2*al]))*fl*al*b)
                 if o>=0 and 0<al<1: splat(img,p[0],p[1],5+26*(1-al),np.array([2.4,.35,.2])*al*fl)
-        img=finish(img,1.,grain); L.num(66,440,str(s['start']-lost if t>q0 else int(round(s['start']*out(seg(t,a,a+1.5))))),font(210,84,850)); rise(L,t,a+.1,76,530,(s['started'] if t<q0 else s['finished']),big(84))
-        if t>q0: L.t(76,622,f"{lost} didn't",big(76),ORANGE,seg(t,q0,q0+.25))
+        img=finish(img,1.,grain); L.num(66,440,str(s['start']-lost if t>q0 else int(round(s['start']*out(seg(t,a,a+1.5))))),font(210,84,850)); rise(L,t,a+.1,76,530,(s['started'] if t<q0 else 'still in the race' if t<q0+1.72 else s['finished']),big(84))
+        if t>q0: L.t(76,622,f"{lost} didn't" if t>=q0+1.72 else f"{lost} out",big(76),ORANGE,seg(t,q0,q0+.25))
         L.t(80,1552,'Each light is one runner. Spots are illustrative.',font(28,100,500),CREAM,.9)
     else:                    # 'finish', 'end' and 'app' share one unbroken shot of the finish line
         j=max(q for q in range(i+1) if SC[q]['type']=='finish'); b=T[j][0]; sh=SC[j]; kk=seg(t,b,END); u=mix(kk,ease(kk),.4); s0=F.at(n); y0,y1=sh.get('yaw',[90,108]); d0,d1=sh.get('dist',[6200,8400]); u0,u1=sh.get('up',[2700,3900]); pr=mix(n-900,n,ease(seg(t,b,b+2.4)))

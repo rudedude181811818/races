@@ -1,0 +1,91 @@
+{
+ "version": 1,
+ "course": "leadville-100",
+ "format": "race story",
+ "use_by": "2027-08-10",
+ "facts": [
+  {
+   "claim": "The mine closed, and the first race in 1983 had 45 starters",
+   "source": "https://www.irunfar.com/leadville-100-mile-then-and-now",
+   "read": "2026-12-22"
+  },
+  {
+   "claim": "2026: 656 starters",
+   "source": "https://ultramarathondatabase.com/",
+   "read": "2026-12-22"
+  },
+  {
+   "claim": "The town is about 10,150 ft (over 10,000 ft) up, read from the elevation data",
+   "source": "https://registry.opendata.aws/terrain-tiles/",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "The mine closed. So this town started a hundred-mile race.",
+   "from": "Outward Bound",
+   "to": "Sugarloaf",
+   "yaw": [262, 226],
+   "hour": [6.4, 7.6],
+   "lines": [
+    ["The mine closed.", 112],
+    ["So the town made a", 100],
+    ["100-mile race", 130, 1]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "It is Leadville, in Colorado, ten thousand feet up.",
+   "sub": "Colorado, about 10,150 ft up",
+   "yaw": [205, 184],
+   "hour": [6.9, 8.3],
+   "start_label": "Leadville",
+   "finish_label": "Winfield",
+   "lines": [
+    ["Leadville", 150]
+   ]
+  },
+  {
+   "type": "stat",
+   "say": "In nineteen eighty-three, forty-five people lined up.",
+   "number": 45,
+   "from": "Twin Lakes",
+   "to": "Hope Pass",
+   "yaw": [205, 176],
+   "hour": [16.6, 17.5],
+   "lines": [
+    ["at the start line", 84],
+    ["in 1983", 84]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "In twenty twenty-six, it was six hundred and fifty-six.",
+   "label": "Leadville",
+   "yaw": [232, 262],
+   "hour": [5.7, 7.0],
+   "lines": [
+    ["2026 starters:", 118],
+    ["656", 180, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Would your town do it?",
+   "lines": [
+    ["Would your", 140],
+    ["town do this?", 140, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. Facts: race series, iRunFar.",
+ "post": {
+  "hook": "The mine closed. So this town started a 100-MILE RACE.",
+  "caption": "The mine closed. So this town started a 100-MILE RACE.\n\nTraining for your own race? The 100 Mile Coach app builds the plan. The link is in our bio.\n\nLeadville, Colorado, about 10,150 ft\nFirst race: 1983, 45 runners\n2026: 656 starters\n\nWe're not affiliated with the race. Facts are from leadvilleraceseries.com, irunfar.com and ultramarathondatabase.com.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "Would your town do this?",
+  "cta": "bio"
+ }
+}

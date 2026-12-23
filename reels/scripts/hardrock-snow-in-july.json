@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "course": "hardrock-100",
+ "format": "weather",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "Called off in 1995 and 2019 for too much snow, in 2002 for forest fires, in 2020 for COVID-19. Start 6 AM, limit 48 hours, so it runs through 2 nights",
+   "source": "https://hardrock100.com/hardrock-about.php",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "This July race was called off, because of snow.",
+   "from": "Burrows",
+   "to": "Handies Peak",
+   "yaw": [262, 226],
+   "hour": [5.25, 6.35],
+   "lines": [
+    ["This JULY race", 118],
+    ["was called off:", 110],
+    ["too much snow", 134, 1]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "It is the Hardrock One Hundred, in Colorado.",
+   "sub": "San Juan Mountains, Colorado",
+   "yaw": [58, 88],
+   "hour": [6.9, 8.3],
+   "start_label": "Silverton",
+   "lines": [
+    ["Hardrock 100", 150]
+   ]
+  },
+  {
+   "type": "clock",
+   "say": "When it does run, you get forty-eight hours, through two nights in these mountains.",
+   "hours": 48,
+   "nights": 2,
+   "yaw": [90, 97]
+  },
+  {
+   "type": "finish",
+   "say": "Snow stopped it in nineteen ninety-five, and again in twenty nineteen. In between, a wildfire did.",
+   "label": "Silverton",
+   "yaw": [92, 108],
+   "hour": [4.9, 6.5],
+   "lines": [
+    ["Snow: 1995, 2019", 112],
+    ["Fire: 2002", 134, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Snow or heat? Pick one.",
+   "lines": [
+    ["Snow or heat?", 140],
+    ["Pick one.", 150, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. Facts: hardrock100.com.",
+ "post": {
+  "hook": "This JULY race was called off. Too much snow.",
+  "caption": "This JULY race was called off. Too much snow.\n\nFollow for more race stories, up close.\n\nHardrock 100, Colorado\n1995: too much snow\n2002: forest fires\n2019: too much snow\n2020: COVID-19\n\nWe're not affiliated with the race. Facts are from hardrock100.com.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "Snow or heat: pick one.",
+  "cta": "follow"
+ }
+}

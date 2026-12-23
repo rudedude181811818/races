@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "course": "hardrock-100",
+ "format": "pace math",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "Average finish time in the 2026 direction: 39:52:11, about 40 hours. Start 6 AM, limit 48 hours, so more than 40 hours means 2 sunsets",
+   "source": "https://hardrock100.com/hardrock-about.php",
+   "read": "2026-12-22"
+  },
+  {
+   "claim": "The Leadville 100 has a limit of 30 hours",
+   "source": "https://statistik.d-u-v.org/getresultevent.php?event=8230",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "The average finisher of this race is out there for forty hours.",
+   "from": "Cataract-Pole",
+   "to": "Sherman",
+   "yaw": [262, 226],
+   "hour": [17, 18.2],
+   "lines": [
+    ["The AVERAGE", 118],
+    ["finish time:", 110],
+    ["40 hours", 160, 1]
+   ]
+  },
+  {
+   "type": "clock",
+   "say": "That is Hardrock, in Colorado. You start at six A M, and you get forty-eight hours.",
+   "hours": 48,
+   "nights": 2,
+   "yaw": [90, 97]
+  },
+  {
+   "type": "peak",
+   "say": "Take more than forty, and you watch the sun go down twice.",
+   "at": "Putnam",
+   "label": "Putnam",
+   "yaw": [230, 275],
+   "hour": [18.6, 19.8],
+   "lines": [
+    ["Over 40 hours?", 118],
+    ["2 sunsets", 150, 1]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "Leadville, another famous hundred, closes after thirty.",
+   "label": "Silverton",
+   "yaw": [92, 108],
+   "hour": [4.9, 6.5],
+   "lines": [
+    ["Leadville closes", 112],
+    ["after 30 hours", 134, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Would you nap, or keep moving?",
+   "lines": [
+    ["Nap, or", 150],
+    ["keep moving?", 140, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. Facts: hardrock100.com.",
+ "post": {
+  "hook": "The AVERAGE finisher here takes 40 HOURS.",
+  "caption": "The AVERAGE finisher here takes 40 HOURS.\n\nTraining for your own race? The 100 Mile Coach app builds the plan. The link is in our bio.\n\nHardrock 100, Colorado\nAverage time in this direction: 39:52:11\nTime limit: 48 hours\nOver 40 hours means two sunsets\n\nWe're not affiliated with the race. Facts are from hardrock100.com.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "Would you nap, or keep moving?",
+  "cta": "bio"
+ }
+}

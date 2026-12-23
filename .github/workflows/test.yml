@@ -17,6 +17,32 @@ jobs:
           node-version: 20
       - run: node --test entrystatus.test.mjs tests/*.test.mjs
       - run: python3 tests/test_reels_read.py
+  reels:
+    # Checks every small Reel script and course, the checks on finished videos, and the automatic choice. Renders and posts nothing.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow numpy
+      - run: python reels/bot/script.py check
+      - run: python tests/test_reel_scripts.py
+      - run: bash tests/reel_autofeed.sh
+        env:
+          DB: postgresql://postgres@127.0.0.1:5432/postgres
   podcast:
     # Runs the podcast robot from script to feed with everything that can go wrong. No voice model, no network, nothing is published.
     runs-on: ubuntu-latest
