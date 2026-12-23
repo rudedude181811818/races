@@ -5,6 +5,7 @@ description: Nights, 12s, rotating shifts or ten hours on a roof: how to train f
 source: shift-worker-training-guide-draft.md
 published: 2026-12-22
 updated: 2026-12-23
+app_lead: Running around shifts?
 ---
 Most ultra plans assume you sleep at night, sit most of the day and have every Saturday free. If you work nights, rotate shifts, pull 12s or spend ten hours on a roof, that plan breaks in the first week.
 

@@ -2,6 +2,7 @@
 // Source: guides/<slug>.md (front matter: title, category, description, source = draft file name in project files 100ms/).
 // No AI text at build time: the markdown is rendered as written. Every guide carries the free 12-week plan signup (planBox).
 import { readdirSync, readFileSync } from "node:fs";
+import { appLine } from "./appline.mjs";
 import { SCORE_TEXT, SCORE_URL, TOOLS } from "./toolpages.mjs";
 import { fillFuel } from "./fuel.mjs";
 
@@ -20,7 +21,7 @@ export function loadGuides() {
     const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     const meta = {};
     if (m) for (const line of m[1].split("\n")) { const i = line.indexOf(":"); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
-    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", race: meta.race || "", published: meta.published || "", updated: meta.updated || meta.published || "", faq: /^y/i.test(meta.faq || ""), app: /^y/i.test(meta.app || ""), planBefore: meta.plan_before || "", planLine: meta.plan_line || "", md: m ? m[2] : raw };
+    return { slug: f.slice(0, -3), title: meta.title || f, category: meta.category || "race", description: meta.description || "", race: meta.race || "", published: meta.published || "", updated: meta.updated || meta.published || "", faq: /^y/i.test(meta.faq || ""), app: /^y/i.test(meta.app || ""), appLead: meta.app_lead || "", planBefore: meta.plan_before || "", planLine: meta.plan_line || "", md: m ? m[2] : raw };
   }).sort((a, b) => a.title.localeCompare(b.title));
 }
 
@@ -130,7 +131,7 @@ export function guidesPages(guides, h) {
     const related = [...cat.slice(at + 1), ...cat.slice(0, at)].slice(0, 6);
     const printable = isPrintable(g);
     const [before, after] = splitForPlan(g);
-    const box = `<div id="plan">${planBox(`guide:${g.slug}:${after ? "mid" : "end"}`, { line: g.planLine })}</div>`;
+    const box = `<div id="plan">${planBox(`guide:${g.slug}:${after ? "mid" : "end"}`, { line: g.planLine })}</div>${g.appLead ? appLine({ esc, appUrl, ct: "howto", label: `line:${g.slug}`, lead: g.appLead }) : ""}`;
     const body = `<p class="note noprint"><a href="${BASE}${GUIDES_PATH}">Ultra guides</a> › ${esc(catName[g.category] || "Guides")}</p>
 <section class="hero"><div class="kicker">${esc(catName[g.category] || "Guide")}</div><h1>${esc(g.title)}</h1>
 ${printable ? `<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print this page</button></p>` : ""}</section>

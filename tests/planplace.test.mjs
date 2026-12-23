@@ -22,7 +22,7 @@ test("a guide with plan_before shows its line right above that heading, and lose
   for (const g of placed) {
     assert.ok(g.planLine, `${g.slug}: plan_line`);
     const html = pages.find((p) => p.path === `/races/guides/${g.slug}/`).html;
-    const next = html.slice(html.indexOf("</box></div>") + 12).trim();
+    const next = html.slice(html.indexOf("</box></div>") + 12).replace(/<script>if \(\/Android[\s\S]*?<div class="appline[\s\S]*?<\/div>/, "").trim(); // the app sentence (appline.mjs) may follow the box
     assert.match(next, /^<h[23]/, g.slug);
     assert.ok(next.slice(0, 200).includes(g.planBefore), g.slug);
     assert.equal(splitForPlan(g).join("\n"), g.md, g.slug);

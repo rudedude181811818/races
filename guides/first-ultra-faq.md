@@ -8,6 +8,7 @@ published: 2026-12-18
 updated: 2026-12-22
 plan_before: 4. How long should my longest training run be?
 plan_line: Already running 20 to 25 miles a week? Here is a 50K plan you can start from there.
+app_lead: Want a plan built around your own running?
 ---
 ## 1. What counts as an ultramarathon?
 
