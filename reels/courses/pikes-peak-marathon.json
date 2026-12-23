@@ -1,0 +1,35 @@
+{
+ "name": "Pikes Peak Marathon",
+ "bounds": [38.935, 38.755, -105.14, -104.83],
+ "zoom": 14,
+ "route_step": 2,
+ "snap_m": 600,
+ "out_and_back": true,
+ "high_point_ft": 14115,
+ "waypoints": [
+  ["Manitou Springs", 38.8589, -104.9178, 6300, "x", 0],
+  ["Barr Trail", 38.8557, -104.934, 6700, "x", null],
+  ["No Name", 38.8527, -104.9657, null, "a", 4.3],
+  ["Barr Camp", 38.8478, -105.004, 10150, "a", 7.6],
+  ["A-Frame", 38.848, -105.023, 11900, "a", 10.2],
+  ["Summit", 38.8405, -105.0442, 14115, "t", 13.32]
+ ],
+ "start_hour": 7,
+ "look": {
+  "treeline_ft": 11900,
+  "snow": 0.1,
+  "fall": 0.2,
+  "dry": 0.3,
+  "sun_declination": 2
+ },
+ "over": {
+  "yaw": 258,
+  "dist": 15500,
+  "up": 10500,
+  "fog": 0.03
+ },
+ "towns": [
+  ["Manitou Springs", 700, 170]
+ ],
+ "music": "tip-4-tokyo-dreams"
+}

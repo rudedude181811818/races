@@ -1,0 +1,29 @@
+name: reel-listen
+# Listens to finished Reels that are already in our public storage and prints what it hears. Changes and posts nothing.
+# gh api -X POST repos/rudedude181811818/races/actions/workflows/reel-listen.yml/dispatches -f ref=main -f 'inputs[clips]=a.mp4 b.mp4'
+on:
+  workflow_dispatch:
+    inputs:
+      clips:
+        description: File names in social-100mc/clips, with spaces between them
+        required: true
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          CLIPS: ${{ inputs.clips }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper
+          read -ra files <<< "$CLIPS"
+          python reels/bot/listen.py "${files[@]}"

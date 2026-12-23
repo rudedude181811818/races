@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: "10 */2 * * *"
   workflow_dispatch:
+    inputs:
+      job:
+        description: Only this reel_jobs id (empty = the oldest one)
+        required: false
 permissions:
   contents: write
   actions: write
@@ -26,6 +30,8 @@ jobs:
           if git fetch -q --depth 1 origin reel-out; then git archive FETCH_HEAD | tar -x -C done; fi
       - id: next
         name: Look for a job
+        env:
+          REEL_JOB: ${{ inputs.job }}
         run: |
           python3 -c "
           import sys,json; sys.path.insert(0,'reels/bot')
