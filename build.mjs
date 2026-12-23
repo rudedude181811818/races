@@ -40,6 +40,7 @@ import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
+import { toolPages, toolFile, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, offerOn } from "./planoffer.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
@@ -69,11 +70,11 @@ const planFits = (r, today) => !!(r.edition_date && !r.date_estimated && planSta
 const STORY_URL = `${BASE}/share-your-race/`;
 // Free embeddable pace calculator for race websites (100mile.ai-systems.cc, test 157, job 203).
 const RD_URL = "https://100mile.ai-systems.cc/for-race-directors/";
-// General 100-mile pace calculator with slowdown levels, cutoff buffer and headlamp hours (test 272, booster Dec 20).
-const PACE100_URL = (content) => `https://100mile.ai-systems.cc/100-mile-pace-calculator/?utm_source=guides&amp;utm_medium=races&amp;utm_content=${content}`;
-// How many runners finish a 100 (100mile.ai-systems.cc, Dec 22 2026): 2026 starters and finishers of these 11 races, slug -> starters.
+// General 100-mile pace calculator with slowdown levels, cutoff buffer and headlamp hours (toolpages.mjs).
+const PACE100_URL = `${BASE}${PACE_TOOL_PATH}`;
+// How many runners finish a 100 (toolpages.mjs, Dec 22 2026): 2026 starters and finishers of these 11 races, slug -> starters.
 // While a guide's field size is that same number it is a starter count, not an entry cap, so the guide says so.
-const FINISH_URL = (content) => `https://100mile.ai-systems.cc/100-mile-race-finish-rates/?utm_source=guide&amp;utm_medium=races&amp;utm_content=${content}`;
+const FINISH_URL = `${BASE}${FINISH_RATES_PATH}`;
 const STARTERS_2026 = { "western-states-100": 370, "hardrock-100": 147, "burning-river-100": 254, "run-rabbit-run-100": 506, "canyons-100": 243, "wasatch-100": 396, "leadville-100": 656, "superior-100": 256, "massanutten-mountain-trails-100-mile-run-mmt-100": 182, "grindstone-100": 230, "eastern-states-100": 268 };
 // Guides whose race is preloaded in 100mile.ai-systems.cc/race-data.js (slug -> key). These guides already have their own
 // pace calculator, so they link the race director page preset to that race instead of embedding a second calculator.
@@ -225,7 +226,7 @@ const ONLY_LINKS = /<p((?: [^>]*)?)>((?:\s|·|<a [^>]*>(?:(?!<\/?(?:a|p)\b)[\s\S
 const SCROLLS = 'role="group" aria-label="Table, scrolls sideways" tabindex="0"';
 const easyTaps = (html) => html.split(/(<script[\s\S]*?<\/script>)/).map((part) => part.startsWith("<script") ? part : part // page scripts hold HTML in strings: leave them alone
   .replace(ONLY_LINKS, (_, at, links) => `<p${/ class="/.test(at) ? at.replace(' class="', ' class="taps ') : ` class="taps"${at}`}>${links}</p>`)
-  .replace(/<div (class="(?:scroll|tbl|mt)"|style="overflow-x:auto")>(?=<table)/g, `<div $1 ${SCROLLS}>`)).join("");
+  .replace(/<div (class="(?:scroll|tbl|mt|tw)"|style="overflow-x:auto")>(?=<table)/g, `<div $1 ${SCROLLS}>`)).join("");
 function page({ title, description, path, body, jsonld = [], extraHead = "", noindex = false, image = "", plan = !noindex }) {
   const canonical = `${ORIGIN}${path}`;
   title = seoTitle(title); description = seoDesc(description);
@@ -531,7 +532,7 @@ ${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
 <h2>${esc(r.name)} at a glance</h2>
 ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
-${f.finish_rate_pct && distGroup(r).slug === "100-mile" ? `<p class="note noprint" style="margin-top:12px"><a href="${FINISH_URL(`guide_${esc(r.slug)}`)}">${STARTERS_2026[r.slug] ? "Compare this finish rate with 10 other 100-mile races" : "Compare with the finish rates of 11 US 100-mile races"}</a></p>` : ""}
+${f.finish_rate_pct && distGroup(r).slug === "100-mile" ? `<p class="note noprint" style="margin-top:12px"><a href="${FINISH_URL}">${STARTERS_2026[r.slug] ? "Compare this finish rate with 10 other 100-mile races" : "Compare with the finish rates of 11 US 100-mile races"}</a></p>` : ""}
 ${f.registration ? `<p class="note" id="entry-status" data-status="${es.key}" style="margin-top:12px"><b>Entry status:</b> ${esc(es.long)}${es.source ? ` <a href="${esc(es.source)}" rel="nofollow noopener" target="_blank">Race page</a>` : ""}</p>` : ""}
 ${f.entry ? `<p class="note"${f.registration ? "" : ` style="margin-top:12px"`}><b>${f.registration ? "How entry works" : "Entry"}:</b> ${esc(f.entry)}</p>` : ""}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a>${months.linkFor(r) ? ` · <a href="${months.linkFor(r).href}">${months.linkFor(r).text}</a>` : ""}</p>` : ""}
@@ -564,7 +565,7 @@ ${gearSection(r)}
 <div id="calc-out"></div>
 ${sample ? sample : FIRST_WEEK.on ? `<div class="card noprint" id="first-week" style="margin:14px 0"><h3>Train for this goal: your first week, free</h3><p>Say what you run now and get seven dated training days for ${esc(r.name)}. No email. It also tells you if there is still time to train.</p><p style="margin-top:12px"><a class="btn" id="week-link" href="${esc(weekLink(BASE, r.slug, "guide_goal"))}">Get my first week</a></p></div>` : ""}
 <p class="noprint" style="margin:14px 0"><a class="btn ghost" id="crew-print" href="${BASE}${PLANNER_PATH}?race=${esc(r.slug)}">Print this plan as a crew sheet</a></p>
-${(() => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110 ? `<p class="note noprint">Want more detail? The <a href="${PACE100_URL(`guide_${esc(r.slug)}`)}">100-mile pace calculator</a> also shows section paces and how many hours you'll need a headlamp.</p>` : ""; })()}
+${(() => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110 ? `<p class="note noprint">Want more detail? The <a href="${PACE100_URL}">100-mile pace calculator</a> also shows section paces and how many hours you'll need a headlamp.</p>` : ""; })()}
 <script type="application/json" id="calc-data">${JSON.stringify(calcData).replace(/</g, "\\u003c")}</script>
 <p class="note">This is an estimate by distance only, so real splits will be slower on climbs and faster on descents. Use it to see where cutoffs get tight.</p>
 ${cardPlan(r, rows) ? `<p class="noprint" style="margin:14px 0"><a class="btn ghost" id="crew-card" href="${BASE}${cardPath(r.slug)}">Print a crew card for any pace</a></p>` : ""}
@@ -725,8 +726,9 @@ ${withStates ? [...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) 
 <a class="chip" href="${BASE}${CALENDAR_PATH}"><b>2027 calendar by month</b></a>${TABLE_ON ? `\n<a class="chip" href="${BASE}${TABLE_PATH}"><b>Entry dates table for your site</b></a>` : ""}
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
-${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free first week of training</b></a>\n` : ""}<a class="chip" href="${PACE100_URL("hub_chip")}"><b>100-mile pace calculator</b></a>
-<a class="chip" href="${FINISH_URL("hub_chip")}"><b>How many finish a 100?</b></a>
+${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free first week of training</b></a>\n` : ""}<a class="chip" href="${PACE100_URL}"><b>100-mile pace calculator</b></a>
+<a class="chip" href="${BASE}${START_TOOL_PATH}"><b>When to start training for a 100</b></a>
+<a class="chip" href="${FINISH_URL}"><b>How many finish a 100?</b></a>
 <a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100-mile races still open for 2027</b></a>
 <a class="chip" href="${BASE}${WSQ_PATH}"><b>Western States qualifying races</b></a>
 <a class="chip" href="${BASE}${HRQ_PATH}"><b>Hardrock 100 qualifiers</b></a>
@@ -814,6 +816,10 @@ if (TABLE_ON) { writeDir(`${BASE}${TABLE_PATH.slice(0, -1)}`, entryTablePage(rac
 else { const stub = slashStub(`${BASE}/registration-2027`); write(`${BASE}${TABLE_PATH}index.html`, stub); write(`${BASE}${TABLE_PATH.slice(0, -1)}.html`, stub); }
 write(`${BASE}${EMBED_PATH}`, entryEmbed(races, tableHelp)); write(`${BASE}${CSV_PATH}`, entryCsv(races, tableHelp));
 
+// Runner tools (toolpages.mjs, tools/*.html): pace calculator, training start dates, finish rates with two CSV files.
+for (const t of toolPages(races, { BASE, ORIGIN, esc, page, planBox, shortName, buildTime, has: (p) => urls.includes(`${ORIGIN}${BASE}${p}`) || p === GUIDES_PATH || HOWTO.some((g) => p === `${GUIDES_PATH}${g.slug}/`) || TOOLS.some(([t]) => p === t) })) { writeDir(`${BASE}${t.path.slice(0, -1)}`, t.html); urls.push(`${ORIGIN}${BASE}${t.path}`); }
+for (const [path, f] of TOOL_FILES) write(`${BASE}${path}`, toolFile(f));
+
 // Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.
 for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox, appUrl, has: (p) => urls.includes(`${ORIGIN}${BASE}${p}`) })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); if (gp.updated) newest.set(`${ORIGIN}${gp.path}`, gp.updated); }
 
@@ -873,7 +879,7 @@ write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xm
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
-for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planoffer.js"]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
+for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planoffer.js", ...TOOL_ASSETS]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
 write(`${BASE}/assets/planbox.js`, readFileSync(new URL("./assets/planbox.js", import.meta.url), "utf8"));
 for (const f of ["favicon.ico", "apple-touch-icon.png"]) write(`${BASE}/${f}`, readFileSync(new URL(`./assets/icons/${f}`, import.meta.url)));

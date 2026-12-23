@@ -5,7 +5,7 @@
 // the build just wrote) and it never turns a good publish red: a problem here is a yellow warning and the next build pings again.
 import { readFileSync } from "node:fs";
 const HOST = "100milesupply.com", SITE = `https://${HOST}/races`, OUT = process.env.OUT || "out";
-const HUBS = ["", "registration-2027/", "100-mile-races-still-open-2027/", "entry-dates-table/", "first-100-mile-races/", "first-50-mile-races/", "first-50k-races/", "western-states-qualifiers/", "hardrock-100-qualifiers/", "guides/"];
+const HUBS = ["", "registration-2027/", "100-mile-races-still-open-2027/", "entry-dates-table/", "first-100-mile-races/", "first-50-mile-races/", "first-50k-races/", "western-states-qualifiers/", "hardrock-100-qualifiers/", "guides/", "when-to-start-training-for-a-100-miler/"];
 
 /** The addresses to send, or [] when no race changed. Only pages in the sitemap: a hub that was not built today is a redirect. */
 export function changedUrls(manifest, locs, now = Date.now()) {
