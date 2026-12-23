@@ -1,0 +1,14 @@
+{
+ "id": 23,
+ "name": "2027-01-31-pikes-smokers-1956-s1",
+ "ok": false,
+ "length_s": 26.0,
+ "lufs": -15.1,
+ "speech_match": 1.0,
+ "heard": "In 1956, a doctor dared smokers to race him up this mountain.  Pike's Peak in Colorado, to the top and all the way back down.  Three smokers started, one made it to the top and stopped there.  Eleven non-smokers started, four finished, the doctor was one of them.  Would you have taken the dare? See how ready you are? Search 100 mile coach on the App Store.",
+ "bytes": 13392102,
+ "problems": [
+  "picture stands still from 23.7 to 24.5 s",
+  "picture stands still from 24.5 to 25.4 s"
+ ]
+}
