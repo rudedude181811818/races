@@ -18,7 +18,7 @@ crumb: Tools
 
 <section class="noprint"><div class="wrap"><div class="card">
 <div class="fields two">
-<div><label for="race">Race</label><select id="race"></select><p id="rn" class="note" style="margin:6px 0 0" hidden>Miles and cutoffs copied from the race's public pages, some from earlier years. Check the official race website before you rely on them.</p></div>
+<div><label for="race">Race</label><select id="race"></select><p id="rn" class="note" style="margin:6px 0 0" hidden>Miles and cutoffs copied from the race's public pages, some from earlier years. Check the official race website before you rely on them.<span id="rz" hidden> The clocks go back an hour at 2:00 AM on Sunday during this race. Arrival times after that are on the new time. Ask the race if its cutoffs include the extra hour: we do not count on it.</span></p></div>
 <div><label for="dist">Distance in miles</label><input id="dist" type="number" inputmode="decimal" min="20" max="250" step="0.1" value="100"></div>
 </div>
 <div style="margin-top:16px"><label for="goal">Goal time in hours <small>For example 23.5 is 23 hours 30 minutes.</small></label><input id="goal" type="number" inputmode="decimal" min="10" max="60" step="0.25" value="30">
@@ -94,6 +94,8 @@ var KEYS=Object.keys(RACES).filter(function(k){return RACES[k].d>=90});
 $("race").innerHTML='<option value="any">Any 100-mile race</option>'+KEYS.map(function(k){return'<option value="'+k+'">'+RACES[k].n.replace(/&/g,"&amp;")+"</option>"}).join("");
 function mins(t){var p=(t||"").split(":");return p.length<2?null:(+p[0])*60+(+p[1])}
 function clock(m){m=((Math.round(m)%1440)+1440)%1440;var H=Math.floor(m/60),M=m%60;return(H%12||12)+":"+(M<10?"0":"")+M+(H<12?" AM":" PM")}
+// R.z: minutes after 0:00 on race day when the clocks go back an hour (only Rio Del Lago runs through it)
+function wl(o,m){return o.R&&o.R.z&&o.st<o.R.z&&m>=o.R.z?m-60:m}
 function dur(h){var m=Math.round(h*60);return m<60?m+" min":Math.floor(m/60)+"h "+(m%60)+"m"}
 function pace(h,d){var s=Math.round(h*3600/d);return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
 function isDark(m,dk,dw){m=((m%1440)+1440)%1440;return dk>dw?(m>=dk||m<dw):(m>=dk&&m<dw)}
@@ -114,14 +116,14 @@ function points(o){
 }
 function draw(){
   var o=get();$("err").hidden=!o.err;$("err").textContent=o.err;if(o.err)return;
-  $("rn").hidden=!o.R;$("dist").disabled=!!o.R;if(o.R)$("dist").value=o.R.d;
+  $("rn").hidden=!o.R;$("rz").hidden=!(o.R&&o.R.z);$("dist").disabled=!!o.R;if(o.R)$("dist").value=o.R.d;
   if(o.R){$("start").value=o.R.s.slice(11,16);o.st=mins(o.R.s.slice(11,16))}
   $("gcut").hidden=!(o.R&&o.R.l);
   [].forEach.call(document.querySelectorAll(".pre button"),function(b){var v=b.dataset.g==="cut"?(o.R&&o.R.l):+b.dataset.g;b.setAttribute("aria-pressed",String(Math.abs(v-o.g)<.01))});
   var P=points(o),prev={m:0,h:0},rows="",low=null,darkMin=0;
-  for(var t=0;t<o.g*60;t+=5)if(isDark(o.st+t,o.dk,o.dw))darkMin+=5;
+  for(var t=0;t<o.g*60;t+=5)if(isDark(wl(o,o.st+t),o.dk,o.dw))darkMin+=5;
   P.forEach(function(p){
-    var seg=(p.h-prev.h),sm=p.m-prev.m,arr=o.st+p.h*60,dark=isDark(arr,o.dk,o.dw)||isDark(o.st+prev.h*60+seg*30,o.dk,o.dw),day=Math.floor(arr/1440),cut="";
+    var seg=(p.h-prev.h),sm=p.m-prev.m,arr=wl(o,o.st+p.h*60),dark=isDark(arr,o.dk,o.dw)||isDark(wl(o,o.st+prev.h*60+seg*30),o.dk,o.dw),day=Math.floor(arr/1440),cut="";
     if(p.c!=null){var b=p.c-p.h;if(low==null||b<low.b)low={b:b,n:p.n};cut=(b<0?'<span class="tag x">Misses it by '+dur(-b)+'</span>':b<1?'<span class="tag w">'+dur(b)+' ahead</span>':'<span class="tag o">'+dur(b)+' ahead</span>')+'<small>Cutoff '+clock(o.st+p.c*60)+'</small>'}
     rows+='<tr class="'+(dark?"dark":"")+(p.fin?" fin":"")+'"><td>'+p.n.replace(/&/g,"&amp;")+'<small>Mile '+p.m+'</small></td><td>'+clock(arr)+(day?' <small>Day '+(day+1)+'</small>':"")+(dark?'<br><span class="tag n">Headlamp</span>':"")+'</td><td>'+dur(p.h)+'</td><td>'+pace(seg,sm)+' /mi<small>'+sm.toFixed(1).replace(/\.0$/,"")+' mi in '+dur(seg)+'</small></td><td>'+(cut||'<small>None listed</small>')+'</td></tr>';
     prev=p;
@@ -129,7 +131,7 @@ function draw(){
   $("tbl").tBodies[0].innerHTML=rows;
   var half=o.g*Math.pow(.5,F[o.f]);
   $("ttl").textContent=(o.R?o.R.n:o.d+" miles")+" in "+dur(o.g).replace(" 0m","");
-  $("sum").innerHTML='<div><b>'+pace(o.g,o.d)+'</b><span>average per mile</span></div><div><b>'+dur(half)+'</b><span>at halfway</span></div><div><b>'+dur(darkMin/60).replace(" 0m","")+'</b><span>in the dark</span></div><div><b>'+(low?(low.b<0?"Missed":dur(low.b)):"Finish "+clock(o.st+o.g*60))+'</b><span>'+(low?"smallest buffer, at "+low.n.replace(/&/g,"&amp;"):"finish time of day")+'</span></div>';
+  $("sum").innerHTML='<div><b>'+pace(o.g,o.d)+'</b><span>average per mile</span></div><div><b>'+dur(half)+'</b><span>at halfway</span></div><div><b>'+dur(darkMin/60).replace(" 0m","")+'</b><span>in the dark</span></div><div><b>'+(low?(low.b<0?"Missed":dur(low.b)):"Finish "+clock(wl(o,o.st+o.g*60)))+'</b><span>'+(low?"smallest buffer, at "+low.n.replace(/&/g,"&amp;"):"finish time of day")+'</span></div>';
   var q="?race="+o.k+"&g="+o.g+"&f="+o.f+(o.R?"":"&d="+o.d+"&s="+$("start").value)+"&dk="+$("dusk").value+"&dw="+$("dawn").value;
   try{history.replaceState(null,"",location.pathname+q)}catch(_){}
   $("crewl").href="https://100mile.ai-systems.cc/crew-sheet/"+(o.R?"?race="+o.k:"");

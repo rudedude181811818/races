@@ -292,7 +292,7 @@ function signupBox(slug, text, src) {
 
 // Places to get aid on the way: the finish (added by aidRows, or listed by the race, sometimes just short of the full distance),
 // a mile-0 start row and "no aid" checkpoints are not aid stations.
-const isFinishRow = (a, i, rows, dist) => i === rows.length - 1 && (/\bfinish\b/i.test(a.name || "") || !!(dist && a.mile >= dist - 0.3));
+const isFinishRow = (a, i, rows, dist) => i === rows.length - 1 && (/\bfinish\b/i.test(a.name || "") || !!(dist && globalThis.RacePace.atLine(a, dist)));
 function aidStops(r, rows) {
   const dist = Number(r.facts?.distance_mi || r.distance_mi) || 0;
   return rows.filter((a, i) => a.mile > 0 && !a.noAid && !isFinishRow(a, i, rows, dist));
@@ -424,7 +424,7 @@ function aidRows(r) {
     return { ...a, gap, dry, noAid };
   });
   // A listed finish can sit just short of the nominal distance (Kodiak: 99.4 of 100), so don't add a second one. Same rule as races-engine aidPoints().
-  const end = aids[aids.length - 1], hasFinish = end && (end.mile >= Number(f.distance_mi) - 0.3 || (/\bfinish\b/i.test(end.name || "") && end.mile >= Number(f.distance_mi) * 0.95));
+  const end = aids[aids.length - 1], hasFinish = end && (globalThis.RacePace.atLine(end, Number(f.distance_mi)) || (/\bfinish\b/i.test(end.name || "") && end.mile >= Number(f.distance_mi) * 0.95));
   if (f.distance_mi && aids.length && !hasFinish) rows.push({ name: "Finish", mile: Number(f.distance_mi), gap: Math.round((Number(f.distance_mi) - prev) * 10) / 10, dry: Math.round((Number(f.distance_mi) - lastAid) * 10) / 10, cutoff: f.time_limit_hours ? `${f.time_limit_hours} h limit` : null });
   return rows;
 }
