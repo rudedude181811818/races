@@ -1,13 +1,24 @@
 ---
-title: Training for Your First 100-Miler: A Plan Overview
+title: 100-Mile Training Plan for Your First 100-Miler
 category: training
-description: How a first 100-mile training plan fits together: 16 to 24 weeks, four phases, peak miles, long runs, a sample week and the mistakes to avoid.
+description: A first 100-mile training plan takes 16 to 24 weeks in four phases. How long each lasts, weekly miles, the longest run, a sample week and common mistakes.
 source: first-100-training-plan-overview-draft.md
 app: yes
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
-Your longest training run will probably be 30 to 40 miles. The race is 100. The gap is filled by things a mileage chart does not show: eating while you move, hiking hills with purpose, and staying calm in the dark. This overview lays out how a first 100-mile plan usually fits together, so you can build your own or judge one you are thinking about buying.
+A first 100-mile training plan usually takes 16 to 24 weeks. You start from 30 to 40 easy miles a week, peak at about 50 to 70, and your longest single run is 30 to 40 miles.
+
+| Phase | Length | Main job |
+| --- | --- | --- |
+| Base | 4 to 6 weeks | Run often and easy, add a weekly long run |
+| Build | 6 to 8 weeks | Longer long runs, back-to-back weekends, hills |
+| Peak | 3 to 5 weeks | Biggest weeks, longest run, full practice of food and gear |
+| Taper | 2 to 3 weeks | Cut weekly miles by about half and rest |
+
+The longer plans add weeks to the first two phases, plus a few spare weeks for illness or travel.
+
+That still leaves a gap: your longest run is 30 to 40 miles and the race is 100. The gap is filled by things a mileage chart does not show: eating while you move, hiking hills with purpose, and staying calm in the dark. This overview lays out how a first 100-mile plan usually fits together, so you can build your own or judge one you are thinking about buying.
 
 ## Before you start
 

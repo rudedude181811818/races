@@ -1,12 +1,12 @@
 ---
-title: How to Taper for a 100-Mile Race
+title: How to Taper for a 100-Mile Race, With a 3-Week Table
 category: training
-description: The taper is the last two to three weeks before your 100-miler, when you cut training so your body can absorb the work you have already done.
+description: Start two to three weeks out, cut weekly running about in half and keep your usual running days. With a sample three-week table and what to do in race week.
 source: taper-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
-The taper is the last two to three weeks before your 100-miler, when you cut training so your body can absorb the work you have already done. You cannot gain fitness in those weeks. You can only show up fresh or show up tired. Here is what the research and experienced ultra coaches say about doing it well.
+To taper for a 100-mile race, start two to three weeks before race day, cut your weekly running roughly in half step by step, and keep running on your usual days with a little faster running. The three-week table below puts hours on it. You cannot gain fitness in those weeks. You can only show up fresh or show up tired. Here is what the research and experienced ultra coaches say about doing it well.
 
 ## The short version
 

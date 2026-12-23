@@ -64,3 +64,18 @@ test("the blister guide answers first and its three neighbours link to it", () =
   assert.ok(s.indexOf("Quick answers") < s.indexOf("Why blisters happen")); assert.match(s, /<title>Running Blisters: How to Treat and Prevent Them in an Ultra/);
   for (const g of ["running-ultras-in-rain-and-mud", "how-to-choose-trail-shoes-for-ultras", "recovering-after-a-100-mile-race"]) assert.match(read(site.out, `guides/${g}/index.html`), /href="\/races\/guides\/blisters-in-a-100-miler\/"/, g);
 });
+test("Wasatch and Gorge descriptions use the race's own numbers and stay silent without them", () => {
+  for (const slug of ["wasatch-100", "gorge-waterfalls-100k"]) {
+    const d = searchDesc({ slug, facts: { elevation_gain_ft: 24000, time_limit_hours: 36, aid_stations: [{ mile: 5, name: "A" }] } });
+    assert.match(d, /24,000 ft/); assert.match(d, /36-hour/); assert.ok(d.length <= 160, `${d.length}`); assert.equal(fitDesc(d), d);
+    assert.equal(searchDesc({ slug, facts: { elevation_gain_ft: 24000, time_limit_hours: 36 } }), "");
+  }
+});
+test("every 100-miler links the training plan, taper and sodium guides, and those guides answer first", () => {
+  const s = read(site.out, "bear-100/index.html");
+  for (const g of ["first-100-mile-training-plan", "how-to-taper-for-a-100-mile-race", "hydration-and-sodium-for-a-100"]) assert.ok(s.includes(`href="/races/guides/${g}/"`), g);
+  assert.match(read(site.out, "index.html"), /href="\/races\/guides\/first-100-mile-training-plan\/"/);
+  const plan = read(site.out, "guides/first-100-mile-training-plan/index.html");
+  assert.match(plan, /<title>100-Mile Training Plan for Your First 100-Miler/); assert.ok(plan.indexOf("16 to 24 weeks. You start") < plan.indexOf("Before you start"));
+  assert.doesNotMatch(read(site.out, "guides/hydration-and-sodium-for-a-100/index.html"), /\{\{sodium/);
+});

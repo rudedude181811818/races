@@ -1,13 +1,15 @@
 ---
-title: Hydration and Sodium for a 100-Mile Race
+title: Sodium and Hydration for Ultramarathons and 100-Milers
 category: fuel
-description: Most runners worry about drinking too little in a 100-miler. The research points the other way.
+description: How much sodium runners take in an ultramarathon, why thirst should decide how much you drink, and the warning signs that you have had too much water.
 source: hydration-sodium-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-23
 plan_before: Sources
 plan_line: Practice drinking to thirst on long training runs, well before a 100. This plan puts those long runs on real dates.
 ---
+How much sodium and water do you need in an ultramarathon? Drink when you are thirsty, and no more. A common sodium range is {{sodium}} an hour from food and drink together, or {{sodium_hot}} on hot days, but no fixed amount has been shown to protect you.
+
 Most runners worry about drinking too little in a 100-miler. The research points the other way. The more dangerous mistake is drinking too much, and salt tablets do not protect you from it. Here is what the evidence says and how to build a simple plan around it.
 
 *This guide is general information, not medical advice. If you have a heart, kidney or blood pressure condition, or take regular medication, talk to your doctor before race day.*

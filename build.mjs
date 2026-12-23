@@ -626,6 +626,7 @@ ${w ? `<h2>Race-day weather history</h2>
 <h2>How to train for ${esc(r.name)}</h2>
 <div class="cards">${(c.training_focus || []).map((k) => `<div class="card"><h3>${esc(k.title)}</h3><p>${esc(k.detail)}</p></div>`).join("")}</div>
 
+${trainingLinks(r)}
 ${prepGuidesBlock(r)}
 ${sample ? "" : `<h2>Free preview: the first two weeks</h2>
 ${c.preview?.note ? `<p class="note">${esc(c.preview.note)}</p>` : ""}
@@ -663,6 +664,14 @@ ${appCta(r, !!sample && sample.includes('id="yp-form"'))}
   });
 }
 
+// The guides people look for in Google get a plain link under the training part of every ultra (Dec 23 2026).
+const TRAINING_100 = [["first-100-mile-training-plan", "100-mile training plan"], ["how-to-taper-for-a-100-mile-race", "how to taper"], ["hydration-and-sodium-for-a-100", "sodium and hydration"]];
+const TRAINING_ULTRA = [["how-to-choose-trail-shoes-for-ultras", "trail shoes for ultras"], ["hydration-and-sodium-for-a-100", "sodium and hydration"], ["common-ultra-injuries", "common injuries"]];
+function trainingLinks(r) {
+  const mi = Number(r.facts?.distance_mi || r.distance_mi) || 0;
+  const links = (mi >= 90 ? TRAINING_100 : mi >= 31 ? TRAINING_ULTRA : []).filter(([slug]) => HOWTO.some((g) => g.slug === slug));
+  return links.length ? `<p class="note noprint">Free guides: ${links.map(([slug, text]) => `<a href="${BASE}${GUIDES_PATH}${slug}/">${text}</a>`).join(" · ")}</p>` : "";
+}
 // Two how-to guides picked from this race's own weather, climb and distance (prepguides.mjs), plus its month page.
 const HOWTO = loadGuides();
 const EPISODES = liveEpisodes();
@@ -772,6 +781,7 @@ ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free firs
 <a class="chip" href="${BASE}/missed-utmb-lottery-2027/"><b>Missed the UTMB lottery?</b></a>
 <a class="chip" href="${BASE}/first-50-mile-races/"><b>Best first 50-milers</b></a>
 <a class="chip" href="${BASE}/first-50k-races/"><b>Best first 50Ks</b></a>
+<a class="chip" href="${BASE}${GUIDES_PATH}first-100-mile-training-plan/"><b>100-mile training plan</b></a>
 <a class="chip" href="${BASE}${GUIDES_PATH}"><b>Free ultra guides &amp; checklists</b></a>
 ${EPISODES.length ? `<a class="chip" href="${BASE}${PODCAST_PATH}">The Long Run podcast</a>\n` : ""}<a class="chip" href="${STORY_URL}">Share your race report</a></div>`;
 const hubLinks = hubChips(true), listLinks = hubChips(false);
