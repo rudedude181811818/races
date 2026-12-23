@@ -45,6 +45,7 @@ import { toolPages, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FI
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn } from "./planoffer.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
+import { checkRaceNote } from "./checkrace.mjs";
 import { clashes, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
@@ -574,6 +575,7 @@ ${distGroup(r).slug === "50k" ? `<p class="note noprint"><a href="${BASE}/first-
 ${f.date_note ? `<p class="note"><b>Date:</b> ${esc(f.date_note)}</p>` : ""}
 
 ${mustDoBlock(r, { esc })}
+${checkRaceNote(r, { esc })}
 <h2>The course</h2>
 <p>${esc(c.course_summary)}</p>
 ${f.terrain ? `<p class="note">${esc(f.terrain)}</p>` : ""}

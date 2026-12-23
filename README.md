@@ -91,6 +91,9 @@ drops out by itself, an item without a source is not shown. Questions about crew
 It also reads the two race lists on 100mile.ai-systems.cc (crew sheet, calculator for race sites) when `CHECK_COPIES=true`, as the build workflow sets it; compares the closing day in a guide's own texts with
 `facts.registration.closes`; and knows the fingerprint of the `assets/pace.js` the pace chart email runs on (`MAIL_PACE`). A list it cannot read is a warning too. Nothing here stops a build.
 
+`checkrace.mjs` puts a short "Check these with the race" note on guides nobody has read a second time against the race's own pages. It names the kinds of facts we most often
+got wrong or left out. The note goes when the guide is in `READ` there and its corrections (`facts.must_do`) are live.
+
 ## Entry dates for other sites
 
 `/races/entry-dates-table/` (`entrytable.mjs`) offers the 2027 entry dates as an embed, a copy or a CSV. Other sites point at `/races/embed/entry-dates.html` and
