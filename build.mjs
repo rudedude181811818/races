@@ -40,7 +40,7 @@ import { guideWarnings } from "./guidecheck.mjs";
 import { hrqPage, HRQ_PATH, isHrQualifier } from "./hrq.mjs";
 import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
-import { prepGuides } from "./prepguides.mjs";
+import { prepGuides, stageGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { toolPages, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
@@ -638,6 +638,7 @@ ${sample ? kitOnly(r) : offerBlock(r)}
 </div><h2>Race-day tips</h2>
 <ul>${(c.race_day || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
 
+${stageGuidesBlock(r)}
 <h2>${esc(r.name)} FAQ</h2>
 ${rest.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("")}
 
@@ -672,6 +673,15 @@ function prepGuidesBlock(r) {
   return `<div class="noprint"><h2 id="prep-guides">Free guides that fit this race</h2>
 <div class="cards list">${picks.map(({ guide, why }) => `<a href="${BASE}${GUIDES_PATH}${guide.slug}/"><div class="card"><h3>${esc(guide.title)}</h3><p class="why">${esc(why)}</p></div></a>`).join("")}</div>
 <p class="note"><a href="${BASE}${GUIDES_PATH}">All free ultra guides</a> · ${month ? `<a href="${month.href}">${esc(month.text)}</a>` : `<a href="${BASE}${CALENDAR_PATH}">2027 ultra calendar by month</a>`}</p>${episodeLine(r)}</div>`;
+}
+
+// The guides a runner needs next, from taper to recovery (stageGuides in prepguides.mjs). Ultras only.
+function stageGuidesBlock(r) {
+  const group = distGroup(r).slug, stages = stageGuides(group, HOWTO, prepGuides(r, group, HOWTO, r.city).map((p) => p.guide.slug));
+  if (!stages.length) return "";
+  return `<div class="noprint"><h2 id="race-week">Free guides for race week and after</h2>
+<ul>${stages.map(([name, list]) => `<li><b>${name}:</b> ${list.map((g) => `<a href="${BASE}${GUIDES_PATH}${g.slug}/">${esc(g.text)}</a>`).join(" · ")}</li>`).join("")}</ul></div>
+`;
 }
 
 // Races with their own podcast episode link straight to it.

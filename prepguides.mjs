@@ -34,3 +34,42 @@ export function prepGuides(r, group, guides, townName) {
   for (const d of byDistance) if (picks.length < 2 && has(d[0]) && !picks.some((p) => p[0] === d[0])) picks.push(d);
   return picks.map(([slug, why]) => ({ guide: has(slug), why }));
 }
+
+// "Race week, race day and after" (booster job 1086, Dec 23 2026): the guides a runner needs next, in the order they need them.
+// 36 of our guides had no link from any race guide, only from the guides index and each other. Races under 50K get none.
+const ULTRA = ["50k", "50-mile", "100k", "100-mile", "200-plus"], LONG = ["100-mile", "200-plus"];
+const STAGES = [
+  ["Before", [
+    ["how-to-taper-for-a-100-mile-race", "How to taper", ["100k", ...LONG]],
+    ["how-to-choose-trail-shoes-for-ultras", "Choosing trail shoes", ["50k", "50-mile", "100k"]],
+    ["first-100-mile-race-faq", "First 100-miler questions", ["100-mile"]],
+    ["first-ultra-faq", "First ultra questions", ["50k", "50-mile"]],
+    ["100-mile-drop-bag-strategy", "What goes in drop bags", LONG],
+    ["ultra-first-aid-kit-checklist", "First aid kit list", ULTRA],
+  ]],
+  ["Race day", [
+    ["100-mile-race-morning-checklist", "Race morning checklist", ["100-mile"]],
+    ["how-to-fuel-a-100-mile-race", "How to fuel 100 miles", LONG],
+    ["hydration-and-sodium-for-a-100", "Drinking and sodium", ["100k", ...LONG]],
+    ["blisters-in-a-100-miler", "Treat and prevent blisters", ULTRA],
+    ["how-to-prevent-chafing-in-an-ultra", "Prevent chafing", ULTRA],
+    ["fix-nausea-and-stomach-problems-in-an-ultra", "Fix nausea and stomach trouble", ULTRA],
+    ["the-mental-game-in-a-100-miler", "Getting through low points", ULTRA],
+    ["when-to-drop-or-push-on", "When to drop or push on", LONG],
+  ]],
+  ["Your crew", [
+    ["first-time-crew-guide", "First-time crew guide", LONG],
+    ["how-to-pace-a-runner-in-a-100", "How to pace a runner", LONG],
+  ]],
+  ["After", [
+    ["recovering-after-a-100-mile-race", "How to recover", ["100k", ...LONG]],
+    ["common-ultra-injuries", "Common injuries and when to rest", ULTRA],
+  ]],
+];
+
+// shown = guide slugs this page already links to, so nothing is listed twice.
+export function stageGuides(group, guides, shown = []) {
+  const live = new Set(guides.map((g) => g.slug));
+  return STAGES.map(([name, list]) => [name, list.filter(([slug, , groups]) => groups.includes(group) && live.has(slug) && !shown.includes(slug)).map(([slug, text]) => ({ slug, text }))])
+    .filter(([, list]) => list.length);
+}
