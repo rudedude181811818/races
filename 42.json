@@ -1,0 +1,97 @@
+{
+ "id": 42,
+ "name": "2027-01-10-leadville-five-out-then-won-s2",
+ "ok": true,
+ "length_s": 27.4,
+ "lufs": -15.1,
+ "peak_db": -1.5,
+ "end_db": -62,
+ "last_word_s": 25.7,
+ "speech_match": 0.93,
+ "heard": "All five dropped out. A year later, the team came back and won. This is the Leadville 100.  In 1992, five runners came from Mexico. The trail was new to them. None of the five reached the finish.  In 1993, Victoriano Churro won. His teammates came second and fifth.  What would you try again? See how ready you are? Search 100 mile coach on the App Store.",
+ "bytes": 14608987,
+ "music": "tip-4-tokyo-dreams",
+ "music_note": "README.md: ## Music beds (music/, 48 s, stereo AAC, -16 LUFS, mixed from Apple Loops, royalty-free) / - tip: tip-1-still-life, tip-2-moving-pictures, tip-3-dreamers, tip-4-tokyo-dreams (chillwave)",
+ "numbers": [
+  {
+   "number": "0",
+   "where": [
+    "scene 2"
+   ],
+   "source": "https://www.spokesman.com/stories/1995/apr/23/hard-life-has-made-runners-formidable",
+   "second": "https://en.wikipedia.org/wiki/Leadville_Trail_100"
+  },
+  {
+   "number": "2",
+   "where": [
+    "scene 3",
+    "caption"
+   ],
+   "source": "https://www.leadvilleraceseries.com/?p=5017",
+   "second": "https://www.irunfar.com/unforgettable-moments-in-ultrarunning-1994-leadville-100-mile"
+  },
+  {
+   "number": "5",
+   "where": [
+    "scene 0 voice",
+    "scene 0",
+    "scene 1 voice",
+    "scene 2 voice",
+    "scene 2",
+    "scene 3",
+    "hook",
+    "caption"
+   ],
+   "source": "https://www.spokesman.com/stories/1995/apr/23/hard-life-has-made-runners-formidable",
+   "second": "https://en.wikipedia.org/wiki/Leadville_Trail_100"
+  },
+  {
+   "number": "6",
+   "where": [
+    "caption"
+   ],
+   "source": "https://www.spokesman.com/stories/1995/apr/23/hard-life-has-made-runners-formidable",
+   "second": "https://en.wikipedia.org/wiki/Leadville_Trail_100"
+  },
+  {
+   "number": "100",
+   "where": [
+    "scene 1 voice",
+    "scene 1",
+    "caption"
+   ],
+   "source": "https://www.spokesman.com/stories/1995/apr/23/hard-life-has-made-runners-formidable",
+   "second": "https://en.wikipedia.org/wiki/Leadville_Trail_100"
+  },
+  {
+   "number": "1992",
+   "where": [
+    "scene 1 voice",
+    "scene 1",
+    "scene 2",
+    "caption"
+   ],
+   "source": "https://www.spokesman.com/stories/1995/apr/23/hard-life-has-made-runners-formidable",
+   "second": "https://en.wikipedia.org/wiki/Leadville_Trail_100"
+  },
+  {
+   "number": "1993",
+   "where": [
+    "scene 3 voice",
+    "scene 3",
+    "caption"
+   ],
+   "source": "https://www.spokesman.com/stories/1995/apr/23/hard-life-has-made-runners-formidable",
+   "second": "https://en.wikipedia.org/wiki/Leadville_Trail_100"
+  },
+  {
+   "number": "1995",
+   "where": [
+    "caption"
+   ],
+   "source": "https://www.spokesman.com/stories/1995/apr/23/hard-life-has-made-runners-formidable",
+   "second": "https://en.wikipedia.org/wiki/Leadville_Trail_100"
+  }
+ ],
+ "problems": []
+}
