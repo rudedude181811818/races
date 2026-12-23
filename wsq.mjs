@@ -2,8 +2,8 @@
 // official Western States qualifying list, with the 2027 race date, the qualifying time limit and registration status.
 // Hand facts are only the WSQ table below, copied from https://www.wser.org/qualifying-races/ on Dec 17 2026
 // and re-read in full on Dec 22 2026 (job 745).
-// Dec 23 2026: every row from A to "No Business" read again, twice or more, and compared with all 136 guides (nd-0040-f). The rows after
-// that (N to Z) would not load any more, so for those the Dec 22 reading stands. In those rows Siskiyou Out Back and Worlds End are still open.
+// Dec 23 2026 (nd-0040-f): the rows from A to "No Business" were read again and compared with all 136 guides. The rows after that would not load.
+// For those the Dec 22 reading stands, and every one of them is also on the 2027 list with the same limit. Still open there: Siskiyou Out Back, Worlds End.
 // Everything else (dates, registration, stats) comes from races.facts, so the page keeps itself current.
 import { regType, entrySummary, entryStatus, DAY } from "./entrystatus.mjs";
 
