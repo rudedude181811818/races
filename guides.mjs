@@ -91,7 +91,7 @@ export function splitForPlan(g) {
 
 // 100 Mile Coach box under a how-to guide (front matter "app: yes"), the same box the race guides carry (job 790).
 const appBox = (g, esc, appUrl) => `<div class="card noprint" id="app" style="margin:28px 0"><h2 style="margin-top:0">Turn this overview into your own weekly plan</h2>
-<p>Set your goal race in the 100 Mile Coach app. It builds a week-by-week plan from your current running and the days you can train, then adjusts it when you miss a run or feel great. Free to start on iPhone. The full plan is a paid subscription.</p>
+<p>Set your goal race in the 100 Mile Coach app. It builds a week-by-week plan from your current running and how many days a week you can train, and eases it off after two hard runs. Free to start on iPhone. The full plan is a paid subscription.</p>
 <p style="margin:14px 0 0"><a class="btn" data-ax-app="howto:${esc(g.slug)}" href="${esc(appUrl("howto"))}" rel="noopener">See 100 Mile Coach on the App Store</a></p></div>
 `;
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });

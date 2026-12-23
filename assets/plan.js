@@ -74,11 +74,11 @@
     }
     if (state.app && state.app.code) {
       html = '<div class="card best noprint" style="margin-bottom:24px"><h2 style="margin:0 0 6px;font-size:18px">Your bonus: 3 months of 100 Mile Coach premium, free</h2>' +
-        '<p>100 Mile Coach is our iPhone app: it adapts your training as you go and has a coach you can ask anything. Tap below on your iPhone to claim it (one use).</p>' +
+        '<p>100 Mile Coach is our iPhone app: it builds your next plan week by week, eases it off after two hard runs, and has a coach for your training questions (up to 15 messages a day and 60 in 7 days). Tap below on your iPhone to claim it (one use).</p>' +
         '<p style="margin:12px 0"><a class="btn" href="' + esc(state.app.url) + '">Redeem 3 months free</a></p>' +
         '<p class="note">Or open the App Store, tap your photo, then "Redeem Gift Card or Code" and enter <b>' + esc(state.app.code) + '</b>. After 3 months it renews at the normal yearly price unless you cancel in Settings.</p></div>' + html;
     }
-    html += '<h2 class="noprint">Keep training with 100 Mile Coach</h2><p class="noprint">Want the plan to adapt as you train? <a href="https://apps.apple.com/app/id6773119878?pt=128939698&amp;ct=kit&amp;mt=8">Get 100 Mile Coach</a>.</p>' +
+    html += '<h2 class="noprint">Keep training with 100 Mile Coach</h2><p class="noprint">Want a week-by-week plan for your next race? <a href="https://apps.apple.com/app/id6773119878?pt=128939698&amp;ct=kit&amp;mt=8">Get 100 Mile Coach</a>.</p>' +
       '<p class="note">Training guidance, not medical advice. Questions or a refund: <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>';
     if (!weeks.length) html = '<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print / save PDF</button></p>' + html;
     root.innerHTML = html;
