@@ -50,7 +50,7 @@ import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs"
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
-import { appLine, hubStart, HUB_APP, APP_LINE, APP_FACT } from "./appline.mjs";
+import { appLine, hubStart, smartBar, janLine, HUB_APP, APP_LINE, APP_FACT } from "./appline.mjs";
 import { clashes, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
@@ -59,7 +59,8 @@ const API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine"
 const ORIGIN = "https://100milesupply.com";
 const BASE = "/races";
 const OUT = process.env.OUT || "out";
-const APP_URL = "https://apps.apple.com/app/id6773119878";
+const APP_ID = "6773119878";
+const APP_URL = `https://apps.apple.com/app/id${APP_ID}`;
 // App Store campaign links (job 237): pt = App Store Connect provider id, ct = campaign (max 40 chars), so App Analytics
 // > Acquisition > Campaigns shows installs per kind of link: "races-nav", "raceguide" (race guides), "howto" (guides/), "races-hub" (the race list), "races-tools" (planner), "podcast" (podcast page and episode notes), "kit" (paid plan page).
 // Apple shows a campaign only after 5 people installed from it, so one token per page never shows up; our own tracker has clicks per page (job 790).
@@ -248,7 +249,7 @@ function page({ title, description, path, body, jsonld = [], extraHead = "", noi
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="${BASE}/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${BASE}/apple-touch-icon.png">
-${noindex ? '<meta name="robots" content="noindex">' : ""}
+${noindex ? '<meta name="robots" content="noindex">' : smartBar({ appId: APP_ID, pt: APP_PT })}
 <meta name="generator" content="100ms-races">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1000"><meta property="og:image:height" content="1500"><meta property="og:site_name" content="100 Mile Supply"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -620,6 +621,7 @@ ${cardPlan(r, rows) ? `<p class="noprint" style="margin:14px 0"><a class="btn gh
 ${signupBox(r.slug, hookBtn)}</div>
 ${RD_KEYS[r.slug] ? `<p class="note noprint" style="margin-top:12px"><b>Help run the ${esc(r.name)}?</b> <a href="${RD_URL}?race=${RD_KEYS[r.slug]}&amp;utm_source=races&amp;utm_medium=guide&amp;utm_content=${esc(r.slug)}">Put a free pace and cutoff calculator for this race on its website</a>, with its aid stations already filled in.</p>` : ""}
 ${planLine(r)}
+${janLine({ esc, today: buildTime.slice(0, 10) })}
 
 ${w ? `<h2>Race-day weather history</h2>
 <div class="grid">

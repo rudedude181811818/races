@@ -17,6 +17,18 @@ export function fitTitle(t, max = MAX_TITLE) {
   return s.length > max ? String(t) : s;
 }
 
+// Guides Google already shows on its first two pages and nobody opens (test 434, Dec 23 2026): a title that names what runners look for.
+// Each part of a title is only said while the race's own data has it; otherwise the guide falls back to the normal title below.
+// Read about Jan 21 2027. Lost? Take the line out and the old title is back.
+const hasCutoffs = (rows) => rows.slice(0, -1).some((a) => a.cutoff && a.mile > 0);
+const hasCrew = (rows) => rows.some((a) => /\bcrew\b/i.test(String(a.name).replace(/no crew/gi, "")));
+const TITLES = {
+  "high-lonesome-100": (y, r, rows) => isLottery(r) && hasCutoffs(rows) && `High Lonesome 100 ${y}: Lottery Tickets, Wait List, Cutoffs`,
+  "wasatch-100": (y, r, rows) => isLottery(r) && hasCutoffs(rows) && `Wasatch 100 ${y}: Lottery Dates, Cutoffs, Aid Stations`,
+  "gorge-waterfalls-100k": (y, r, rows) => hasCutoffs(rows) && hasCrew(rows) && `Gorge Waterfalls 100K ${y}: Cutoffs, Aid Stations, Crew`,
+  "zion-100": (y, r, rows) => hasCrew(rows) && `Zion Ultras 100 Mile ${y}: Aid Stations, Crew and Pacers`,
+};
+
 /**
  * Title of a race guide. A stored title that only says "Bear 100 Race Guide" gets what the page really has (lottery, cutoffs, aid
  * stations); every title gets the year of the edition when it fits. rows: aidRows(r); name: shortName(r).
@@ -24,11 +36,13 @@ export function fitTitle(t, max = MAX_TITLE) {
 export function guideTitle(r, name, rows, brand = " | 100 Mile Supply") {
   let t = String(r.content?.title || name).replace(brand, "").trim();
   const year = guideYear(r), has = (y) => !y || t.includes(y);
+  const picked = year && TITLES[r.slug]?.(year, r, rows);
+  if (picked) return picked;
   // Nothing after the race's name but a label: "Race Guide", "Training Plan & Course Guide", "2027 Race Guide".
   const rest = t.startsWith(name) ? t.slice(name.length) : null;
   if (rest != null && /^[\s(]*(?:20\d\d\)?\s*)?(?:(?:Race|Course|Training) Guide|Training Plan|Guide|\s|&|and\b)*(?:20\d\d)?$/.test(rest)) {
     const named = name;
-    const parts = [isLottery(r) ? "Lottery" : "", "Course", rows.slice(0, -1).some((a) => a.cutoff && a.mile > 0) ? "Cutoffs" : "", rows.length ? "Aid Stations" : "", "Training Plan"].filter(Boolean);
+    const parts = [isLottery(r) ? "Lottery" : "", "Course", hasCutoffs(rows) ? "Cutoffs" : "", rows.length ? "Aid Stations" : "", "Training Plan"].filter(Boolean);
     let best = "";
     for (const lead of [`${named}${year ? ` ${year}` : ""} Race Guide: `, `${named}${year ? ` ${year}` : ""}: `]) {
       if (best) break;

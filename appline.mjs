@@ -17,3 +17,13 @@ export const HUB_APP = { on: APP_LINE.on && process.env.HUB_APP !== "off", check
 export const hubStart = ({ esc, appUrl, scoreUrl, scoreText }) => !HUB_APP.on ? "" : `<div class="capture noprint hubstart"><p><b>Picked a race, or still wondering if you can?</b></p>
 <p><a href="${esc(scoreUrl)}">${esc(scoreText)}</a><br>Three questions about your running, free, no email. An estimate, not a promise.</p>
 ${appLine({ esc, appUrl, ct: "races-hub", label: "hub:app", lead: "Training for one of these races?" })}</div>`;
+
+// Apple's own install bar at the top of Safari on an iPhone (test 431, job 1151, Dec 23 2026). Safari draws it above the page, so it covers nothing;
+// other browsers and Android ignore the tag. Only on pages people can find in search, never on the paid plan, help or thank-you pages. It goes off with APP_LINE too.
+// SWITCH IT OFF: set on to false (or build with SMART_BAR=off).
+export const SMART_BAR = { on: APP_LINE.on && process.env.SMART_BAR !== "off", check: "2027-03-31" };
+export const smartBar = ({ appId, pt }) => !SMART_BAR.on ? "" : `<meta name="apple-itunes-app" content="app-id=${appId}, affiliate-data=pt=${pt}&amp;ct=smartbanner">`;
+
+// "100 miles in January" (test 436): one line on every race guide while there is still time to join in. Gone by itself after the last day.
+export const JAN100 = { until: "2027-01-10", url: "https://100mile.ai-systems.cc/100-miles-in-january/?utm_source=races&utm_medium=guide&utm_campaign=jan100" };
+export const janLine = ({ esc, today }) => today > JAN100.until ? "" : `<p class="note noprint" style="margin-top:12px"><b>New Year:</b> run 100 miles in January. <a href="${esc(JAN100.url)}">Free day-by-day plan and tracker</a>, no sign-up.</p>`;

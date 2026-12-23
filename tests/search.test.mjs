@@ -21,6 +21,20 @@ test("guide titles: a bare one says what the page has, and only that; all get th
   for (const d of ["2026-08-20", null]) assert.doesNotMatch(guideTitle(race("Ute 100 Race Guide", { edition_date: d }), "Ute 100", AID), /20\d\d/, "no year once the race is run or without a date");
   for (const t of ["Ute 100 Race Guide", "A Race With A Really Long Name That Goes On 100 Mile Race Guide", "Umstead 100 Race Guide: Course, Training and Race Day, Weather"]) assert.ok(guideTitle(race(t), t.split(" Race Guide")[0], AID).length <= 60 || t.length > 55, t);
 });
+test("the five retitled pages (test 434) name what runners look for, only while the race's data has it", () => {
+  const crew = [{ name: "Creek (crew)", mile: 15, cutoff: "Sat 11:00 AM" }, { name: "Finish", mile: 100, cutoff: "36 h limit" }], none = crew.map((a) => ({ ...a, name: a.name.replace("(crew)", "(no crew)") }));
+  const t = (slug, rows, o = {}) => guideTitle(race(`${slug} Race Guide`, { slug, ...o }), slug, rows);
+  assert.equal(t("high-lonesome-100", crew, { type: "lottery" }), "High Lonesome 100 2027: Lottery Tickets, Wait List, Cutoffs");
+  assert.equal(t("wasatch-100", crew, { type: "lottery" }), "Wasatch 100 2027: Lottery Dates, Cutoffs, Aid Stations");
+  assert.equal(t("gorge-waterfalls-100k", crew), "Gorge Waterfalls 100K 2027: Cutoffs, Aid Stations, Crew");
+  assert.equal(t("zion-100", crew), "Zion Ultras 100 Mile 2027: Aid Stations, Crew and Pacers");
+  for (const s of ["high-lonesome-100", "wasatch-100", "gorge-waterfalls-100k", "zion-100"]) {
+    assert.ok(t(s, crew, { type: "lottery" }).length <= 60, s);
+    assert.match(t(s, crew, { type: "lottery", edition_date: "2026-08-20" }), /Race Guide/, `${s}: no old year once the race is run`);
+  }
+  assert.match(t("wasatch-100", crew), /Race Guide/, "no lottery, no lottery title"); assert.match(t("wasatch-100", [], { type: "lottery" }), /Race Guide/, "no cutoffs, no cutoff title");
+  for (const s of ["gorge-waterfalls-100k", "zion-100"]) assert.match(t(s, none), /Race Guide/, "'no crew' is not a crew point");
+});
 test("long titles lose list items, long descriptions end on a real word", () => {
   assert.equal(fitTitle("Leadville 100 Crew Sheet: Crew Stops, Shuttles, Cutoffs and Pacer Rules"), "Leadville 100 Crew Sheet: Crew Stops, Shuttles, Cutoffs");
   assert.equal(fitTitle("Running Ultras in the Cold: How to Stay Warm, Fed, and Moving"), "Running Ultras in the Cold: How to Stay Warm, Fed", "no comma left behind");
