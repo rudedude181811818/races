@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 case "$DB" in *supabase*) echo "not on the live database"; exit 1;; esac
+rows=$(mktemp); trap 'rm -rf "$rows"' EXIT
 q() { psql "$DB" -v ON_ERROR_STOP=1 -qAtX "$@"; }
 is() { if [[ "$2" == $3 ]]; then echo "ok   $1"; else echo "FAIL $1: got '$2', wanted '$3'"; exit 1; fi; }
 # The live tables, only the columns that are used.
@@ -11,7 +12,7 @@ q -c "create table reel_jobs (id bigserial primary key, name text unique, config
       create table ig_post_scores (id int, views int, at_48h boolean default true, format text default '3d-v1');
       create role anon; create role authenticated; alter default privileges grant all on tables to anon; alter default privileges grant execute on functions to anon"
 q -f reels/bot/autofeed.sql; q -f reels/bot/autofeed.sql
-python3 reels/bot/script.py rows > /tmp/reel-rows.sql; q -f /tmp/reel-rows.sql; q -f /tmp/reel-rows.sql
+python3 reels/bot/script.py rows > "$rows"; q -f "$rows"; q -f "$rows"
 day="(now() at time zone 'America/Chicago')::date"
 post() { q -c "insert into social_posts (source_video_id, status, scheduled_for, experiment, source) values ('$1', '${4:-queued}', ($day + $2 + time '$3') at time zone 'America/Chicago', jsonb_build_object('race_slug', '${5:-}'), '${6:-100mc-clip}')"; }
 seen() { q -c "with p as (insert into social_posts (source_video_id, status, scheduled_for, published_at, experiment) values ('old', 'published', now() - interval '9 days', now() - interval '9 days', '$2') returning id) insert into ig_post_scores select id, $1 from p"; }
