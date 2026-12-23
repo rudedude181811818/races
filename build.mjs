@@ -322,12 +322,24 @@ function signupHook(r, rows) {
   return `<b>Get the ${name} pace chart by email:</b> ${what}.${then} Free.`;
 }
 
+// What the table on the buyer's page (assets/plan.js) can show for this race: only as much as the race has published.
+export function kitTimes(r) {
+  const rows = aidRows(r), stops = rows.filter((a) => Number(a.mile) > 0).length, cut = rows.some((a) => a.cutoff && !/h limit$/i.test(a.cutoff));
+  if (stops < 2) return "your times at the mile marks (this race has no station list yet)";
+  return `your time at ${r.facts?.aid_list_note ? "the stations we know" : "each aid station"}${cut ? " and what you have to spare before the cutoffs" : ""}`;
+}
+// A kit somebody could really have bought, word for word, so a buyer sees what the money gets. It comes from the shop (setting kit_sample), and nothing is shown without it.
+function kitSample() {
+  const s = offers?.kit?.sample, k = s?.kit; if (!s?.race || !k) return "";
+  const parts = [["Pacing", k.pacing], ["Fueling and hydration", k.fueling], ["Crew", k.crew]].filter(([, l]) => Array.isArray(l) && l.length);
+  return parts.length ? `<details><summary>See a real one: from the ${esc(s.race)} kit</summary>${parts.map(([h, l]) => `<h4>${h}</h4><ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}<p class="note">Copied from a finished kit as it is. Yours is written for your race.</p></details>` : "";
+}
 // The kit on its own, for guides where the plan is already offered next to the calculator.
 function kitOnly(r) {
   const kit = buyLink("kit", r.slug);
   return kit ? `<div class="card"><h3>${esc(shortName(r))} Race Day Kit</h3><div class="price">${esc(offers.kit.price)}</div>
-<p>For runners who are already trained. It is part of the race plan, so don't buy both.</p><ul><li>Pacing plan by aid station with cutoff buffers</li><li>Fueling and hydration for the race-day weather</li><li>Drop bag, crew and gear checklists</li><li>Night running notes if you'll be out after dark</li></ul>
-<a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a><p class="note">30-day no-questions refund: email support@100milesupply.com.</p></div>` : "";
+<p>For runners who are already trained. It is part of the race plan, so don't buy both.</p><ul><li>${kitTimes(r)[0].toUpperCase() + kitTimes(r).slice(1)}, for any goal you type</li><li>Fueling and hydration for the race-day weather</li><li>Drop bag, crew and gear checklists</li><li>Night running notes if you'll be out after dark</li></ul>
+${kitSample()}<a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a><p class="note">Ready a few minutes after you pay, in your browser and by email. You pay once, for this one race. 30-day no-questions refund: email support@100milesupply.com.</p></div>` : "";
 }
 function offerBlock(r) {
   const plan = buyLink("plan", r.slug), kit = buyLink("kit", r.slug);
@@ -462,11 +474,19 @@ const planBoxFor = (r) => {
 };
 const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Training Guide|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+\(?20\d\d\)?$/, "").trim() || r.name;
 // Race-specific 100 Mile Coach app box (job 237). Links carry ct=raceguide (App Analytics) and data-ax-app (click tracker label).
-function appCta(r) {
+// Which product for whom (Dec 23 2026): one race with a date = the race plan, on any phone. Running all year with an iPhone = the app. The app is iPhone only,
+// so an Android phone never gets its button. withPlan: this guide sells the plan above, so the two stand next to each other and the reader can tell them apart.
+export const NO_IPHONE = `<script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>`;
+function appCta(r, withPlan) {
   const n = shortName(r), d = r.facts?.distance_label;
   const when = r.edition_date && !r.date_estimated ? fmtDate(r.edition_date) : null;
   const info = [d, when].filter(Boolean).join(", ");
-  return `<div class="card noprint" id="app" style="margin-top:28px"><h2 style="margin-top:0">Build your ${esc(n)} training plan in the 100 Mile Coach app</h2>
+  if (withPlan) return `${NO_IPHONE}<style>.android #app .ios{display:none}#app .droid{display:none}.android #app .droid{display:block}</style><div class="card noprint" id="app" style="margin-top:28px"><h2 style="margin-top:0">The race plan or our app?</h2>
+<p><b>Training for ${esc(n)}, and that's it:</b> take the race plan. You pay ${esc(offers.plan.price)} once, and it works on any phone, on a computer and on paper. <a href="#plan">See its first two weeks, free</a>.</p>
+<p class="ios"><b>Running all year, with an iPhone:</b> take 100 Mile Coach. It builds a week-by-week plan from your current running and how many days a week you can train, for the goal race you set, and eases it off after two hard runs. The app is free to download. The full plan needs a paid subscription; the App Store shows the price before you pay.</p>
+<p class="droid">Our app, 100 Mile Coach, is for iPhone only, so on this phone the race plan is the one for you.</p>
+<p class="ios" style="margin:14px 0 0"><a class="btn ghost" data-ax-app="${esc(r.slug)}" href="${esc(appUrl("raceguide"))}" rel="noopener">See the iPhone app</a></p></div>`;
+  return `${NO_IPHONE}<style>.android #app{display:none}</style><div class="card noprint" id="app" style="margin-top:28px"><h2 style="margin-top:0">Build your ${esc(n)} training plan in the 100 Mile Coach app</h2>
 <p>Set ${esc(n)}${info ? ` (${esc(info)})` : ""} as your goal race. 100 Mile Coach builds a week-by-week plan from your current running and how many days a week you can train, and eases it off after two hard runs. The iPhone app is free to download. The full plan needs a paid subscription; the App Store shows the price before you pay.</p>
 <p style="margin:14px 0 0"><a class="btn" data-ax-app="${esc(r.slug)}" href="${esc(appUrl("raceguide"))}" rel="noopener">Get the app for ${esc(n)}</a></p></div>`;
 }
@@ -507,7 +527,7 @@ function racePage(r0, all) {
   const calcData = planData(r, rows), faq = realFaq(c.faq), { crew, rest } = splitCrew(faq), gear = gearSection(r);
   const has = { "must-do": mustDo(r).length > 0, cutoffs: !!(rows.length || f.aid_list_note), entry: !!(f.registration || f.entry), crew: crew.length > 0, gear: !!gear };
   // The true two-week sample and its offer, only once the shop delivers exactly that plan (planoffer.mjs).
-  const sample = offerOn(offers) ? planSection(r, { BASE, esc, shortName, offers, later: FIRST_WEEK.on ? weekLink(BASE, r.slug, "guide_plan") : "" }) : "";
+  const sample = offerOn(offers) ? planSection(r, { BASE, esc, shortName, offers, buyLink, times: kitTimes(r), later: FIRST_WEEK.on ? weekLink(BASE, r.slug, "guide_plan") : "" }) : "";
   const dist = distGroup(r), distPath = groups.get(dist.slug)?.items.length >= 2 ? `${BASE}/distance/${dist.slug}/` : "", statePath = states.get(r.state)?.length >= 2 ? `${BASE}/state/${r.state.toLowerCase()}/` : "";
   const up = (href, text) => (href ? `<a href="${href}" style="color:inherit;text-decoration:none">${esc(text)}</a>` : esc(text));
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };
@@ -626,7 +646,7 @@ ${related.length ? `<div class="noprint"><h2>Similar races</h2><p class="note">P
 <h2 class="noprint">Ran ${esc(r.name)}?</h2>
 <p class="noprint">Finished or DNF, tell the next runner how it went: the hardest moment, one tip, and what you ate. <a href="${STORY_URL}?race=${encodeURIComponent(r.slug)}">Share your race report</a>.</p>
 
-${appCta(r)}
+${appCta(r, !!sample && sample.includes('id="yp-form"'))}
 <script src="${BASE}/assets/pace.js?v=${buildTime.slice(0, 10)}" defer></script>
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>${sample ? ["firstweek", "planmaker", "planview", "planoffer"].map((f) => `<script src="${BASE}/assets/${f}.js?v=${buildTime.slice(0, 10)}" defer></script>`).join("") : ""}`;
   return page({
@@ -852,10 +872,10 @@ for (const [from, to] of Object.entries(MOVED)) {
 writeDir(`${BASE}/plan`, page({
   title: "Your race plan | 100 Mile Supply", description: "Your race plan.", path: `${BASE}/plan/`, noindex: true,
   body: `<section class="hero"><div class="kicker">Your race plan</div><h1 id="plan-title">Building your plan…</h1>
-<p class="sub" id="plan-sub">This usually takes about a minute. Keep this page open; it updates on its own.</p></section>
+<p class="sub" id="plan-sub">This usually takes a few minutes. This page updates on its own.</p></section>
 <div id="plan-root"></div>
-<script>window.RACES_API=${JSON.stringify(API)};</script>
-<script src="${BASE}/assets/firstweek.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/planmaker.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/planview.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/plan.js?v=${buildTime.slice(0, 10)}" defer></script>`,
+<script>window.RACES_API=${JSON.stringify(API)};window.RACES_BASE=${JSON.stringify(BASE)};</script>
+<script src="${BASE}/assets/firstweek.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/planmaker.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/planview.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/pace.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/plan.js?v=${buildTime.slice(0, 10)}" defer></script>`,
 }));
 
 writeDir(`${BASE}/legal`, page({

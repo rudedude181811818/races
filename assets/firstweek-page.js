@@ -49,13 +49,13 @@
     }
     if (can && DATA.plan) {
       var span = weeks(w.paid.weeks) + " to race day, starting Monday, " + F.nice(w.paid.start);
-      if (close) card(!free, esc(D.name) + " Race Plan, " + esc(DATA.plan.price), "Every day written out for " + span + ". Built around the hours you can train and this course, with the race day kit, a calendar file and a print version. " + (w.paid.start === w.start && !DATA.plan.sample ? "Its first week is this same week, so follow one or the other. " : "") + "You pay once. 30-day refund, no questions.",
+      if (close) card(!free, esc(D.name) + " Race Plan, " + esc(DATA.plan.price), "Every day written out for " + span + ". Built from what you run now and this course, with the race day kit, a calendar file and a print version. " + (w.paid.start === w.start && !DATA.plan.sample ? "Its first week is this same week, so follow one or the other. " : "") + "You pay once. 30-day refund, no questions.",
         DATA.plan.sample ? '<a class="btn' + (free ? " ghost" : "") + '" href="' + BASE + esc(slug) + "/?" + esc(new URLSearchParams([["miles", few(number("miles"))], ["long", number("long") ? few(number("long")) : ""], ["days", el("days").value], ["goal", goal() ? P.dur(goal()) : ""]].filter(function (x) { return x[1]; }))) + '#plan">See its first two weeks, free</a>'
           : '<a class="btn' + (free ? " ghost" : "") + '" data-ax-buy="plan" rel="nofollow" href="' + buy(DATA.plan) + '">Get the race plan</a>');
       else card(false, "Not yet: the " + esc(DATA.plan.price) + " race plan", "It covers the last " + weeks(w.paid.weeks) + " before the race, so its first day is Monday, " + F.nice(w.paid.start) + ". You don't need it until then. Print this week and save this page's address.",
         '<a class="btn ghost" href="' + BASE + esc(slug) + '/#plan">See what is in it</a>');
     }
-    if (w.status !== "rest" && w.status !== "past" && w.weeks !== 0) card(can && !free && !(close && DATA.plan), "Keep going in the 100 Mile Coach app", "An iPhone app that builds the weeks after this one and eases them off after two hard runs. The download is free. Following the full plan takes a paid subscription; the App Store shows the price before you pay.",
+    if (!/Android/i.test(navigator.userAgent) && w.status !== "rest" && w.status !== "past" && w.weeks !== 0) card(can && !free && !(close && DATA.plan), "Keep going in the 100 Mile Coach app", "An iPhone app that builds the weeks after this one and eases them off after two hard runs. The download is free. Following the full plan takes a paid subscription; the App Store shows the price before you pay.",
       '<a class="btn ghost" data-ax-app="first-week" rel="noopener" href="' + esc(DATA.app) + '">See the app</a>');
     if ((w.status === "rest" || w.weeks === 0) && w.status !== "past" && DATA.kit) card(false, "Already entered? Race Day Kit, " + esc(DATA.kit.price), "Not training: pacing by aid station, food and drink for the usual weather, drop bags, gear and night notes for " + esc(D.name) + ". You pay once. 30-day refund.",
       '<a class="btn ghost" data-ax-buy="kit" rel="nofollow" href="' + buy(DATA.kit) + '">Get the race day kit</a>');

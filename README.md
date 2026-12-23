@@ -67,6 +67,14 @@ says when a race is too soon, and offers only what fits. No email, no request. *
 The shop refuses the same plans at checkout. `assets/planview.js` draws a week, the overview and the notes for the guide and the buyer's page, so the week a visitor sees is the week a buyer gets.
 `planoffer.mjs` puts the free weeks, one real later week and the offer after the pace calculator, but only when the export says `offers.plan.maker` is at least that version. **Switch it off:** `on: false` in `planoffer.mjs`, or the shop setting `plan_maker` = `off`.
 
+## After paying, and which product for whom
+
+The buyer's page (`assets/plan.js`) works out the arrival time and the time to spare at each station for a goal the runner can change. It reads the stations from the race guide's own `calc-data`,
+so it can't disagree with the guide. `kitTimes()` in `build.mjs` words the promise by what the race has published: many races have no station list. If the shop sends `mail`, the page shows where the link
+goes and points at common typing mistakes. If the shop sends `offers.kit.sample`, guides show that finished kit before anyone pays.
+**One rule:** training for one race with a date = the race plan, on any phone. Running all year with an iPhone = the app. An Android phone never gets an App Store button on a guide.
+What a visitor typed stays in the tab (`sessionStorage`, `yp:<slug>`); nothing is sent.
+
 ## What search results show
 
 `search.mjs` works out titles, descriptions and the tables on `/races/distance/` and `/races/state/` from the race data. A guide whose stored title only says "X Race Guide"
