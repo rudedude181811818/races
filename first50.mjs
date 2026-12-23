@@ -13,7 +13,8 @@ const NOT_FOR_FIRST = /^invitational|must first have a finish in one of/i;
 const QUALIFIER = /must have (finished|completed)|runners must have completed|you must have finished|needs? a (50|qualif)|qualifying (race )?finish (is )?required|must qualify/i;
 
 const r1 = (n) => Math.round(n * 10) / 10;
-const pace = (min) => `${Math.floor(min)}:${String(Math.round((min % 1) * 60)).padStart(2, "0")}`;
+// Seconds are cut, not rounded, like paceText in search.mjs: the limit is never shown slower than it is, and 12.995 is not "12:60".
+export const pace = (min) => { const s = Math.floor(min * 60 + 1e-6); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
 function score(r, h) {
   const f = r.facts || {}, dist = Number(f.distance_mi || r.distance_mi);

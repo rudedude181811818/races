@@ -42,6 +42,8 @@ seconds (or as long as the server asks), then stops with one clear error line. A
 ## Finish and cutoff planner
 
 `/races/planner/` (`planner.mjs`, `assets/planner.js`) and the calculator on every guide (`assets/race.js`) share one file of maths and warnings, `assets/pace.js`.
+A US race that runs through 2:00 AM on a daylight saving Sunday gets a `shift` (`clockShift` in `planner.mjs`): times of day move, time to a cutoff is never given an extra hour, and a note says so.
+`tests/pace.realraces.test.mjs` checks 12 real races against sums made outside this code.
 The stations of all races are written into the page when it is built, so it needs no database. The year of a list comes from the source notes (`listYear`).
 
 ## Runner tools

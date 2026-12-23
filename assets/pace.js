@@ -1,6 +1,6 @@
 // Pace and cutoff maths, shared by the calculator on every race guide (race.js), the planner page (planner.js) and the tests.
 // No page access and no network: RacePace.plan(race, {goal, fade, start}) gives the rows to show. Times are in minutes.
-// race = { distance, start, date, limit, aids: [{name, mile, cutoff}], partial, est, past, year, raceYear } (planner.mjs planData()).
+// race = { distance, start, date, limit, aids: [{name, mile, cutoff}], partial, est, past, year, raceYear, shift } (planner.mjs planData()).
 (function (root) {
   "use strict";
   var DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"], DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], DAY = 1440;
@@ -29,7 +29,9 @@
 
   // The last row is the finish when it is named so or sits at the full distance. A listed finish wins over the nominal distance
   // (102.5 miles in a "100-miler" of 101.8), so the goal time is the time at the finish line.
-  function isFinish(D) { var a = D.aids[D.aids.length - 1]; return !!a && (/\bfinish\b/i.test(a.name) || a.mile >= D.distance - 0.3); }
+  // A water stop just before the line (Speedgoat: mile 30.9 of 31.1) is not the finish.
+  function atLine(a, distance) { return a.mile >= distance - 0.3 && !(a.mile < distance && /\bwater\b/i.test(a.name || "")); }
+  function isFinish(D) { var a = D.aids[D.aids.length - 1]; return !!a && (/\bfinish\b/i.test(a.name) || atLine(a, D.distance)); }
   function length(D) { return isFinish(D) ? D.aids[D.aids.length - 1].mile : D.distance; }
 
   // Published start: { at: minutes after midnight or null, dow: 0-6 or null }. When several starts are listed (early start, waves,
@@ -66,6 +68,13 @@
     });
   }
 
+  // Daylight saving: D.shift = { at: minutes after 0:00 on race day when the clocks change, by: 60 (forward) or -60 (back) }, only on races that run through it.
+  // wall() turns race minutes into what a clock on the course shows. A start after the change (a later wave) is already on the new time.
+  function wall(D, begin, el) { var t = begin + el, c = D.shift; return c && begin < c.at && t >= c.at ? t + c.by : t; }
+  // Race minutes until a cutoff given as a time of day. Forward: the lost hour is gone. Back: races differ on whether the extra hour counts
+  // for runners, so it is not given away; the buffer on screen is never longer than the real one.
+  function until(D, begin, at) { var c = D.shift; return at - begin - (c && c.by > 0 && begin < c.at && at >= c.at ? c.by : 0); }
+
   // Share of the finish time used up at a share x of the distance. fade = how much longer the second half takes, in percent.
   // The pace drifts slower in a straight line from start to finish: pace(x) = a(1 + kx), with k set so that half 2 / half 1 = 1 + fade/100.
   function share(x, fade) { var s = 1 + (fade || 0) / 100, k = 4 * (s - 1) / (3 - s); return (x + k * x * x / 2) / (1 + k / 2); }
@@ -79,12 +88,12 @@
 
   /** opt: { goal: minutes, fade: percent, start: minutes after midnight (default: the published start) } */
   function plan(D0, opt) {
-    var D = D0.aids.length ? D0 : { distance: D0.distance, start: D0.start, date: D0.date, limit: D0.limit, aids: marks(D0) };
+    var D = D0.aids.length ? D0 : { distance: D0.distance, start: D0.start, date: D0.date, limit: D0.limit, shift: D0.shift, aids: marks(D0) };
     var st = start(D), begin = opt.start != null ? opt.start : st.at, len = length(D), cuts = cutoffs(D, begin), latest = null;
     var rows = D.aids.map(function (a, i) {
-      var part = share(a.mile / len, opt.fade), el = opt.goal * part, c = cuts[i], by = !c ? null : c.after != null ? c.after : begin != null ? c.at - begin : null;
+      var part = share(a.mile / len, opt.fade), el = opt.goal * part, c = cuts[i], by = !c ? null : c.after != null ? c.after : begin != null ? until(D, begin, c.at) : null;
       if (by != null && part > 0) latest = latest == null ? by / part : Math.min(latest, by / part);
-      return { i: i, name: a.name, mile: a.mile, mark: !!a.mark, cutoff: a.cutoff || null, elapsed: el, clock: begin == null ? "" : clock(begin + el, st.dow), by: by, ahead: by == null ? null : by - el };
+      return { i: i, name: a.name, mile: a.mile, mark: !!a.mark, cutoff: a.cutoff || null, elapsed: el, clock: begin == null ? "" : clock(wall(D, begin, el), st.dow), by: by, ahead: by == null ? null : by - el };
     }).filter(function (r) { return r.mile > 0; });
     var timed = rows.filter(function (r) { return r.ahead != null; });
     return { rows: rows, start: begin, dow: st.dow, length: len, pace: opt.goal / len, timed: timed.length, missed: timed.filter(late),
@@ -110,6 +119,9 @@
     if (p.unread && p.start != null) out.push("A cutoff without a time next to it could not be worked out. Read it as the race wrote it.");
     if (p.start == null) out.push("We do not have a start time for this race. " + (canType ? "Type yours" : "Set yours in the planner") + " to see times of day" + (cut ? " and how far ahead of the cutoffs you are" : "") + ".");
     else { var y = /\b(20\d\d) (?:edition|schedule|waves|athlete guide)/.exec(D.start || ""); if (y && year && Number(y[1]) < year) out.push("The start time we have is from " + y[1] + ". Change it if yours is different."); }
+    var turn = p.start != null && D.shift && p.start < D.shift.at ? D.shift : null;
+    if (turn) out.push("The clocks go " + (turn.by < 0 ? "back" : "forward") + " an hour at 2:00 AM on Sunday" + (D.est ? " if the race is on the expected date" : ", during this race") + ". Times of day after that are already on the new time. " +
+      (cut ? "Ask the race if its cutoffs after the change " + (turn.by < 0 ? "include the extra hour. We do not count on it." : "move too. We count one hour less.") : "The time limit counts race hours, not the clock on the wall."));
     if (/\bwave/i.test(D.start || "")) out.push("This race starts in waves. Set your own start time, and check which cutoffs go with your wave.");
     return out;
   }
@@ -132,7 +144,7 @@
   function goal(s) { var m = /^\s*(\d{1,3})(?:\s*[:h]\s*(\d{1,2})?)?\s*$/i.exec(s || ""); if (!m || Number(m[2] || 0) > 59) return null; return Number(m[1]) * 60 + Number(m[2] || 0) || null; }
   function hhmm(min) { return two(Math.floor(min / 60)) + ":" + two(min % 60); }
 
-  root.RacePace = { plan: plan, notes: notes, verdict: verdict, ahead: ahead, start: start, cutoffs: cutoffs, share: share, dur: dur, clock: clock, goal: goal, hhmm: hhmm,
+  root.RacePace = { plan: plan, notes: notes, verdict: verdict, ahead: ahead, start: start, cutoffs: cutoffs, share: share, dur: dur, clock: clock, wall: wall, atLine: atLine, goal: goal, hhmm: hhmm,
     fades: [[0, "No slowdown"], [10, "A little: second half 10% longer"], [20, "Some: second half 20% longer"], [30, "A lot: second half 30% longer"], [50, "Hard night: second half 50% longer"]],
     startGoal: function (D) { return D.limit ? Math.floor(D.limit * 0.93) * 60 : null; } };
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -32,11 +32,25 @@ export function listYear(f, raceYear) {
   return years.length ? Math.max(...years) : null;
 }
 
+// US daylight saving starts on the second Sunday of March and ends on the first Sunday of November, both at 2:00 AM. Arizona and Hawaii never change.
+// No US state on file = no shift, because other countries change on other days.
+const NO_DST = new Set(["AZ", "HI"]);
+const sunday = (year, month, n) => Date.UTC(year, month, 1 + ((7 - new Date(Date.UTC(year, month, 1)).getUTCDay()) % 7) + 7 * (n - 1));
+/** The clock change a race runs through, as { at: minutes after 0:00 on race day, by }, or null. hours = the time limit, or a safe guess. */
+export function clockShift(r, startAt, hours) {
+  if (!r.edition_date || !/^[A-Z]{2}$/.test(r.state || "") || NO_DST.has(r.state) || (r.country && !/^(?:us|usa|united states)$/i.test(r.country))) return null;
+  const day = Date.parse(`${r.edition_date.slice(0, 10)}T00:00:00Z`), year = Number(r.edition_date.slice(0, 4)), begin = startAt ?? 360;
+  for (const [t, by] of [[sunday(year, 2, 2), 60], [sunday(year, 10, 1), -60]]) { const at = (t - day) / 60000 + 120; if (begin < at && begin + hours * 60 > at) return { at, by }; }
+  return null;
+}
+
 /** What the calculator needs to know about one race. rows = aidRows(r). */
 export function planData(r, rows) {
   const f = r.facts, raceYear = r.edition_date ? Number(r.edition_date.slice(0, 4)) : null;
+  const distance = Number(f.distance_mi || r.distance_mi || 0), limit = Number(f.time_limit_hours) || null, start = f.start_time || null;
+  const shift = clockShift(r, P.start({ start, date: r.edition_date, limit, distance, aids: rows }).at, limit || distance / 2.5);
   return {
-    distance: Number(f.distance_mi || r.distance_mi || 0), start: f.start_time || null, date: r.edition_date || null, limit: Number(f.time_limit_hours) || null,
+    distance, start, date: r.edition_date || null, limit, ...(shift ? { shift } : {}),
     aids: rows.map((a) => ({ name: a.name, mile: a.mile, cutoff: a.cutoff || null })),
     ...(f.aid_list_note ? { partial: 1 } : {}), ...(r.date_estimated ? { est: 1 } : {}), ...(r.edition_date && r.edition_date < DAY ? { past: 1 } : {}),
     year: rows.length ? listYear(f, raceYear || 9999) : null, raceYear,
