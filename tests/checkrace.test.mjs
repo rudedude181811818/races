@@ -48,6 +48,6 @@ test("the built guides: one note each, after the sign-up box and before the cour
     assert.equal(html.split('id="check-race"').length, isRead(r) ? 1 : 2, r.slug);
     if (!isRead(r)) assert.ok(i > html.indexOf('class="capture') && i < html.indexOf("<h2>The course</h2>"), r.slug);
   }
-  assert.match(words(read(out, "bear-100/index.html")), /Check these with the race: refund and deferral rules, required and banned gear, and forms and check-in times/);
+  assert.match(words(read(out, "bear-100/index.html")), /Check these with the race: refund and deferral rules, required and banned gear, and forms and check-in times\. This guide may be incomplete or out of date on these\./);
   assert.ok(!read(out, "index.html").includes('id="check-race"'));
 });

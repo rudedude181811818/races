@@ -31,5 +31,5 @@ export function checkRaceNote(r, { esc }) {
   if (isRead(r) || !/^https?:\/\//.test(r.website || "")) return "";
   const qualifies = /qualif/i.test(JSON.stringify([r.facts?.entry, r.content?.faq]) || "");
   const list = asks().filter((k) => k !== "qualifier" || qualifies).map((k) => WORDS[k]), last = list.pop();
-  return `<p class="note" id="check-race"><b>Check these with the race:</b> ${esc(list.length ? `${list.join(", ")}, and ${last}` : last)}. Our guides miss these most often, and we have not double-checked them for this race yet. <a href="${esc(r.website)}" rel="nofollow noopener" target="_blank">Race website</a></p>`;
+  return `<p class="note" id="check-race"><b>Check these with the race:</b> ${esc(list.length ? `${list.join(", ")}, and ${last}` : last)}. This guide may be incomplete or out of date on these. <a href="${esc(r.website)}" rel="nofollow noopener" target="_blank">Race website</a></p>`;
 }
