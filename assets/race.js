@@ -10,7 +10,12 @@
       var email = form.email.value.trim();
       fetch(API + "?route=subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email, slug: form.dataset.slug || "" }) })
         .then(function (r) { return r.json(); })
-        .then(function (j) { msg.textContent = j.ok ? (form.dataset.slug ? "Sent! Check your inbox in a few minutes (and your promotions folder)." : "You're on the list.") : "That email didn't work. Try again?"; if (j.ok) { form.reset(); if (window.axEv) window.axEv("signup", (/test/i.test(email) ? "test:" : "") + (form.dataset.slug ? "race:" + form.dataset.slug : (form.dataset.src || "race:index"))); if (window.msPlanOffer) window.msPlanOffer(email, msg, form.dataset.slug || form.dataset.src || "race:index"); } })
+        .then(function (j) {
+          // the engine says in words why nothing was sent (already on the list, unsubscribed, an error on our side)
+          msg.textContent = j.say || (j.ok ? (form.dataset.slug ? "Sent! Check your inbox in a few minutes (and your promotions folder)." : "You're on the list.") : j.error === "bad email" ? "That email didn't work. Try again?" : "Something went wrong. Try again in a minute.");
+          if (!j.ok || j.already) return; // no second sign-up is counted for somebody who is on the list
+          form.reset(); if (window.axEv) window.axEv("signup", (/test/i.test(email) ? "test:" : "") + (form.dataset.slug ? "race:" + form.dataset.slug : (form.dataset.src || "race:index"))); if (window.msPlanOffer) window.msPlanOffer(email, msg, form.dataset.slug || form.dataset.src || "race:index");
+        })
         .catch(function () { msg.textContent = "Something went wrong. Try again in a minute."; });
     });
   });
