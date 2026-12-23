@@ -9,6 +9,7 @@ import { refusal, usableRaces, skippedRaces, offerKeys, lastCount, lastOffers } 
 import { raceDay, prices } from "./sitecheck.mjs";
 import { readJson, stop } from "./readdb.mjs";
 import { cleanRace, sourceNote } from "./racetext.mjs";
+import { correct } from "./corrections.mjs";
 import { oddsBlock } from "./lotteryodds.mjs";
 import { backupLine } from "./backup.mjs";
 import { fitTitle, fitDesc, guideTitle, guideDesc, realFaq, compareBlock, listDesc } from "./search.mjs";
@@ -100,7 +101,7 @@ async function loadExport() {
   } catch (e) { stop(`Not publishing, the live site stays as it is. ${e.message}`); }
 }
 const data = await loadExport();
-const races = usableRaces(data).map(cleanRace);
+const races = usableRaces(data).map((r) => cleanRace(correct(r, (l) => console.log(`::warning::${l}`))));
 if (skippedRaces(data).length) console.log(`::warning::No page for ${skippedRaces(data).join(", ")}: the export has no title or no facts for it`);
 for (const l of guideWarnings(races, (r) => r.slug === "western-states-100" || isWsQualifier(r.slug))) console.log(`::warning::Guide check. ${l}`);
 const offers = data.offers || {};

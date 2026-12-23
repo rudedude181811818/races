@@ -1,6 +1,7 @@
 // 2027 registration and lottery calendar: one hub page built from every published guide's facts.
 // Status and grouping come from entrystatus.mjs (stored word + the race's own dates). No dates are invented.
 import { regType, entrySummary, entryStatus, DAY } from "./entrystatus.mjs";
+import { moreOpenings } from "./corrections.mjs";
 
 const TYPES = {
   lottery: { label: "Lottery or application", order: 0, intro: "Enter a lottery or apply in a set window. Most windows for 2027 races run December to January, so check these first." },
@@ -42,6 +43,15 @@ export function registrationPage(races, h) {
 ${list.map(row).join("\n")}
 </tbody></table></div>`).join("\n");
 
+  // Races we have no guide for, so nobody misses their opening day (corrections.mjs).
+  const more = moreOpenings(DAY, races.map(shortName));
+  const moreTable = more.length ? `<h2 id="more">More ultras opening soon (${more.length})</h2>
+<p>We have no guide for these yet, but their entry opens in the next weeks. Each one links to its sign-up page.</p>
+<div style="overflow-x:auto"><table class="regtable"><thead><tr><th>Race</th><th>2027 race date</th><th>Registration window</th><th>How to get in</th></tr></thead><tbody>
+${more.map((m) => `<tr data-dist="more"><td><a href="${esc(m.url)}" rel="nofollow noopener" target="_blank"><b>${esc(m.name)}</b></a><br><small>${esc(m.distance)} · ${esc(m.place)}</small></td>
+<td>${esc(fmtDate(m.date))}</td><td>${m.opens < DAY ? "Opened" : "Opens"} ${esc(fmtDate(m.opens))}${m.closes ? `<br>Closes ${esc(fmtDate(m.closes))}` : ""}</td><td>${esc(m.note)} <small>Checked ${esc(fmtDate(m.checked))}.</small></td></tr>`).join("\n")}
+</tbody></table></div>` : "";
+
   // The dates people come for, in the first lines: the lotteries that end soonest (worked out again at each build).
   const next = byType.get("lottery").filter((r) => entryStatus(r).closes >= DAY).slice(0, 3);
   const nextLine = next.length ? `<p class="sub" id="next-deadlines"><b>Closing next:</b> ${next.map((r) => `<a href="${BASE}/${esc(r.slug)}/#entry">${esc(shortName(r))}</a> on ${esc(fmtDate(entryStatus(r).closes))}`).join(", ")}.</p>` : "";
@@ -61,15 +71,16 @@ ${nextLine}
 <div class="capture noprint"><p><b>Don't miss a lottery window.</b> Get an email when we add races and when registration news changes for the races we cover.</p>${signupBox("", "Remind me", "hub:registration:top")}</div>
 ${calLinks("reg", "<b>Follow these dates in your calendar.</b> It updates itself when we re-check a race:")}</section>
 <p class="noprint"><b>Missed a lottery?</b> <a href="${BASE}/100-mile-races-still-open-2027/">See the 100-mile races still open for 2027</a>.</p>
-<p class="meta">${Object.entries(CHIPS).filter(([k]) => counts[k]).map(([k, t]) => `<a class="chip" href="#${k}">${t} (${counts[k]})</a>`).join("")}</p>
+<p class="meta">${Object.entries(CHIPS).filter(([k]) => counts[k]).map(([k, t]) => `<a class="chip" href="#${k}">${t} (${counts[k]})</a>`).join("")}${more.length ? `<a class="chip" href="#more">More opening soon (${more.length})</a>` : ""}</p>
 <p class="noprint"><label for="regdist">Distance: </label><select id="regdist"><option value="">All distances</option>${dists.map((g) => `<option value="${esc(g.slug)}">${esc(g.label)}</option>`).join("")}</select></p>
 ${sections}
+${moreTable}
 <h2>Questions</h2>
 ${faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n")}
 ${tablePath ? `<p class="noprint"><b>Run a club, blog or newsletter?</b> <a href="${BASE}${tablePath}">Put these entry dates on your own site</a>: embed the table, copy it or download it, free.</p>\n` : ""}<div class="card capture noprint" style="margin-top:20px"><p><b>Training for one of these?</b> Each guide has the course, cutoffs, aid station gaps and a pace chart. Leave your email and we'll send registration reminders and new guides.</p>${signupBox("", "Remind me", "hub:registration:end")}</div>
 <p class="note">We're independent and not affiliated with any race. Details can change; the official race website always takes priority.</p>
 <style>.addcal{display:inline-flex;align-items:center;min-height:40px;font-weight:700}.regtable td{vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}.regtable th{text-align:left;padding:8px;color:var(--muted);font-weight:600}.regtable td:first-child{min-width:150px}.regtable td:nth-child(2),.regtable td:nth-child(3){white-space:nowrap}@media (max-width:560px){.regtable thead{display:none}.regtable tr{display:block;border-top:1px solid var(--line);padding:8px 0}.regtable td{display:block;border:0;padding:3px 0;white-space:normal!important}}</style>
-<script>(function(){var s=document.getElementById("regdist");if(!s)return;s.addEventListener("change",function(){var v=s.value;document.querySelectorAll(".regtable tbody tr").forEach(function(tr){tr.style.display=!v||tr.dataset.dist===v?"":"none"});if(window.axEv)window.axEv("filter","reg:"+(v||"all"))})})();</script>
+<script>(function(){var s=document.getElementById("regdist");if(!s)return;s.addEventListener("change",function(){var v=s.value;document.querySelectorAll(".regtable tbody tr").forEach(function(tr){tr.style.display=!v||tr.dataset.dist===v||tr.dataset.dist==="more"?"":"none"});if(window.axEv)window.axEv("filter","reg:"+(v||"all"))})})();</script>
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
 
   return page({
