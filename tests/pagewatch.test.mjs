@@ -146,3 +146,9 @@ test("the workflow can only write the readings: no issue, no mail, no secret, on
   assert.deepEqual(yml.match(/git push .*/g), ["git push -q origin HEAD:page-watch"]);
   assert.doesNotMatch(fs.readFileSync(new URL("../pagewatch/watch.mjs", import.meta.url), "utf8"), /api\.github\.com|method:/);
 });
+test("fund-raising totals are not reported, real fees are, and a change in words alone is marked as weak", () => {
+  assert.equal(second("<p>$2,189 raised</p><p>Goal: $65,000</p><p>Entry fee $1,795</p>", "<p>$3,004 raised</p><p>Goal: $70,000</p><p>Entry fee $1,795</p>").job, null);
+  assert.match(second("<p>Entry fee $1,795</p>", "<p>Entry fee $1,895</p>").job.title, /^Race page changed/);
+  assert.match(second("<p>Transfers are not allowed</p>", "<p>Transfers are allowed</p>").job.title, /^Perhaps only new wording/);
+  assert.match(second("<p>Warm hat required</p>", "<p>Warm hat and whistle required</p>").job.title, /^Race page changed/);
+});

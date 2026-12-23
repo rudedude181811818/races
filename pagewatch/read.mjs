@@ -83,8 +83,14 @@ export function rules(html) {
   return [...out.values()];
 }
 
+// Fund-raising totals and prize money grow by themselves. No entry fee on our list is this high.
+const TOTAL = 2000;
+const counts = (key) => !(key.match(/\$[\d.]+/g) ?? []).some((x) => Number(x.slice(1)) >= TOTAL);
+/** A key with a number, or about gear. The others ("fees no refunds") hold only rule words, and a reworded sentence can change them. */
+export const firm = (key) => /^gear |[\d$]/.test(key);
+
 /** What changed between the saved keys and a new reading. Moved or reworded lines with the same facts are no change. */
 export function compare(oldKeys, now) {
   const before = new Set(oldKeys), after = new Set(now.map((r) => r.key));
-  return { added: now.filter((r) => !before.has(r.key)), removed: [...before].filter((k) => !after.has(k)) };
+  return { added: now.filter((r) => counts(r.key) && !before.has(r.key)), removed: [...before].filter((k) => counts(k) && !after.has(k)) };
 }
