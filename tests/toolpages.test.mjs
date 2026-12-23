@@ -1,7 +1,7 @@
 // The three runner tools (toolpages.mjs): start dates follow the race data, and links to guides that are not built become text.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { planStart, startRaces, TOOLS, TOOL_FILES } from "../toolpages.mjs";
+import { planStart, SCORE_URL, startRaces, TOOLS, TOOL_FILES } from "../toolpages.mjs";
 import { build, has, read } from "./helpers.mjs";
 import { fixture } from "./fixtures/export.mjs";
 
@@ -27,6 +27,7 @@ test("start dates come from the race data, in the table and in the picker", () =
   assert.match(read(later.out, START), /var R=\[\];/);
 });
 test("tools and their files are built and linked from the front page and the guides page", () => {
+  for (const f of ["index.html", "guides/index.html"]) assert.ok(read(now.out, f).includes(`href="${SCORE_URL.replace(/&/g, "&amp;")}"`), `${f} links the free score`);
   for (const [p] of TOOLS) for (const f of ["index.html", "guides/index.html"]) assert.ok(read(now.out, f).includes(`href="/races${p}"`), `${f} ${p}`);
   for (const [p] of TOOL_FILES) assert.ok(has(now.out, p.slice(1)), p);
   const s = read(now.out, "100-mile-race-finish-rates/index.html");
