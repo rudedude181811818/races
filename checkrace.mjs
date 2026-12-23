@@ -1,0 +1,35 @@
+// "Check these with the race": a short note on every guide that has not been read a second time against the race's own pages.
+// On Dec 23 2026, 42 guides were read that way. These are the kinds of facts and how many were wrong, out of date or missing:
+// [checked, not right]. The guides were not picked at random (races in our videos, and guides a check had named), so treat the shares as rough.
+export const FOUND = {
+  date: [38, 0], start: [40, 2], cutoffs: [42, 7], price: [35, 1], entry: [32, 3], crew: [33, 6], drop_bags: [22, 3],
+  refund: [36, 21], gear: [28, 12], forms: [17, 11], qualifier: [14, 5],
+};
+/** A kind is named in the note when at least a third of what we checked was not right. */
+export const LIMIT = 1 / 3;
+export const asks = (found = FOUND) => Object.keys(found).filter((k) => found[k][1] / found[k][0] >= LIMIT);
+export const WORDS = {
+  refund: "refund and deferral rules", gear: "required and banned gear", forms: "forms and check-in times", qualifier: "whether a finish counts as a qualifier",
+};
+
+// Guides read a second time -> how many facts.must_do entries they have once that reading's corrections are live.
+// With fewer, the corrections are not in yet and the note stays. After reading another guide: put its corrections live and add it here.
+export const READ = {
+  "american-river-50": 5, "antelope-island-buffalo-run-50": 3, "badwater-135": 2, "black-canyon-100k": 2, "bull-run-run-50": 4, "canyons-100": 3,
+  "chuckanut-50k": 5, "co-canal-100": 3, "collegiate-peaks-50": 3, "georgia-death-race": 4, "gorge-waterfalls-100k": 3, "hardrock-100": 2,
+  "hellbender-100": 3, "hurt-100": 4, "ice-age-trail-50": 2, "javelina-jundred": 1, "lake-martin-50": 2, "lake-sonoma-50": 4, "leadville-100": 1,
+  "manitous-revenge": 2, "massanutten-mountain-trails-100-mile-run-mmt-100": 3, "miwok-100k-trail-race": 4, "moab-240": 5, "pikes-peak-ascent": 4,
+  "pikes-peak-marathon": 4, "quad-rock-50": 2, "rocky-raccoon-100": 5, "run-rabbit-run-100": 3, "salt-flats-100": 3, "san-diego-100": 5,
+  "sean-obrien-100k": 2, "siskiyou-out-back-100k": 1, "superior-100": 4, "tunnel-hill-100": 4, "umstead-100": 3, "wasatch-100": 4,
+  "way-too-cool-50k": 3, "white-river-50-mile-endurance-run": 3, "worlds-end-100k": 3, "zion-100": 4, "zumbro-100": 4,
+};
+export const isRead = (r) => (Object.hasOwn(READ, r.slug) && (Array.isArray(r.facts?.must_do) ? r.facts.must_do.length : 0) >= READ[r.slug])
+  // Guides from the newer writer carry an answer, or "looked and not found", with a source for each of these.
+  || ["refund", "gear", "forms"].every((k) => r.facts?.rules?.[k] && "answer" in r.facts.rules[k] && /^https?:\/\//.test(r.facts.rules[k].source_url ?? ""));
+
+export function checkRaceNote(r, { esc }) {
+  if (isRead(r) || !/^https?:\/\//.test(r.website || "")) return "";
+  const qualifies = /qualif/i.test(JSON.stringify([r.facts?.entry, r.content?.faq]) || "");
+  const list = asks().filter((k) => k !== "qualifier" || qualifies).map((k) => WORDS[k]), last = list.pop();
+  return `<p class="note" id="check-race"><b>Check these with the race:</b> ${esc(list.length ? `${list.join(", ")}, and ${last}` : last)}. Our guides miss these most often, and we have not double-checked them for this race yet. <a href="${esc(r.website)}" rel="nofollow noopener" target="_blank">Race website</a></p>`;
+}
