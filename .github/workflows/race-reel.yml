@@ -13,8 +13,9 @@ on:
 permissions:
   contents: write
   actions: write
+# The queue renders one at a time. A run for one named job has its own lane, so several can render side by side.
 concurrency:
-  group: race-reel
+  group: race-reel-${{ inputs.job || 'queue' }}
   cancel-in-progress: false
 jobs:
   render:
@@ -56,12 +57,18 @@ jobs:
         run: |
           gh release view reels >/dev/null 2>&1 || gh release create reels --title "Rendered race Reels" --notes "Working files for reels/bot. Not a software release." --latest=false
           for f in out/*.mp4; do [ -e "$f" ] && gh release upload reels "$f" --clobber; done
-          cp out/*.json done/; cp out/*.jpg done/ 2>/dev/null || true
-          cd done
-          git init -q; git checkout -q -b reel-out
-          git config user.name "race-guides-bot"; git config user.email "race-guides-bot@users.noreply.github.com"
-          git add -A; git commit -q -m "Reel status"
-          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" reel-out
+          # Add only our own files to the newest reel-out, and try again if another run was faster.
+          git config --global user.name "race-guides-bot"; git config --global user.email "race-guides-bot@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for try in 1 2 3 4 5 6; do
+            rm -rf pub
+            if ! git clone -q --depth 1 --branch reel-out "$url" pub; then git init -q -b reel-out pub; fi
+            cp out/*.json pub/; cp out/*.jpg pub/ 2>/dev/null || true
+            git -C pub add -A; git -C pub commit -q --allow-empty -m "Reel status"
+            if git -C pub push -q "$url" HEAD:reel-out; then exit 0; fi
+            sleep $((try * 5))
+          done
+          echo "::error::The status files could not be saved on reel-out"; exit 1
       - if: steps.next.outputs.work == 'true' && github.ref == 'refs/heads/main'
         name: Check for the next job
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/race-reel.yml/dispatches -f ref=main

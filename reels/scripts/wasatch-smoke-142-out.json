@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "course": "wasatch-100",
+ "format": "weather",
+ "use_by": "2027-09-01",
+ "facts": [
+  {
+   "claim": "2022: 297 runners started, only 155 reached the finish within 36 hours, so 142 did not. The 52% finish rate was the lowest in 34 years. 105 degrees in the Salt Lake Valley on the Wednesday before the race, 2 days before the Friday start, thick wildfire smoke in the valleys",
+   "source": "https://wasatch100.com/history/smoke-n-hot-race/",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "First came the heat. Then came the smoke.",
+   "from": "Brighton",
+   "to": "Point Supreme",
+   "yaw": [
+    215,
+    180
+   ],
+   "hour": [
+    17.4,
+    18.4
+   ],
+   "dist": [
+    7800,
+    6000
+   ],
+   "lines": [
+    [
+     "First the HEAT.",
+     130
+    ],
+    [
+     "Then the SMOKE.",
+     130,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "stat",
+   "say": "A hundred and five degrees in the valley, two days before the start.",
+   "number": 105,
+   "size": 300,
+   "from": "Desolation Lake",
+   "to": "Scotts",
+   "yaw": [
+    300,
+    270
+   ],
+   "hour": [
+    16.6,
+    17.6
+   ],
+   "lines": [
+    [
+     "degrees in the valley",
+     84
+    ],
+    [
+     "two days before",
+     84
+    ]
+   ]
+  },
+  {
+   "type": "field",
+   "say": "Wasatch, twenty twenty-two. Two hundred and ninety-seven started. A hundred and forty-two did not make it.",
+   "start": 297,
+   "finish": 155,
+   "started": "started in 2022",
+   "finished": "finished in 2022",
+   "yaw": [
+    0,
+    6
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "It was the lowest finish rate in thirty-four years.",
+   "label": "Soldier Hollow",
+   "yaw": [
+    222,
+    246
+   ],
+   "hour": [
+    16.2,
+    17.3
+   ],
+   "lines": [
+    [
+     "Lowest finish rate",
+     108
+    ],
+    [
+     "in 34 years",
+     140,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Would you still have started?",
+   "hold": 0.4,
+   "lines": [
+    [
+     "Would you still",
+     130
+    ],
+    [
+     "have started?",
+     140,
+     1
+    ]
+   ]
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Facts: wasatch100.com. Smoke is not shown.",
+ "post": {
+  "hook": "First the heat. Then the SMOKE. 142 people did not finish.",
+  "caption": "First the heat. Then the SMOKE. 142 people did not finish. Would you still have started?\n\nWasatch Front 100, Utah, 2022\n105 degrees in the Salt Lake Valley two days before the start\nWildfire smoke in the valleys\n297 started, 155 finished inside 36 hours\nThat was 52%, the lowest in 34 years\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from wasatch100.com. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
+  "first_comment": "Would you still have started?",
+  "cta": "app"
+ }
+}

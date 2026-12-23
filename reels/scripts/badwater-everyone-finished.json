@@ -1,0 +1,164 @@
+{
+ "version": 1,
+ "course": "badwater-135",
+ "format": "who makes it",
+ "use_by": "2027-07-01",
+ "facts": [
+  {
+   "claim": "1991: 14 starters, 14 finishers (100%). 1996: 23 starters, 14 finishers (61%), so 9 did not finish, five years later",
+   "source": "https://www.badwater.com/?p=6",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "The race is 135 miles and starts at -282 ft",
+   "source": "https://www.badwater.com/event/badwater-135/",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "One year, everybody finished this race. Everybody.",
+   "from": "Lone Pine",
+   "to": "Whitney Portal",
+   "yaw": [
+    262,
+    236
+   ],
+   "hour": [
+    6.0,
+    7.2
+   ],
+   "dist": [
+    8600,
+    6600
+   ],
+   "up": [
+    2000,
+    1500
+   ],
+   "lines": [
+    [
+     "One year,",
+     130
+    ],
+    [
+     "EVERYBODY",
+     150,
+     1
+    ],
+    [
+     "finished this.",
+     120
+    ]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "And it runs a hundred and thirty-five miles, out of Death Valley.",
+   "at": "Towne Pass",
+   "label": "Towne Pass",
+   "yaw": [
+    200,
+    250
+   ],
+   "hour": [
+    7.0,
+    8.0
+   ],
+   "lines": [
+    [
+     "Badwater 135",
+     146
+    ],
+    [
+     "miles, on foot",
+     124,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "stat",
+   "say": "Nineteen ninety-one. Fourteen started, and fourteen finished.",
+   "number": 14,
+   "size": 330,
+   "from": "Panamint Springs",
+   "to": "Father Crowley",
+   "yaw": [
+    250,
+    290
+   ],
+   "hour": [
+    17,
+    17.9
+   ],
+   "lines": [
+    [
+     "started in 1991",
+     84
+    ],
+    [
+     "All 14 finished",
+     84
+    ]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "Five years later, twenty-three started. Nine of them did not finish.",
+   "label": "Whitney Portal",
+   "yaw": [
+    262,
+    284
+   ],
+   "hour": [
+    16.6,
+    18.0
+   ],
+   "dist": [
+    6400,
+    8600
+   ],
+   "up": [
+    2000,
+    2900
+   ],
+   "lines": [
+    [
+     "1996: 23 started",
+     116
+    ],
+    [
+     "9 didn't finish",
+     134,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "So, was it luck?",
+   "hold": 0.4,
+   "lines": [
+    [
+     "So, was it",
+     140
+    ],
+    [
+     "luck?",
+     170,
+     1
+    ]
+   ]
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. Facts: badwater.com results.",
+ "post": {
+  "hook": "One year, EVERYBODY finished this race.",
+  "caption": "One year, EVERYBODY finished this race. So, was it luck?\n\nBadwater 135, California\n1991: 14 started, 14 finished\n1996: 23 started, 14 finished\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from the results list on badwater.com. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
+  "first_comment": "So, was it luck?",
+  "cta": "app"
+ }
+}

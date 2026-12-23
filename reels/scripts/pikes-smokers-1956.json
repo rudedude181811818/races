@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "course": "pikes-peak-marathon",
+ "format": "race story",
+ "use_by": "2027-09-10",
+ "facts": [
+  {
+   "claim": "1956: a doctor challenged cigarette smokers to race him up and down Pikes Peak",
+   "source": "https://www.pikespeakmarathon.org/history.html",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "1956: 11 non-smokers and 3 smokers started, about 14 people. 4 finished, all non-smokers. The doctor, 56, was third. One smoker reached the top and stopped there. Some accounts give 13 or 16 starters. No smoker finished: 0 of 3",
+   "source": "https://results.pikespeakmarathon.org/archive/1956.htm",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "The summit is 14,115 ft up",
+   "source": "https://www.pikespeakmarathon.org/course-info.html",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "In nineteen fifty-six, a doctor dared smokers to race him up this mountain.",
+   "from": "Barr Camp",
+   "to": "Summit",
+   "yaw": [
+    250,
+    215
+   ],
+   "hour": [
+    6.4,
+    7.6
+   ],
+   "dist": [
+    7800,
+    6000
+   ],
+   "up": [
+    2500,
+    1800
+   ],
+   "lines": [
+    [
+     "He dared SMOKERS",
+     112
+    ],
+    [
+     "to race him",
+     120
+    ],
+    [
+     "up this.",
+     150,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "Pikes Peak, in Colorado. To the top, and all the way back down.",
+   "sub": "Today's course shown",
+   "yaw": [
+    240,
+    258
+   ],
+   "hour": [
+    7.6,
+    8.8
+   ],
+   "start_label": "Manitou Springs",
+   "lines": [
+    [
+     "Pikes Peak",
+     150
+    ],
+    [
+     "Marathon, 1956",
+     118,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "Three smokers started. One made it to the top, and stopped there.",
+   "at": "Summit",
+   "label": "Pikes Peak, 14,115 ft",
+   "yaw": [
+    320,
+    270
+   ],
+   "hour": [
+    8.8,
+    9.8
+   ],
+   "dist": [
+    7600,
+    5600
+   ],
+   "up": [
+    2100,
+    1500
+   ],
+   "lines": [
+    [
+     "3 smokers started",
+     110
+    ],
+    [
+     "1 reached the top",
+     110,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "Eleven non-smokers started. Four finished. The doctor was one of them.",
+   "label": "Manitou Springs",
+   "yaw": [
+    222,
+    266
+   ],
+   "hour": [
+    16.6,
+    18.0
+   ],
+   "dist": [
+    6000,
+    8800
+   ],
+   "up": [
+    1600,
+    2700
+   ],
+   "lines": [
+    [
+     "Smokers: 0 finished",
+     104
+    ],
+    [
+     "Non-smokers: 4",
+     122,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Would you have taken the dare?",
+   "hold": 0.4,
+   "lines": [
+    [
+     "Would you take",
+     124
+    ],
+    [
+     "the dare?",
+     150,
+     1
+    ]
+   ]
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Facts: pikespeakmarathon.org, 1956 results.",
+ "post": {
+  "hook": "A doctor dared SMOKERS to race him up Pikes Peak.",
+  "caption": "A doctor dared SMOKERS to race him up Pikes Peak. Would you have taken the dare?\n\nPikes Peak Marathon, Colorado, 1956\n3 smokers started, 0 finished\n11 non-smokers started, 4 finished\nThe doctor was 56. He came third\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from pikespeakmarathon.org and its 1956 results page. Accounts of the number of starters differ a little. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
+  "first_comment": "Would you have taken the dare?",
+  "cta": "app"
+ }
+}
