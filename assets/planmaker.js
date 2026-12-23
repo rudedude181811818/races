@@ -91,7 +91,7 @@
       // inOther: this week holds the other race. recover: the days after it. Then two weeks to get back to full miles.
       if (build && rb && g2 < 0 && !recover && g2 >= -rest2.back - 14) base = Math.min(base, seen * (g2 >= -rest2.back - 7 ? 0.7 : 0.85));
       if (inOther && rb >= today && od > Math.max.apply(null, longs) * 1.9 && !out.why) out.why = "other";
-      var last = build && i === B - 1 && !recover && !inOther, b2b = build && !easy && !last && !recover && !inOther && !(back && i < 8) && ultra && d >= 45 && n > 3 && i >= 4 && slot === 1, first = i < Math.max(2, Math.round(B * 0.3));
+      var last = build && i === B - 1 && !recover && !inOther, soon2 = g2 >= 7 && g2 <= 10, b2b = build && !easy && !last && !recover && !inOther && !(g2 >= 7 && g2 <= 12) && !(back && i < 8) && ultra && d >= 45 && n > 3 && i >= 4 && slot === 1, first = i < Math.max(2, Math.round(B * 0.3));
       var recent = Math.max.apply(null, longs.slice(-(i < 3 ? i + 1 : Math.min(4, i)))), L;
       if (rb && !recover && !inOther && g2 < 0 && g2 >= -rest2.back - 7) { var had = Math.max(bigLong, known); recent = Math.max(recent, 5 - g2 <= 30 ? Math.min(had * 0.65, Math.max(od / 2, Math.min(od, had))) : R.miles / 3); } // back to long runs after the recovery weeks, not from zero
       if (build) L = Math.min(Math.max(recent * LIMITS.long + 0.25, recent + 0.5), top, top * (b2b ? 0.8 : slot === 0 || ultra === false ? 1 : 0.8), base * (easy ? 0.35 : b2b ? 0.38 : !first ? LIMITS.share : n >= 6 ? 0.33 : 0.45), easy ? recent * 0.7 : Infinity);
@@ -108,7 +108,7 @@
       wk.phase = !toRace ? "Race" : !build ? "Taper" : easy ? "Easier week" : first ? "Base" : i >= B - Math.max(2, Math.round(B * 0.3)) ? "Peak" : "Build";
 
       // One harder session a week, matched to the course. None in an easier week, in race week, or for a runner who is hurt.
-      if (!easy && toRace && !recover && !(back && i < 3) && R.hurt !== 1 && run[q] && each >= 2) run[q].text = session(wk.phase, toRace, i);
+      if (!easy && toRace && !recover && !soon2 && !(back && i < 3) && R.hurt !== 1 && run[q] && each >= 2) run[q].text = session(wk.phase, toRace, i);
       if (L && toRace) run[5].text = longText(wk.phase, i, L, toRace, last, b2b, easy);
 
       // Race week, and any day close to a race that is not on a weekend.
@@ -131,13 +131,13 @@
         else list.push(DAYS[k] + ": Rest" + ((k === 0 || (k === 2 && n < 5)) && toRace > 1 && !recover && !inOther ? ", or 15 to 20 min of strength: step-ups, squats, calf raises, planks" : ""));
       }
       wk.miles = Math.round(total * (inOther ? 10 : 2)) / (inOther ? 10 : 2); if (!inOther) seen = Math.max(seen, wk.miles); wk.long = sat; wk.days = list; longs.push(sat);
-      if (inOther) wk.phase = "Other race"; else if (recover && toRace) wk.phase = "Recover";
+      if (inOther) wk.phase = "Other race"; else if (recover && toRace) wk.phase = "Recover"; else if (soon2 && build) wk.phase = "Easier week"; // the other race is early next week
       if (build) bigLong = Math.max(bigLong, sat);
       // Climbing: from a quarter of the race's feet per mile up to 85% of it, never a big jump. Without hills it is on a treadmill or stairs, so less of it.
       var full = rate * wk.miles * (build ? 0.25 + 0.6 * (B > 1 ? i / (B - 1) : 1) : 0.4), cap = R.hills ? 14000 : 1000 + 2000 * (B > 1 ? Math.min(1, i / (B - 1)) : 1);
       if (rate >= 30 && toRace) { full = Math.min(full, cap, !build && bigClimb ? bigClimb * (toRace > 1 ? 0.6 : 0.4) : Infinity, bigClimb ? bigClimb * (easy ? 0.75 : LIMITS.climb) : full); bigClimb = Math.max(bigClimb, full); wk.vert_ft = Math.floor(full / 50) * 50 || null; } else wk.vert_ft = null;
       wk.hours = Math.round(((wk.miles - wk.long - (inOther ? od : 0)) * quick + (wk.long + (inOther ? od * 1.15 : 0)) * pace) / 30) / 2;
-      wk.focus = focus(wk, i, toRace, b2b, last, easy);
+      wk.focus = soon2 && build ? "Rest up for your other race" : focus(wk, i, toRace, b2b, last, easy);
       out.weeks.push(wk);
     }
     var bw = out.weeks.filter(function (w) { return /Base|Build|Peak|Easier/.test(w.phase); }), src = bw.length ? bw : out.weeks;
@@ -192,7 +192,7 @@
       if (N > 3 && ultra && P.long < s.long[0] * 0.85) add("Your longest run: it is " + mi(P.long) + ". First-timers' plans for this distance often reach " + mi(s.long[0]) + ". We stop lower because of " + (HOURS[s.key] * 60 / pace <= P.long + 1 ? "the hours it would take you" : "what you run now and the weeks left") + ", so walk early and often on race day.");
       if (!R.longest) add("Our guess: you didn't give your longest recent run, so we assumed " + mi(down5(known)) + ". If it was shorter, make the first long runs shorter too.");
       if (R.miles / n > LIMITS.weekday) add("Days: " + n + " days can't hold " + R.miles + " miles a week without very long weekday runs, so we stop those at " + LIMITS.weekday + " miles. With one more day you could keep more of your miles.");
-      if (rb && gap(rb, race.date) > 0 && rb >= F.add(start, -rest2.back)) add("Two races: use the first one as a long training run, not a race for time. After it there are " + rest2.rest + " days without running and about " + Math.round(rest2.back / 7) + " easier weeks. If you are still sore or sleep badly after that, take another easy week.");
+      if (rb && gap(rb, race.date) > 0 && rb >= F.add(start, -rest2.back)) add("Two races: use the first one as a long training run, not a race for time. After it, don't run for " + rest2.rest + " days, and keep every run short and easy until day " + rest2.back + ". If you are still sore or sleep badly then, take another easy week.");
       if (older) add("Age: from 50 we add miles more slowly, plan an easier week every third week, and keep two days between the hard session and the long run." + (senior ? " From 65 the steps are smaller again. If you still feel a hard day two days later, take another easy one, and tell your doctor what you are training for." : ""));
       if (!R.hills && hilly) add("No hills near you: do the climbing on a treadmill (1 mile at 10% is 528 ft), a bridge or stairs. The part you can't copy there is the downhill. A few short sessions on any hill, or a treadmill that tilts down, 4 to 6 weeks before the race do the most.");
       if (longDay && ultra) add("Night: " + (race.night ? "this race starts late in the day, so you run tired from the first hours. Start two of your easy runs at the race's start time, and rest in the afternoon on race day. " : "you will probably run in the dark. ") + "Your long runs in the dark are for testing your headlamp, spare battery, warm layer and food.");
@@ -244,7 +244,7 @@
       off = /Base|Build|Peak/.test(w.phase) ? off + 1 : 0; if (off > max) no(w, off + " weeks without an easier one");
       if (/Taper|^Race$/.test(w.phase)) { if (tail != null && sum > tail + 0.5) no(w, "more miles in the taper"); tail = sum; if (w.vert_ft > climb * 0.65 + 50 && climb) no(w, "too much climbing in the taper"); }
       if (w.vert_ft) { if (climb && w.vert_ft > climb * LIMITS.climb + 60) no(w, "a jump in climbing"); climb = Math.max(climb, w.vert_ft); }
-      if (!w.focus || !w.phase) no(w, "no heading");
+      if (!w.focus || !w.phase) no(w, "no heading"); if (/^Two long days/.test(w.focus) && !(sum - sat > 0 && Number((/^Sun: ([\d.]+)/.exec(w.days[6]) || [])[1]) >= sat * 0.4 && sat > 0)) no(w, "the heading promises two long days"); if (/longest run/.test(w.focus) && !sat) no(w, "the heading promises a long run");
     });
     if (raced !== 1) bad.push("race day is there " + raced + " times");
     if (W.length > 3 && toStart - topDay < 12) bad.push("the longest run is " + (toStart - topDay) + " days before the race");
