@@ -1,0 +1,14 @@
+{
+ "id": 13,
+ "name": "2027-01-08-hardrock-average-40-hours-s1",
+ "ok": false,
+ "length_s": 25.5,
+ "lufs": -15.0,
+ "speech_match": 0.0,
+ "heard": "The average finisher of this race is out there for 40 hours.  That is Hardrock in Colorado. You start at 6 a.m. and you get 48 hours. Take more than 40,  and you watch the sun go down twice. Bedeville, another famous 100, closes after 30. Would you",
+ "bytes": 12651961,
+ "problems": [
+  "voice does not match the script at 18.0 s (0%): wrote 'Would you nap, or keep moving?', heard ''",
+  "voice does not match the script at 19.9 s (18%): wrote 'See how ready you are. Search One Hundred Mile Coach, on the App Store.', heard 'would you'"
+ ]
+}

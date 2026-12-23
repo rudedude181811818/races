@@ -1,0 +1,8 @@
+{
+ "id": 20,
+ "name": "2027-01-08-pikes-summit-clock-s3",
+ "ok": false,
+ "problems": [
+  "scene 0: '6 hours 15' runs out of the safe area (0.0 to 4.2 s)"
+ ]
+}
