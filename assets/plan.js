@@ -42,15 +42,17 @@
         if (j.tier === "kit") title.textContent = "Building your race day kit…";
         var done = j.progress.done, all = j.progress.total;
         say((j.tier === "kit" ? "We're writing your kit." : all ? "Written so far: " + done + " of " + all + " weeks." : "We're reading the course and setting up your weeks.") + " This takes a few minutes. It updates on its own, and you'll get an email with the link, so you can also close this page.");
+        if (j.mail && !document.getElementById("sent-to")) { var s = document.createElement("p"); s.id = "sent-to"; s.innerHTML = mail(); sub.insertAdjacentElement("afterend", s); }
       } else if (!j.status && tries > 12) sub.innerHTML = 'Your plan is taking longer to load than it should. This page keeps trying. If you paid, there is no need to pay again. Still nothing in 15 minutes? Email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.';
       setTimeout(poll, tries < 40 ? 5000 : 15000);
     }).catch(function () { if (++tries > 6 && !root.innerHTML) say("We can't reach the server right now. This page keeps trying. If you paid, there is no need to pay again."); setTimeout(poll, 8000); });
   }
 
   function render() {
+    var early = document.getElementById("sent-to"); if (early) early.remove();
     var p = state.plan, r = state.race || {};
     title.textContent = (r.name || "Your race") + (state.tier === "kit" ? " Race Day Kit" : " Race Plan");
-    sub.innerHTML = esc(p.summary || "") + '<br><span class="note">Bookmark this page: it\'s your plan. You can print it or save it as a PDF.</span>';
+    sub.innerHTML = esc(p.summary || "") + '<br><span class="note">Bookmark this page: it\'s your ' + (state.tier === "kit" ? "kit" : "plan") + '. You can print it or save it as a PDF.</span>' + (mail() ? "<br>" + mail() : "");
     var html = "";
     var weeks = p.weeks || [];
     if (weeks.length) {
@@ -63,14 +65,14 @@
       if (canRemake()) html = remakeForm() + html;
     }
     var k = p.kit || {};
-    html += "<h2>Race Day Kit</h2>";
+    html += '<h2>Race Day Kit</h2><div id="pt" style="margin-bottom:10px"></div>';
     [["Pacing", k.pacing], ["Fueling and hydration", k.fueling], ["Drop bags", k.drop_bags], ["Gear", k.gear], ["Crew", k.crew], ["Running at night", k.night]].forEach(function (s) {
       if (s[1] && s[1].length) html += '<div class="card" style="margin-bottom:10px"><h3>' + s[0] + "</h3>" + list(s[1]) + "</div>";
     });
     if (r.aid_stations && r.aid_stations.length) {
-      html += '<h2>Aid stations</h2><div class="scroll" role="group" aria-label="Aid stations, scrolls sideways" tabindex="0"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th>Cutoff</th></tr></thead><tbody>' +
+      html += '<div id="aid-plain"><h2>Aid stations</h2><div class="scroll" role="group" aria-label="Aid stations, scrolls sideways" tabindex="0"><table><thead><tr><th>Aid station</th><th class="n">Mile</th><th>Cutoff</th></tr></thead><tbody>' +
         r.aid_stations.map(function (a) { return "<tr><td>" + esc(a.name) + '</td><td class="n">' + esc(a.mile) + "</td><td>" + esc(a.cutoff || "—") + "</td></tr>"; }).join("") +
-        '</tbody></table></div><p class="note">As published by the race; always check the official participant guide before race day.</p>';
+        '</tbody></table></div><p class="note">As published by the race; always check the official participant guide before race day.</p></div>';
     }
     if (state.app && state.app.code) {
       html = '<div class="card best noprint" style="margin-bottom:24px"><h2 style="margin:0 0 6px;font-size:18px">Your bonus: 3 months of 100 Mile Coach premium, free</h2>' +
@@ -78,10 +80,10 @@
         '<p style="margin:12px 0"><a class="btn" href="' + esc(state.app.url) + '">Redeem 3 months free</a></p>' +
         '<p class="note">Or open the App Store, tap your photo, then "Redeem Gift Card or Code" and enter <b>' + esc(state.app.code) + '</b>. After 3 months it renews at the normal yearly price unless you cancel in Settings.</p></div>' + html;
     }
-    html += '<h2 class="noprint">Keep training with 100 Mile Coach</h2><p class="noprint">Want a week-by-week plan for your next race? <a href="https://apps.apple.com/app/id6773119878?pt=128939698&amp;ct=kit&amp;mt=8">Get 100 Mile Coach</a>.</p>' +
+    html += '<h2 class="noprint">Your next race</h2><p class="noprint">Another race after this one? <a href="' + (window.RACES_BASE || "/races") + '/">Find its guide</a>: each race needs its own plan. If you run all year and have an iPhone, <a href="https://apps.apple.com/app/id6773119878?pt=128939698&amp;ct=kit&amp;mt=8">get 100 Mile Coach</a>.</p>' +
       '<p class="note">Training guidance, not medical advice. Questions or a refund: <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>';
     if (!weeks.length) html = '<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print / save PDF</button></p>' + html;
-    root.innerHTML = html;
+    root.innerHTML = html; times();
     if (weeks.length) {
       var input = document.getElementById("race-date");
       var unit = document.getElementById("unit"), UNIT = "ms_unit:" + sid, made = !!(p.notes || (weeks[0] && weeks[0].miles != null)); // older plans are free text, which has no kilometres
@@ -118,6 +120,7 @@
       if (o.miles == null || !made.weeks.length) { if (!quiet) el("say").textContent = o.miles == null ? "Type how much you run in a week as a number, like 25." : "There are no weeks left to plan before this race date."; return false; }
       if (why === "hurt") { el("say").textContent = "Don't train on an injury. Stop the plan, see a doctor or physical therapist, and make your weeks again when you can run easy without pain. If you want your money back, just email us."; return false; }
       if (why === "check") { el("say").textContent = "These numbers make a plan that did not pass our own check, so we kept the one you had. Look at the numbers once more, or write to support@100milesupply.com."; return false; }
+      if (why === "goal") { el("say").textContent = "Your goal time below is over the race's limit of " + race.limit + " hours. Change it first, then make your weeks again."; return false; }
       use(made); el("undo").hidden = false;
       el("say").textContent = "Made again for " + (metric ? window.PlanMaker.textKm(o.miles + " miles") : o.miles + " miles") + " a week, from " + window.FirstWeek.nice(made.start) + ". " + ({ soon: "From these miles there is not enough time to be ready for this race. These weeks are safe to follow, but we'd move to a later race. If you want your money back, just email us.", late: "Less than 4 weeks are left, so this is an easy build-down, not training.", few: "Build up to regular running first. If you want your money back, just email us.", base: "From these miles the plan does not get you ready for this race. Use it to build a base and pick a shorter race first. If you want your money back, just email us.", other: "Your other race is too close to this one, or much longer than your recent runs. These weeks are only safe if you skip one of them.", young: "We don't make plans for runners under 18. Please ask a coach and a doctor. If you want your money back, just email us." }[why] || "");
       return true;
@@ -125,6 +128,7 @@
     function typed(id) { var s = el(id).value.trim().replace(",", "."), n = /^\d+(\.\d+)?$/.test(s) ? Number(s) : null; return n != null && metric && /miles|long/.test(id) ? Math.round(n / 1.609344 * 10) / 10 : n; }
     el("go").addEventListener("click", function () {
       var o = { miles: typed("miles"), longest: typed("long"), days: typed("days"), age: typed("age"), hills: Number(el("hills").value), hurt: Number(el("hurt").value) }, d = localToday();
+      try { var g = window.RacePace.goal((JSON.parse(localStorage.getItem("ms_goal:" + sid) || "null") || {}).goal); if (g) o.goal = g; } catch (e) { /* no goal changed below */ }
       if (run(o, d)) try { localStorage.setItem(AGAIN, JSON.stringify({ o: o, d: d })); } catch (e) { /* private window */ }
     });
     el("undo").addEventListener("click", function () { use(first); el("undo").hidden = true; el("say").textContent = "This is the plan as we first made it."; try { localStorage.removeItem(AGAIN); } catch (e) { /* private window */ } });
@@ -164,6 +168,39 @@
       "DTEND;VALUE=DATE:" + addDays(raceDate, 1).replace(/-/g, ""), "SUMMARY:" + clean("RACE DAY: " + name), "END:VEVENT", "END:VCALENDAR");
     var blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "race-plan.ics"; a.click();
+  }
+
+  // Every aid station with the runner's own arrival time and the time to spare, for a goal they can change here. This is the "pacing by aid station" the kit is sold with.
+  // The stations come from the race guide itself (its calc-data), so this table and the guide's calculator can't disagree. Without the guide the plain list stays.
+  function times() {
+    var box = document.getElementById("pt"), P = window.RacePace, slug = (state.race || {}).slug; if (!box || !P || !slug) return;
+    fetch((window.RACES_BASE || "/races") + "/" + encodeURIComponent(slug) + "/").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+      var el = new DOMParser().parseFromString(t, "text/html").getElementById("calc-data"), D = JSON.parse(el.textContent), KEY = "ms_goal:" + sid, mine = null, run = state.make && state.make.runner && state.make.runner.goal;
+      if (!(D.distance > 0)) return;
+      try { mine = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { /* private window */ }
+      var first = (mine && P.goal(mine.goal)) || run || P.startGoal(D) || Math.round(D.distance * 18);
+      box.className = "card"; box.innerHTML = '<style>#pt td,#pt th{padding:8px 6px}#pt .n,#pt .pt-at{white-space:nowrap;overflow-wrap:normal}</style><h3>Your time at each aid station</h3><div class="calc noprint"><label>Goal finish time <input id="pt-goal" inputmode="numeric" size="6" maxlength="6" value="' + P.dur(first) + '"></label><label>Slowdown <select id="pt-fade">' + P.fades.map(function (f) { return '<option value="' + f[0] + '">' + esc(f[1]) + "</option>"; }).join("") + '</select></label><button class="btn" type="button" id="pt-go">Change my goal</button></div><div id="pt-out" role="status"></div>';
+      var goal = document.getElementById("pt-goal"), fade = document.getElementById("pt-fade"), out = document.getElementById("pt-out"); if (mine && P.fades.some(function (f) { return f[0] === mine.fade; })) fade.value = mine.fade; else fade.value = 20;
+      var draw = function (typed) {
+        var g = P.goal(goal.value); if (!g || g / D.distance < 4.5) { out.innerHTML = '<p class="note">Type a finish time like 28:30 (hours:minutes).</p>'; return; }
+        var p = P.plan(D, { goal: g, fade: Number(fade.value) }), day = p.start != null;
+        out.innerHTML = "<p><b>Goal " + P.dur(g) + ".</b> " + esc(P.verdict(p)) + "</p>" + (!mine && !run && !typed ? '<p class="note">Your order has no goal time in it, so this is only a start. Type your own.</p>' : "") +
+          '<div class="scroll" role="group" aria-label="Your times at each aid station, scrolls sideways" tabindex="0"><table><thead><tr><th>' + (p.rows[0] && p.rows[0].mark ? "Mile mark" : "Aid station") + '</th><th class="n">Mile</th><th>You arrive</th><th>Cutoff</th></tr></thead><tbody>' + p.rows.map(function (r) {
+            var a = P.ahead(r); return "<tr><td>" + esc(r.name) + '</td><td class="n">' + r.mile + '</td><td class="pt-at">' + (day ? r.clock + "<br>" : "") + '<span class="note">after ' + P.dur(r.elapsed) + "</span></td><td>" + esc(r.cutoff || "\u2014") + (a ? '<br><span class="' + a.cls + '">' + a.text + "</span>" : "") + "</td></tr>"; }).join("") +
+          "</tbody></table></div>" + P.notes(D, p).map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("") + '<p class="note">Worked out by distance, so expect to be slower on climbs. If a time here and the race\'s own guide differ, the race is right. Other start time or wave? <a href="' + (window.RACES_BASE || "/races") + "/planner/?race=" + encodeURIComponent(slug) + "&goal=" + P.dur(g) + '">Set it in the planner</a>.</p>';
+        if (typed) try { mine = { goal: P.dur(g), fade: Number(fade.value) }; localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) { /* private window */ }
+      };
+      document.getElementById("pt-go").addEventListener("click", function () { draw(true); }); fade.addEventListener("change", function () { draw(true); });
+      goal.addEventListener("keydown", function (e) { if (e.key === "Enter") draw(true); });
+      var plain = document.getElementById("aid-plain"); if (plain && D.aids.length) plain.hidden = true;
+      draw();
+    }).catch(function () { /* the plain list stays */ });
+  }
+  // Where the email with the link goes. The shop sends the address with most letters hidden, enough to see a typing mistake.
+  function mail() {
+    var m = state && state.mail; if (!m) return "";
+    var odd = /@(?:gmial|gmal|gmai|gmali|gamil|gnail|gmaill|gimail|gmil|hotmial|hotmal|hotmai|homail|yaho|yhoo|yahooo|outlok|outloo|iclod|icoud)\.|\.(?:con|cmo|ocm|vom|comm)$/i.test(m);
+    return '<span class="note">' + (odd ? "<b>Is this address right?</b> We send" : "We send") + " the link to this page to <b>" + esc(m) + "</b>. " + (odd ? "It looks like a typing mistake. " : "Wrong address? ") + "What you bought is safe on this page: bookmark it, and write to <a href=\"mailto:support@100milesupply.com\">support@100milesupply.com</a> with your receipt so we can fix it.</span>";
   }
 
   poll();

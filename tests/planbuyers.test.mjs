@@ -1,0 +1,27 @@
+// What a buyer of the $39 plan or the race day kit is told before and after paying (nd-0000-d). Made-up races, no requests.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { build, read, words } from "./helpers.mjs";
+import { crowd } from "./fixtures/export.mjs";
+const KIT = { race: "Made-up 50", kit: { pacing: ["Walk the first climb."], fueling: ["Thirst decides <how much>."], crew: [] } };
+const shop = (sample, change = () => {}) => { const f = crowd(); change(f); return { ...f, offers: { plan: { link: "https://buy.example/plan", price: "$39", maker: 2 }, kit: { link: "https://buy.example/kit", price: "$19", ...(sample ? { sample } : {}) } } }; };
+const bear = (f) => f.races.find((r) => r.slug === "bear-100");
+
+test("the kit promises only the table the buyer's page can draw", async () => {
+  const full = await build(shop()), none = await build(shop(null, (f) => { bear(f).facts.aid_stations = []; })), part = await build(shop(null, (f) => { bear(f).facts.aid_list_note = "Only two stops are confirmed."; }));
+  for (const s of [full, none, part]) assert.equal(s.code, 0, s.log);
+  const t = (s) => { const g = read(s.out, "bear-100/index.html"); return [words(g), JSON.parse(g.match(/id="yp-data">([\s\S]*?)<\/script>/)[1]).times]; };
+  for (const x of [full, await build(shop(), { env: { PLAN_OFFER: "off" } })]) assert.equal(read(x.out, "bear-100/index.html").split('id="kit"').length, 2, "the race emails link to #kit");
+  assert.match(t(full)[0], /Your time at each aid station.*for any goal you type/); assert.match(t(full)[1], /^your time at each aid station/);
+  assert.match(t(none)[0], /at the mile marks \(this race has no station list yet\)/); assert.doesNotMatch(t(none)[1], /each aid station/); assert.match(t(part)[1], /the stations we know/);
+  assert.match(read(full.out, "plan/index.html"), /assets\/pace\.js/); assert.match(read(full.out, "plan/index.html"), /RACES_BASE="\/races"/); // the table needs both
+  assert.ok(JSON.parse(read(full.out, "bear-100/index.html").match(/id="calc-data">([\s\S]*?)<\/script>/)[1]).aids.length > 1, "the buyer's table reads this");
+});
+test("a real kit is shown when the shop has one, word for word and safe; without it nothing is promised", async () => {
+  const yes = read((await build(shop(KIT))).out, "bear-100/index.html"); assert.match(yes, /See a real one: from the Made-up 50 kit/); assert.match(yes, /Walk the first climb\./); assert.match(yes, /Thirst decides &lt;how much&gt;/); assert.doesNotMatch(yes, /<h4>Crew<\/h4>/);
+  for (const bad of [null, {}, { race: "X" }, { race: "X", kit: {} }, { race: "X", kit: { pacing: "text" } }]) { const s = await build(shop(bad)); assert.equal(s.code, 0, s.log); assert.doesNotMatch(read(s.out, "bear-100/index.html"), /See a real one/); }
+});
+test("plan or app: next to a plan the box says who each is for; without a plan the app stands alone, and Android never gets its button", async () => {
+  const s = await build(shop()), g = read(s.out, "bear-100/index.html"), box = g.slice(g.indexOf('id="app"')); assert.match(box, /The race plan or our app\?/); assert.match(box, /You pay \$39 once/); assert.match(box, /class="[^"]*\bios\b[^"]*"[^>]*><a class="btn ghost" data-ax-app="bear-100"/); assert.match(g, /\.android #app \.ios\{display:none\}/);
+  const off = read((await build(shop(), { env: { PLAN_OFFER: "off" } })).out, "bear-100/index.html"); assert.match(off, /Build your Bear 100 training plan in the 100 Mile Coach app/); assert.match(off, /\.android #app\{display:none\}/);
+});

@@ -91,9 +91,11 @@ export function splitForPlan(g) {
 }
 
 // 100 Mile Coach box under a how-to guide (front matter "app: yes"), the same box the race guides carry (job 790).
-const appBox = (g, esc, appUrl) => `<div class="card noprint" id="app" style="margin:28px 0"><h2 style="margin-top:0">Turn this overview into your own weekly plan</h2>
-<p>Set your goal race in the 100 Mile Coach app. It builds a week-by-week plan from your current running and how many days a week you can train, and eases it off after two hard runs. Free to start on iPhone. The full plan is a paid subscription.</p>
-<p style="margin:14px 0 0"><a class="btn" data-ax-app="howto:${esc(g.slug)}" href="${esc(appUrl("howto"))}" rel="noopener">See 100 Mile Coach on the App Store</a></p></div>
+// The app is iPhone only: an Android phone gets the way to a race plan instead.
+const appBox = (g, esc, appUrl, BASE) => `<script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script><style>.droid{display:none}.android #app .ios{display:none}.android #app .droid{display:block}</style><div class="card noprint" id="app" style="margin:28px 0"><h2 style="margin-top:0">Turn this overview into your own weekly plan</h2>
+<p class="droid">Pick your race in <a href="${BASE}/">our race guides</a> and type what you run now. You see the first two weeks of your own plan with real dates, free. It works on any phone.</p>
+<p class="ios">Set your goal race in the 100 Mile Coach app. It builds a week-by-week plan from your current running and how many days a week you can train, and eases it off after two hard runs. Free to start on iPhone. The full plan is a paid subscription.</p>
+<p class="ios" style="margin:14px 0 0"><a class="btn" data-ax-app="howto:${esc(g.slug)}" href="${esc(appUrl("howto"))}" rel="noopener">See 100 Mile Coach on the App Store</a></p></div>
 `;
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 // The race list a reader wants after this guide, by what the guide is about. Only lists that exist in this build are linked.
@@ -134,7 +136,7 @@ export function guidesPages(guides, h) {
 ${printable ? `<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print this page</button></p>` : ""}</section>
 <p class="planlink noprint"><a href="#plan">Free 12-week plan for your first 50K &darr;</a></p>
 <article class="guide">${renderMd(before, esc)}${after ? `\n${box}\n${renderMd(after, esc)}` : ""}</article>
-${g.updated ? `<p class="note">Last updated ${esc(day(g.updated))}.</p>\n` : ""}${findRace(g, h)}${g.app ? appBox(g, esc, appUrl) : ""}${after ? "" : box}
+${g.updated ? `<p class="note">Last updated ${esc(day(g.updated))}.</p>\n` : ""}${findRace(g, h)}${g.app ? appBox(g, esc, appUrl, BASE) : ""}${after ? "" : box}
 ${related.length ? `<h2 class="noprint">More ${esc((catName[g.category] || "guides").toLowerCase())}</h2><ul class="glist noprint">${related.map((x) => `<li><a href="${url(x)}">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
 <p class="noprint"><a href="${BASE}${GUIDES_PATH}">All ultra guides</a> · <a href="${BASE}/">Race-by-race course guides</a></p>`;
     out.push({ path: url(g), updated: g.updated, html: page({
