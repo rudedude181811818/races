@@ -1,17 +1,18 @@
 name: page-watch
-# Reads each race's own page once a month and opens one issue when a line about dates, cutoffs, fees or gear changed. See pagewatch/README.md.
-# Not on a timer yet. To switch it on, add under "on":   schedule: [{ cron: "40 9 * * *" }]
-# It reads no database and builds no page. The readings are on the branch page-watch.
+# Reads each race's own page once a month and writes a report when a rule about dates, cutoffs, fees or gear changed. See pagewatch/README.md.
+# It runs every day and reads only the races whose day of the month it is, so each page is read once a month. To switch it off, remove the schedule.
+# It reads no database, builds no page, opens no issue and sends nothing. The readings and reports/ are on the branch page-watch.
 on:
+  schedule:
+    - cron: "40 9 * * *"
   workflow_dispatch:
     inputs:
       dry:
-        description: "Only look: open no issue and save nothing"
+        description: "Only look: save nothing"
         type: boolean
         default: true
 permissions:
   contents: write # the branch page-watch
-  issues: write
 concurrency:
   group: page-watch
   cancel-in-progress: false
@@ -34,7 +35,6 @@ jobs:
           esac
       - name: Read the pages that are due
         env:
-          GITHUB_TOKEN: ${{ github.token }}
           DRY: ${{ inputs.dry && '--dry' || '' }}
         run: node pagewatch/watch.mjs --state "$RUNNER_TEMP/state" $DRY
       - name: Save the readings

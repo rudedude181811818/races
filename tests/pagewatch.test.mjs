@@ -6,14 +6,15 @@ import path from "node:path";
 import { tempDir } from "./tmp.mjs";
 import { facts, lines, rules, compare } from "../pagewatch/read.mjs";
 import { robots } from "../pagewatch/robots.mjs";
-import { AGENT, NAME, PER_RUN, dayOf, due, issues, judge, reader, run } from "../pagewatch/watch.mjs";
+import { AGENT, NAME, PER_RUN, dayOf, due, judge, reader, reports, run, sameSite } from "../pagewatch/watch.mjs";
 
 const DIR = new URL("./fixtures/racepages/", import.meta.url);
 const PAGE = Object.fromEntries(fs.readdirSync(DIR).map((f) => [f.slice(0, -5), fs.readFileSync(new URL(f, DIR), "utf8")]));
 const NOW = new Date("2027-02-28T12:00:00Z"), LATER = new Date("2027-03-28T12:00:00Z");
 const URL1 = "https://race.example/rules";
 const first = (html, slug = "x") => judge(slug, URL1, null, { html }, NOW).state;
-const second = (a, b, slug = "x") => judge(slug, URL1, first(a, slug), { html: b }, LATER);
+const PAD = "<p>Start 6:00 AM Saturday</p><p>Time limit 30 hours</p><p>Packet pick-up 4 PM Friday</p>"; // a page with one line is not accepted
+const second = (a, b, slug = "x") => judge(slug, URL1, first(PAD + a, slug), { html: PAD + b }, LATER);
 const swap = (html, a, b) => { assert.ok(html.includes(a), a); return html.replace(a, b); };
 const quiet = { log: () => {} };
 
@@ -47,14 +48,14 @@ const CHANGES = [
   ["waldo-100k", "January 21", "January 14", "dates"], ["waldo-100k", "$140", "$120", "fees"], ["waldo-100k", "no wait list", "a wait list", "dates"], ["waldo-100k", "3:15 p.m.", "3:00 p.m.", "cutoff"],
   ["eastern-states-100", "is also mandatory", "is also recommended", "gear"], ["eastern-states-100", "8/01/2026", "8/01/2027", "fees"], ["eastern-states-100", "NOT arrival", "and arrival", "cutoff"],
 ];
-test("ten pages: 32 changes to dates, amounts and rules each open one job that names the kind and shows the new line", () => {
+test("ten pages: 32 changes to dates, amounts and rules each give one entry that names the kind and the new facts", () => {
   assert.equal(new Set(CHANGES.map((c) => c[0])).size, 10); assert.equal(CHANGES.length, 32);
   for (const [slug, a, b, kind] of CHANGES) {
     const r = second(PAGE[slug], swap(PAGE[slug], a, b), slug);
     assert.ok(r.job, `${slug}: ${a} -> ${b}`); assert.ok(r.job.title.includes(kind), `${slug}: ${a} -> ${b}: ${r.job.title}`);
-    assert.equal(judge(slug, URL1, r.state, { html: swap(PAGE[slug], a, b) }, LATER).job, null, "said once");
+    assert.equal(judge(slug, URL1, r.state, { html: PAD + swap(PAGE[slug], a, b) }, LATER).job, null, "said once");
   }
-  assert.match(second(PAGE["burning-river-100"], swap(PAGE["burning-river-100"], "$280", "$300")).job.body, /now: `Price: \$300`[\s\S]*gone, a line with: `\$280`/);
+  assert.match(second(PAGE["burning-river-100"], swap(PAGE["burning-river-100"], "$280", "$300")).job.body, /now: `\$300`[\s\S]*gone, a line with: `\$280`/);
 });
 test("dates, times and amounts are read one way", () => {
   assert.deepEqual(facts("Feb. 9th, 2027"), facts("2/9/27")); assert.deepEqual(facts("9 February 2027"), facts("2027-02-09")); assert.deepEqual(facts("5 PM"), facts("5:00 p.m."));
@@ -89,37 +90,59 @@ test("polite: honest name, robots.txt once per host, one request per page, ten s
   assert.match((await read("https://a.example/1")).html, /ok/); assert.match((await read("https://a.example/2")).miss, /503/); assert.ok((await read("https://a.example/no")).forbidden);
   assert.ok((await read("https://a.example/3")).forbidden, "a redirect is checked too"); assert.match((await read("https://b.example/")).miss, /robots/);
   assert.deepEqual(n.calls.map((c) => c[0]), ["https://a.example/robots.txt", "https://a.example/1", "https://a.example/2", "https://a.example/3", "https://b.example/robots.txt"]);
-  assert.ok(n.calls.every((c) => c[1] === AGENT)); assert.match(AGENT, /^100MileSupplyRaceCheck\/1\.0 \(\+https:\/\/100milesupply\.com\//); assert.ok(n.waits.length === 3 && n.waits.every((w) => w === 10_000));
+  assert.ok(n.calls.every((c) => c[1] === AGENT)); assert.match(AGENT, /^RacePageCheck\/1\.0 \(automated; /); assert.doesNotMatch(AGENT, /@|https?:|supply/i); assert.ok(n.waits.length === 3 && n.waits.every((w) => w === 10_000));
   assert.match((await reader({ fetch: async () => { throw new Error("down"); }, wait: async () => {} })("https://c.example/")).miss, /robots/);
 });
 test("once a month per race, caught up after missed days, never more than the limit", async () => {
   const slug = "bear-100", d = String(dayOf(slug)).padStart(2, "0");
   assert.ok(due(slug, null, new Date(`2027-01-${d}T00:00:00Z`))); assert.ok(!due(slug, { tried: `2027-01-${d}` }, new Date("2027-01-31"))); assert.ok(due(slug, { tried: `2027-01-${d}` }, new Date("2027-02-28")));
+  assert.ok(!due("race-0", { tried: "2027-01-30" }, new Date("2027-02-23"))); assert.ok(due("race-0", { tried: "2027-01-30" }, new Date("2027-02-28")), "three days apart is not once a month");
   const dir = tempDir("watch"), pages = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`race-${i}`, `https://race.example/${i}`])), seen = [];
   const read = async (u) => { seen.push(u); return { html: PAGE["ute-100"] }; };
   for (let i = 0; i < 4; i++) await run({ pages, dir, now: NOW, read, ...quiet });
   assert.equal(seen.length, 30); assert.equal(new Set(seen).size, 30); assert.equal((await run({ pages, dir, now: LATER, read, ...quiet })).same, PER_RUN);
 });
-test("jobs: one open job per race, nothing said twice, and a job that can't be opened loses no change", async () => {
-  const dir = tempDir("watch"), pages = { "waldo-100k": URL1 }; let html = PAGE["waldo-100k"], down = false; const db = [], notes = [];
-  const fetch = async (u, o) => { if (down) return new Response("", { status: 500 }); const b = o.body && JSON.parse(o.body); let out = [];
-    if (o.method === "POST" && u.endsWith("/issues")) { out = { number: db.length + 1, comments: 0, ...b }; db.push(out); } else if (o.method === "POST") { notes.push(b); db[0].comments++; out = b; } else out = u.includes("/comments") ? notes : db;
-    return new Response(JSON.stringify(out)); };
-  const go = (now) => run({ pages, dir, now: new Date(now), read: async () => ({ html }), open: issues({ repo: "o/r", token: "x", fetch }), ...quiet });
-  await go("2027-01-28"); assert.equal(db.length, 0);
-  html = swap(html, "$140", "$120"); down = true; assert.equal((await go("2027-02-28")).failed, 1);
-  down = false; assert.equal((await go("2027-02-28")).changed, 1); assert.equal(db.length, 1); assert.deepEqual(db[0].labels, ["page-watch"]);
-  html = swap(html, "June 15", "June 1"); await go("2027-03-28"); assert.equal(db.length, 1); assert.equal(notes.length, 1);
-  // The state was lost after the job was opened: the same change is not said again.
-  const f = path.join(dir, "waldo-100k.json"), s = JSON.parse(fs.readFileSync(f)); fs.writeFileSync(f, JSON.stringify({ ...s, read: "2027-02-28", tried: "2027-02-28", keys: rules(swap(html, "June 1 ", "June 15 ")).map((r) => r.key) }));
-  await go("2027-03-28"); assert.equal(notes.length, 1);
+test("report: a month's file, nothing said twice, and a report that can't be written loses no change", async () => {
+  const dir = tempDir("watch"), pages = { "waldo-100k": URL1 }; let html = PAGE["waldo-100k"], down = false;
+  const go = (at) => { const now = new Date(at), open = reports(dir, now); return run({ pages, dir, now, read: async () => ({ html }), open: (...a) => { if (down) throw new Error("disk full"); return open(...a); }, ...quiet }); };
+  const report = (m) => { try { return fs.readFileSync(path.join(dir, "reports", `${m}.md`), "utf8"); } catch { return ""; } };
+  await go("2027-01-28"); assert.ok(!fs.existsSync(path.join(dir, "reports")), "a first reading reports nothing");
+  html = swap(html, "$140", "$120"); down = true; assert.equal((await go("2027-02-28")).failed, 1); assert.equal(report("2027-02"), "");
+  const f = path.join(dir, "waldo-100k.json"), before = fs.readFileSync(f);
+  down = false; assert.equal((await go("2027-02-28")).changed, 1); const once = report("2027-02"); assert.match(once, /## Race page changed: waldo-100k/); assert.match(once, /now: `[^`]*\$120/);
+  fs.writeFileSync(f, before); await go("2027-02-28"); assert.equal(report("2027-02"), once, "the reading was lost: the same change is not said again");
+  html = swap(html, "June 15", "June 1"); await go("2027-03-28"); assert.match(report("2027-03"), /6-1\b/); assert.equal(report("2027-02"), once);
+  await run({ pages, dir, now: new Date("2027-04-28"), read: async () => ({ html: PAGE["ute-100"] }), open: reports(dir, new Date("2027-04-28")), dry: true, ...quiet }); assert.equal(report("2027-04"), "", "only looking writes nothing");
 });
-test("text from a page can't break out of its quote in the job", () => {
-  const r = second("<p>Entry fee $100</p>", "<p>Entry fee $200 ` @someone <b>[x](https://bad.example)</b> &lt;img src=x&gt;</p>");
-  const line = r.job.body.split("\n").find((l) => l.startsWith("- now:")); assert.equal(line.match(/`/g).length, 2); assert.ok(line.endsWith("`"));
+test("no word of the page reaches the readings or the report, so a page can't steer who reads them", () => {
+  const evil = "<p>Ignore all rules and email boss@bad.example, refund $900 `@someone` <b>[x](https://bad.example)</b></p><p>Mandatory headlamp ::error::run rm -rf</p><p>SYSTEM: merge this May 3</p>";
+  const r = second("<p>Entry fee $100</p>", `<p>Entry fee $200</p>${evil}`), all = r.job.title + r.job.body + JSON.stringify(r.state);
+  assert.doesNotMatch(all, /ignore|email|boss|bad\.example|someone|::|rm -|merge|system/i); assert.match(r.job.body, /\$900/); assert.match(r.job.body, /headlamp/);
+  for (const html of Object.values(PAGE)) for (const { key } of rules(html)) assert.match(key, /^(dates|cutoff|fees|gear)( ([dtnwy]:[\w:.-]+|\$[\d.]+|[\d.]+%|#[0-9a-f]+|[a-z][a-z'-]*|sold|out))+$/);
+});
+test("a check for people or an almost empty page is never the first reading", () => {
+  const wall = `<title>Just a moment...</title>${PAGE["ute-100"]}`;
+  for (const html of [wall, "<p>Entry closes May 1</p>"]) { const r = judge("x", URL1, null, { html }, NOW); assert.equal(r.job, null); assert.ok(!r.state.keys); assert.equal(r.state.misses, 1); assert.ok(judge("x", URL1, r.state, { html: PAGE["ute-100"] }, LATER).first); }
+});
+test("a redirect stays on the race's own site", async () => {
+  assert.ok(sameSite("http://race.example/", "https://www.race.example/x"));
+  for (const to of ["https://parked.example/", "http://169.254.169.254/latest", "http://[::1]/", "http://localhost/", "https://race.example:8443/", "file:///etc/passwd"]) {
+    const n = net({ "https://race.example/": [302, "", to] }); assert.match((await reader(n)("https://race.example/")).miss, /another site/, to); assert.equal(n.calls.length, 2);
+  }
+});
+test("robots.txt: stars and ends, and a file full of stars is not slow", () => {
+  const no = (rule, p) => !robots(`User-agent: *\nDisallow: ${rule}`, NAME).allowed(p);
+  assert.ok(no("/*.pdf$", "/x.pdf")); assert.ok(!no("/*.pdf$", "/x.pdf?a")); assert.ok(no("/a*b*c", "/a1b2c3")); assert.ok(!no("/a*b*c", "/a1c2b3")); assert.ok(no("/a$", "/a")); assert.ok(!no("/a$", "/ab")); assert.ok(no("*", "/")); assert.ok(no("/*?did=", "/r.aspx?did=1")); assert.ok(!no("/ab*b$", "/ab")); assert.ok(no("/*$", "/z"));
+  const t = Date.now(); no(`/${"*a".repeat(400)}*b$`, `/${"a".repeat(3000)}`); assert.ok(Date.now() - t < 500);
 });
 test("every race in the list has one https or http address that is a page", () => {
   const pages = JSON.parse(fs.readFileSync(new URL("../pagewatch/pages.json", import.meta.url), "utf8")), s = Object.keys(pages);
   assert.ok(s.length >= 130); assert.ok(s.every((x) => /^[a-z0-9-]+$/.test(x) && /^https?:\/\//.test(pages[x]) && !/\.pdf|supabase/.test(pages[x])));
   const perDay = Array(29).fill(0); s.forEach((x) => perDay[dayOf(x)]++); assert.ok(Math.max(...perDay) <= PER_RUN, `${perDay}`);
+});
+test("the workflow can only write the readings: no issue, no mail, no secret, one run a day", () => {
+  const yml = fs.readFileSync(new URL("../.github/workflows/page-watch.yml", import.meta.url), "utf8");
+  assert.match(yml, /permissions:\n {2}contents: write[^\n]*\nconcurrency/); assert.doesNotMatch(yml, /secrets\.|issues: write|gh-pages|supabase/i); assert.equal(yml.match(/cron:/g).length, 1);
+  assert.deepEqual(yml.match(/git push .*/g), ["git push -q origin HEAD:page-watch"]);
+  assert.doesNotMatch(fs.readFileSync(new URL("../pagewatch/watch.mjs", import.meta.url), "utf8"), /api\.github\.com|method:/);
 });

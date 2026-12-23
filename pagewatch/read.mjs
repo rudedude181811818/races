@@ -59,16 +59,16 @@ const NOISE = /\b\d+ (?:days?|hrs?|hours?|mins?|minutes?|secs?|seconds?)(?:,? \d
 
 const hash = (s) => { let h = 0xcbf29ce484222325n; for (const b of new TextEncoder().encode(s)) h = ((h ^ BigInt(b)) * 0x100000001b3n) & 0xffffffffffffffffn; return h.toString(16).padStart(16, "0"); };
 
-/** The rule lines of a page: [{ kind, key, show }]. `show` is a short quote for the job and is never saved. */
+/** The rule lines of a page: [{ kind, key }]. A key holds numbers and words from the lists above, never other words of the page. */
 export function rules(html) {
   const all = lines(html), out = new Map();
   all.forEach((line, i) => {
     if (line.length > 3000 || NOISE.test(line)) return;
     // Paragraphs are cut into sentences, so that a change in one shows as one.
-    for (let part of line.length > 90 ? line.split(/(?<=[a-z0-9)][.!?])(?<!\b[ap]\.m\.) (?=[A-Z"(])/) : [line]) {
+    for (const part of line.length > 90 ? line.split(/(?<=[a-z0-9)][.!?])(?<!\b[ap]\.m\.) (?=[A-Z"(])/) : [line]) {
       const f = facts(part); let low = part.toLowerCase(), kind = GEAR.test(low) ? "gear" : KIND.find(([, re]) => re.test(low))?.[0];
       // "Cutoff" and "34 hours" in two boxes: the value takes the line above as its label.
-      if (!kind && f.length && part.length < 60 && all[i - 1]?.length < 60) { low = `${all[i - 1].toLowerCase()} ${low}`; kind = KIND.find(([, re]) => re.test(low))?.[0]; if (kind) part = `${all[i - 1]}: ${part}`; }
+      if (!kind && f.length && part.length < 60 && all[i - 1]?.length < 60) { low = `${all[i - 1].toLowerCase()} ${low}`; kind = KIND.find(([, re]) => re.test(low))?.[0]; }
       if (!kind && f.some((x) => x.startsWith("d:"))) kind = "dates";
       if (!kind) continue;
       const words = low.match(/[a-z][a-z'-]*/g) || [], turn = TURN.filter((w) => words.includes(w));
@@ -76,8 +76,8 @@ export function rules(html) {
       if (!f.length && !turn.length && kind !== "gear") continue; // a menu word such as "Registration"
       if (kind === "gear" && !f.length && !turn.length && words.length < 2) continue;
       // Gear has no numbers to compare, so its words count, in any order. The hash hides the race's text.
-      const key = [kind, ...f, ...turn, ...(kind === "gear" ? [`#${hash([...new Set(words)].sort().join(" ")).slice(0, 10)}`] : [])].join(" ");
-      if (!out.has(key)) out.set(key, { kind, key, show: part.length > 160 ? `${part.slice(0, 157)}...` : part });
+      const key = [kind, ...f, ...turn, ...(kind === "gear" ? [low.match(GEAR)[1].replace(" ", "-"), `#${hash([...new Set(words)].sort().join(" ")).slice(0, 10)}`] : [])].join(" ");
+      if (!out.has(key)) out.set(key, { kind, key });
     }
   });
   return [...out.values()];

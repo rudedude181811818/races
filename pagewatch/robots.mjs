@@ -12,12 +12,20 @@ export function robots(text, agent) {
   }
   const name = agent.toLowerCase(), mine = groups.filter((g) => g.names.includes(name)), use = mine.length ? mine : groups.filter((g) => g.names.includes("*"));
   const list = use.flatMap((g) => g.rules);
-  const re = (p) => new RegExp("^" + p.replace(/\$$/, "").split("*").map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*") + (p.endsWith("$") ? "$" : ""));
+  // "*" and "$" without a regular expression: a pattern full of stars can't make this slow.
+  const hits = (p, path) => {
+    const end = p.endsWith("$"), parts = (end ? p.slice(0, -1) : p).split("*"), tail = parts.length > 1 ? parts.pop() : null;
+    if (!path.startsWith(parts[0])) return false;
+    let at = parts[0].length;
+    if (tail === null) return !end || at === path.length;
+    for (const x of parts.slice(1)) { const i = path.indexOf(x, at); if (i < 0) return false; at = i + x.length; }
+    return end ? path.length - tail.length >= at && path.endsWith(tail) : path.indexOf(tail, at) >= 0;
+  };
   return {
     delay: Math.max(0, ...use.map((g) => g.delay)),
     allowed(path) {
       let best = null;
-      for (const r of list) if (re(r.path).test(path) && (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.allow))) best = r;
+      for (const r of list) if (hits(r.path, path) && (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.allow))) best = r;
       return !best || best.allow;
     },
   };
