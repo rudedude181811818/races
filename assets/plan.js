@@ -12,8 +12,11 @@
   function say(text) { if (sub.textContent !== text) sub.textContent = text; }
   function lost() {
     title.textContent = "We couldn't find your plan";
-    sub.innerHTML = 'This link is not complete. Use the button in your order email, or write to <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> with your receipt and we\'ll send it.';
+    sub.innerHTML = 'This link is not complete. Use the button in your order email, or ' + help("email", "write to us here") + ' with the email address you paid with, and we\'ll send it.';
   }
+
+  // Help goes to our own form (races-engine route=contact), which reaches a to-do list and a phone. Nothing of ours reads the mailbox, so a buyer is never sent to it alone.
+  function help(topic, words) { return '<a href="' + (window.RACES_BASE || "/races") + "/help/?topic=" + topic + '">' + words + "</a>"; }
 
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function list(arr) { return arr && arr.length ? "<ul>" + arr.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : ""; }
@@ -22,7 +25,7 @@
 
   if (!/^cs_/.test(sid)) {
     title.textContent = "We couldn't find your plan";
-    sub.innerHTML = 'This link is missing its order code. Use the link from your checkout, or email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> with your receipt and we\'ll send it.';
+    sub.innerHTML = 'This link is missing its order code. Use the link from your checkout, or ' + help("email", "write to us here") + ' with the email address you paid with, and we\'ll send it.';
     return;
   }
 
@@ -34,7 +37,7 @@
       tries++;
       if (j.status === "failed" && tries > 30) {
         title.textContent = "Your plan is taking longer than usual";
-        sub.innerHTML = 'Your payment went through. Leave this page open or come back to this link in a few minutes; we retry automatically. If it still isn\'t here, email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.';
+        sub.innerHTML = 'Your payment went through. Leave this page open or come back to this link in a few minutes; we retry automatically. If it still isn\'t here, ' + help("email", "write to us here") + '.';
       } else if (j.status === "pending" && tries > 24) {
         sub.innerHTML = 'We\'re waiting for the payment confirmation from Stripe. This page keeps checking. Bookmark it to come back later.';
       }
@@ -43,7 +46,7 @@
         var done = j.progress.done, all = j.progress.total;
         say((j.tier === "kit" ? "We're writing your kit." : all ? "Written so far: " + done + " of " + all + " weeks." : "We're reading the course and setting up your weeks.") + " This takes a few minutes. It updates on its own, and you'll get an email with the link, so you can also close this page.");
         if (j.mail && !document.getElementById("sent-to")) { var s = document.createElement("p"); s.id = "sent-to"; s.innerHTML = mail(); sub.insertAdjacentElement("afterend", s); }
-      } else if (!j.status && tries > 12) sub.innerHTML = 'Your plan is taking longer to load than it should. This page keeps trying. If you paid, there is no need to pay again. Still nothing in 15 minutes? Email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.';
+      } else if (!j.status && tries > 12) sub.innerHTML = 'Your plan is taking longer to load than it should. This page keeps trying. If you paid, there is no need to pay again. Still nothing in 15 minutes? ' + help("email", "Write to us here") + '.';
       setTimeout(poll, tries < 40 ? 5000 : 15000);
     }).catch(function () { if (++tries > 6 && !root.innerHTML) say("We can't reach the server right now. This page keeps trying. If you paid, there is no need to pay again."); setTimeout(poll, 8000); });
   }
@@ -52,7 +55,7 @@
     var early = document.getElementById("sent-to"); if (early) early.remove();
     var p = state.plan, r = state.race || {};
     title.textContent = (r.name || "Your race") + (state.tier === "kit" ? " Race Day Kit" : " Race Plan");
-    sub.innerHTML = esc(p.summary || "") + '<br><span class="note">Bookmark this page: it\'s your ' + (state.tier === "kit" ? "kit" : "plan") + '. You can print it or save it as a PDF.</span>' + (mail() ? "<br>" + mail() : "");
+    sub.innerHTML = esc(V.kit({ s: [p.summary || ""] }).s[0] || "") + '<br><span class="note">Bookmark this page: it\'s your ' + (state.tier === "kit" ? "kit" : "plan") + '. You can print it or save it as a PDF.</span>' + (mail() ? "<br>" + mail() : "");
     var html = "";
     var weeks = p.weeks || [];
     if (weeks.length) {
@@ -64,9 +67,9 @@
         '<div id="weeks"></div>';
       if (canRemake()) html = remakeForm() + html;
     }
-    var k = {}; Object.keys(p.kit || {}).forEach(function (x) { k[x] = Array.isArray(p.kit[x]) && V.noAmount ? V.noAmount(p.kit[x]) : p.kit[x]; });
+    var k = V.kit(p.kit);
     html += '<h2>Race Day Kit</h2><div id="pt" style="margin-bottom:10px"></div>';
-    [["Pacing", k.pacing], ["Fueling and hydration", k.fueling], ["Drop bags", k.drop_bags], ["Gear", k.gear], ["Crew", k.crew], ["Running at night", k.night]].forEach(function (s) {
+    V.KIT_PARTS.map(function (x) { return [x[0], k[x[1]]]; }).forEach(function (s) {
       if (s[1] && s[1].length) html += '<div class="card" style="margin-bottom:10px"><h3>' + s[0] + "</h3>" + list(s[1]) + "</div>";
     });
     if (r.aid_stations && r.aid_stations.length) {
@@ -118,11 +121,11 @@
     function run(o, date, quiet) {
       var race = Object.assign({}, state.make.race, { date: raceDate() }), made = window.PlanMaker.make(race, Object.assign({}, state.make.runner, o), { today: date }), why = made.why;
       if (o.miles == null || !made.weeks.length) { if (!quiet) el("say").textContent = o.miles == null ? "Type how much you run in a week as a number, like 25." : "There are no weeks left to plan before this race date."; return false; }
-      if (why === "hurt") { el("say").textContent = "Don't train on an injury. Stop the plan, see a doctor or physical therapist, and make your weeks again when you can run easy without pain. If you want your money back, just email us."; return false; }
-      if (why === "check") { el("say").textContent = "These numbers make a plan that did not pass our own check, so we kept the one you had. Look at the numbers once more, or write to support@100milesupply.com."; return false; }
+      if (why === "hurt") { el("say").textContent = "Don't train on an injury. Stop the plan, see a doctor or physical therapist, and make your weeks again when you can run easy without pain. If you want your money back, use the link at the end of this page."; return false; }
+      if (why === "check") { el("say").textContent = "These numbers make a plan that did not pass our own check, so we kept the one you had. Look at the numbers once more, or use the refund and help link at the end of this page."; return false; }
       if (why === "goal") { el("say").textContent = "Your goal time below is over the race's limit of " + race.limit + " hours. Change it first, then make your weeks again."; return false; }
       use(made); el("undo").hidden = false;
-      el("say").textContent = "Made again for " + (metric ? window.PlanMaker.textKm(o.miles + " miles") : o.miles + " miles") + " a week, from " + window.FirstWeek.nice(made.start) + ". " + ({ soon: "From these miles there is not enough time to be ready for this race. These weeks are safe to follow, but we'd move to a later race. If you want your money back, just email us.", late: "Less than 4 weeks are left, so this is an easy build-down, not training.", few: "Build up to regular running first. If you want your money back, just email us.", base: "From these miles the plan does not get you ready for this race. Use it to build a base and pick a shorter race first. If you want your money back, just email us.", other: "Your other race is too close to this one, or much longer than your recent runs. These weeks are only safe if you skip one of them.", young: "We don't make plans for runners under 18. Please ask a coach and a doctor. If you want your money back, just email us." }[why] || "");
+      el("say").textContent = "Made again for " + (metric ? window.PlanMaker.textKm(o.miles + " miles") : o.miles + " miles") + " a week, from " + window.FirstWeek.nice(made.start) + ". " + ({ soon: "From these miles there is not enough time to be ready for this race. These weeks are safe to follow, but we'd move to a later race. If you want your money back, use the link at the end of this page.", late: "Less than 4 weeks are left, so this is an easy build-down, not training.", few: "Build up to regular running first. If you want your money back, use the link at the end of this page.", base: "From these miles the plan does not get you ready for this race. Use it to build a base and pick a shorter race first. If you want your money back, use the link at the end of this page.", other: "Your other race is too close to this one, or much longer than your recent runs. These weeks are only safe if you skip one of them.", young: "We don't make plans for runners under 18. Please ask a coach and a doctor. If you want your money back, use the link at the end of this page." }[why] || "");
       return true;
     }
     function typed(id) { var s = el(id).value.trim().replace(",", "."), n = /^\d+(\.\d+)?$/.test(s) ? Number(s) : null; return n != null && metric && /miles|long/.test(id) ? Math.round(n / 1.609344 * 10) / 10 : n; }
@@ -200,7 +203,7 @@
   function mail() {
     var m = state && state.mail; if (!m) return "";
     var odd = /@(?:gmial|gmal|gmai|gmali|gamil|gnail|gmaill|gimail|gmil|hotmial|hotmal|hotmai|homail|yaho|yhoo|yahooo|outlok|outloo|iclod|icoud)\.|\.(?:con|cmo|ocm|vom|comm)$/i.test(m);
-    return '<span class="note">' + (odd ? "<b>Is this address right?</b> We send" : "We send") + " the link to this page to <b>" + esc(m) + "</b>. " + (odd ? "It looks like a typing mistake. " : "Wrong address? ") + "What you bought is safe on this page: bookmark it, and write to <a href=\"mailto:support@100milesupply.com\">support@100milesupply.com</a> with your receipt so we can fix it.</span>";
+    return '<span class="note">' + (odd ? "<b>Is this address right?</b> We send" : "We send") + " the link to this page to <b>" + esc(m) + "</b>. " + (odd ? "It looks like a typing mistake. " : "Wrong address? ") + "What you bought is safe on this page: bookmark it, and " + help("email", "tell us the right one here") + ".</span>";
   }
 
   // The help page adds this order to a message, so we find it even when the email address was mistyped. It stays in this tab.

@@ -72,3 +72,13 @@ test("every guide that names ibuprofen says to leave it out of the race, or to a
   assert.ok(named.length >= 8);
   for (const g of named) assert.ok(g.md.split("\n").some((p) => NAMES.test(p) && WARN.test(p) && !/^\d+\. |^- \w+ [A-Z]{1,3}, /.test(p)), g.slug);
 });
+test("the page's last look at a kit: no cup, bottle or liter to drink by the stop or the half hour, and what to carry stays", () => {
+  const { kit } = globalThis.PlanView, one = (line, part = "fueling") => kit({ [part]: [line] })[part][0];
+  for (const [line, want, part] of [["Eat 100-200 calories every 30 minutes, washed down with a cup of water.", "Eat 100-200 calories every 30 minutes."], ["Drink 500 ml before each climb.", "Drink when you are thirsty."], ["Hand over a full 500 ml bottle at every stop.", "Have the bottles full at every stop; thirst decides how much the runner drinks.", "crew"],
+    ["Hydration vest or handhelds sized for 450-800 ml per hour, with room for sodium.", "Hydration vest or handhelds, big enough to reach the next aid station.", "gear"]]) assert.equal(one(line, part), want);
+  for (const line of ["Carry 2 liters from Twin Lakes; no water until mile 50.", "Drink to thirst and carry 2 bottles over Hope Pass.", "Offer a cup of broth at night.", "Pack a full 500 ml bottle in the Table Mesa bag.", "Thirst decides how much you drink; do not drink on a timer."]) assert.equal(one(line), line);
+  // Word for word what races-engine v40 leaves of a real kit (test order 6, Javelina).
+  assert.equal(one("Fill your bottles at each aid station and carry enough to reach the next one. Hot days 500-800 ml (17-27 oz). Thirst decides how much you drink."), "Fill your bottles at each aid station and carry enough to reach the next one. Thirst decides how much you drink.");
+  assert.equal(one("Fill your bottles at each aid station and carry enough to reach the next one.", "gear"), "A vest, belt or bottles that hold enough to reach the next aid station."); assert.equal(one("Hot days: 300-600 mg of sodium per hour."), "Hot days: 300-600 mg of sodium per hour.");
+  assert.deepEqual(kit(undefined), {}); assert.equal(kit({ night: "text" }).night, "text");
+});

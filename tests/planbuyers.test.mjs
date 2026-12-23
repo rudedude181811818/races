@@ -35,3 +35,19 @@ test("before paying: the store that sells it is named, and the app bonus says th
   const other = await build(with_("https://buy.example/")), o = g(other); assert.equal(data(o).seller, ""); assert.doesNotMatch(words(o), /Pocket Props/); assert.doesNotMatch(words(g(other, "legal/index.html")), /Pocket Props/);
   assert.equal(data(g(await build(shop()))).bonus, "", "no codes left, no bonus");
 });
+test("a race too near for any plan offers the kit near the top; further out the plan card comes first and names the kit", async () => {
+  const top = (s, slug = "bear-100") => { assert.equal(s.code, 0, s.log); const g = read(s.out, `${slug}/index.html`); return g.slice(0, g.indexOf("The course</h2>")); }, day = bear(crowd()).edition_date, before = (n) => ({ env: { BUILD_TIME: new Date(Date.parse(day + "T12:00:00Z") - n * 864e5).toISOString() } });
+  for (const n of [3, 20, 45]) { const t = top(await build(shop(KIT), before(n))); assert.match(t, /id="kit-card"[\s\S]*href="#kit"/, `${n} days`); assert.match(t, /\$19, ready a few minutes after you pay/); assert.doesNotMatch(t, /yp-card/, "nobody can buy a plan now"); }
+  const far = top(await build(shop(KIT), before(120))); assert.match(far, /id="yp-card"[\s\S]*Already entered and trained\? <a href="#kit"[^>]*>See the Race Day Kit, \$19/); assert.doesNotMatch(far, /kit-card/);
+  const none = shop(KIT); none.offers.kit = null; assert.doesNotMatch(top(await build(none, before(45))), /kit-card|#kit"/, "no kit on sale, nothing to point at");
+});
+test("the kit offer shows two drop bag lines open and every written part inside, without an amount to drink", async () => {
+  const kit = { race: "Made-up 50", kit: { pacing: ["Walk."], fueling: ["Eat 100 calories, washed down with a cup of water."], drop_bags: ["Creek: socks.", "Lake: headlamp.", "Barn: jacket."], gear: ["Vest sized for 450-800 ml per hour."], crew: ["Hand over a full 500 ml bottle at every stop."], night: ["Spare batteries."] } };
+  const g = read((await build(shop(kit))).out, "bear-100/index.html"), box = g.slice(g.indexOf('id="kit"'), g.indexOf("Race-day tips")), open = box.slice(0, box.indexOf("<details>"));
+  assert.match(open, /Creek: socks[\s\S]*Lake: headlamp/); assert.doesNotMatch(open, /Barn/); for (const h of ["Pacing", "Fueling and hydration", "Drop bags", "Gear", "Crew", "Running at night"]) assert.ok(box.includes(`<h4>${h}</h4>`), h);
+  assert.match(box, /Vest, big enough to reach the next aid station/); assert.doesNotMatch(box, /\d ?ml|cup of water/); assert.match(box, /The calculator on this page is free/);
+});
+test("a buyer is sent to the help form, which reaches us, and never only to the mailbox", async () => {
+  const s = await build(shop(KIT)); for (const f of ["assets/plan.js", "assets/planoffer.js"]) assert.doesNotMatch(read(s.out, f), /support@|email us/, f);
+  const topics = [...read(s.out, "help/index.html").matchAll(/<option value="(\w+)"/g)].map((m) => m[1]); for (const f of ["assets/plan.js", "assets/planoffer.js"]) for (const m of read(s.out, f).matchAll(/topic=(\w+)|help\("(\w+)"/g)) assert.ok(topics.includes(m[1] || m[2]), m[0]);
+});

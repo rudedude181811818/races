@@ -64,5 +64,29 @@
     });
     return out;
   }
-  root.PlanView = { noAmount: noAmount, AMOUNT: AMOUNT, week: week, glance: glance, notes: notes, key: key, row: row, short: short, CSS: CSS };
+  /** The last look at a kit, on the page only (nd-0840-d): the kit's own lists through noAmount, and what noAmount leaves because it only knows amounts per hour.
+   * "Eat 200 calories, washed down with a cup of water", "Drink 500 ml before each climb" and "Hand over a full 500 ml bottle at every stop" are amounts to drink too.
+   * And a gear line about a vest "sized for 450-800 ml per hour" stays a line about a vest. */
+  var SIZE = "(?:\\d[\\d.,]*(?: ?(?:-|\\u2013|to) ?\\d[\\d.,]*)?[ -]?|(?:an?|one|two|three|half an?|a full|a small|a large) )(?:ml|millilit(?:er|re)s?|fl\\.? oz|oz|ounces?|lit(?:er|re)s?|cups?|bottles?|flasks?)\\b(?: ?\\([^)]*\\))?(?! of (?:broth|soup|coffee|tea|cola|coke|noodles))";
+  var WASH = new RegExp(",? (?:washed down |taken |together )?with " + SIZE + "(?: of (?:plain |cold )?(?:water|fluids?|sports drink))?", "gi");
+  var ORDER = new RegExp("\\b(?:drink|sip|chug|swallow|finish|get in|hand (?:over|him|her|them|your runner|the runner))\\b(?:(?!\\b(?:thirst|thirsty|carry|carrying|fill|bring|pack)\\b)[^.;:])*?\\b" + SIZE, "i"), CARRY = /\b(?:vest|handhelds?|pack|belt|bladder|bottles|flasks)\b/i;
+  function bits(t) { return String(t).match(/[^.;]+(?:[.;](?!\s)[^.;]*)*[.;]?\s*/g) || []; }
+  function gear(line) {
+    if (line === FILL + ".") return "A vest, belt or bottles that hold enough to reach the next aid station."; // the shop put the filling line in place of a vest "sized for 450-800 ml per hour"
+    var m = AMOUNT.exec(line); if (!m || /^\s*(?:fill|drink|sip)/i.test(line)) return line;
+    var head = line.slice(0, m.index).replace(/[\d\s.,:(\u2013-]+$/, "").replace(/(?:,? (?:sized|sized for|with|with room|for|that holds?|holding|to hold|to carry|big enough|enough|room|at least|about|around|up to|roughly))+$/i, "");
+    return CARRY.test(head) && !/[.;]/.test(head) ? head + ", big enough to reach the next aid station." : line;
+  }
+  // "Fill bottles for 450-750 ml per hour; hot days 500-800 ml. Thirst decides" (a real kit): the shop takes the first amount and leaves "Hot days 500-800 ml".
+  var RANGE = /\d ?(?:-|\u2013|to) ?\d[\d.,]* ?(?:ml|millilit|fl|oz|ounces?|l\b|lit)/i, HOLD = /\b(?:carry|carrying|pack|bring|hold|holds|vest|bladder|flasks?|until|gap)\b/i;
+  function thirst(line) {
+    return bits(line).map(function (b) { var s = b.replace(WASH, ""); if (RANGE.test(s) && !FOOD.test(s) && !HOLD.test(s)) return ""; return ORDER.test(s) ? (/\b(?:hand|runner)\b/i.test(s) ? "Have the bottles full at every stop; thirst decides how much the runner drinks. " : "Drink when you are thirsty. ") : s; }).join("").trim();
+  }
+  function kit(k) {
+    var out = {}; Object.keys(k || {}).forEach(function (x) { out[x] = Array.isArray(k[x]) ? noAmount(k[x].map(function (t) { return x === "gear" ? gear(String(t)) : String(t); })).map(thirst).filter(function (t, i, all) { return t && all.indexOf(t) === i; }) : k[x]; });
+    return out;
+  }
+  /** The kit's parts in the order both pages show them. */
+  var KIT_PARTS = [["Pacing", "pacing"], ["Fueling and hydration", "fueling"], ["Drop bags", "drop_bags"], ["Gear", "gear"], ["Crew", "crew"], ["Running at night", "night"]];
+  root.PlanView = { kit: kit, KIT_PARTS: KIT_PARTS, noAmount: noAmount, AMOUNT: AMOUNT, week: week, glance: glance, notes: notes, key: key, row: row, short: short, CSS: CSS };
 })(typeof globalThis !== "undefined" ? globalThis : this);
