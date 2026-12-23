@@ -1,0 +1,93 @@
+{
+ "id": 43,
+ "name": "2027-01-14-pikes-first-woman-1959-s2",
+ "ok": true,
+ "length_s": 27.5,
+ "lufs": -15.3,
+ "peak_db": -1.5,
+ "end_db": -180,
+ "last_word_s": 25.78,
+ "speech_match": 0.91,
+ "heard": "She made history on this mountain. Nobody told her for 50 years. The Pike's Peak Marathon,  1959, up the mountain and all the way back down. Her nine-year-old daughter made it to the top  that day, too. She was the first woman to officially finish a marathon in the United States.  Arlene Peeper found out in 2009. See how ready you are? Search 100 Mile Coach on the App Store.",
+ "bytes": 13925821,
+ "music": "tip-4-tokyo-dreams",
+ "music_note": "README.md: ## Music beds (music/, 48 s, stereo AAC, -16 LUFS, mixed from Apple Loops, royalty-free) / - tip: tip-1-still-life, tip-2-moving-pictures, tip-3-dreamers, tip-4-tokyo-dreams (chillwave)",
+ "numbers": [
+  {
+   "number": "2",
+   "where": [
+    "scene 1 sub",
+    "caption"
+   ],
+   "source": "https://results.pikespeakmarathon.org/archive/1959.htm",
+   "second": "https://en.wikipedia.org/wiki/Merry_Lepper"
+  },
+  {
+   "number": "9",
+   "where": [
+    "scene 2 voice",
+    "scene 2",
+    "caption"
+   ],
+   "source": "https://results.pikespeakmarathon.org/archive/1959.htm",
+   "second": "https://en.wikipedia.org/wiki/Arlene_Pieper"
+  },
+  {
+   "number": "16",
+   "where": [
+    "caption"
+   ],
+   "source": "https://results.pikespeakmarathon.org/archive/1959.htm",
+   "second": "https://en.wikipedia.org/wiki/Arlene_Pieper"
+  },
+  {
+   "number": "29",
+   "where": [
+    "caption"
+   ],
+   "source": "https://results.pikespeakmarathon.org/archive/1959.htm",
+   "second": "https://en.wikipedia.org/wiki/Arlene_Pieper"
+  },
+  {
+   "number": "50",
+   "where": [
+    "scene 0 voice",
+    "scene 0",
+    "hook",
+    "caption"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Arlene_Pieper",
+   "second": "https://www.wbur.org/onlyagame/2017/04/21/arlene-pieper-marathon"
+  },
+  {
+   "number": "1959",
+   "where": [
+    "scene 1 voice",
+    "scene 1",
+    "scene 1 sub",
+    "fine print",
+    "caption"
+   ],
+   "source": "https://results.pikespeakmarathon.org/archive/1959.htm",
+   "second": "https://en.wikipedia.org/wiki/Arlene_Pieper"
+  },
+  {
+   "number": "2009",
+   "where": [
+    "scene 4 voice",
+    "scene 4",
+    "caption"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Arlene_Pieper",
+   "second": "https://www.wbur.org/onlyagame/2017/04/21/arlene-pieper-marathon"
+  },
+  {
+   "number": "14115",
+   "where": [
+    "scene 2 label"
+   ],
+   "source": "https://www.pikespeakmarathon.org/course-info.html"
+  }
+ ],
+ "problems": []
+}
