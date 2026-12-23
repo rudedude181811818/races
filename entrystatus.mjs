@@ -18,7 +18,11 @@ const WORDS = {
 };
 export const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-export const shortDay = (iso, day = DAY) => { const [y, m, d] = iso.split("-").map(Number); return `${MON[m - 1]} ${d}${y < Number(day.slice(0, 4)) ? `, ${y}` : ""}`; };
+// Year shown when it is not obvious: a past year, or a day more than about six months ahead ("Open until Nov 11" reads as passed in December).
+export const shortDay = (iso, day = DAY) => {
+  const [y, m, d] = iso.split("-").map(Number), far = Date.parse(iso) - Date.parse(day) > 183 * 864e5;
+  return `${MON[m - 1]} ${d}${y < Number(day.slice(0, 4)) || far ? `, ${y}` : ""}`;
+};
 const longDay = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${MON[m - 1]} ${d}, ${y}`; };
 
 /** The stored word as one of the five. An opening date turns "not announced" into "not open" and the other way round. */
