@@ -1,0 +1,45 @@
+name: page-watch
+# Reads each race's own page once a month and opens one issue when a line about dates, cutoffs, fees or gear changed. See pagewatch/README.md.
+# Not on a timer yet. To switch it on, add under "on":   schedule: [{ cron: "40 9 * * *" }]
+# It reads no database and builds no page. The readings are on the branch page-watch.
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Only look: open no issue and save nothing"
+        type: boolean
+        default: true
+permissions:
+  contents: write # the branch page-watch
+  issues: write
+concurrency:
+  group: page-watch
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get the last readings
+        run: |
+          rc=0; git ls-remote --exit-code origin refs/heads/page-watch >/dev/null || rc=$?
+          case $rc in
+            0) git fetch -q --depth 1 origin page-watch && git worktree add -q -B page-watch "$RUNNER_TEMP/state" FETCH_HEAD;;
+            2) git worktree add -q --detach "$RUNNER_TEMP/state" && git -C "$RUNNER_TEMP/state" checkout -q --orphan page-watch && git -C "$RUNNER_TEMP/state" rm -rqf .;;
+            *) echo "::error::Could not look for the last readings"; exit 1;;
+          esac
+      - name: Read the pages that are due
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY: ${{ inputs.dry && '--dry' || '' }}
+        run: node pagewatch/watch.mjs --state "$RUNNER_TEMP/state" $DRY
+      - name: Save the readings
+        if: always() && !inputs.dry
+        run: |
+          cd "$RUNNER_TEMP/state"; git add -A; git diff --cached --quiet && exit 0
+          git -c user.name=race-page-watch -c user.email=race-page-watch@users.noreply.github.com commit -qm "Readings $(date -u +%F)"
+          git push -q origin HEAD:page-watch
