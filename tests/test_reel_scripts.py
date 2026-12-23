@@ -164,6 +164,7 @@ class Finished(unittest.TestCase):
             self.film(sound=sound)
             self.assertIn(why, " ".join(qc.sound_problems(f)[1]), sound)
             self.assertTrue(qc.main([f]))
+        self.assertEqual(json.loads(json.dumps(qc.sound_problems(f)[0], allow_nan=False))["peak_db"], None)
         self.assertTrue(qc.main([]))
 
     def test_listening_reads_the_sound_of_a_film(self):

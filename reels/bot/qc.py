@@ -41,7 +41,8 @@ def sound_problems(video, last_word=None):
         bad.append(f"the sound is cut off at the end ({end:.0f} dB in the last moment, {level(pcm):.0f} on average)")
     if last_word is not None and last_word > long["video"] - TAIL:
         bad.append(f"the voice ends at {last_word:.1f} s, the picture at {long['video']:.1f}: leave {TAIL} s")
-    return {"lufs": lufs, "peak_db": peak, "end_db": round(float(end)), "last_word_s": None if last_word is None else round(last_word, 2)}, bad
+    known = lambda x: x if np.isfinite(x) else None  # Infinity is not JSON, and reel_tick() in the database reads this
+    return {"lufs": known(lufs), "peak_db": known(peak), "end_db": round(float(end)), "last_word_s": None if last_word is None else round(last_word, 2)}, bad
 
 
 def frame(video, t, size=(270, 480)):
