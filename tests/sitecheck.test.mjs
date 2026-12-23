@@ -2,8 +2,8 @@
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, appendFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, readFileSync, rmSync, writeFileSync, appendFileSync } from "node:fs";
+import { tempDir } from "./tmp.mjs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { namesDay, movedDates, changedPrices, lostPages, deadLinks, raceDay, prices, allowList, problems, pageFaults, MAX_PAGE } from "../sitecheck.mjs";
@@ -11,8 +11,7 @@ import { fixture } from "./fixtures/export.mjs";
 import { build, files } from "./helpers.mjs";
 
 const SCRIPT = fileURLToPath(new URL("../sitecheck.mjs", import.meta.url)), ids = (l) => l.map((p) => p.id);
-const tmp = [], dir = () => { const d = mkdtempSync(join(tmpdir(), "check-")); tmp.push(d); return d; };
-process.on("exit", () => { for (const d of tmp) rmSync(d, { recursive: true, force: true }); });
+const dir = () => tempDir("check");
 
 test("a date note is a reason only when it names the new day", () => {
   for (const s of ["The page lists Saturday, August 21, 2027.", "Moved to Aug. 21", "21 August 2027", "Sat 21st Aug 2027", "2027-08-21", "Sept 1 or August 21, 2027"]) assert.ok(namesDay(s, "2027-08-21"), s);
@@ -95,14 +94,14 @@ test("allowed by hand: exactly the named change", () => {
 // ---------- the real build, twice, and the script the workflow runs ----------
 const sell = (d) => { d.offers = { plan: { link: "https://buy.example/plan", price: "$39" }, kit: { link: "https://buy.example/kit", price: "$19" } }; return d; };
 let live;
-before(async () => { const r = await build(sell(fixture())); assert.equal(r.code, 0, r.log); stubs(live = r.out); tmp.push(join(r.out, "..")); });
+before(async () => { const r = await build(sell(fixture())); assert.equal(r.code, 0, r.log); stubs(live = r.out); });
 // The hand-written guides link to real races that the made-up export doesn't have: give those an empty page, in both builds.
 const stubs = (out) => { for (const { id } of deadLinks([...files(out)], (f) => readFileSync(join(out, f), "utf8"))) { const p = id.match(/^link:\/races\/([a-z\d-]+)\/$/)?.[1]; if (p && !madeUp.has(p)) { mkdirSync(join(out, p), { recursive: true }); writeFileSync(join(out, p, "index.html"), '<meta http-equiv="refresh" content="0;url=/races/">'); } } };
 const madeUp = new Set(fixture().races.map((r) => r.slug));
 /** Checks a new build against the live one. change edits the data, after edits the finished folder. */
 async function check(change = () => {}, { env = {}, after = () => {}, time } = {}) {
   const d = sell(fixture()); change(d);
-  const r = await build(d, time ? { env: { BUILD_TIME: time } } : {}); assert.equal(r.code, 0, r.log); tmp.push(join(r.out, ".."));
+  const r = await build(d, time ? { env: { BUILD_TIME: time } } : {}); assert.equal(r.code, 0, r.log);
   stubs(r.out); after(r.out);
   const list = join(dir(), "files"); writeFileSync(list, [...files(live)].join("\0") + "\0");
   const s = spawnSync(process.execPath, [SCRIPT], { encoding: "utf8", env: { PATH: process.env.PATH, OUT: r.out, LAST_MANIFEST: join(live, "manifest.json"), LAST_FILES: list, ...env } });
