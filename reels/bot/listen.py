@@ -26,6 +26,13 @@ def measure(video):
             "silent_from": [float(s) for s in re.findall(r"silence_start: (-?[\d.]+)", log)]}
 
 
+def sound(video):
+    """The voice as 16,000 numbers a second. ffmpeg decodes it: the speech package's own decoder broke with a newer PyAV."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
 def main(clips):
     from faster_whisper import WhisperModel
     ears = {m: WhisperModel(m, compute_type="int8") for m in ("base.en", "small.en")}
@@ -35,8 +42,9 @@ def main(clips):
         try:
             video.write_bytes(run.get(f"{CLIPS}/{name}"))
             out.update(measure(video))
+            voice = sound(video)
             for m, ear in ears.items():
-                out[m] = [[round(s.start, 1), round(s.end, 1), s.text.strip()] for s in ear.transcribe(str(video))[0]]
+                out[m] = [[round(s.start, 1), round(s.end, 1), s.text.strip()] for s in ear.transcribe(voice)[0]]
         except Exception as e:  # one missing file must not hide the others
             out["problem"], failed = f"{type(e).__name__}: {e}"[:300], True
         print("HEARD " + json.dumps(out), flush=True)

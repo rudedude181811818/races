@@ -116,6 +116,14 @@ class Finished(unittest.TestCase):
         self.assertIn("must be 20 to 28", self.film(",trim=duration=12", "sine=f=300:d=12"))
         self.assertIn("no sound from 8", self.film("", self.SOUND + ",volume=0:enable='gt(t,8)'"))
 
+    def test_listening_reads_the_sound_of_a_film(self):
+        import listen
+        self.film()
+        voice = listen.sound(Path(self.dir.name, "v.mp4"))
+        self.assertAlmostEqual(len(voice) / 16000, 21, delta=0.1)
+        self.assertGreater(abs(voice).max(), 0.05)
+        self.assertEqual(listen.measure(Path(self.dir.name, "v.mp4"))["size"], [1080, 1920])
+
     def test_a_full_config_keeps_the_loose_checks(self):
         """Jobs that are not made from a small script have no length_s and read their own speech less strictly."""
         import types
