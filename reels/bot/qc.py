@@ -1,11 +1,47 @@
-"""Checks on the finished video that need only ffmpeg, Pillow and numpy, plus the comparison of voice and script."""
-import difflib, io, json, re, subprocess
+"""Checks on the finished video that need only ffmpeg, Pillow and numpy, plus the comparison of voice and script.
+
+  python3 reels/bot/qc.py video.mp4 ...     sound and picture of any finished file, also one that was not made by this robot. Exit 1 = do not queue it.
+                                            It cannot hear words or see the safe area: look at those yourself.
+"""
+import difflib, io, json, re, subprocess, sys
 
 from script import digits
 
 
 def ff(*args):
     return subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *args], capture_output=True, text=True).stderr
+
+
+LOUD = (-17, -13)  # LUFS over the whole film; the kit aims at -15
+PEAK = -0.5  # dBTP: above this, Instagram's own compression can crackle
+TAIL = 0.25  # seconds of picture after the last spoken word
+
+
+def sound_problems(video, last_word=None):
+    """Loudness, clipping, a sound that is cut off at the end, and a voice that runs past the picture. last_word = second when the last word ends."""
+    import numpy as np
+
+    info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,duration", "-of", "json", str(video)]))
+    long = {s["codec_type"]: float(s.get("duration", 0)) for s in info["streams"]}
+    if "audio" not in long or "video" not in long:
+        return {}, ["the file has no sound or no picture"]
+    log = ff("-i", str(video), "-af", "ebur128=peak=true", "-vn", "-f", "null", "-")
+    last = lambda rule: float((re.findall(rule, log) or ["nan"])[-1])
+    lufs, peak = last(r"I:\s+(-?[\d.]+|-?inf) LUFS"), last(r"Peak:\s+(-?[\d.]+|-?inf) dBFS")
+    bad = []
+    if not LOUD[0] <= lufs <= LOUD[1]:  # also refuses nan
+        bad.append(f"loudness {lufs} LUFS, must be {LOUD[0]} to {LOUD[1]}")
+    if not peak <= PEAK:
+        bad.append(f"loudest peak {peak} dB, must be {PEAK} or lower: it can crackle")
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
+    pcm = np.frombuffer(raw, np.float32)
+    level = lambda x: 20 * np.log10(np.sqrt((x.astype(float) ** 2).mean()) + 1e-9) if len(x) else -180.0
+    end = level(pcm[int((long["video"] - 0.1) * 16000):])  # from the last tenth of the picture to the end of the sound
+    if end > level(pcm) - 10:
+        bad.append(f"the sound is cut off at the end ({end:.0f} dB in the last moment, {level(pcm):.0f} on average)")
+    if last_word is not None and last_word > long["video"] - TAIL:
+        bad.append(f"the voice ends at {last_word:.1f} s, the picture at {long['video']:.1f}: leave {TAIL} s")
+    return {"lufs": lufs, "peak_db": peak, "end_db": round(float(end)), "last_word_s": None if last_word is None else round(last_word, 2)}, bad
 
 
 def frame(video, t, size=(270, 480)):
@@ -75,3 +111,20 @@ def voice_problems(scenes, times, heard, again=None):
         if match < 0.65:  # right lines score 0.77 to 1, wrong ones at most 0.47
             bad.append(f"voice does not match the script at {a:.1f} s ({match:.0%}): wrote {s['say']!r}, heard {got!r}")
     return said, bad
+
+
+def main(files):
+    failed = not files
+    for f in files:
+        facts, bad = sound_problems(f)
+        if facts:
+            secs = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)]))
+            still = lambda b: re.match(r"picture stands still from ([\d.]+)", b)  # an end card may rest for its last 4 seconds
+            bad += [b for b in picture_problems(f, [], [15, 45]) if not (still(b) and float(still(b)[1]) > secs - 4) and b != "first frame: no words on screen"]
+        failed |= bool(bad)
+        print(("NO  " if bad else "ok  ") + str(f), json.dumps(facts), *("\n     " + b for b in bad))
+    return failed
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

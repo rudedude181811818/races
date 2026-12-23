@@ -161,19 +161,17 @@ def check(cfg, video, times, flat_check=True, script=False):  # script = made fr
         bad.append(f"size {size}")
     if not script and not 15 <= secs <= 45:
         bad.append(f"length {secs:.1f}s")
-    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
-    lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
-    if not -18 <= lufs <= -13:
-        bad.append(f"loudness {lufs}")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-ar", "16000", "-ac", "1", str(ROOT / "say.wav")], check=True)
     audio, _ = sf.read(ROOT / "say.wav", dtype="float32")
     ears = WhisperModel("base.en", compute_type="int8")
     spoken = list(ears.transcribe(audio, word_timestamps=True)[0])
     heard = " ".join(s.text for s in spoken).strip()
+    import qc
+    loud, wrong = qc.sound_problems(video, max((w.end for s in spoken for w in s.words or []), default=None))
+    bad += wrong
     lines = " ".join(s["say"] for s in cfg["scenes"])
     match = difflib.SequenceMatcher(None, words(lines), words(heard)).ratio()
     if script:
-        import qc
         said, wrong = qc.voice_problems(cfg["scenes"], times, [(w.start, w.end, w.word) for s in spoken for w in s.words or []],
                                        again=lambda a, b: " ".join(s.text for s in ears.transcribe(audio[int(a * 16000):int(b * 16000)])[0]))
         match = min(said)
@@ -193,7 +191,7 @@ def check(cfg, video, times, flat_check=True, script=False):  # script = made fr
     sheet = Image.new("RGB", (432 * 4, 768 * ((len(shots) + 3) // 4)))
     for i, im in enumerate(shots):
         sheet.paste(im, (i % 4 * 432, i // 4 * 768))
-    return {"length_s": round(secs, 1), "lufs": lufs, "speech_match": round(match, 3), "heard": heard}, bad, sheet
+    return {"length_s": round(secs, 1), **loud, "speech_match": round(match, 3), "heard": heard}, bad, sheet
 
 
 def main():
@@ -218,8 +216,10 @@ def main():
             if not bad:
                 facts, bad, sheet = check(cfg, video, times, flat_check=False, script=bool(small))
                 sheet.save(OUT / f"{job['id']}.jpg", quality=85)
-                result.update(facts, bytes=video.stat().st_size)
-                if bad and small:
+                result.update(facts, bytes=video.stat().st_size, music=cfg.get("music"), music_note=cfg.get("music_note"))
+                if small:
+                    result["numbers"] = script.number_sources(small)  # every number in the film and the page behind it
+                if bad:
                     video.unlink()  # a video that failed its checks is never published; the contact sheet stays
             result.update(ok=not bad, problems=bad)
             return

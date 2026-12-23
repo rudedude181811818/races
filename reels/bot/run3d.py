@@ -1,5 +1,5 @@
 """3D race Reels (reel_jobs.config with "style": "3d"): one race.json in, a finished video out. Format: reels/kit3d/README.md."""
-import json, os, shutil, subprocess, sys, tarfile
+import json, os, re, shutil, subprocess, sys, tarfile
 from pathlib import Path
 
 import run
@@ -68,6 +68,18 @@ def route_problems(cfg, r):
     return bad
 
 
+def music_note(kit, bed):
+    """What the unpacked kit says about the right to use this music: file name and the lines that name the bed or a licence. "" = it says nothing."""
+    out = []
+    for f in sorted(kit.rglob("*")):
+        if f.is_file() and f.suffix.lower() in (".md", ".txt", ".json", "") and f.stat().st_size < 60000:
+            lines = [ln.strip() for ln in f.read_text(errors="ignore").splitlines()]
+            hits = [ln[:200] for ln in lines if re.search(rf"licen[cs]e|royalty|pixabay|mixkit|creative commons|\bCC0\b|\bCC[ -]BY|{re.escape(bed)}", ln, re.I)]
+            if hits:
+                out.append(f"{f.name}: " + " / ".join(hits[:6]))
+    return " | ".join(out)[:900]
+
+
 def render(cfg, video):
     """Returns (scene times, problems). Leaves the route map next to the video for a human-style look."""
     job, tts, kit = run.ROOT / "race", run.ROOT / "tts", run.ROOT / "kit"
@@ -82,6 +94,7 @@ def render(cfg, video):
         with tarfile.open(run.ROOT / "kit-v3.tgz") as z:
             z.extractall(kit, filter="data")
     music = next(p for p in kit.rglob("music") if p.is_dir() and any(p.glob("tip-4*")))
+    cfg["music_note"] = music_note(kit, cfg.get("music", "tip-4-tokyo-dreams"))
     env = {**os.environ, "KOKORO": str(tts), "MUSIC": str(music), "PYTHONPATH": str(KIT)}
 
     def step(*args):

@@ -5,6 +5,7 @@ import numpy as np
 import film
 
 SAFE = (36, 215, 1044, 1600)  # Instagram covers the top and bottom with its own buttons
+BUTTONS = (960, 1000)  # right of 960 and below 1000 are its like, comment and share buttons
 drawn = []
 real_t, real_num = film.Text.t, film.Text.num
 
@@ -35,6 +36,8 @@ def look(now):
     for w, (x0, y0, x1, y1) in now:
         if x0 < SAFE[0] or y0 < SAFE[1] or x1 > SAFE[2] or y1 > SAFE[3]:
             bad.append(f"{w!r} runs out of the safe area")
+        elif x1 > BUTTONS[0] and y1 > BUTTONS[1]:
+            bad.append(f"{w!r} is under Instagram's buttons on the right")
     for i, (w, a) in enumerate(now):
         for v, b in now[i + 1:]:
             wide, high = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
