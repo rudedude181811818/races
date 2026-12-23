@@ -74,6 +74,7 @@ so it can't disagree with the guide. `kitTimes()` in `build.mjs` words the promi
 goes and points at common typing mistakes. If the shop sends `offers.kit.sample`, guides show that finished kit before anyone pays.
 **One rule:** training for one race with a date = the race plan, on any phone. Running all year with an iPhone = the app. An Android phone never gets an App Store button on a guide.
 What a visitor typed stays in the tab (`sessionStorage`, `yp:<slug>`); nothing is sent.
+**Help and refunds:** `/races/help/` (`assets/help.js`) posts to races-engine `route=contact`. The message is saved in `races_contact`, whose trigger makes a to-do and a phone alert. No system reads support@100milesupply.com, so refund lines lead to the form first.
 
 ## What search results show
 

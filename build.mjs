@@ -261,7 +261,7 @@ ${extraHead}
 <p>100 Mile Supply race guides are independent and not affiliated with or endorsed by any race. Race details come from each race's published information and can change; always confirm with the official race website and participant guide.</p>
 <p>Training plans are general guidance, not medical advice. Check with a doctor before starting a new training program.</p>
 <p class="noprint">Run a race? <a href="${RD_URL}?utm_source=races&amp;utm_medium=footer">Put our free pace calculator on your site</a>. Runners pick a goal time and see every aid station and cutoff.</p>
-<p><a href="${BASE}/">All race guides</a> · <a href="${STORY_URL}">Share your race</a> · <a href="${BASE}/legal/">Terms, refunds &amp; privacy</a> · <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>
+<p><a href="${BASE}/">All race guides</a> · <a href="${STORY_URL}">Share your race</a> · <a href="${BASE}/legal/">Terms, refunds &amp; privacy</a> · <a href="${BASE}/help/">Help and refunds</a> · <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>
 </div></footer>
 ${TRACK_TAG}
 ${body.includes("data-plan") || plan ? `<script src="${BASE}/assets/planbox.js?v=${buildTime.slice(0, 10)}" defer></script>` : ""}
@@ -342,7 +342,7 @@ function kitOnly(r) {
   const kit = buyLink("kit", r.slug);
   return kit ? `<div class="card" id="kit" style="scroll-margin-top:76px"><h3>${esc(shortName(r))} Race Day Kit</h3><div class="price">${esc(offers.kit.price)}</div>
 <p>For runners who are already trained. It is part of the race plan, so don't buy both.</p><ul><li>${kitTimes(r)[0].toUpperCase() + kitTimes(r).slice(1)}, for any goal you type</li><li>Fueling and hydration for the race-day weather</li><li>Drop bag, crew and gear checklists</li><li>Night running notes if you'll be out after dark</li></ul>
-${kitSample()}<a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a><p class="note">Ready a few minutes after you pay, in your browser and by email. You pay once, for this one race. 30-day no-questions refund: email support@100milesupply.com.</p></div>` : "";
+${kitSample()}<a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a><p class="note">Ready a few minutes after you pay, in your browser and by email. You pay once, for this one race. 30-day no-questions refund: <a href="${BASE}/help/?topic=refund">ask here</a>.</p></div>` : "";
 }
 function offerBlock(r) {
   const plan = buyLink("plan", r.slug), kit = buyLink("kit", r.slug);
@@ -368,7 +368,7 @@ ${kit ? `<div class="card" id="kit" style="scroll-margin-top:76px"><h3>${esc(sho
 <li>Drop bag, crew and gear checklists</li><li>Night running notes if you'll be out after dark</li></ul>
 <a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a></div>` : ""}
 </div>
-<p class="note">Delivered instantly after checkout. 30-day no-questions refund: email support@100milesupply.com.</p>`;
+<p class="note">Delivered instantly after checkout. 30-day no-questions refund: <a href="${BASE}/help/?topic=refund">ask here</a>.</p>`;
 }
 
 // ---------- crew sheet (test 112, job 208) ----------
@@ -886,13 +886,27 @@ writeDir(`${BASE}/legal`, page({
   title: "Terms, refunds & privacy | 100 Mile Supply race guides", description: "Terms, refund policy and privacy for 100 Mile Supply race plans.", path: `${BASE}/legal/`,
   body: `<section class="hero"><h1>Terms, refunds &amp; privacy</h1><p class="sub">For race guides and race plans sold at 100milesupply.com/races.</p></section>
 <h2>What you're buying</h2><p>Race plans and race day kits are digital training guides generated for the race and the details you choose at checkout. They are delivered on a private page right after payment. Keep the link; you can print it to PDF and download a calendar file.</p>
-<h2>Refunds</h2><p>If you're not happy with your plan, email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> within 30 days of purchase and we'll refund you in full. No questions asked.</p>
+<h2>Refunds</h2><p>If you're not happy with your plan, <a href="${BASE}/help/?topic=refund">tell us here</a> or email <a href="mailto:support@100milesupply.com">support@100milesupply.com</a> within 30 days of purchase and we'll refund you in full. No questions asked.</p>
 <h2>Health and safety</h2><p>Plans are general training guidance, not medical advice. Check with a doctor before starting a new training program, and stop and get help if you feel unwell. You are responsible for your own safety in training and racing.</p>
 <h2>Race information</h2><p>We're independent and not affiliated with or endorsed by any race. Race names belong to their owners and are used only to describe which race a guide is for. Details come from each race's published information and can change; the official race website and participant guide always take priority.</p>
-<h2>Privacy</h2><p>At checkout, Stripe processes your payment; we receive your email address, the race you chose and your training answers so we can build your plan. We email you a link to your plan so you can always get back to it. If you ask for a pace chart, we store your email address to send it, and every email has a link to stop further emails; you can also ask us to delete your address at any time. Emails are sent through our email provider, Resend. We don't sell your information.</p>
-<h2>Contact</h2><p><a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>`,
+<h2>Privacy</h2><p>At checkout, Stripe processes your payment; we receive your email address, the race you chose and your training answers so we can build your plan. We email you a link to your plan so you can always get back to it. If you ask for a pace chart, we store your email address to send it, and every email has a link to stop further emails; you can also ask us to delete your address at any time. Emails are sent through our email provider, Resend. If you send us a message on the help page, we keep it with your email address so we can answer. We don't sell your information.</p>
+<h2>Contact</h2><p><a href="${BASE}/help/">Send us a message</a> or write to <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>`,
 }));
 urls.push(`${ORIGIN}${BASE}/legal/`);
+
+// Help and refunds. A message is saved by races-engine route=contact, which puts it on the to-do list and on the phone. The address alone is not enough: no system of ours reads that mailbox.
+writeDir(`${BASE}/help`, page({
+  title: "Help and refunds | 100 Mile Supply race guides", description: "Ask for a refund, report a missing email or ask a question about your race plan or race day kit.", path: `${BASE}/help/`, noindex: true,
+  body: `<section class="hero"><h1>Help and refunds</h1><p class="sub">For race plans, race day kits and race guides. We answer by email.</p></section>
+<style>#help label{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;max-width:560px;color:var(--muted);font-size:14px}#help :is(input,select,textarea){width:100%;min-height:44px;font:inherit;font-size:16px;box-sizing:border-box}#help .hp{position:absolute;left:-9999px}@media screen{#help{color-scheme:dark}}</style>
+<form id="help"><label>What is it about?<select name="topic"><option value="refund">I want a refund</option><option value="email">I paid but got no email, or typed the wrong address</option><option value="plan">A question about my plan or kit</option><option value="other">Something else</option></select></label>
+<label>Your email address<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<label>Your message<textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+<label class="hp" aria-hidden="true">Leave this empty<input name="site" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit">Send</button><p id="help-say" role="status"></p></form>
+<p class="note">For a refund, use the email address you paid with, or add the name of your race. Within 30 days you get all of it back. You can also write to <a href="mailto:support@100milesupply.com">support@100milesupply.com</a>.</p>
+<script>window.RACES_API=${JSON.stringify(API)};</script><script src="${BASE}/assets/help.js?v=${buildTime.slice(0, 10)}" defer></script>`,
+}));
 
 // Hub pages that are not built today (too few races, or no 100-miler left to enter) are still linked from other hubs, guides and
 // search results, so their address sends visitors to the closest page instead of a 404. Same idea as the thin months above.
@@ -913,7 +927,7 @@ write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xm
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
-for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planview.js", "planoffer.js", ...TOOL_ASSETS]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
+for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planview.js", "planoffer.js", "help.js", ...TOOL_ASSETS]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
 write(`${BASE}/assets/planbox.js`, readFileSync(new URL("./assets/planbox.js", import.meta.url), "utf8"));
 for (const f of ["favicon.ico", "apple-touch-icon.png"]) write(`${BASE}/${f}`, readFileSync(new URL(`./assets/icons/${f}`, import.meta.url)));
