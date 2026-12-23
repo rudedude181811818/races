@@ -53,9 +53,7 @@ Do not take ibuprofen, naproxen or similar painkillers during a race. In a trial
 
 ## How we use this
 
-- [How to fuel a 100-mile race](/races/guides/how-to-fuel-a-100-mile-race/)
-- [Hydration and sodium for a 100](/races/guides/hydration-and-sodium-for-a-100/)
-- [A fueling schedule by the hour](/races/guides/ultra-fueling-schedule-by-the-hour/)
+The numbers are used in our guide on [how to fuel a 100-mile race](/races/guides/how-to-fuel-a-100-mile-race/), the one on [hydration and sodium](/races/guides/hydration-and-sodium-for-a-100/), and the [fueling schedule by the hour](/races/guides/ultra-fueling-schedule-by-the-hour/).
 
 Found a mistake or a newer paper? Write to support@100milesupply.com.
 
