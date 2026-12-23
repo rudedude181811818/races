@@ -17,7 +17,7 @@ on:
   push:
     branches: [main]
     # No page is made from these, so a change here needs no build (tests/joinbuilds.test.mjs checks that).
-    paths-ignore: ["README.md", ".gitignore", "tests/**", "*.test.mjs", "reels/**", "newsletter/**", "podcast/bot/**", ".github/workflows/test.yml", ".github/workflows/podcast-bot.yml", ".github/workflows/race-reel.yml"]
+    paths-ignore: ["README.md", ".gitignore", "tests/**", "*.test.mjs", "reels/**", "newsletter/**", "podcast/bot/**", "pagewatch/**", ".github/workflows/page-watch.yml", ".github/workflows/test.yml", ".github/workflows/podcast-bot.yml", ".github/workflows/race-reel.yml"]
 permissions:
   contents: write
   actions: read # joinbuilds.mjs asks when this run was triggered
