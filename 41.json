@@ -1,0 +1,80 @@
+{
+ "id": 41,
+ "name": "2027-01-05-pikes-sent-back-s2",
+ "ok": true,
+ "length_s": 27.2,
+ "lufs": -15.1,
+ "peak_db": -1.5,
+ "end_db": -64,
+ "last_word_s": 25.52,
+ "speech_match": 0.94,
+ "heard": "Three miles from the top, the runners returned back.  The pikes peak ascent in Colorado, 13 miles up to the summit.  It was August, and there was hail, snow, and freezing wind.  Just after 10 a.m., with lightning a threat, they stopped the runners here.  More than half of the starters were sent back down.  Would you have turned around?  See how ready you are? Search 100 mile coach on the App Store.",
+ "bytes": 14248423,
+ "music": "tip-4-tokyo-dreams",
+ "music_note": "README.md: ## Music beds (music/, 48 s, stereo AAC, -16 LUFS, mixed from Apple Loops, royalty-free) / - tip: tip-1-still-life, tip-2-moving-pictures, tip-3-dreamers, tip-4-tokyo-dreams (chillwave)",
+ "numbers": [
+  {
+   "number": "3",
+   "where": [
+    "scene 0 voice",
+    "scene 0",
+    "hook",
+    "caption"
+   ],
+   "source": "https://skyrunner.com/story/2008a2.htm",
+   "second": "https://www.pikespeakmarathon.org/course-info.html"
+  },
+  {
+   "number": "10",
+   "where": [
+    "scene 3 voice",
+    "scene 3",
+    "caption"
+   ],
+   "source": "https://skyrunner.com/story/2008a2.htm",
+   "second": "https://www.pikespeakmarathon.org/course-info.html"
+  },
+  {
+   "number": "10.2",
+   "where": [
+    "scene 3 label",
+    "caption"
+   ],
+   "source": "https://www.pikespeakmarathon.org/course-info.html"
+  },
+  {
+   "number": "13",
+   "where": [
+    "scene 1 voice"
+   ],
+   "source": "https://www.pikespeakmarathon.org/course-info.html"
+  },
+  {
+   "number": "17",
+   "where": [
+    "fine print",
+    "caption"
+   ],
+   "source": "https://skyrunner.com/story/2008a2.htm",
+   "second": "https://www.pikespeakmarathon.org/course-info.html"
+  },
+  {
+   "number": "2008",
+   "where": [
+    "scene 1",
+    "fine print",
+    "caption"
+   ],
+   "source": "https://skyrunner.com/story/2008a2.htm",
+   "second": "https://www.pikespeakmarathon.org/course-info.html"
+  },
+  {
+   "number": "14115",
+   "where": [
+    "scene 2 label"
+   ],
+   "source": "https://www.pikespeakmarathon.org/course-info.html"
+  }
+ ],
+ "problems": []
+}
