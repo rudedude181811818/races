@@ -620,7 +620,7 @@ ${related.length ? `<div class="noprint"><h2>Similar races</h2><p class="note">P
 
 ${appCta(r)}
 <script src="${BASE}/assets/pace.js?v=${buildTime.slice(0, 10)}" defer></script>
-<script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>${sample ? ["firstweek", "planmaker", "planoffer"].map((f) => `<script src="${BASE}/assets/${f}.js?v=${buildTime.slice(0, 10)}" defer></script>`).join("") : ""}`;
+<script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>${sample ? ["firstweek", "planmaker", "planview", "planoffer"].map((f) => `<script src="${BASE}/assets/${f}.js?v=${buildTime.slice(0, 10)}" defer></script>`).join("") : ""}`;
   return page({
     title: guideTitle(r0, r.name, rows), description: guideDesc(r0), path, body, image: `${ORIGIN}${BASE}/pins/${r.slug}.png`, plan: planBoxFor(r),
     jsonld: [faqLd, crumbs, ...eventLd],
@@ -845,7 +845,7 @@ writeDir(`${BASE}/plan`, page({
 <p class="sub" id="plan-sub">This usually takes about a minute. Keep this page open; it updates on its own.</p></section>
 <div id="plan-root"></div>
 <script>window.RACES_API=${JSON.stringify(API)};</script>
-<script src="${BASE}/assets/firstweek.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/planmaker.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/plan.js?v=${buildTime.slice(0, 10)}" defer></script>`,
+<script src="${BASE}/assets/firstweek.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/planmaker.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/planview.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/plan.js?v=${buildTime.slice(0, 10)}" defer></script>`,
 }));
 
 writeDir(`${BASE}/legal`, page({
@@ -879,7 +879,7 @@ write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xm
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
-for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planoffer.js", ...TOOL_ASSETS]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
+for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planview.js", "planoffer.js", ...TOOL_ASSETS]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
 write(`${BASE}/assets/planbox.js`, readFileSync(new URL("./assets/planbox.js", import.meta.url), "utf8"));
 for (const f of ["favicon.ico", "apple-touch-icon.png"]) write(`${BASE}/${f}`, readFileSync(new URL(`./assets/icons/${f}`, import.meta.url)));
