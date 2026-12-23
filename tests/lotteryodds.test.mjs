@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { build, read, words } from "./helpers.mjs";
 import { fixture, crowd, BUILD_TIME } from "./fixtures/export.mjs";
 process.env.BUILD_TIME = BUILD_TIME;
-const { WS27, chances, pctText, hlTickets, oddsBlock, searchDesc } = await import("../lotteryodds.mjs");
+const { WS27, WS25, chances, pctText, hlTickets, oddsBlock, searchDesc } = await import("../lotteryodds.mjs");
 const { guideDesc, fitDesc } = await import("../search.mjs");
 
 test("the Western States list adds up to the totals the race prints", () => {
@@ -19,6 +19,13 @@ test("the chances give out exactly the drawn places, and a pretend draw agrees",
   for (let i = 0; i < runs; i++) for (const [, t] of pool.map((t) => [-Math.log(rnd()) / t, t]).sort((a, b) => a[0] - b[0]).slice(0, WS27.drawn)) hit.set(t, (hit.get(t) || 0) + 1);
   for (const x of c) assert.ok(Math.abs((100 * (hit.get(x.tickets) || 0)) / runs / x.runners - x.pct) < 3, `${x.tickets} tickets`);
   assert.deepEqual([0.245, 0.98, 3.85, 46.6].map(pctText), ["0.2%", "1.0%", "4%", "47%"]);
+});
+test("the same sum gives the chances the race itself printed for the 2025 draw", () => {
+  chances(WS25).forEach((c, i) => assert.ok(Math.abs(c.pct - WS25.published[i]) < 0.4, `${c.tickets} tickets: ${c.pct}`));
+});
+test("the page says the chances are ours and links to the race's own table", () => {
+  const s = oddsBlock({ slug: "western-states-100" });
+  assert.match(s, /our own estimate/); assert.match(s, /not the race's figures/); assert.ok(s.includes(WS27.stats));
 });
 test("tickets: Western States by years entered, High Lonesome by the race's formula", () => {
   assert.deepEqual(chances(WS27).map((c) => c.years), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
