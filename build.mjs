@@ -5,7 +5,7 @@ import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
 import { raceWeather } from "./raceweather.mjs";
 import { regType, entryStatus, buildTime, DAY } from "./entrystatus.mjs";
-import { entrySoon, entryEvent, ics, googleLink } from "./entrycal.mjs";
+import { entrySoon, reminderComing, entryEvent, ics, googleLink } from "./entrycal.mjs";
 import { refusal, usableRaces, skippedRaces, offerKeys, lastCount, lastOffers } from "./publishguard.mjs";
 import { raceDay, prices } from "./sitecheck.mjs";
 import { readJson, stop } from "./readdb.mjs";
@@ -527,8 +527,10 @@ function racePage(r0, all) {
   // Registration not open yet: the hero box leads with a reminder offer. races-regmail emails guide subscribers 1-3 days before facts.registration.opens.
   const reg = f.registration || {};
   const regSoon = entrySoon(r), es = entryStatus(r);
-  const heroHook = regSoon ? `<b>${es.lottery ? "The lottery" : "Registration"} opens ${fmtDate(reg.opens)}.</b> We'll email you a reminder a few days before it opens. You also get ${rows.length ? "the pace chart" : "the race-prep emails"} now: ${hook.replace(/^<b>.*?<\/b> /, "")}` : hook;
-  const heroBtn = regSoon ? "Remind me" : hookBtn;
+  // From about a day before entry opens the last reminder has gone out, so the box no longer promises one.
+  const remind = reminderComing(r), gets = rows.length ? "the pace chart" : "the race-prep emails";
+  const heroHook = regSoon ? `<b>${es.lottery ? "The lottery" : "Registration"} opens ${fmtDate(reg.opens)}.</b> ${remind ? `We'll email you a reminder before it opens. You also get ${gets} now` : `Sign up and you get ${gets} now`}: ${hook.replace(/^<b>.*?<\/b> /, "")}` : hook;
+  const heroBtn = remind ? "Remind me" : hookBtn;
   const stats = [
     ["Distance", f.distance_label || (f.distance_mi ? `${f.distance_mi} mi` : null)],
     ["Elevation gain", f.elevation_gain_ft ? `${num(f.elevation_gain_ft)} ft` : null],
