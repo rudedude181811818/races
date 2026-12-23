@@ -49,7 +49,7 @@ import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs"
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
-import { appLine, APP_LINE, APP_FACT } from "./appline.mjs";
+import { appLine, hubStart, HUB_APP, APP_LINE, APP_FACT } from "./appline.mjs";
 import { clashes, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
@@ -60,7 +60,7 @@ const BASE = "/races";
 const OUT = process.env.OUT || "out";
 const APP_URL = "https://apps.apple.com/app/id6773119878";
 // App Store campaign links (job 237): pt = App Store Connect provider id, ct = campaign (max 40 chars), so App Analytics
-// > Acquisition > Campaigns shows installs per kind of link: "races-nav", "raceguide" (race guides), "howto" (guides/), "kit" (paid plan page).
+// > Acquisition > Campaigns shows installs per kind of link: "races-nav", "raceguide" (race guides), "howto" (guides/), "races-hub" (the race list), "races-tools" (planner), "kit" (paid plan page).
 // Apple shows a campaign only after 5 people installed from it, so one token per page never shows up; our own tracker has clicks per page (job 790).
 const APP_PT = "128939698";
 const appUrl = (ct) => `${APP_URL}?pt=${APP_PT}&ct=${encodeURIComponent(String(ct).slice(0, 40))}&mt=8`;
@@ -192,10 +192,10 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;colo
 /* Email capture in the hero: visible on a phone without scrolling (job 126, Dec 16). */
 .calsub{font-size:14px;margin:8px 0 12px}.calsub a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:700}
 .capture{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:4px 0 10px;max-width:640px}
-.capture p{margin:0 0 10px;font-size:15px;line-height:1.45}.capture .note{margin:8px 0 0;font-size:13px}.capture .note:empty{display:none}
+.capture p{margin:0 0 10px;font-size:15px;line-height:1.45}.capture .note{margin:8px 0 0;font-size:13px}.capture .note:empty{display:none}.hubstart a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}.hubstart .appline{margin:0;border-top:1px solid var(--line);padding-top:10px}
 .brand,nav.links a{white-space:nowrap;overflow-wrap:normal}@media (max-width:400px){header.top .wrap{gap:12px}nav.links{gap:12px;font-size:13px}}@media (max-width:350px){.brand{font-size:12px;letter-spacing:.04em}nav.links{gap:9px;font-size:12px}}
 .signup input{font-size:16px}.herolinks{margin:6px 0 0;font-size:15px}
-@media (max-width:560px){.hero{padding:22px 0 12px;display:flex;flex-direction:column}.hero>.kicker{order:-3}.hero>h1{order:-2}.hero>.capture{order:-1;margin:0 0 14px}h1{margin:8px 0 10px}.sub{font-size:16px;line-height:1.5}.meta{margin:12px 0 14px}.signup input,.signup .btn{flex:1 1 100%;min-width:0}}
+@media (max-width:560px){.hero{padding:22px 0 12px;display:flex;flex-direction:column}.hero>.kicker{order:-3}.hero>h1{order:-2}.hero>.capture{order:-1;margin:0 0 14px}.hero>.capture.later{order:0}h1{margin:8px 0 10px}.sub{font-size:16px;line-height:1.5}.meta{margin:12px 0 14px}.signup input,.signup .btn{flex:1 1 100%;min-width:0}}
 .pill{display:inline-block;background:rgba(146,190,43,.12);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 /* Long source links and stat text wrap on phones instead of making the page scroll sideways (sitecheck Dec 16). */
 a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min-width:0}
@@ -752,11 +752,11 @@ function similarRaces(r, all) {
   return similarMap.get(r.slug) || [];
 }
 
-function listPage({ path, title, h1, intro, description = intro, items, extra = "", noindex = false, compare = false }) {
+function listPage({ path, title, h1, intro, description = intro, items, extra = "", start = "", noindex = false, compare = false }) {
   const byMonth = new Map();
   for (const r of items) { const k = r.edition_date ? monthKey(r.edition_date) : "Date to be announced"; if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(r); }
   const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div><h1>${esc(h1)}</h1><p class="sub">${esc(intro)}</p>
-<div class="capture noprint"><p><b>New race guides every week.</b> Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:top")}</div></section>
+${start}<div class="capture noprint${start ? " later" : ""}"><p><b>New race guides every week.</b> Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:top")}</div></section>
 ${compare ? "" : extra}
 ${compare ? `${compareBlock(items, { BASE, esc, shortName })}\n<h2>More lists and tools</h2>\n${extra}` : [...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards list">${rs.map(cardHtml).join("")}</div>`).join("")}
 <h2>New race guides every week</h2><p>Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:end")}
@@ -802,7 +802,7 @@ write(`${BASE}/index.html`, listPage({
   path: `${BASE}/`, title: "Ultra Race Guides 2027: Courses, Cutoffs, Pace Charts",
   h1: "Ultra race guides for 2027: courses, cutoffs and training plans",
   intro: "Course stats, aid station gaps, cutoff pacing, race-day weather history and a training plan built for each specific race, from 50Ks to 100 milers.",
-  items: races, extra: hubLinks,
+  items: races, extra: hubLinks, start: hubStart({ esc, appUrl, scoreUrl: SCORE_URL, scoreText: SCORE_TEXT }),
 }));
 const urls = [`${ORIGIN}${BASE}/`];
 const newest = new Map(); // page -> day its newest race changed, for the sitemap
@@ -860,7 +860,7 @@ if (hrq) { writeDir(`${BASE}${HRQ_PATH.slice(0, -1)}`, hrq); urls.push(`${ORIGIN
 for (const p of months.pages) { writeDir(`${BASE}${p.path.slice(0, -1)}`, p.html); urls.push(`${ORIGIN}${BASE}${p.path}`); }
 if (months.pages.length) for (const { from, to } of months.redirects) { const stub = slashStub(`${BASE}${to.slice(0, -1)}`); write(`${BASE}${from}index.html`, stub); write(`${BASE}${from.slice(0, -1)}.html`, stub); }
 // Finish and cutoff planner with a printable crew sheet (planner.mjs): every race's stations are written into the page, so it needs no database.
-const planner = plannerPage(races, { BASE, ORIGIN, esc, page, aidRows, shortName, distGroup, fmtDate, buildTime, week: FIRST_WEEK.on });
+const planner = plannerPage(races, { BASE, ORIGIN, esc, page, aidRows, shortName, distGroup, fmtDate, buildTime, week: FIRST_WEEK.on, app: HUB_APP.on ? appLine({ esc, appUrl, ct: "races-tools", label: "tool:planner", lead: "Still building up to this race?" }) : "" });
 if (planner) { writeDir(`${BASE}${PLANNER_PATH.slice(0, -1)}`, planner); urls.push(`${ORIGIN}${BASE}${PLANNER_PATH}`); }
 // "Your free first week" (firstweek.mjs), a test that can be switched off there.
 const week = FIRST_WEEK.on ? firstWeekPage(races, { BASE, ORIGIN, esc, page, shortName, distGroup, buildTime, buyLink, offers, appUrl, planUrl }) : null;

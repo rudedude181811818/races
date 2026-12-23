@@ -40,3 +40,21 @@ test("no page says the app reacts to a missed run, has no limit on questions, or
 test("the podcast episode that promised too much says so on the page and in the feed", () => {
   for (const p of ["podcast/index.html", "podcast/feed.xml"]) assert.match(get(p), /changes your next runs when you miss one\. It doesn(&#39;|')t\./, p);
 });
+test("the race list opens with the free score and the app, before the email box; the planner names the app after a result", async () => {
+  const h = get("index.html"), score = h.indexOf(">How far could you run today?</a>"), app = h.indexOf('data-ax-app="hub:app"');
+  assert.ok(score > 0 && score < app && app < h.indexOf('data-src="hub:index:top"'), "score, app, email");
+  assert.match(h, /ct=races-hub&amp;mt=8/); assert.equal(h.match(LINE).length, 1);
+  assert.ok(words(h).includes("An estimate, not a promise."));
+  const p = get("planner/index.html"), at = p.indexOf('data-ax-app="tool:planner"');
+  assert.ok(at > p.indexOf('id="pl-week"') && at < p.indexOf("How the slowdown works")); assert.match(p, /ct=races-tools&amp;mt=8/);
+  assert.doesNotMatch(get("distance/50k/index.html"), /hubstart"/, "other lists keep their email box first");
+  const off = await build(crowd(), { env: { HUB_APP: "off" } }); assert.equal(off.code, 0, off.log);
+  for (const f of ["index.html", "planner/index.html"]) assert.doesNotMatch(read(off.out, f), /class="(appline|capture noprint hubstart)/, f);
+  assert.match(read(off.out, "bear-100/index.html"), /class="appline/, "the guides' own test stays on");
+});
+test("two App Store links on one page never have the same words: the tracker stores only words, host and path", () => {
+  for (const p of files(site.out)) if (p.endsWith("index.html")) {
+    const w = [...read(site.out, p).matchAll(/<a [^>]*href="https:\/\/apps\.apple\.com[^>]*>([\s\S]*?)<\/a>/g)].map((m) => words(m[1]).trim());
+    assert.equal(new Set(w).size, w.length, `${p}: ${w}`);
+  }
+});
