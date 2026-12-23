@@ -4,7 +4,7 @@ category: fuel
 description: What to eat and when in an ultra, hour by hour, with calorie and carb targets and what to switch to when sweet food stops working.
 source: race-day-fueling-schedule-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 At hour two you will not feel like eating because you feel great. At hour twelve you will not feel like eating because you feel awful. A schedule gets you through both. Here is a simple hour-by-hour plan to test and adjust in training.
 
@@ -12,10 +12,10 @@ At hour two you will not feel like eating because you feel great. At hour twelve
 
 These are common starting points. Your own numbers will depend on your size, pace, the weather, and your stomach, so test them on long runs.
 
-- **Calories:** many runners aim for about 200 to 300 per hour.
-- **Carbs:** a common range is 40 to 60 grams per hour. Some runners train their gut to handle more.
-- **Fluids:** drink to thirst, often around 16 to 24 ounces per hour, more in heat and less in cold.
-- **Sodium:** use electrolyte drinks or salty food, especially when it is hot or you are sweating a lot.
+- **Calories:** many runners aim for about {{calories_start}} per hour.
+- **Carbs:** start with {{carbs}} per hour for anything past six hours. Some runners train their gut to handle up to about {{carbs_trained}}.
+- **Fluids:** drink when you are thirsty. To fill your bottles, plan on about {{fluid_oz}} ({{fluid}}) per hour, or {{fluid_hot_oz}} ({{fluid_hot}}) on hot days. You do not have to finish them.
+- **Sodium:** about {{sodium}} per hour from drinks and salty food together, or {{sodium_hot}} on hot days. [Where these numbers come from](/races/guides/where-our-fueling-numbers-come-from/).
 
 Eat a little every 20 to 30 minutes instead of a lot once an hour.
 

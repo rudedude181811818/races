@@ -123,7 +123,7 @@ Things that work fine in October stop working in January.
 - **Water.** Hoses usually freeze first. Use insulated bottles, start with warm water, and carry them upside down so ice forms at the bottom and not at the cap. Keep one inside your jacket.
 - **Food.** Test your food in a freezer overnight. If you cannot bite it in the morning, you cannot eat it at mile 60. Nut butter packets, chocolate, cheese and anything cut into small pieces tend to hold up better than bars.
 - **Batteries.** Cold drains them faster. Keep your spare battery and phone in an inside pocket and swap early. Our [headlamp guide](/races/guides/headlamps-and-night-gear/) covers how much light to plan for.
-- **Drinking.** It is easy to forget in the cold. Watch how often you pee and what color it is, which is the check the expert panel suggests.
+- **Drinking.** It is easy to forget in the cold. Each time you eat, ask yourself if you are thirsty, and drink if you are. Watch how often you pee and what color it is, which is the check the expert panel suggests. Do not force fluid: [drinking past your thirst](/races/guides/hydration-and-sodium-for-a-100/) can make you seriously ill.
 
 These are practical habits, not lab findings. Try each one before race day.
 

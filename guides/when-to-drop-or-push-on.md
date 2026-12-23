@@ -4,7 +4,7 @@ category: race
 description: The warning signs that mean stop now, the problems you can often fix at an aid station, and a simple way to decide in a 100-mile race.
 source: drop-or-push-on-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 It is 3 AM, you are in a chair, and a voice in your head says, "I'm done." Sometimes that voice is right. Often it just needs soup. This guide gives you two lists, one for problems that mean stop now and one for problems you can fix, and a short process for telling them apart.
 
@@ -34,7 +34,7 @@ These can be serious. No finish is worth a hospital stay or a lasting injury. If
 
 Many race-ending feelings come from problems that can be solved. Before you decide to drop, work through this list.
 
-**Low energy or bad mood.** Eat something, even a little, and drink. Wait 15 to 20 minutes. This fixes more low points than anything else.
+**Low energy or bad mood.** Eat something, even a little, and drink if you are thirsty. Wait 15 to 20 minutes. This fixes more low points than anything else.
 
 **Stomach trouble.** Slow down, sip water or ginger ale, and try bland, salty food like broth or crackers. Many runners recover from nausea after an easy walking stretch.
 
@@ -53,7 +53,7 @@ Many race-ending feelings come from problems that can be solved. Before you deci
 When you want to quit, try this before you hand in your bib:
 
 1. **Don't decide on the trail.** Promise yourself you will at least reach the next aid station.
-2. **Eat, drink, and warm up.** Do this first, every time.
+2. **Eat, drink if you are thirsty, and warm up.** Do this first, every time.
 3. **Sit for a few minutes, not too long.** Five to ten minutes can reset your head. Much longer and you will stiffen up and get cold.
 4. **Check the math.** How much time do you have before the next cutoff? Many runners have more time than they think, and walking the rest is often enough.
 5. **Ask someone you trust.** Your crew, pacer, or the aid station captain can see you more clearly than you can see yourself.

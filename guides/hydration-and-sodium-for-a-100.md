@@ -4,7 +4,7 @@ category: fuel
 description: Most runners worry about drinking too little in a 100-miler. The research points the other way.
 source: hydration-sodium-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 plan_before: Sources
 plan_line: Practice drinking to thirst on long training runs, well before a 100. This plan puts those long runs on real dates.
 ---
@@ -37,6 +37,7 @@ In practice:
 - Expect to want more in the heat of the day and less at night. Follow that.
 - Do not chug at aid stations "to catch up."
 - Let thirst, not a set number of bottles, decide how much you drink.
+- For filling bottles, plan on about {{fluid}} an hour, or {{fluid_hot}} ({{fluid_hot_oz}}) on a hot day. That is what you carry, not what you must finish. [Where these numbers come from](/races/guides/where-our-fueling-numbers-come-from/).
 
 ## Weight loss is normal
 
@@ -57,7 +58,7 @@ The second study found that runners who took sodium throughout lost a bit less w
 So a sensible approach is:
 
 - Eat salty foods at aid stations if they taste good. Broth, chips, pretzels and salted potatoes are common for a reason.
-- Use an electrolyte drink or capsules if they have worked for you in training.
+- Use an electrolyte drink or capsules if they have worked for you in training. A common range is {{sodium}} of sodium an hour from food and drink together, or {{sodium_hot}} on hot days.
 - Do not treat salt as permission to drink more. The guidelines say sodium does not prevent EAH if you overdrink.
 - Never try a new salt product or dose for the first time on race day.
 

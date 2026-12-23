@@ -4,7 +4,7 @@ category: race
 description: How to get through the low points of a 100-mile race: shrink the distance, check your body first, and pick your reasons and words early.
 source: mental-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 Your legs get you to mile 60. Your head gets you to the finish. Almost every runner who starts a 100-mile race has done enough training to cover a lot of ground. After that, much of it comes down to how you handle the hours when everything in you wants to stop. The mental side is a skill, and you can practice it like any other.
 
@@ -105,7 +105,7 @@ Toughness is not ignoring danger. Stop and get medical help for chest pain, conf
 
 ## Quick reference
 
-**When it gets hard:** eat, drink, check your temperature, and wait 20 minutes.
+**When it gets hard:** eat, drink if you are thirsty, check your temperature, and wait 20 minutes.
 
 **Shrink it:** next aid station, next marker, next ten steps.
 

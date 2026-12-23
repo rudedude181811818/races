@@ -4,7 +4,7 @@ category: gear
 description: A small kit fixes most race-day problems before they end your race. Carry the pocket kit on you. Leave the full kit with your crew or in a drop bag.
 source: first-aid-kit.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 **100 Mile Supply** · Print it, pack it, tick it off.
 
@@ -79,7 +79,7 @@ Everything above, in larger amounts, plus:
 
 - **Test everything in training.** Tape, lube and stomach remedies should never be new on race day.
 - **Fix hot spots early.** Stop at the first sign of rubbing.
-- **Be careful with pain relievers.** Anti-inflammatory drugs such as ibuprofen and naproxen are linked to kidney problems during long, dehydrating efforts. Many race medical teams advise against them during the race. Ask your doctor what is safe for you.
+- **No ibuprofen or naproxen during the race.** In [a trial of 89 runners](https://pubmed.ncbi.nlm.nih.gov/28679502/) in 50-mile stages, more of those on ibuprofen finished with signs of kidney injury (52 percent against 34 percent on a placebo). Ask your doctor which pain reliever is safe for you, and do not use one to hide pain so you can keep going.
 - **Check the mandatory gear list.** Your race may require specific items. The race rules come first.
 - **Know when to stop.** Chest pain, confusion, no urine for many hours, very dark urine, or uncontrolled shivering or vomiting need the race medical team, not a kit.
 

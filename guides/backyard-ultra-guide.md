@@ -83,7 +83,7 @@ Fix small problems at once. A hot spot at yard 5 is a two minute job. At yard 12
 
 ## Eating every hour
 
-The hourly bell makes fueling simple, because every break is a meal reminder. The International Society of Sports Nutrition's position stand on single-stage ultras suggests 150 to 400 calories an hour, including 30 to 50 grams of carbohydrate and 5 to 10 grams of protein [3].
+The hourly bell makes fueling simple, because every break is a meal reminder. The International Society of Sports Nutrition's position stand on single-stage ultras suggests {{calories}} calories an hour, including {{carbs}} of carbohydrate and {{protein}} of protein [3].
 
 That is a small plate each hour, not a feast at yard 6. Split it: some food when you sit down, and something small to carry for a walking section. Rotate sweet and salty so you do not get sick of one flavor. Test everything on long runs first. Our [hour by hour fueling schedule](/races/guides/ultra-fueling-schedule-by-the-hour/) gives sample foods.
 

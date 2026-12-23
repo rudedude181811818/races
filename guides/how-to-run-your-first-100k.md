@@ -4,6 +4,7 @@ category: start
 description: A 100K is 62.2 miles. How to pick a first one you can finish, a 20-week training table, what to eat each hour and how to pace it in four parts.
 source: first-100k-guide-draft.md
 published: 2026-12-22
+updated: 2026-12-23
 ---
 A 100K is 62.2 miles. On paper it is 12 miles more than a 50 miler. On the trail those 12 miles tend to arrive late in the day, when your legs are done and your stomach has opinions. It is still one of the best steps you can take in ultrarunning. It is long enough to teach you how to eat, slow down and run in the dark, and short enough that many people finish without a second sunrise.
 
@@ -80,10 +81,11 @@ How to use it:
 
 The International Society of Sports Nutrition reviewed the research on long single stage ultras in 2019. These are its race day numbers ([Tiller and colleagues, 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6839090/)):
 
-- **Carbohydrate:** 30 to 50 grams an hour.
-- **Calories:** about 150 to 400 an hour. For races longer than 50 miles the paper narrows it to about 200 to 400.
-- **Fluid:** about 450 to 750 ml an hour, or 15 to 25 ounces.
-- **Protein:** 5 to 10 grams an hour.
+- **Carbohydrate:** {{carbs}} an hour.
+- **Calories:** about {{calories}} an hour. For races longer than 50 miles the paper narrows it to about {{calories_50mi}}.
+- **Fluid:** about {{fluid}} an hour, or {{fluid_oz}}.
+- **Protein:** {{protein}} an hour.
+- **Sodium on hot days:** about {{sodium_hot}} an hour. On other days we use {{sodium}}.
 
 **What that looks like over a day.** If you are out for 15 hours at 40 grams an hour, that is 600 grams of carbohydrate. Many gels hold 20 to 30 grams, so you would need well over 20 of them. Almost nobody wants that. Plan on a mix of drink, gels and real food such as potatoes, rice balls, broth and fruit, and read the labels on what you use.
 
@@ -133,7 +135,7 @@ Then write down what worked. If you still like the sport a month later, you are 
 
 - Finish a 50K first, then give yourself 20 weeks.
 - Keep each new longest run within about 10 percent of the last one.
-- Aim for 30 to 50 grams of carbohydrate an hour, and practice it.
+- Aim for {{carbs}} of carbohydrate an hour, and practice it.
 - Drink to thirst.
 - Start easy, hike the climbs, and keep the stops short.
 

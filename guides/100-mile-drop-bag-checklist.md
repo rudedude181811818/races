@@ -4,7 +4,7 @@ category: gear
 description: A free printable 100-mile drop bag checklist: what to pack in every bag, how to label it, and a what-I-need-here card for each aid station.
 source: drop-bag-checklist.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 *Free printable from 100 Mile Supply. Pack it once, check it twice, then stop thinking about it.*
 
@@ -56,7 +56,7 @@ updated: 2026-12-22
 
 ## Body care
 - ☐ Anti-chafe (again: one here, one in your pack)
-- ☐ Painkillers only if you have trained with them. Skip ibuprofen and other NSAIDs during the race (kidney risk); ask your doctor and follow the race medical guidance
+- ☐ No ibuprofen, naproxen or other NSAIDs for use during the race (kidney risk). Ask your doctor before race day about any other painkiller, and follow the race medical guidance
 - ☐ Toilet paper / wipes in a zip bag
 - ☐ Hand sanitizer
 - ☐ Toothbrush + small toothpaste or mints (huge morale boost at mile 70)

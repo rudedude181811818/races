@@ -5,6 +5,7 @@ description: How many miles a week, how long your longest run should be, how muc
 source: first-100-faq-ideas.md
 faq: yes
 published: 2026-12-22
+updated: 2026-12-23
 ---
 These are questions first-time 100-mile runners often ask. Each answer says what is backed by research and what is just common practice, and links to the full guide.
 
@@ -30,7 +31,7 @@ A lot, and that is the plan, not a failure. A 30-hour limit works out to 18 minu
 
 ## 6. How many calories should I eat per hour?
 
-The [sports nutrition position stand on ultras](https://pmc.ncbi.nlm.nih.gov/articles/PMC6839090/) suggests about 200 to 400 calories an hour for races over 50 miles, including at least 30 to 50 grams of carbohydrate. You will burn more than that, and you cannot replace it all. Start eating in the first hour, because intake usually falls later. Practice on long runs with the foods your race serves. If your stomach turns, slow down, cool off and go back to small bites of something plain. Nausea does not have to end your day: in [the same survey of two 100s](https://pubmed.ncbi.nlm.nih.gov/21487147/), 37 percent of finishers had it too. See [how to fuel a 100](/races/guides/how-to-fuel-a-100-mile-race/) and [fixing a bad stomach](/races/guides/fix-nausea-and-stomach-problems-in-an-ultra/).
+The [sports nutrition position stand on ultras](https://pmc.ncbi.nlm.nih.gov/articles/PMC6839090/) suggests about {{calories_50mi}} calories an hour for races over 50 miles, including {{carbs}} of carbohydrate. You will burn more than that, and you cannot replace it all. Start eating in the first hour, because intake usually falls later. Practice on long runs with the foods your race serves. If your stomach turns, slow down, cool off and go back to small bites of something plain. Nausea does not have to end your day: in [the same survey of two 100s](https://pubmed.ncbi.nlm.nih.gov/21487147/), 37 percent of finishers had it too. See [how to fuel a 100](/races/guides/how-to-fuel-a-100-mile-race/) and [fixing a bad stomach](/races/guides/fix-nausea-and-stomach-problems-in-an-ultra/).
 
 ## 7. Is it normal to stop peeing during an ultra?
 

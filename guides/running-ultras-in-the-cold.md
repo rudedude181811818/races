@@ -4,7 +4,7 @@ category: race
 description: How to dress, eat and drink in a cold ultra, what to put in your sunset drop bag, and the early signs of hypothermia and frostbite.
 source: cold-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 Cold races look easy on paper. No heat, no ice bandanas, fast times. Then the sun drops, a wet wind picks up, and a runner who slowed to a walk at mile 70 is shivering in a chair with a finish slipping away. Cold rarely ends a race while you are running hard. It ends it when you slow down, get wet, or stop eating.
 
@@ -40,7 +40,7 @@ Aid stations are a trap in the cold. You stop moving, you stop making heat, and 
 
 ## Keep eating and drinking
 
-Your body needs fuel to make heat. The position statement notes that low calorie intake and low blood sugar directly reduce your heat production, and that thirst is blunted in the cold, so it tells athletes to drink even when they are not thirsty. Newer guidelines on [low blood sodium](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html) say to limit drinking to thirst, because overdrinking can be dangerous. A sensible middle path is to check in with your thirst every time you eat, take a few sips, and not force more than that. Bloating or puffy hands mean stop drinking.
+Your body needs fuel to make heat. The position statement notes that low calorie intake and low blood sugar directly reduce your heat production, and that thirst is blunted in the cold, so it tells athletes to drink even when they are not thirsty. Newer guidelines on [low blood sodium](https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html) say to limit drinking to thirst, because overdrinking can be dangerous. We follow the newer advice. Thirst is easy to miss in the cold, so ask yourself if you are thirsty every time you eat, and drink if you are. Do not sip on a schedule. Bloating or puffy hands mean stop drinking.
 
 In practice:
 
