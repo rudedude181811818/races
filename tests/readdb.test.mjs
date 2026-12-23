@@ -40,8 +40,8 @@ test("a server that never answers is cut off and named in the error", async () =
 test("only readdb.mjs and the two robots know a database address to read from", () => {
   // A new fetch() in a build script would bring back the unprotected read. Page scripts (assets/, share.mjs) run in the visitor's browser.
   const own = [...readdirSync(ROOT).filter((f) => f.endsWith(".mjs") && !f.endsWith(".test.mjs")), "podcast/bot/next.mjs"];
-  assert.deepEqual(own.filter((f) => /\bfetch\(/.test(readFileSync(join(ROOT, f), "utf8"))).sort(), ["indexnow.mjs", "readdb.mjs", "share.mjs"]);
-  assert.doesNotMatch(readFileSync(join(ROOT, "indexnow.mjs"), "utf8"), /supabase|EXPORT_URL/);
+  assert.deepEqual(own.filter((f) => /\bfetch\(/.test(readFileSync(join(ROOT, f), "utf8"))).sort(), ["agree.mjs", "indexnow.mjs", "readdb.mjs", "share.mjs"]);
+  for (const f of ["indexnow.mjs", "agree.mjs"]) assert.doesNotMatch(readFileSync(join(ROOT, f), "utf8"), /supabase|EXPORT_URL/); // public files only
 });
 
 test("a server that says how long to wait is left alone that long, 5 minutes at most", () => {

@@ -80,6 +80,8 @@ State pages with under 4 races stay for visitors but out of the sitemap. A how-t
 year published reads "Not published yet". `facts.must_do` (`[{ by: "2027-06-21" or null, text, source_url }]`) lists what can cost a runner the place or the fee; a passed date
 drops out by itself, an item without a source is not shown. Questions about crew or pacers stand in their own section by the cutoffs instead of the FAQ.
 `agree.mjs` compares the hand-copied race lists of the runner tools with the guides at every build and prints a warning for each difference.
+It also reads the two race lists on 100mile.ai-systems.cc (crew sheet, calculator for race sites) when `CHECK_COPIES=true`, as the build workflow sets it; compares the closing day in a guide's own texts with
+`facts.registration.closes`; and knows the fingerprint of the `assets/pace.js` the pace chart email runs on (`MAIL_PACE`). A list it cannot read is a warning too. Nothing here stops a build.
 
 ## Entry dates for other sites
 
