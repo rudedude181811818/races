@@ -2,6 +2,8 @@
 // official Western States qualifying list, with the 2027 race date, the qualifying time limit and registration status.
 // Hand facts are only the WSQ table below, copied from https://www.wser.org/qualifying-races/ on Dec 17 2026
 // and re-read in full on Dec 22 2026 (job 745).
+// Dec 23 2026: every row from A to "No Business" read again, twice or more, and compared with all 136 guides (nd-0040-f). The rows after
+// that (N to Z) would not load any more, so for those the Dec 22 reading stands. In those rows Siskiyou Out Back and Worlds End are still open.
 // Everything else (dates, registration, stats) comes from races.facts, so the page keeps itself current.
 import { regType, entrySummary, entryStatus, DAY } from "./entrystatus.mjs";
 
@@ -27,6 +29,7 @@ export const WSQ = {
   "grindstone-100": { d: "100M", limit: "36 hours", list: "2028" },
   "hardrock-100": { d: "100M", limit: "48 hours", list: "2028" },
   "hellbender-100": { d: "100M", limit: "40 hours", list: "2028" },
+  "hurt-100": { d: "100M", limit: "36 hours", list: "2028" },
   "hennepin-hundred": { d: "100M", limit: "30 hours", list: "2028" },
   "high-lonesome-100": { d: "100M", limit: "37 hours", list: "2028" },
   "imtuf-100": { d: "100M", limit: "36 hours", list: "2028" },
@@ -62,12 +65,13 @@ export const WSQ = {
   "rabid-raccoon-100": { d: "100M", limit: "36 hours", list: "2028" },
   "san-diego-100": { d: "100M", limit: "32 hours", list: "2028", note: "The list still shows June; the 2027 race is April 30" },
   "yeti-100": { d: "100M", limit: "30 hours", list: "2028" },
-  "lake-sonoma-50": { d: "100K", limit: "19 hours", list: "2028" },
   "never-summer-100k": { d: "100K", limit: "24 hours", list: "2028" },
   "quicksilver-100k": { d: "100K", limit: "17 hours", list: "2028" },
   "twisted-branch-100k": { d: "100K", limit: "20 hours", list: "2028" },
   "laurel-highlands-ultra": { d: "70.5M", limit: "22 hours", list: "2028" },
   // Read on the official 2028 list on Dec 23 2026. Georgia Death Race is only on the 2027 list (its 2026 race), so it is not here.
+  // Neither is Lake Sonoma: the race says a 19-hour finish counts for 2028, but the official list had no such row in three readings. The Western
+  // States page says "An event that is not on the list cannot be used as a qualifier". Put it back when the row is there.
   "co-canal-100": { d: "100M", limit: "30 hours", list: "2028" },
   "crazy-mountain-100": { d: "100M", limit: "36 hours", list: "2028" },
   "cuyamaca-100k": { d: "100K", limit: "17 hours", list: "2028" },
@@ -75,6 +79,21 @@ export const WSQ = {
 };
 
 export const isWsQualifier = (slug) => Object.prototype.hasOwnProperty.call(WSQ, slug);
+
+/** "36 hours" -> 36, "38:40" -> 38.67, "15:30:59" -> 15.52 */
+export const limitHours = (limit) => { const c = String(limit || "").match(/^(\d+):(\d\d)/), h = String(limit || "").match(/^([\d.]+) hours/); return c ? +c[1] + +c[2] / 60 : h ? +h[1] : null; };
+const limitWords = (limit) => { const c = String(limit || "").match(/^(\d+):(\d\d)/); return c ? `${+c[1]} hours ${+c[2]} minutes` : limit; };
+/** The race's own limit when it is longer than the Western States one: finish in between and you get a medal but no qualifier. */
+export const longerRaceLimit = (r) => { const own = Number(r.facts?.time_limit_hours), ws = limitHours(WSQ[r.slug]?.limit); return isWsQualifier(r.slug) && ws && own > ws + 0.05 ? own : null; };
+
+/** One line for the race's own guide: the time that counts, and which lottery the next edition is for. "" when the race is not in the table. */
+export function qualifierLine(r) {
+  if (!isWsQualifier(r.slug)) return "";
+  const W = WSQ_WINDOW, d = r.edition_date, limit = limitWords(WSQ[r.slug].limit), own = longerRaceLimit(r);
+  const gap = own ? ` The race itself gives you ${own} hours, so a slower finish does not count.` : "";
+  if (d && d > W.to) return `Western States qualifier: this race is on the ${W.lottery} list with a limit of ${limit}, but its next date is after that window closes. It can only count for the ${W.nextLottery} lottery, and that list is not out yet.${gap}`;
+  return `Western States qualifier: finish within ${limit} and it counts for the ${W.lottery} lottery.${gap}`;
+}
 
 export function wsqPage(races, h) {
   const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page } = h;
@@ -90,20 +109,21 @@ export function wsqPage(races, h) {
   const c100 = counts.filter((x) => cls(x) === "100m"), c100k = counts.filter((x) => cls(x) === "100k"), cLong = counts.filter((x) => cls(x) === "long");
   const openNow = counts.filter((x) => regType(x.r) === "open");
   const soonest = openNow.filter((x) => x.r.edition_date >= today).slice(0, 5);
+  const tighter = rows.filter((x) => longerRaceLimit(x.r)).sort(byDate);
   const unconfirmed = rows.filter((x) => x.q.list !== "2028");
 
   const date = (r) => r.edition_date ? (r.date_estimated ? `~${fmtDate(r.edition_date)}` : fmtDate(r.edition_date)) : "Date TBA";
   const where = (r) => [r.city, r.state].filter(Boolean).join(", ");
   const regLink = (r) => { const u = r.facts?.registration?.source_url || r.facts?.official_website || r.website; return u ? ` <a href="${esc(u)}" rel="nofollow noopener" target="_blank">Official site</a>` : ""; };
-  const limitCell = (q) => `${q.limit ? `<b>${esc(q.limit)}</b>${paceText(q) ? `<br><small>${paceText(q)} with stops</small>` : ""}` : "See official list"}${q.list !== "2028" ? `<br><small class="note">On the ${WSQ_WINDOW.lottery - 1} list; confirm for ${W.lottery}</small>` : ""}${q.note ? `<br><small class="note">${esc(q.note)}</small>` : ""}`;
+  const limitCell = (r, q) => `${q.limit ? `<b>${esc(q.limit)}</b>${paceText(q) ? `<br><small>${paceText(q)} with stops</small>` : ""}` : "See official list"}${q.list !== "2028" ? `<br><small class="note">On the ${WSQ_WINDOW.lottery - 1} list; confirm for ${W.lottery}</small>` : ""}${q.note ? `<br><small class="note">${esc(q.note)}</small>` : ""}${longerRaceLimit(r) ? `<br><small class="note">The race gives you ${longerRaceLimit(r)} hours</small>` : ""}`;
   // Pace the listed limit asks for, from the distance class on the official list.
   const miles = (q) => { const m = parseFloat(q.d); return Number.isFinite(m) ? (/K$/.test(q.d) ? m * 0.621371 : m) : null; };
-  const mins = (q) => { const c = String(q.limit || "").match(/^(\d+):(\d\d)/), h = String(q.limit || "").match(/^([\d.]+) hours/); return c ? +c[1] * 60 + +c[2] : h ? +h[1] * 60 : null; };
+  const mins = (q) => { const h = limitHours(q.limit); return h ? h * 60 : null; };
   const pace = (q) => { const m = miles(q), t = mins(q); return m && t ? t / m : null; };
   const paceText = (q) => { const p = pace(q); if (p == null) return ""; const s = Math.floor(p * 60 + 1e-6); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}/mi`; };
   const table = (list) => `<div style="overflow-x:auto"><table class="regtable"><thead><tr><th>Race</th><th>Race date</th><th>Finish within</th><th>Registration</th></tr></thead><tbody>
 ${list.map(({ r, q }) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(r))}</b></a><br><small>${esc(q.d)} · ${esc(where(r))}</small></td>
-<td>${esc(date(r))}</td><td>${limitCell(q)}</td><td><b>${esc(entryStatus(r).text)}</b><br><small>${esc(entrySummary(r, 180))}</small>${regLink(r)}</td></tr>`).join("\n")}
+<td>${esc(date(r))}</td><td>${limitCell(r, q)}</td><td><b>${esc(entryStatus(r).text)}</b><br><small>${esc(entrySummary(r, 180))}</small>${regLink(r)}</td></tr>`).join("\n")}
 </tbody></table></div>`;
   const roomiest = openNow.filter((x) => cls(x) === "100m" && pace(x.q)).sort((a, b) => pace(b.q) - pace(a.q)).slice(0, 3);
   const names = (list) => list.map((x) => shortName(x.r)).join(", ").replace(/, ([^,]*)$/, " and $1");
@@ -114,7 +134,7 @@ ${list.map(({ r, q }) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(sho
     { q: `Which 100-milers qualify for Western States ${W.lottery}?`, a: `From the races we cover, these 100-milers fall in the ${W.lottery} window and are on the official list: ${names(c100)}. The full list has many more, including races outside the US.` },
     ...(c100k.length ? [{ q: "Can a 100K qualify for Western States?", a: `Yes. 100K races on the official list count if you finish inside their listed limit, often 17 to 20 hours. From our guides: ${names(c100k)}.` }] : []),
     ...(openNow.length ? [{ q: "Which Western States qualifiers can I still sign up for?", a: `Open now, first come, from the races we cover: ${names(openNow)}. Each row links to the official registration page.` }] : []),
-    { q: "Does finishing inside the race's own cutoff always count?", a: "Not always. Western States sets its own time limit for each qualifier, and a few are tighter than the race's own cutoff. Check the Finish within column and the official list." },
+    { q: "Does finishing inside the race's own cutoff always count?", a: `Not always. Western States sets its own time limit for each qualifier.${tighter.length ? ` These are tighter than the race's own cutoff: ${tighter.map((x) => `${shortName(x.r)} (${x.q.limit}, the race gives ${longerRaceLimit(x.r)})`).join(", ")}.` : ""} Check the Finish within column and the official list.` },
   ];
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };
   const listLd = { "@context": "https://schema.org", "@type": "ItemList", name: `Western States ${W.lottery} qualifying races`, itemListElement: counts.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}${BASE}/${x.r.slug}/`, name: shortName(x.r) })) };
