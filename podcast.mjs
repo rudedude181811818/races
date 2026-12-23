@@ -38,7 +38,7 @@ export function buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fm
   copyFileSync(new URL("cover.jpg", dir), `${outDir}cover.jpg`);
   for (const e of eps) copyFileSync(new URL(`episodes/${e.file}`, dir), `${outDir}episodes/${e.file}`);
   const tx = (e) => e.transcript && existsSync(new URL(`episodes/${e.transcript}`, dir)) ? readFileSync(new URL(`episodes/${e.transcript}`, dir), "utf8").trim() : "";
-  const notes = (e) => `${e.summary}\n\nThis episode is voiced by AI. ${e.race_slug ? `Race guide: ${ORIGIN}${BASE}/${e.race_slug}/\n` : ""}Free race guides and a free 12-week 50K plan: ${ORIGIN}${BASE}/\n\n${SHOW.credit}`;
+  const notes = (e) => `${e.summary}\n\n${e.correction ? `${e.correction}\n\n` : ""}This episode is voiced by AI. ${e.race_slug ? `Race guide: ${ORIGIN}${BASE}/${e.race_slug}/\n` : ""}Free race guides and a free 12-week 50K plan: ${ORIGIN}${BASE}/\n\n${SHOW.credit}`;
 
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -78,7 +78,8 @@ ${eps.map((e) => `<item>
 
   const list = eps.map((e) => `<section class="ep" id="ep-${e.n}"><h2>Episode ${e.n}: ${esc(e.title)}</h2>
 <p class="note">${esc(fmtDate(e.pub.slice(0, 10)))} · ${Math.round(e.duration_s / 60)} min · voiced by AI</p>
-<p>${esc(e.summary)}</p>
+<p>${esc(e.summary)}</p>${e.correction ? `
+<p><b>${esc(e.correction)}</b></p>` : ""}
 <audio controls preload="none" aria-label="Episode ${e.n}: ${esc(e.title)}" src="${root}episodes/${e.file}" style="width:100%"></audio>
 ${e.race_slug ? `<p><a href="${BASE}/${e.race_slug}/">Read the race guide</a></p>` : ""}
 ${tx(e) ? `<details><summary>Transcript</summary>${tx(e).split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("")}</details>` : ""}</section>`).join("\n");

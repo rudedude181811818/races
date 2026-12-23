@@ -47,6 +47,7 @@ import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs"
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
+import { appLine, APP_LINE, APP_FACT } from "./appline.mjs";
 import { clashes, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
@@ -533,7 +534,7 @@ function racePage(r0, all) {
   const calcData = planData(r, rows), faq = realFaq(c.faq), { crew, rest } = splitCrew(faq), gear = gearSection(r);
   const has = { "must-do": mustDo(r).length > 0, cutoffs: !!(rows.length || f.aid_list_note), entry: !!(f.registration || f.entry), crew: crew.length > 0, gear: !!gear };
   // The true two-week sample and its offer, only once the shop delivers exactly that plan (planoffer.mjs).
-  const sample = offerOn(offers) ? planSection(r, { BASE, esc, shortName, offers, buyLink, times: kitTimes(r), later: FIRST_WEEK.on ? weekLink(BASE, r.slug, "guide_plan") : "" }) : "";
+  const sample = offerOn(offers) ? planSection(r, { BASE, esc, shortName, offers, buyLink, times: kitTimes(r), later: FIRST_WEEK.on ? weekLink(BASE, r.slug, "guide_plan") : "", app: APP_LINE.on ? { url: appUrl("raceguide"), fact: APP_FACT } : null }) : "";
   const dist = distGroup(r), distPath = groups.get(dist.slug)?.items.length >= 2 ? `${BASE}/distance/${dist.slug}/` : "", statePath = states.get(r.state)?.length >= 2 ? `${BASE}/state/${r.state.toLowerCase()}/` : "";
   const up = (href, text) => (href ? `<a href="${href}" style="color:inherit;text-decoration:none">${esc(text)}</a>` : esc(text));
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };
@@ -625,7 +626,7 @@ ${w ? `<h2>Race-day weather history</h2>
 
 <h2>How to train for ${esc(r.name)}</h2>
 <div class="cards">${(c.training_focus || []).map((k) => `<div class="card"><h3>${esc(k.title)}</h3><p>${esc(k.detail)}</p></div>`).join("")}</div>
-
+${appLine({ esc, appUrl, ct: "raceguide", label: `line:${r.slug}`, lead: `Training for ${shortName(r)} and running all year?` })}
 ${prepGuidesBlock(r)}
 ${sample ? "" : `<h2>Free preview: the first two weeks</h2>
 ${c.preview?.note ? `<p class="note">${esc(c.preview.note)}</p>` : ""}
@@ -838,7 +839,7 @@ if (utmb100) { writeDir(`${BASE}${UTMB100_PATH.slice(0, -1)}`, utmb100); urls.pu
 writeDir(`${BASE}/first-50-mile-races`, first50Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows }));
 urls.push(`${ORIGIN}${BASE}/first-50-mile-races/`);
 // "Best first 50K races" ranking hub (first50k.mjs), same facts-only pattern for the 50K pool.
-const first50k = first50kPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup, plan: { start: planStart, url: planUrl, fits: planFits, nyRace: PLAN_NY_RACE, nyUntil: PLAN_NY_UNTIL } });
+const first50k = first50kPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup, app: appLine({ esc, appUrl, ct: "howto", label: "line:first-50k-races", lead: "Want to keep going after your first 50K?" }), plan: { start: planStart, url: planUrl, fits: planFits, nyRace: PLAN_NY_RACE, nyUntil: PLAN_NY_UNTIL } });
 if (first50k) { writeDir(`${BASE}/first-50k-races`, first50k); urls.push(`${ORIGIN}${BASE}/first-50k-races/`); }
 // Western States qualifying races hub (wsq.mjs, job 307): official qualifier list x our guides.
 const wsq = wsqPage(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page });

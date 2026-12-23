@@ -7,6 +7,7 @@ published: 2026-12-18
 updated: 2026-12-22
 plan_before: Tips for getting the most from this log
 plan_line: Nothing to write under "Planned" yet? This plan fills in that column for 12 weeks.
+app_lead: Need a plan to write down?
 ---
 *A printable log from 100 Mile Supply. Print one copy per week, fill in the plan on Sunday night, and write in each day right after the run while you still remember it.*
 
