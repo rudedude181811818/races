@@ -47,7 +47,7 @@ import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs"
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
-import { appLine } from "./appline.mjs";
+import { appLine, APP_LINE, APP_FACT } from "./appline.mjs";
 import { clashes, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
@@ -534,7 +534,7 @@ function racePage(r0, all) {
   const calcData = planData(r, rows), faq = realFaq(c.faq), { crew, rest } = splitCrew(faq), gear = gearSection(r);
   const has = { "must-do": mustDo(r).length > 0, cutoffs: !!(rows.length || f.aid_list_note), entry: !!(f.registration || f.entry), crew: crew.length > 0, gear: !!gear };
   // The true two-week sample and its offer, only once the shop delivers exactly that plan (planoffer.mjs).
-  const sample = offerOn(offers) ? planSection(r, { BASE, esc, shortName, offers, buyLink, times: kitTimes(r), later: FIRST_WEEK.on ? weekLink(BASE, r.slug, "guide_plan") : "" }) : "";
+  const sample = offerOn(offers) ? planSection(r, { BASE, esc, shortName, offers, buyLink, times: kitTimes(r), later: FIRST_WEEK.on ? weekLink(BASE, r.slug, "guide_plan") : "", app: APP_LINE.on ? { url: appUrl("raceguide"), fact: APP_FACT } : null }) : "";
   const dist = distGroup(r), distPath = groups.get(dist.slug)?.items.length >= 2 ? `${BASE}/distance/${dist.slug}/` : "", statePath = states.get(r.state)?.length >= 2 ? `${BASE}/state/${r.state.toLowerCase()}/` : "";
   const up = (href, text) => (href ? `<a href="${href}" style="color:inherit;text-decoration:none">${esc(text)}</a>` : esc(text));
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };

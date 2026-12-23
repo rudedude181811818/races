@@ -55,3 +55,12 @@ for (const [size, w, h] of [["phone", 390, 844], ["laptop", 1366, 768]]) test(`f
   await page.evaluate(() => { document.getElementById("remake").open = true; }); await page.selectOption("#rm-hurt", "1"); await page.click("#rm-go"); assert.match(await page.innerText("#rm-say"), /Don't train on an injury/); assert.deepEqual(await first(), seen, "no new weeks for a hurt runner");
   await ctx.close(); assert.deepEqual(bad, []);
 });
+
+// A plan that starts months from now leaves a runner in January with nothing: that is where the app is offered (appline.mjs). Not on Android, not when the plan starts now.
+test("a plan that starts later offers the app for the weeks before, on an iPhone only", async () => {
+  const ask = async (now, userAgent) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, userAgent }), page = await ctx.newPage(); await ctx.route((u) => u.hostname !== "127.0.0.1", (r) => r.abort());
+    await page.clock.setFixedTime(new Date(now)); await page.goto(`${origin}bear-100/`); await page.fill("#yp-miles", "40"); await page.waitForTimeout(500); const say = await page.innerText("#yp-out .yp-say"), links = await page.locator('#yp-out a[data-ax-app="wait:bear-100"]').count(); await ctx.close(); return { say, links }; };
+  const jan = await ask("2027-01-04T15:00:00Z", "iPhone"); assert.match(jan.say, /The plan starts on/); assert.match(jan.say, /weeks before that\? Set an earlier race, 5K or longer, in our iPhone app, 100 Mile Coach\. It builds a week-by-week plan/); assert.equal(jan.links, 1);
+  const droid = await ask("2027-01-04T15:00:00Z", "Android"); assert.match(droid.say, /The plan starts on/); assert.equal(droid.links, 0);
+  const near = await ask("2027-06-10T15:00:00Z", "iPhone"); assert.doesNotMatch(near.say, /The plan starts on/); assert.equal(near.links, 0);
+});
