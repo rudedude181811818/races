@@ -61,7 +61,7 @@ const BASE = "/races";
 const OUT = process.env.OUT || "out";
 const APP_URL = "https://apps.apple.com/app/id6773119878";
 // App Store campaign links (job 237): pt = App Store Connect provider id, ct = campaign (max 40 chars), so App Analytics
-// > Acquisition > Campaigns shows installs per kind of link: "races-nav", "raceguide" (race guides), "howto" (guides/), "races-hub" (the race list), "races-tools" (planner), "kit" (paid plan page).
+// > Acquisition > Campaigns shows installs per kind of link: "races-nav", "raceguide" (race guides), "howto" (guides/), "races-hub" (the race list), "races-tools" (planner), "podcast" (podcast page and episode notes), "kit" (paid plan page).
 // Apple shows a campaign only after 5 people installed from it, so one token per page never shows up; our own tracker has clicks per page (job 790).
 const APP_PT = "128939698";
 const appUrl = (ct) => `${APP_URL}?pt=${APP_PT}&ct=${encodeURIComponent(String(ct).slice(0, 40))}&mt=8`;

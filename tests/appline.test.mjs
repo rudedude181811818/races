@@ -58,3 +58,11 @@ test("two App Store links on one page never have the same words: the tracker sto
     assert.equal(new Set(w).size, w.length, `${p}: ${w}`);
   }
 });
+test("the podcast page and every episode's notes offer the app with their own campaign, and stop with the switch", async () => {
+  const h = get("podcast/index.html"), f = get("podcast/feed.xml");
+  assert.equal(h.match(LINE)?.length, 1); assert.match(h, /data-ax-app="podcast:app" href="https:\/\/apps\.apple\.com\/app\/id6773119878\?pt=128939698&amp;ct=podcast&amp;mt=8"/);
+  assert.ok(h.indexOf('class="appline') < h.indexOf('class="ep"'), "before the first episode");
+  assert.equal(f.match(/ct=podcast&mt=8/g)?.length, f.match(/<item>/g).length); assert.equal(f.match(/ct=podcast&amp;mt=8/g).length, f.match(/<item>/g).length);
+  const off = await build(crowd(), { env: { APP_LINE: "off" } }); assert.equal(off.code, 0, off.log);
+  for (const p of ["podcast/index.html", "podcast/feed.xml"]) assert.doesNotMatch(read(off.out, p), /ct=podcast/, p);
+});
