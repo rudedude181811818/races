@@ -4,6 +4,7 @@ category: race
 description: How long runners really sleep in a 200, how to plan your own sleep stops, and the crew and drop bag rules from the 2027 Bigfoot and Moab manuals.
 source: multiday-200-guide-draft.md
 published: 2026-12-22
+updated: 2026-12-23
 ---
 A 100 mile race asks if you can keep going through the night. A 200 mile race asks if you can do it again tomorrow, and maybe the night after that.
 
@@ -18,6 +19,8 @@ That one change turns the event into a different sport. Fitness still matters, b
 | [Moab 240](/races/moab-240/) | 241.8 miles | 112 hours | 27:47 per mile | 25:19 per mile |
 | [Cocodona 250](/races/cocodona-250/) | 253.5 miles | 125 hours | 29:35 per mile | 27:13 per mile |
 
+Cocodona's 253.5 miles is the number on the race's own page. Its 2027 crew guide puts the finish at mile 253.9.
+
 A pace near 30 minutes a mile sounds easy at home. It covers every climb, meal, blister repair and nap. The clock never stops. Bigfoot's manual calls the race a "non stop event" and requires you to leave each aid station before its cutoff [1].
 
 So the first lesson is simple. You do not need to run fast. You need to waste less time and keep walking well.
@@ -29,6 +32,8 @@ Two studies give a useful picture.
 The first asked 119 ultrarunners about 287 races of 100 miles or more, including 71 races of 200 miles or longer. In races of 100 to 149 miles, 74 percent of entries involved no sleep at all. At 200 miles and up, runners slept about four hours in total, split into about four sleeps of roughly an hour each. The spread was very wide, and the answers came from memory [3].
 
 The second followed four runners through a 200 mile race in South Australia, using wrist monitors and sleep diaries. They first slept after about 22 hours. They averaged 4.7 hours of sleep in total, over about five sleeps. The faster runners slept 1.8 hours and the slower ones 9 hours. None of them had planned their sleep before the race. Four people is a tiny group, so treat this as a snapshot and not a rule [4].
+
+There are exceptions. The overall winner of the 2026 Cocodona 250 slept about 19 minutes, in three naps, during 56 hours of racing [5]. Don't plan for that.
 
 The lesson is not that less sleep makes you faster. Faster runners also have fewer nights on course. The lesson is that nearly everyone sleeps at this distance, so you should decide how before you start.
 
@@ -154,5 +159,6 @@ If that list looks far away, start smaller. A first 50K is a good place to learn
 2. Destination Trail, Moab 240, 2027 Runner Manual. https://docs.google.com/document/d/1fyxqaoYl-PRDkYE9OGvRt6JHHDx0npV58nEuS1cY4X8/edit
 3. Miller DJ, Bianchi D, Lastella M. Running on Empty: Self-Reported Sleep/Wake Behaviour during Ultra-Marathon Events Exceeding 100 Miles. 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9316872/
 4. Bianchi D, Miller DJ, Lastella M. Sleep-Wake Behaviour of 200-Mile Ultra-Marathon Competitors: A Case Study. 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC8909969/
+5. Marathon Handbook, how the 2026 Cocodona 250 was won on 19 minutes of sleep. https://marathonhandbook.com/how-rachel-entrekin-won-cocodona-250-on-19-minutes-of-sleep/
 
 Distances and time limits in the first table come from our race guides, which were built from each race's published information. The sleep plan lengths, packing lists and readiness checklist are our own advice.

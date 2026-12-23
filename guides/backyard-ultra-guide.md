@@ -4,6 +4,7 @@ category: race
 description: A backyard ultra is 4.1667 miles every hour until one runner is left. The official rules, a lap time table, the break routine and a packing list.
 source: backyard-ultra-guide-draft.md
 published: 2026-12-22
+updated: 2026-12-23
 ---
 A backyard ultra has the friendliest first hour in the sport. You run a little over four miles, you sit down, you eat a snack. Then a bell rings and you do it again. And again, every hour, until only one person is left.
 
@@ -24,6 +25,8 @@ The official handbook from Big's Backyard Ultra sets out the standard format [1]
 - **There is one winner.** The last person to complete a yard wins. Everyone else is listed as a DNF, which means did not finish.
 
 If nobody can finish one more yard than everyone else, there is no winner at all. That is why the final two need each other. When one stops, the other must still complete one more yard alone.
+
+How long can it last? The record is 124 laps, or 516.67 miles, set on October 22, 2026 [7]. That is more than five days of running.
 
 Some races change details, such as a time cap or headphone rules. [Fat Dog's backyard event in Canada](https://www.fatdog120.ca/backyard-ultra/backyard-ultra-race-rules.html), for example, allows headphones only if you can still hear marshals and other trail users [2]. Read your own race's page twice.
 
@@ -178,5 +181,6 @@ One warning if you are chasing a mountain 100. Not every race accepts a backyard
 4. Brown DA, et al. Sleep Strategies and Performance Outcomes in Ultramarathon Runners: A Systematic Review. 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13719688
 5. The effects of sleep deprivation and extreme exertion on cognitive performance at the Suffolk Back Yard Ultra-marathon. 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC10939274/
 6. Exercise-associated hyponatremia: updated guidelines from the Wilderness Medical Society. American Family Physician, 2021. https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html
+7. Wikipedia, Backyard ultra (records, checked December 23, 2026). https://en.wikipedia.org/wiki/Backyard_ultra
 
 The break routine, the 48 to 52 minute starting range, the packing list and the mini backyard are our own practical advice, not research findings.

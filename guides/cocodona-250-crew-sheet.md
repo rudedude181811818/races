@@ -5,6 +5,7 @@ description: Free Cocodona 250 crew sheet for 2027: all 13 crew stops with miles
 source: cocodona-250-crew-heat-2027.md
 race: cocodona-250
 published: 2026-12-22
+updated: 2026-12-23
 ---
 *Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Cocodona 250 course guide](https://100milesupply.com/races/cocodona-250/).*
 
@@ -34,6 +35,8 @@ The race starts Sunday at 5:00 AM and closes Friday at 10:00 AM, 125 hours later
 | Walnut Canyon, 227.2 | Wed 12:44 PM | Thu 2:02 AM | Thu 1:33 PM | Thu 7:45 PM |
 | Wildcat Hill, 234.2 | Wed 2:54 PM | Thu 4:33 AM | Thu 4:23 PM | Thu 10:45 PM |
 | Heritage Square finish, 253.9 | Wed 11:00 PM | Thu 2:00 PM | Fri 3:00 AM | Fri 10:00 AM |
+
+Miles are from the crew guide, which puts the finish at 253.9. The race's own page says 253.5, the number we use in our course guide.
 
 Crews can't go to Cottonwood Creek, Lane Mountain, Arrastra Creek, Kamp Kipa, Camp Wamatochick, Deer Pass, Kelly Canyon or Trinity Heights.
 

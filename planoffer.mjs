@@ -23,6 +23,18 @@ export function nightStart(text) {
   const h = m[3] ? Number(m[1]) % 12 + (/p/i.test(m[3]) ? 12 : 0) : Number(m[1]); return h >= 15 || h < 3;
 }
 
+/** The short way in, near the top of a guide (Dec 23 2026: readers stopped before the section below, which starts about a third of the way down). It fills in
+ * the miles and jumps to the section. No card when there is nothing to plan. Take it away: CARD = false. Counted as plan_card_seen and plan_card. */
+export const CARD = process.env.PLAN_CARD !== "off";
+export function planCard(r, { esc, shortName, offers }) {
+  const name = shortName(r), race = planRace(r, name);
+  if (!CARD || !race.date || race.date < DAY || !race.distance) return "";
+  if (["late", "raceweek", "past"].includes(M.make(race, { miles: Math.max(F.size(race.distance).ready, 10) }, { today: DAY }).why)) return "";
+  return `<form class="card noprint" id="yp-card" action="#plan" autocomplete="off" style="margin-top:16px"><h3>Can you be ready for ${esc(name)}?</h3>
+<p>Type what you run now and see the first two weeks of your own plan, with real dates. Free, no email. The full plan is ${esc(offers.plan.price)}.</p>
+<div class="calc" style="margin:12px 0 0"><label for="yp-quick">Miles in a normal week now <input id="yp-quick" name="miles" type="text" inputmode="numeric" maxlength="3" size="5"></label><button class="btn" type="submit">Show my two weeks</button></div></form>`;
+}
+
 /** The section on a guide. h = { BASE, esc, fmtDate, shortName, offers, buyLink, weekLink, buildTime, kit } */
 export function planSection(r, h) {
   const { BASE, esc, shortName, offers, later } = h, name = shortName(r), race = planRace(r, name);
