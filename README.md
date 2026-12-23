@@ -112,6 +112,12 @@ got wrong or left out. The note goes when the guide is in `READ` there and its c
 `/races/entry-dates-table/` (`entrytable.mjs`) offers the 2027 entry dates as an embed, a copy or a CSV. Other sites point at `/races/embed/entry-dates.html` and
 `/races/data/ultra-entry-dates-2027.csv`: never remove or rename those two. The embed must stay free of trackers, forms and requests to other servers.
 
+## Open race data
+
+`/races/data/` (`racedata.mjs`, test 433) offers every ultra we cover as a table and as `/races/data/ultra-race-data-2027.csv`, under CC BY 4.0. Never remove or rename that file: other sites may point at it.
+Race day, climb, time limit and finish rate are only published with the page they came from: the race's own page first, then its sign-up page, then another list (`facts.sources`; for 95 to 110 miles the list in `climbing.mjs`;
+finish rates from `tools/100-mile-finish-rates-2026.csv`). A source note that names another figure is no source, and a figure without one stays empty.
+
 ## Tests
 
 `guidecheck.mjs` warns in the build log about guides that contradict themselves, show an earlier year's cutoffs as this year's, or never answer refunds, gear, poles, headphones, crew, pacers and drop bags. The guide writer (`races-engine`) carries a copy of the part between the `<guide-rules>` marks.

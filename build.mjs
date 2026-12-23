@@ -46,6 +46,7 @@ import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides, stageGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
+import { raceDataPage, dataCsv, DATA_PATH, DATA_CSV } from "./racedata.mjs";
 import { toolPages, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
@@ -786,6 +787,7 @@ const hubChips = (withStates) => `<div class="meta">${[...groups.values()].filte
 ${withStates ? [...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) => `<a class="chip" href="${BASE}/state/${s.toLowerCase()}/">${esc(stateName(s))}</a>`).join("") : ""}
 <a class="chip" href="${BASE}/registration-2027/"><b>2027 registration &amp; lottery dates</b></a>
 <a class="chip" href="${BASE}${CALENDAR_PATH}"><b>2027 calendar by month</b></a>${TABLE_ON ? `\n<a class="chip" href="${BASE}${TABLE_PATH}"><b>Entry dates table for your site</b></a>` : ""}
+<a class="chip" href="${BASE}${DATA_PATH}"><b>Race data (CSV)</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${esc(SCORE_URL)}"><b>${SCORE_TEXT}</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
@@ -880,6 +882,9 @@ urls.push(`${ORIGIN}${BASE}/share-your-race/`);
 if (TABLE_ON) { writeDir(`${BASE}${TABLE_PATH.slice(0, -1)}`, entryTablePage(races, tableHelp)); urls.push(`${ORIGIN}${BASE}${TABLE_PATH}`); }
 else { const stub = slashStub(`${BASE}/registration-2027`); write(`${BASE}${TABLE_PATH}index.html`, stub); write(`${BASE}${TABLE_PATH.slice(0, -1)}.html`, stub); }
 write(`${BASE}${EMBED_PATH}`, entryEmbed(races, tableHelp)); write(`${BASE}${CSV_PATH}`, entryCsv(races, tableHelp));
+// Open race data (racedata.mjs, test 433): every ultra with the page each figure came from. Before the runner tools, which link to it.
+writeDir(`${BASE}${DATA_PATH.slice(0, -1)}`, raceDataPage(races, { ...tableHelp, table: TABLE_ON })); urls.push(`${ORIGIN}${BASE}${DATA_PATH}`);
+write(`${BASE}${DATA_CSV}`, dataCsv(races, tableHelp));
 
 // Runner tools (toolpages.mjs, tools/*.html): pace calculator, training start dates, finish rates with two CSV files.
 for (const c of [...clashes(races, aidRows), ...dateClashes(races), ...emailClash(), ...(process.env.CHECK_COPIES === "true" ? await outsideClashes(races, aidRows) : [])]) console.log(`::warning::Two of our pages disagree. ${c.replace(/\s+/g, " ")}`);
