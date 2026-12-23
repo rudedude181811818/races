@@ -52,9 +52,11 @@ says when a race is too soon, and offers only what fits. No email, no request. *
 ## The race plan and its two-week sample
 
 `assets/planmaker.js` writes the whole paid plan: every week and day, from what the runner does now and the course. No AI, no request. Its limits (`LIMITS`) keep runners from getting hurt;
-`tests/planmaker.test.mjs` checks them over thousands of runners. The shop (`races-engine`) carries a copy of `firstweek.js` and `planmaker.js`, so the free two weeks on a guide are weeks 1 and 2 of the plan.
-**Change either file here and the shop's copy must change with it, first there, then here.**
-`planoffer.mjs` puts the sample and the offer after the pace calculator, but only when the export says `offers.plan.maker` is 1 or more. **Switch it off:** `on: false` in `planoffer.mjs`, or the shop setting `plan_maker` = `off`.
+`tests/planmaker.test.mjs` checks them over thousands of runners and over 60 made-up people (`tests/fixtures/runners.mjs`). The shop (`races-engine`) carries a copy of `firstweek.js` and `planmaker.js`, so the free weeks on a guide are weeks of the plan.
+**Change either file here and the shop's copy must change with it, first there, then here.** Raise `version` in `planmaker.js` when the plan changes: the guide shows its offer only when the shop says it has that version.
+**The check:** `make()` ends with `check()`, which reads the finished plan back from its text (dates, sums, jumps, easier weeks, taper, rest around races, food, broken words). A plan with a fault has `ok: false` and `why: "check"`, so the guide shows no price for it.
+The shop refuses the same plans at checkout. `assets/planview.js` draws a week, the overview and the notes for the guide and the buyer's page, so the week a visitor sees is the week a buyer gets.
+`planoffer.mjs` puts the free weeks, one real later week and the offer after the pace calculator, but only when the export says `offers.plan.maker` is at least that version. **Switch it off:** `on: false` in `planoffer.mjs`, or the shop setting `plan_maker` = `off`.
 
 ## What search results show
 

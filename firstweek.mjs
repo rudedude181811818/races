@@ -4,6 +4,7 @@
 // SWITCH THE TEST OFF: set on to false below (or build with FIRST_WEEK=off). The page and every link to it disappear and its address sends visitors to the planner.
 import { DAY, entryStatus } from "./entrystatus.mjs";
 import "./assets/firstweek.js";
+import { offerOn } from "./planoffer.mjs";
 export const FIRST_WEEK = { on: process.env.FIRST_WEEK !== "off", check: "2027-01-26" };
 export const FIRST_WEEK_PATH = "/first-week/";
 const F = globalThis.FirstWeek;
@@ -27,7 +28,7 @@ export function firstWeekPage(races, h) {
   const options = order.map((g) => { const l = all.filter((r) => r.group.slug === g); return l.length ? `<optgroup label="${esc(l[0].group.label)}">${l.map((r) => `<option value="${esc(r.slug)}">${esc(r.name)}</option>`).join("")}</optgroup>` : ""; }).join("");
   const tag = "&utm_source=races&utm_medium=first_week&utm_campaign=first_week_test";
   const offer = (tier) => { const url = buyLink(tier, "RACE"); return url ? { url: url + tag, price: offers[tier].price } : null; };
-  const data = { races: Object.fromEntries(all.map(({ slug, group, ...r }) => [slug, r])), plan: offer("plan") && { ...offer("plan"), ...(Number(offers.plan.maker) >= 1 && process.env.PLAN_OFFER !== "off" ? { sample: 1 } : {}) }, kit: offer("kit"), app: appUrl("firstweek"), free50k: planUrl("first_week", "DATE", "NAME") };
+  const data = { races: Object.fromEntries(all.map(({ slug, group, ...r }) => [slug, r])), plan: offer("plan") && { ...offer("plan"), ...(offerOn(offers) ? { sample: 1 } : {}) }, kit: offer("kit"), app: appUrl("firstweek"), free50k: planUrl("first_week", "DATE", "NAME") };
   const title = "Free First Week of Training for Your Race", description = "Pick your race and goal time, say what you run now, and get seven dated training days at your level. Free, no email. It tells you if the race is too soon.";
   const body = `<style>
 .fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end;margin:4px 0 18px}.fw label,.fw fieldset{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--muted);min-width:0}.fw fieldset{border:0;padding:0;margin:0}.fw legend{padding:0;margin-bottom:5px}

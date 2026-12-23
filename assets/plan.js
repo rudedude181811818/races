@@ -1,6 +1,6 @@
 // Buyer plan page: /races/plan/?sid=cs_...
 (function () {
-  var API = window.RACES_API;
+  var API = window.RACES_API, V = window.PlanView;
   var sid = new URLSearchParams(location.search).get("sid") || "";
   var root = document.getElementById("plan-root");
   var title = document.getElementById("plan-title"), sub = document.getElementById("plan-sub");
@@ -55,11 +55,11 @@
     var weeks = p.weeks || [];
     if (weeks.length) {
       var raceDate = saved() || r.edition_date || addDays(new Date().toISOString().slice(0, 10), weeks.length * 7);
-      html += '<h2>Week by week</h2><div class="calc noprint"><label>Race date <input type="date" id="race-date" value="' + esc(raceDate) + '"></label>' +
-        '<button class="btn" id="ics" type="button">Add to my calendar (.ics)</button>' +
+      html += "<style>" + V.CSS + '</style><h2>Your weeks at a glance</h2><div id="glance"></div><h2>How to read it</h2>' + V.key() + (p.notes ? '<h2>What this plan watches out for</h2><div id="plan-notes"></div>' : "") + '<h2>Week by week</h2><div class="calc noprint"><label>Race date <input type="date" id="race-date" value="' + esc(raceDate) + '"></label>' +
+        '<label>Show in <select id="unit"><option value="mi">miles</option><option value="km">kilometres</option></select></label><button class="btn" id="ics" type="button">Add to my calendar (.ics)</button>' +
         '<button class="btn ghost" type="button" onclick="window.print()">Print / save PDF</button></div>' +
         (r.date_estimated ? '<p class="note">The race hasn\'t confirmed its date yet, so we used the expected date. Change it above and every week moves with it.</p>' : "") +
-        '<div id="weeks"></div>' + (p.notes ? '<h3>What this plan watches out for</h3><ul id="plan-notes"></ul>' : "");
+        '<div id="weeks"></div>';
       if (canRemake()) html = remakeForm() + html;
     }
     var k = p.kit || {};
@@ -84,13 +84,18 @@
     root.innerHTML = html;
     if (weeks.length) {
       var input = document.getElementById("race-date");
-      var draw = function () { document.getElementById("weeks").innerHTML = weekHtml(weeks, input.value); };
+      var unit = document.getElementById("unit"), UNIT = "ms_unit:" + sid, made = !!(p.notes || (weeks[0] && weeks[0].miles != null)); // older plans are free text, which has no kilometres
+      unit.value = state.make && state.make.runner && state.make.runner.km ? "km" : "mi"; try { unit.value = localStorage.getItem(UNIT) || unit.value; } catch (e) { /* private window */ }
+      if (!made) unit.parentNode.hidden = true;
+      var shown = function () { return made && unit.value === "km" ? window.PlanMaker.inKm(weeks) : weeks; };
+      var draw = function () { var w = shown(), at = function (n) { return weekStart(w, input.value, n); }; document.getElementById("weeks").innerHTML = weekHtml(w, input.value); document.getElementById("glance").innerHTML = made ? V.glance(w, at) : ""; };
+      unit.addEventListener("change", function () { try { localStorage.setItem(UNIT, unit.value); } catch (e) { /* private window */ } draw(); show(); });
       var good = raceDate; // an emptied or half-typed date keeps the last good one
       input.addEventListener("change", function () { if (!input.value) { input.value = good; return; } good = input.value; save(good); draw(); }); draw();
-      var show = function () { var n = document.getElementById("plan-notes"); if (n) n.innerHTML = (p.notes || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join(""); };
+      var show = function () { var n = document.getElementById("plan-notes"); if (n) n.innerHTML = V.notes((p.notes || []).map(function (t) { return unit.value === "km" ? window.PlanMaker.textKm(t) : t; })); };
       show();
       if (canRemake()) wireRemake(function (made) { weeks = made.weeks; p.notes = made.notes; draw(); show(); }, function () { return input.value || good; });
-      document.getElementById("ics").addEventListener("click", function () { ics(weeks, good, r.name || "Race"); });
+      document.getElementById("ics").addEventListener("click", function () { ics(shown(), good, r.name || "Race"); });
     }
   }
 
@@ -100,24 +105,26 @@
   function canRemake() { return !!(state.make && state.make.race && window.PlanMaker && window.FirstWeek); }
   function localToday() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())).toISOString().slice(0, 10); }
   function remakeForm() {
-    var r = state.make.runner || {}, v = function (x) { return x == null ? "" : esc(x); };
+    var r = state.make.runner || {}, v = function (x) { return x == null ? "" : esc(x); }, K = r.km ? 1.609344 : 1, u = r.km ? "km" : "miles", d = function (x) { return x == null ? null : Math.round(x * K * (r.km ? 1 : 10)) / (r.km ? 1 : 10); };
     return '<style>#rm-undo[hidden]{display:none}</style><details class="noprint" id="remake" style="margin-bottom:20px"' + (state.make.assumed ? " open" : "") + "><summary>" + (state.make.assumed ? "Start here: what do you run now?" : "Missed a week, or your numbers changed? Make your weeks again") + "</summary><p>" +
-      (state.make.assumed ? "Your order didn't say how much you run, so we made this plan for a careful " + v(r.miles) + " miles a week. Put in your own numbers before you start." : "This plan is made for " + v(r.miles) + " miles a week" + (r.longest ? " and a longest run of " + v(r.longest) : "") + ". After a missed week, an illness or a great month, put in what you run now.") + "</p>" +
-      '<div class="calc"><label>Miles a week now <input id="rm-miles" inputmode="numeric" size="4" value="' + (state.make.assumed ? "" : v(r.miles)) + '"></label><label>Longest run, last month <input id="rm-long" inputmode="decimal" size="4" value="' + v(r.longest) + '"></label><label>Days a week <input id="rm-days" inputmode="numeric" size="2" value="' + v(r.days) + '"></label><label>Age (optional) <input id="rm-age" inputmode="numeric" size="3" value="' + v(r.age) + '"></label><label>Hills near you <select id="rm-hills"><option value="1">Yes</option><option value="0"' + (r.hills === 0 ? " selected" : "") + ">No</option></select></label>" +
+      (state.make.assumed ? "Your order didn't say how much you run, so we made this plan for a careful " + v(d(r.miles)) + " " + u + " a week. Put in your own numbers before you start." : "This plan is made for " + v(d(r.miles)) + " " + u + " a week" + (r.longest ? " and a longest run of " + v(d(r.longest)) : "") + ". After a missed week, an illness or a great month, put in what you run now.") + "</p>" +
+      '<div class="calc"><label>' + (r.km ? "Km" : "Miles") + ' a week now <input id="rm-miles" inputmode="numeric" size="4" value="' + (state.make.assumed ? "" : v(d(r.miles))) + '"></label><label>Longest run, last month <input id="rm-long" inputmode="decimal" size="4" value="' + v(d(r.longest)) + '"></label><label>Days a week <input id="rm-days" inputmode="numeric" size="2" value="' + v(r.days) + '"></label><label>Age (optional) <input id="rm-age" inputmode="numeric" size="3" value="' + v(r.age) + '"></label><label>Hills near you <select id="rm-hills"><option value="1">Yes</option><option value="0"' + (r.hills === 0 ? " selected" : "") + ">No</option></select></label>" + '<label>Hurt? <select id="rm-hurt"><option value="0">No</option><option value="1">Yes, right now</option><option value="2"' + (r.hurt === 2 ? " selected" : "") + '>Just back, no pain now</option></select></label>' +
       '<button class="btn" type="button" id="rm-go">Make my weeks again</button><button class="btn ghost" type="button" id="rm-undo" hidden>Back to the first version</button></div><p class="note" id="rm-say" role="status"></p></details>';
   }
   function wireRemake(use, raceDate) {
-    var el = function (id) { return document.getElementById("rm-" + id); }, first = { weeks: state.plan.weeks, notes: state.plan.notes };
+    var el = function (id) { return document.getElementById("rm-" + id); }, first = { weeks: state.plan.weeks, notes: state.plan.notes }, metric = !!(state.make.runner || {}).km;
     function run(o, date, quiet) {
       var race = Object.assign({}, state.make.race, { date: raceDate() }), made = window.PlanMaker.make(race, Object.assign({}, state.make.runner, o), { today: date }), why = made.why;
-      if (o.miles == null || !made.weeks.length) { if (!quiet) el("say").textContent = o.miles == null ? "Type your weekly miles as a number, like 25." : "There are no weeks left to plan before this race date."; return false; }
+      if (o.miles == null || !made.weeks.length) { if (!quiet) el("say").textContent = o.miles == null ? "Type how much you run in a week as a number, like 25." : "There are no weeks left to plan before this race date."; return false; }
+      if (why === "hurt") { el("say").textContent = "Don't train on an injury. Stop the plan, see a doctor or physical therapist, and make your weeks again when you can run easy without pain. If you want your money back, just email us."; return false; }
+      if (why === "check") { el("say").textContent = "These numbers make a plan that did not pass our own check, so we kept the one you had. Look at the numbers once more, or write to support@100milesupply.com."; return false; }
       use(made); el("undo").hidden = false;
-      el("say").textContent = "Made again for " + o.miles + " miles a week, from " + window.FirstWeek.nice(made.start) + ". " + ({ soon: "From these miles there is not enough time to be ready for this race. These weeks are safe to follow, but we'd move to a later race. If you want your money back, just email us.", late: "Less than 4 weeks are left, so this is an easy build-down, not training.", few: "Build up to regular running first. If you want your money back, just email us.", base: "From these miles the plan does not get you ready for this race. Use it to build a base and pick a shorter race first. If you want your money back, just email us.", young: "We don't make plans for runners under 18. Please ask a coach and a doctor. If you want your money back, just email us.", hurt: "" }[why] || "");
+      el("say").textContent = "Made again for " + (metric ? window.PlanMaker.textKm(o.miles + " miles") : o.miles + " miles") + " a week, from " + window.FirstWeek.nice(made.start) + ". " + ({ soon: "From these miles there is not enough time to be ready for this race. These weeks are safe to follow, but we'd move to a later race. If you want your money back, just email us.", late: "Less than 4 weeks are left, so this is an easy build-down, not training.", few: "Build up to regular running first. If you want your money back, just email us.", base: "From these miles the plan does not get you ready for this race. Use it to build a base and pick a shorter race first. If you want your money back, just email us.", other: "Your other race is too close to this one, or much longer than your recent runs. These weeks are only safe if you skip one of them.", young: "We don't make plans for runners under 18. Please ask a coach and a doctor. If you want your money back, just email us." }[why] || "");
       return true;
     }
-    function typed(id) { var s = el(id).value.trim().replace(",", "."); return /^\d+(\.\d+)?$/.test(s) ? Number(s) : null; }
+    function typed(id) { var s = el(id).value.trim().replace(",", "."), n = /^\d+(\.\d+)?$/.test(s) ? Number(s) : null; return n != null && metric && /miles|long/.test(id) ? Math.round(n / 1.609344 * 10) / 10 : n; }
     el("go").addEventListener("click", function () {
-      var o = { miles: typed("miles"), longest: typed("long"), days: typed("days"), age: typed("age"), hills: Number(el("hills").value) }, d = localToday();
+      var o = { miles: typed("miles"), longest: typed("long"), days: typed("days"), age: typed("age"), hills: Number(el("hills").value), hurt: Number(el("hurt").value) }, d = localToday();
       if (run(o, d)) try { localStorage.setItem(AGAIN, JSON.stringify({ o: o, d: d })); } catch (e) { /* private window */ }
     });
     el("undo").addEventListener("click", function () { use(first); el("undo").hidden = true; el("say").textContent = "This is the plan as we first made it."; try { localStorage.removeItem(AGAIN); } catch (e) { /* private window */ } });
@@ -133,10 +140,7 @@
   function weekHtml(weeks, raceDate) {
     var now = new Date(), today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10), begin = weekStart(weeks, raceDate, weeks[0].n || 1);
     return (addDays(begin, 6) < today && raceDate >= today ? '<p class="note noprint">The first weeks of this plan are behind you. Start with this week. Don\'t squeeze in the ones you missed.</p>' : "") + weeks.map(function (w, i) {
-      var n = w.n || i + 1, start = weekStart(weeks, raceDate, n);
-      return '<div class="week"><h3>Week ' + n + " · " + nice(start) + " – " + nice(addDays(start, 6)) + ' <span class="pill">' + esc(w.phase || "") + "</span></h3>" +
-        '<p class="note" style="margin:4px 0">' + esc(w.focus || "") + (w.hours ? " · about " + esc(w.hours) + " h" : "") + (w.vert_ft ? " · " + Number(w.vert_ft).toLocaleString("en-US") + " ft climbing" : "") + "</p>" +
-        "<ol>" + (w.days || []).map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ol></div>";
+      return V.week(Object.assign({ n: i + 1 }, w), weekStart(weeks, raceDate, w.n || i + 1));
     }).join("");
   }
   function ics(weeks, raceDate, name) {
