@@ -140,6 +140,11 @@ class Finished(unittest.TestCase):
         self.assertEqual(len(qc.voice_problems(scenes, times, heard)[1]), 1)
         self.assertEqual(len(qc.voice_problems(scenes, times, rest + heard)[1]), 0)
         self.assertEqual(len(qc.voice_problems(scenes[::-1], times, heard + rest)[1]), 2)
+        # Second listen, for a model that stopped early: it saves a scene that says its line, not a silent or wrong one.
+        said = lambda a, b: " ".join(w for x, y, w in heard + rest if a <= (x + y) / 2 < b)
+        self.assertEqual(qc.voice_problems(scenes, times, heard, said)[1], [])
+        self.assertEqual(len(qc.voice_problems(scenes, times, heard, lambda a, b: "")[1]), 1)
+        self.assertEqual(len(qc.voice_problems(scenes[::-1], times, heard, said)[1]), 2)
 
 
 if __name__ == "__main__":

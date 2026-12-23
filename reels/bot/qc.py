@@ -57,14 +57,20 @@ def picture_problems(video, times, length):
     return bad
 
 
-def voice_problems(scenes, times, heard):
-    """heard = [(start, end, word)] from the speech model. Every scene must say its own line, at its own time."""
+def voice_problems(scenes, times, heard, again=None):
+    """heard = [(start, end, word)] from the speech model. Every scene must say its own line, at its own time.
+    Over the whole video the model sometimes stops listening early (job 13: nothing after 18 s, under the music).
+    again(start, end) = the words it hears in that piece alone; a scene that seems wrong gets that second listen."""
     bad, said = [], []
     for s, (a, b) in zip(scenes, times):
         want = digits(s["say"])
         got = digits(" ".join(w for x, y, w in heard if a - 0.15 <= (x + y) / 2 < b + 0.15))
         clean = lambda q: re.sub(r"[^a-z0-9]", "", q)  # "100 miler" and "hundred-miler" differ only in spaces
-        match = difflib.SequenceMatcher(None, clean(want), clean(got), autojunk=False).ratio()
+        score = lambda q: difflib.SequenceMatcher(None, clean(want), clean(q), autojunk=False).ratio()
+        match = score(got)
+        if match < 0.65 and again:
+            got = digits(again(max(0, a - 0.15), b + 0.15))
+            match = score(got)
         said.append(round(match, 2))
         if match < 0.65:  # right lines score 0.77 to 1, wrong ones at most 0.47
             bad.append(f"voice does not match the script at {a:.1f} s ({match:.0%}): wrote {s['say']!r}, heard {got!r}")
