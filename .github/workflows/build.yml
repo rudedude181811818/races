@@ -72,6 +72,7 @@ jobs:
         env:
           LAST_MANIFEST: ${{ steps.last.outputs.manifest }}
           ALLOW_SMALLER: ${{ inputs.allow_smaller || false }}
+          CHECK_COPIES: "true" # agree.mjs also reads our two race lists on 100mile.ai-systems.cc and warns when they differ
         run: BUILD_SHA=$(git rev-parse HEAD) node build.mjs
       # Rule (sitecheck.mjs): no page lost, no race day moved without a reason, no price changed, no dead link, no broken page. Otherwise the run ends here.
       - name: Check the new site against the live one
