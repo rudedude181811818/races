@@ -58,8 +58,8 @@ The stations of all races are written into the page when it is built, so it need
 `/races/100-mile-pace-calculator/`, `/races/when-to-start-training-for-a-100-miler/` and `/races/100-mile-race-finish-rates/` (`toolpages.mjs`, `tools/*.html`). The start dates
 come from the race data at every build. The pace calculator's stations (`assets/tool-race-data.js`) and the finish rates are fixed lists, checked in December 2026.
 The free score "How far could you run today?" lives on 100mile.ai-systems.cc and is only linked (`SCORE_URL`). It is the only web score: it opens the race list (`hubStart` in `appline.mjs`, off with `HUB_APP`), and we build no second one.
-**Reading app taps:** the tracker stores a click as the link's words plus the host ("See 100 Mile Coach on the App Store -> apps.apple.com") with the page's path. It does not store `data-ax-app` or `data-ax`,
-so those names never show up. Tell two app links on one page apart by their words; `tests/appline.test.mjs` keeps the words different.
+**Reading app taps:** the tracker stores a click as the link's words plus the host ("See 100 Mile Coach on the App Store -> apps.apple.com") with the page's path. From `aimax-track` v20 on, the link's name
+(`data-ax-app`, or its `ct=` campaign without one) stands next to it in `aimax_web_events.meta->>'app'`; clicks before that release have only words and path. `tests/appline.test.mjs` keeps the words on one page different.
 
 ## Your free first week (a test)
 

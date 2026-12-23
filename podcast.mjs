@@ -5,6 +5,8 @@
 // show + episode descriptions say so. Voice: Chatterbox (MIT), Max picked it Dec 20. New episodes: podcast_tick in Supabase writes + fact-checks, .github/workflows/podcast-bot.yml renders and appends episodes.json.
 import { readFileSync, copyFileSync, mkdirSync, existsSync } from "node:fs";
 
+import { APP_LINE, appLine } from "./appline.mjs";
+
 export const PODCAST_PATH = "/podcast/";
 const SHOW = {
   title: "The Long Run: ultra running tips, races and gear",
@@ -14,6 +16,9 @@ const SHOW = {
   desc: "The Long Run is a podcast for trail and ultra runners from 100 Mile Supply. Two AI hosts, Jess and Mike, break down one race at a time: the course, how to get in, the cutoffs and what to train for, plus a weekly episode of our free newsletter. This show is voiced by AI (synthetic voices); every fact comes from official race information and is checked before an episode goes out.",
   credit: "Voice: Chatterbox open-source text-to-speech (Resemble AI, MIT licence).",
 };
+
+// The app was only the menu word "App" here, and nowhere in the episode notes (db-1700-e, Dec 23 2026). Own App Store campaign "podcast". Off with APP_LINE.
+const APP_AD = "https://apps.apple.com/app/id6773119878?pt=128939698&ct=podcast&mt=8";
 
 const rfc822 = (iso) => new Date(iso).toUTCString().replace("GMT", "+0000");
 const hms = (s) => `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
@@ -38,7 +43,7 @@ export function buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fm
   copyFileSync(new URL("cover.jpg", dir), `${outDir}cover.jpg`);
   for (const e of eps) copyFileSync(new URL(`episodes/${e.file}`, dir), `${outDir}episodes/${e.file}`);
   const tx = (e) => e.transcript && existsSync(new URL(`episodes/${e.transcript}`, dir)) ? readFileSync(new URL(`episodes/${e.transcript}`, dir), "utf8").trim() : "";
-  const notes = (e) => `${e.summary}\n\n${e.correction ? `${e.correction}\n\n` : ""}This episode is voiced by AI. ${e.race_slug ? `Race guide: ${ORIGIN}${BASE}/${e.race_slug}/\n` : ""}Free race guides and a free 12-week 50K plan: ${ORIGIN}${BASE}/\n\n${SHOW.credit}`;
+  const notes = (e) => `${e.summary}\n\n${e.correction ? `${e.correction}\n\n` : ""}This episode is voiced by AI. ${e.race_slug ? `Race guide: ${ORIGIN}${BASE}/${e.race_slug}/\n` : ""}Free race guides and a free 12-week 50K plan: ${ORIGIN}${BASE}/\n${APP_LINE.on ? `100 Mile Coach, our iPhone app (free to download, the full plan is a paid subscription): ${APP_AD}\n` : ""}\n${SHOW.credit}`;
 
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -61,7 +66,7 @@ export function buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fm
 ${eps.map((e) => `<item>
 <title>${esc(e.title)}</title>
 <description>${cdata(notes(e))}</description>
-<content:encoded>${cdata(`<p>${esc(e.summary)}</p><p>This episode is voiced by AI.</p>${e.race_slug ? `<p><a href="${ORIGIN}${BASE}/${e.race_slug}/">Race guide</a></p>` : ""}<p><a href="${ORIGIN}${BASE}/">Free race guides and a free 12-week 50K plan</a></p><p>${esc(SHOW.credit)}</p>`)}</content:encoded>
+<content:encoded>${cdata(`<p>${esc(e.summary)}</p><p>This episode is voiced by AI.</p>${e.race_slug ? `<p><a href="${ORIGIN}${BASE}/${e.race_slug}/">Race guide</a></p>` : ""}<p><a href="${ORIGIN}${BASE}/">Free race guides and a free 12-week 50K plan</a></p>${APP_LINE.on ? `<p><a href="${esc(APP_AD)}">100 Mile Coach, our iPhone app</a>: free to download, the full plan is a paid subscription.</p>` : ""}<p>${esc(SHOW.credit)}</p>`)}</content:encoded>
 <enclosure url="${POD_TRACK}${encodeURIComponent(e.file)}" length="${e.bytes}" type="audio/mpeg"/>
 <guid isPermaLink="false">100ms-longrun-ep-${e.n}</guid>
 <pubDate>${rfc822(e.pub)}</pubDate>
@@ -93,6 +98,7 @@ ${tx(e) ? `<details><summary>Transcript</summary>${tx(e).split(/\n\s*\n/).map((p
     body: `<section class="hero"><h1>The Long Run podcast</h1><p class="sub">One training tip, one race worth knowing about, one piece of gear. About four minutes a week, the audio version of our free newsletter.</p>
 <p class="note">Voiced by AI: synthetic voices read each episode. The content is written from official race information and checked before it goes out.</p>
 <p><a class="btn" href="${url}feed.xml">RSS feed</a></p></section>
+${eps.length ? appLine({ esc, appUrl: () => APP_AD, label: "podcast:app", lead: "Training for a race of your own?" }) : ""}
 ${list || "<p>The first episode is on its way.</p>"}
 <p class="note">${esc(SHOW.credit)}</p>`,
   }));

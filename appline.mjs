@@ -5,12 +5,12 @@
 // SWITCH IT OFF: set on to false (or build with APP_LINE=off).
 export const APP_LINE = { on: process.env.APP_LINE !== "off", check: "2027-01-16" };
 export const APP_FACT = "builds a week-by-week plan from your current running to your goal race, and eases it off after two hard runs. Free to download; the full plan is a paid subscription.";
-/** label: our name for this spot (not stored by the tracker, see README). ct: the App Store campaign. lead: the few words before the app's name. */
+/** label: our name for this spot (stored in meta.app from aimax-track v20 on, see README). ct: the App Store campaign. lead: the few words before the app's name. */
 export const appLine = ({ esc, appUrl, ct, label, lead }) => !APP_LINE.on ? "" : `<script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script><style>.android .appline{display:none}.appline{margin:18px 0}.appline p{margin:0}.appline a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}</style>
 <div class="appline noprint"><p>${esc(lead)} Our iPhone app, 100 Mile Coach, ${APP_FACT}</p><a data-ax-app="${esc(label)}" href="${esc(appUrl(ct))}" rel="noopener">See 100 Mile Coach on the App Store</a></div>`;
 
 // The race list and the planner (nd-1000-d, Dec 23 2026): on a phone the list's first screen only asked for an email, and the planner never named the app.
-// Read taps by page path and the link's words: the tracker does not store data-ax-app (see README). It goes off with APP_LINE too.
+// Read taps by page path and the link's words: the name in data-ax-app is only stored from aimax-track v20 on (see README). It goes off with APP_LINE too.
 // SWITCH IT OFF: set on to false (or build with HUB_APP=off).
 export const HUB_APP = { on: APP_LINE.on && process.env.HUB_APP !== "off", check: "2027-01-20" };
 /** First card of the race list. Everybody gets the free score (scoreUrl); everybody but Android phones also gets the app. */
