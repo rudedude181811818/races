@@ -136,7 +136,7 @@ $("ef").addEventListener("submit",function(e){e.preventDefault();
   if(TEST){say("Test mode: nothing was sent.",true);ev(s||"list");return}
   b.disabled=true;
   fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,slug:s})})
-  .then(function(x){return x.json()}).then(function(j){if(j.ok){say(s?"Sent! Your "+r.n+" pace chart arrives in a few minutes (check promotions too).":"You're on the list. Check your inbox for a short welcome email.",true);$("ef").reset();ev(s||"list")}else say("That email didn't work. Try again?",false)})
+  .then(function(x){return x.json()}).then(function(j){if(j.already)say(j.say,true);else if(j.ok){say(s?"Sent! Your "+r.n+" pace chart arrives in a few minutes (check promotions too).":"You're on the list. Check your inbox for a short welcome email.",true);$("ef").reset();ev(s||"list")}else say(j.say||(j.error==="bad email"?"That email didn't work. Try again?":"Something went wrong. Try again in a minute."),false)})
   .catch(function(){say("We couldn't reach the server. Check your connection and try again.",false)})
   .finally(function(){b.disabled=false});
 });

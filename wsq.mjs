@@ -67,6 +67,10 @@ export const WSQ = {
   "quicksilver-100k": { d: "100K", limit: "17 hours", list: "2028" },
   "twisted-branch-100k": { d: "100K", limit: "20 hours", list: "2028" },
   "laurel-highlands-ultra": { d: "70.5M", limit: "22 hours", list: "2028" },
+  // Read on the official 2028 list on Dec 23 2026. Georgia Death Race is only on the 2027 list (its 2026 race), so it is not here.
+  "co-canal-100": { d: "100M", limit: "30 hours", list: "2028" },
+  "crazy-mountain-100": { d: "100M", limit: "36 hours", list: "2028" },
+  "cuyamaca-100k": { d: "100K", limit: "17 hours", list: "2028" },
   "tahoe-200": { d: "202M", limit: "100 hours", list: "2028" },
 };
 
