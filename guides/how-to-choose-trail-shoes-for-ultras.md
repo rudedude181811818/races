@@ -14,7 +14,7 @@ Fit matters more than any feature.
 
 - **Room in the toes.** Your feet swell over long distances, especially in heat. Many ultrarunners go up a half size from their road shoes. You should have about a thumb's width of space in front of your longest toe.
 - **A secure heel and midfoot.** Your heel should not slip, and your foot should not slide forward on downhills.
-- **The right width.** Wide feet need a wide toe box. Squeezed toes cause blisters and nail problems over many hours.
+- **The right width.** Wide feet need a wide toe box. Squeezed toes cause [blisters](/races/guides/blisters-in-a-100-miler/) and nail problems over many hours.
 - **Try them late in the day,** when your feet are larger, and wear the socks you run in.
 
 ## Match the shoe to the terrain
