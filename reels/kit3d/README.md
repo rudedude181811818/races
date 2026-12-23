@@ -4,6 +4,9 @@ Turns one `race.json` into a finished 1080x1920 Reel: real elevation data, movin
 the course drawn as a glowing line, voice, music and sound effects. About 10 minutes per race on 4 cores.
 Finished examples to copy, in `races/`: hardrock-100 (loop), wasatch-100 (point to point), leadville-100 (out and back).
 
+## The easiest way
+Write a small script (../README.md). The rest of this page is for a full race.json, for new courses, and for the scene kinds.
+
 ## The easy way: let GitHub render it
 Insert a `reel_jobs` row whose `config` is the race.json below with `"style": "3d"` added. See ../bot/README.md. The job checks the route,
 the text, the voice and the loudness, and leaves a contact sheet `<id>.jpg` and a course map `<id>-route.jpg` on the reel-out branch.

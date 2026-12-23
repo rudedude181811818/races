@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "course": "wasatch-100",
+ "format": "race story",
+ "use_by": "2027-09-01",
+ "facts": [
+  {
+   "claim": "1980: 5 started with no markers and no directions, 2 finished together in 35:01 (35 hours), one spent the night lost in a canyon. A joke about being runner 6",
+   "source": "https://wasatch100.com/history/1980-the-first-wasatch/",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "This race had no markers, no directions, and five runners.",
+   "from": "Brighton",
+   "to": "Point Supreme",
+   "yaw": [215, 180],
+   "hour": [6.6, 7.6],
+   "dist": [7800, 6000],
+   "lines": [
+    ["No markers.", 130],
+    ["No directions.", 130],
+    ["5 runners.", 150, 1]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "It was the first Wasatch Front One Hundred, in Utah, in nineteen eighty.",
+   "sub": "Wasatch Front 100, Utah",
+   "yaw": [20, 2],
+   "hour": [7.6, 9],
+   "start_label": "Start",
+   "finish_label": "Finish today",
+   "lines": [
+    ["The first one:", 130],
+    ["1980", 150, 1]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "One of them spent the night lost in a canyon.",
+   "at": "Big Mountain",
+   "label": "Big Mountain",
+   "yaw": [150, 196],
+   "hour": [18.6, 20.0],
+   "lines": [
+    ["One spent the", 112],
+    ["night lost", 140, 1]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "Two finished together, in a gravel lot, after thirty-five hours.",
+   "label": "Soldier Hollow",
+   "yaw": [222, 246],
+   "hour": [16.2, 17.3],
+   "lines": [
+    ["2 finished, after", 110],
+    ["35 hours", 150, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Would you have been runner six?",
+   "lines": [
+    ["Would you be", 130],
+    ["runner 6?", 150, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Facts: wasatch100.com. Today's course shown.",
+ "post": {
+  "hook": "No markers. No directions. FIVE runners.",
+  "caption": "No markers. No directions. FIVE runners.\n\nFollow for more race stories, up close.\n\nThe first Wasatch Front 100, Utah, 1980\nOne runner spent the night lost in a canyon\nTwo finished, in 35 hours\n\nWe're not affiliated with the race. Facts are from wasatch100.com. The course line is approximate.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "Would you have been runner six?",
+  "cta": "follow"
+ }
+}

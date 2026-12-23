@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "course": "wasatch-100",
+ "format": "race story",
+ "use_by": "2027-09-01",
+ "facts": [
+  {
+   "claim": "1982: the leaders went wrong near mile 22 and the high school student guiding the winner got lost too. He won in about 30 hours (30:05)",
+   "source": "https://wasatch100.com/history/2680-2/",
+   "read": "2026-12-22"
+  },
+  {
+   "claim": "1982: 19 started, 3 finished",
+   "source": "https://wasatch100.com/history/",
+   "read": "2026-12-22"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "He took a wrong turn in this hundred-mile race. And still won.",
+   "from": "Sessions",
+   "to": "Big Mountain",
+   "yaw": [196, 160],
+   "hour": [7.0, 8.2],
+   "dist": [7800, 6200],
+   "lines": [
+    ["Wrong turn.", 140],
+    ["Still won this", 100],
+    ["100-mile race", 112, 1]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "At Brighton, he waited for a guide. A high school student.",
+   "at": "Brighton",
+   "label": "Brighton",
+   "yaw": [205, 160],
+   "hour": [6.3, 7.4],
+   "lines": [
+    ["His guide was in", 100],
+    ["high school", 150, 1]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "Near the highest pass, the guide got lost too.",
+   "at": "Point Supreme",
+   "label": "The high ridge",
+   "yaw": [70, 130],
+   "hour": [7.6, 8.6],
+   "dist": [8200, 6000],
+   "lines": [
+    ["Then the guide", 112],
+    ["got lost too", 140, 1]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "He won in about thirty hours. Nineteen started, and only three finished.",
+   "label": "Soldier Hollow",
+   "yaw": [222, 246],
+   "hour": [16.2, 17.3],
+   "lines": [
+    ["1982: 19 started", 112],
+    ["3 finished", 150, 1]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Would you trust the guide?",
+   "lines": [
+    ["Would you trust", 124],
+    ["the guide?", 150, 1]
+   ],
+   "hold": 0.4
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Facts: wasatch100.com. Today's course shown.",
+ "post": {
+  "hook": "He took a wrong turn in this 100-mile race. And still won.",
+  "caption": "He took a wrong turn in this 100-mile race. And still won.\n\nFollow for more race stories, up close.\n\nWasatch Front 100, Utah, 1982\nThe leaders went wrong near mile 22\nHis guide, a high school student, got lost too\n19 started, 3 finished\n\nWe're not affiliated with the race. Facts are from wasatch100.com. The course line is approximate.\n\n#ultrarunning #ultramarathon #running",
+  "first_comment": "Would you trust the guide?",
+  "cta": "follow"
+ }
+}

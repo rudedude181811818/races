@@ -28,8 +28,9 @@ def problems_in(cfg):
         bad.append(f"music must be one of {sorted(MUSIC)}")
     scenes = cfg.get("scenes") or []
     types = [s.get("type") for s in scenes]
-    if not 5 <= len(scenes) <= 9 or types[:1] != ["climb"] or types[-3:] != ["finish", "end", "app"]:
-        bad.append("5 to 9 scenes: starts with climb, ends with finish, end, app")
+    closing = ["finish", "end"] if cfg.get("length_s") and "app" not in types else ["finish", "end", "app"]  # only a small script may leave the app out
+    if not 3 + len(closing) - 1 <= len(scenes) <= 9 or types[:1] != ["climb"] or types[-len(closing):] != closing:
+        bad.append(f"{2 + len(closing)} to 9 scenes: starts with climb, ends with {', '.join(closing)}")
     for i, s in enumerate(scenes):
         missing = [k for k in (*NEEDS.get(s.get("type"), ("type",)), "say") if not s.get(k)]
         if missing:
@@ -87,17 +88,28 @@ def render(cfg, video):
         r = subprocess.run(args, cwd=job, env=env, stderr=subprocess.PIPE, text=True)
         if r.returncode:
             print(r.stderr, file=sys.stderr)
-            raise RuntimeError(f"{Path(args[1]).name}: {(r.stderr.strip().splitlines() or ['failed'])[-1]}")
+            what = "ground and light" if args[1] == "-c" else Path(args[1]).name
+            why = "stopped by the machine, most likely out of memory" if r.returncode < 0 else (r.stderr.strip().splitlines() or ["failed"])[-1]
+            raise RuntimeError(f"{what}: {why}")
 
+    step(sys.executable, str(KIT / "voice.py"))  # first, because a wrong length costs a minute here and ten at the end
+    t = json.loads((job / "build/t.json").read_text())
+    times = [t[str(i)] for i in range(len(t))]
+    least, most = cfg.get("length_s", (0, 999))
+    if not least <= times[-1][1] <= most:
+        return [], [f"the voice takes {times[-1][1]:.1f} seconds, the Reel must be {least} to {most}"]
     for s in ("dem.py", "route.py"):
         step(sys.executable, str(KIT / s))
     shutil.copy(job / "route.jpg", video.with_name(f"{video.stem}-route.jpg"))
     bad = route_problems(cfg, json.loads((job / "route.json").read_text()))
     if bad:
         return [], bad
-    for s in ("voice.py", "audio.py"):
-        step(sys.executable, str(KIT / s))
+    step(sys.executable, str(KIT / "audio.py"))
     step(sys.executable, "-c", "import engine; engine.build()")
+    if cfg.get("length_s"):
+        step(sys.executable, str(KIT / "textcheck.py"))
+        bad = json.loads((job / "build/text.json").read_text())
+        if bad:
+            return [], bad
     step("bash", str(KIT / "render.sh"), str(video))
-    t = json.loads((job / "build/t.json").read_text())
-    return [t[str(i)] for i in range(len(t))], []
+    return times, []
