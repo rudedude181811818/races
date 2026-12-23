@@ -40,8 +40,8 @@
    * Used for the buyer's page and for the sample on the guides. The same words stand in races-engine, cleanKit (outreach repo). */
   var UNIT = "(?:ml|millilit(?:er|re)s?|fl\\.? oz|oz|ounces?|lit(?:er|re)s?|cups?|bottles?|flasks?)\\b", RATE = "(?:\\b(?:an|a|per|each|every)\\b|\\/) ?(?:h|hr|hour)\\b";
   var COUNT = "(?:\\d[ -]?|\\b(?:an?|one|two|three|four|half|full|couple of|few)[ -](?:(?:a|an|full|small|large|soft|\\w+[ -]ounce)[ -])?)";
-  var AMOUNT = new RegExp(COUNT + UNIT + "(?:(?!\\b(?:takes?|taking|than|over|half|until|within|next|eat|eats|eating|ask|check)\\b)[^.;])*?" + RATE +
-    "|\\b(?:hourly|(?:an|per|each|every) hour)\\b(?:(?!\\b(?:eat|until|to reach)\\b)[^.;])*?\\d ?" + UNIT, "i");
+  var AMOUNT = new RegExp(COUNT + UNIT + "(?:(?!\\b(?:takes?|taking|than|over|half|until|within|next|ask|check|(?:eat|eats|eating)(?! (?:about |around )?\\d))\\b)[^.;])*?" + RATE +
+    "|\\b(?:hourly|(?:an|per|each|every) hour)\\b(?:(?!\\b(?:eat(?! (?:about |around )?\\d)|until|to reach)\\b)[^.;])*?\\d ?" + UNIT, "i");
   // "450-750 ml (15-25 oz) of water per hour" and the "and", "with" or comma before it.
   var DRINK = new RegExp("(?:[,+]? ?\\b(?:and|with|plus|or)\\b ?|[,+] ?)?(?:\\b(?:drink|sip|fill (?:your )?bottles (?:for|with)|about|around|roughly|up to) )*(?:\\d[\\d.,]*(?: ?(?:-|\\u2013|to) ?\\d[\\d.,]*)?[ -]?|\\b(?:an?|one|two|three|half an?) )" + UNIT +
     "(?: ?\\([^)]*\\))?(?: (?:of )?(?:plain |cold )?(?:water|fluids?|liquid|sports drink)| ?" + RATE + ")*", "gi");
@@ -49,8 +49,9 @@
   var FILL = "Fill your bottles at each aid station and carry enough to reach the next one";
   function foodOnly(bit) {
     if (!FOOD.test(bit)) return "";
-    var s = bit.replace(DRINK, "").replace(/([:(]) ?, ?/g, "$1 ").replace(/^[\s,]+/, "").replace(/\s+([,.;])/g, "$1").replace(/ {2,}/g, " ").replace(/^(?:and|with|plus) /i, "").replace(/[.;,\s]+$/, "");
-    if (!new RegExp(RATE + "|\\bhourly\\b", "i").test(s)) s += " per hour"; // "30 g of carbs and 500 ml per hour": the hour belonged to both
+    var s = bit.replace(DRINK, "").replace(/([:(]) ?, ?/g, "$1 ").replace(/^[\s,]+/, "").replace(/\s+([,.;])/g, "$1").replace(/ {2,}/g, " ").replace(/^(?:and|with|plus) /i, "").replace(/[.;,\s]+$/, "").replace(/(?:,? (?:and|then|or|with|plus|drink))+$/i, "");
+    // The hour goes back only to plain carbs, sodium or calories. "200 mg caffeine before the start" is taken once: it must never read "per hour".
+    if (!new RegExp(RATE + "|\\bhourly\\b", "i").test(s) && /\b(?:carb\w*|sodium|salt|calories|k?cal)\b/i.test(s) && !/\b(?:caffeine|before|after|start|finish|once|first|last|at|when|then|if|until|during|breakfast|dinner|gels?|bars?|tablets?|capsules?|pills?)\b/i.test(s)) s += " per hour";
     return FOOD.test(s) && !AMOUNT.test(s) ? up(s) + ". " : "";
   }
   function noAmount(list) {
