@@ -28,16 +28,24 @@ export function nightStart(text) {
   const h = m[3] ? Number(m[1]) % 12 + (/p/i.test(m[3]) ? 12 : 0) : Number(m[1]); return h >= 15 || h < 3;
 }
 
+/** Does the shop sell this race's plan to anybody today? Tried with a strong runner: when 80 miles a week with 30-mile long runs is refused too, nobody can buy it. */
+export const planSells = (race) => { const p = M.make(race, { miles: 80, longest: 30 }, { today: DAY }); return p.ok && p.weeks.length >= 4; };
+/** A race so near that no plan is sold any more (nd-0840-d, Dec 23 2026: Rocky Raccoon, six weeks away, asked "Can you be ready?", answered everybody with "too soon",
+ * and named the kit first on screen 21). Whoever runs it is entered and trained, so the kit stands here instead. Clicks are counted by the words of the link ("See what is in the kit"). */
+const kitCard = ({ esc, name, race, kit, fmtDate }) => `<div class="card noprint" id="kit-card" style="margin-top:16px"><h3>Running ${esc(name)} ${race.est ? "soon" : `on ${esc(fmtDate(race.date))}`}?</h3>
+<p>It is too late for a training plan, so we don't sell one for this race now. The Race Day Kit is for runners who have done the training: food, drop bags, gear, crew and night notes for this course, in one place you can print. ${esc(kit)}, ready a few minutes after you pay.</p>
+<p style="margin:12px 0 0"><a class="btn" href="#kit">See what is in the kit</a></p></div>`;
+
 /** The short way in, near the top of a guide (Dec 23 2026: readers stopped before the section below, which starts about a third of the way down). It fills in
  * the miles and jumps to the section. No card when there is nothing to plan. Take it away: CARD = false. Counted as plan_card_seen and plan_card. */
 export const CARD = process.env.PLAN_CARD !== "off";
-export function planCard(r, { esc, shortName, offers }) {
-  const name = shortName(r), race = planRace(r, name);
+export function planCard(r, { esc, shortName, offers, fmtDate, buyLink }) {
+  const name = shortName(r), race = planRace(r, name), kit = offers.kit?.link && buyLink?.("kit", r.slug) ? offers.kit.price : "";
   if (!CARD || !race.date || race.date < DAY || !race.distance) return "";
-  if (["late", "raceweek", "past"].includes(M.make(race, { miles: Math.max(F.size(race.distance).ready, 10) }, { today: DAY }).why)) return "";
+  if (!planSells(race)) return kit ? kitCard({ esc, name, race, kit, fmtDate }) : "";
   return `<form class="card noprint" id="yp-card" action="#plan" autocomplete="off" style="margin-top:16px"><h3>Can you be ready for ${esc(name)}?</h3>
 <p>Type what you run now and see the first two weeks of your own plan, with real dates. Free, no email. The full plan is ${esc(offers.plan.price)}.</p>
-<div class="calc" style="margin:12px 0 0"><label for="yp-quick">Miles in a normal week now <input id="yp-quick" name="miles" type="text" inputmode="numeric" maxlength="3" size="5"></label><button class="btn" type="submit">Show my two weeks</button></div></form>`;
+<div class="calc" style="margin:12px 0 0"><label for="yp-quick">Miles in a normal week now <input id="yp-quick" name="miles" type="text" inputmode="numeric" maxlength="3" size="5"></label><button class="btn" type="submit">Show my two weeks</button></div>${kit ? `<p class="note" style="margin:10px 0 0">Already entered and trained? <a href="#kit" style="display:inline-flex;align-items:center;min-height:44px">See the Race Day Kit, ${esc(kit)}</a></p>` : ""}</form>`;
 }
 
 /** The section on a guide. h = { BASE, esc, fmtDate, shortName, offers, buyLink, weekLink, buildTime, kit } */

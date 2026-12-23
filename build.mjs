@@ -336,15 +336,20 @@ export function kitTimes(r) {
 // A kit somebody could really have bought, as the buyer's page shows it (same noAmount), so a buyer sees what the money gets. It comes from the shop (setting kit_sample), and nothing is shown without it.
 function kitSample() {
   const s = offers?.kit?.sample, k = s?.kit; if (!s?.race || !k) return "";
-  const parts = [["Pacing", k.pacing], ["Fueling and hydration", k.fueling], ["Crew", k.crew]].filter(([, l]) => Array.isArray(l) && l.length);
-  return parts.length ? `<details><summary>See a real one: from the ${esc(s.race)} kit</summary>${parts.map(([h, l]) => `<h4>${h}</h4><ul>${globalThis.PlanView.noAmount(l).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}<p class="note">This is what a finished kit says on the buyer's page. Yours is written for your race.</p></details>` : "";
+  const shown = globalThis.PlanView.kit(k), li = (l) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const parts = globalThis.PlanView.KIT_PARTS.map(([h, key]) => [h, shown[key], key]).filter(([, l]) => Array.isArray(l) && l.length); if (!parts.length) return "";
+  // Two drop bag lines stand open: they are what the free pages of a guide don't have. The rest is one tap away, whole, so nobody pays for a surprise.
+  const bags = parts.find(([, , key]) => key === "drop_bags")?.[1] || [];
+  return `${bags.length ? `<p><b>From the ${esc(s.race)} kit, drop bags:</b></p>${li(bags.slice(0, 2))}` : ""}<details><summary>See a real one: from the ${esc(s.race)} kit</summary>${parts.map(([h, l]) => `<h4>${h}</h4>${li(l)}`).join("")}<p class="note">These are all the written parts of a finished kit, as they stand on the buyer's page. Above them the buyer has the table with the times. Yours is written for your race.</p></details>`;
 }
+// What the kit holds, said the same way wherever it is sold. The table comes last and says that the calculator is free: a reader has just used it.
+const kitList = (r) => `<ul><li>Drop bag, crew and gear lists written for this course</li><li>Carbs and sodium per hour for the weather this race usually has. Thirst decides how much you drink</li><li>Night running notes if the time limit means running in the dark</li><li>${kitTimes(r)[0].toUpperCase() + kitTimes(r).slice(1)}, for any goal you type. The calculator on this page is free; the kit puts its times next to your lists, in one place you can print</li></ul>`;
 const seller = (link) => sellerNote(link) ? ` ${esc(sellerNote(link))}` : "";
 // The kit on its own, for guides where the plan is already offered next to the calculator.
 function kitOnly(r) {
   const kit = buyLink("kit", r.slug);
   return kit ? `<div class="card" id="kit" style="scroll-margin-top:76px"><h3>${esc(shortName(r))} Race Day Kit</h3><div class="price">${esc(offers.kit.price)}</div>
-<p>For runners who are already trained. It is part of the race plan, so don't buy both.</p><ul><li>${kitTimes(r)[0].toUpperCase() + kitTimes(r).slice(1)}, for any goal you type</li><li>Fueling and hydration for the race-day weather</li><li>Drop bag, crew and gear checklists</li><li>Night running notes if you'll be out after dark</li></ul>
+<p>For runners who are already trained. It is part of the race plan, so don't buy both.</p>${kitList(r)}
 ${kitSample()}<a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a><p class="note">Ready a few minutes after you pay, in your browser and by email. You pay once, for this one race. 30-day no-questions refund: <a href="${BASE}/help/?topic=refund">ask here</a>.${seller(offers.kit.link)}</p></div>` : "";
 }
 function offerBlock(r) {
@@ -367,8 +372,7 @@ ${span ? `<p class="note">${span.weeks} weeks, ending on race day${r.date_estima
 <li>Calendar file for your phone, and a printable PDF</li><li>Includes the full Race Day Kit</li>${offers.plan.app_bonus ? `<li><b>Bonus:</b> ${esc(bonusLine(offers.plan.app_bonus))}</li>` : ""}</ul>
 <a class="btn" data-ax-buy="plan" href="${plan}" rel="nofollow">Get the race plan</a></div>` : ""}
 ${kit ? `<div class="card" id="kit" style="scroll-margin-top:76px"><h3>${esc(short)} Race Day Kit</h3><div class="price">${esc(offers.kit.price)}</div>
-<ul><li>Pacing plan by aid station with cutoff buffers</li><li>Fueling and hydration for the race-day weather</li>
-<li>Drop bag, crew and gear checklists</li><li>Night running notes if you'll be out after dark</li></ul>
+${kitList(r)}
 <a class="btn ghost" data-ax-buy="kit" href="${kit}" rel="nofollow">Get the race day kit</a></div>` : ""}
 </div>
 <p class="note">Ready a few minutes after you pay, in your browser and by email. 30-day no-questions refund: <a href="${BASE}/help/?topic=refund">ask here</a>.${seller(offers.plan?.link || offers.kit?.link)}</p>`;
@@ -563,7 +567,7 @@ ${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
 <h2>${esc(r.name)} at a glance</h2>
 ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
-${sample ? planCard(r, { esc, shortName, offers }) : ""}
+${sample ? planCard(r, { esc, shortName, offers, fmtDate, buyLink }) : ""}
 ${f.finish_rate_pct && distGroup(r).slug === "100-mile" ? `<p class="note noprint" style="margin-top:12px"><a href="${FINISH_URL}">${STARTERS_2026[r.slug] ? "Compare this finish rate with 10 other 100-mile races" : "Compare with the finish rates of 11 US 100-mile races"}</a></p>` : ""}
 ${has.entry ? `<h2 id="entry">How to get into ${esc(r.name)}</h2>` : ""}
 ${f.registration ? `<p class="note" id="entry-status" data-status="${es.key}" style="margin-top:12px"><b>Entry status:</b> ${esc(es.long)}${es.source ? ` <a href="${esc(es.source)}" rel="nofollow noopener" target="_blank">Race page</a>` : ""}</p>` : ""}
