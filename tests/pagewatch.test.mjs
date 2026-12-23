@@ -2,8 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
+import { tempDir } from "./tmp.mjs";
 import { facts, lines, rules, compare } from "../pagewatch/read.mjs";
 import { robots } from "../pagewatch/robots.mjs";
 import { AGENT, NAME, PER_RUN, dayOf, due, issues, judge, reader, run } from "../pagewatch/watch.mjs";
@@ -95,14 +95,13 @@ test("polite: honest name, robots.txt once per host, one request per page, ten s
 test("once a month per race, caught up after missed days, never more than the limit", async () => {
   const slug = "bear-100", d = String(dayOf(slug)).padStart(2, "0");
   assert.ok(due(slug, null, new Date(`2027-01-${d}T00:00:00Z`))); assert.ok(!due(slug, { tried: `2027-01-${d}` }, new Date("2027-01-31"))); assert.ok(due(slug, { tried: `2027-01-${d}` }, new Date("2027-02-28")));
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "watch-")), pages = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`race-${i}`, `https://race.example/${i}`])), seen = [];
+  const dir = tempDir("watch"), pages = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`race-${i}`, `https://race.example/${i}`])), seen = [];
   const read = async (u) => { seen.push(u); return { html: PAGE["ute-100"] }; };
   for (let i = 0; i < 4; i++) await run({ pages, dir, now: NOW, read, ...quiet });
   assert.equal(seen.length, 30); assert.equal(new Set(seen).size, 30); assert.equal((await run({ pages, dir, now: LATER, read, ...quiet })).same, PER_RUN);
-  fs.rmSync(dir, { recursive: true });
 });
 test("jobs: one open job per race, nothing said twice, and a job that can't be opened loses no change", async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "watch-")), pages = { "waldo-100k": URL1 }; let html = PAGE["waldo-100k"], down = false; const db = [], notes = [];
+  const dir = tempDir("watch"), pages = { "waldo-100k": URL1 }; let html = PAGE["waldo-100k"], down = false; const db = [], notes = [];
   const fetch = async (u, o) => { if (down) return new Response("", { status: 500 }); const b = o.body && JSON.parse(o.body); let out = [];
     if (o.method === "POST" && u.endsWith("/issues")) { out = { number: db.length + 1, comments: 0, ...b }; db.push(out); } else if (o.method === "POST") { notes.push(b); db[0].comments++; out = b; } else out = u.includes("/comments") ? notes : db;
     return new Response(JSON.stringify(out)); };
@@ -114,7 +113,6 @@ test("jobs: one open job per race, nothing said twice, and a job that can't be o
   // The state was lost after the job was opened: the same change is not said again.
   const f = path.join(dir, "waldo-100k.json"), s = JSON.parse(fs.readFileSync(f)); fs.writeFileSync(f, JSON.stringify({ ...s, read: "2027-02-28", tried: "2027-02-28", keys: rules(swap(html, "June 1 ", "June 15 ")).map((r) => r.key) }));
   await go("2027-03-28"); assert.equal(notes.length, 1);
-  fs.rmSync(dir, { recursive: true });
 });
 test("text from a page can't break out of its quote in the job", () => {
   const r = second("<p>Entry fee $100</p>", "<p>Entry fee $200 ` @someone <b>[x](https://bad.example)</b> &lt;img src=x&gt;</p>");
