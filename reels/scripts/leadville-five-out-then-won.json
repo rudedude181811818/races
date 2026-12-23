@@ -11,7 +11,7 @@
    "read": "2026-12-23"
   },
   {
-   "claim": "1993: the team finished 1, 2 and 5 (1st, 2nd and 5th). Victoriano Churro won. Sources differ on his age (52 or 55), so the video gives none",
+   "claim": "1993: the team finished 1, 2 and 5 (1st, 2nd and 5th). No runner is named in the video",
    "source": "https://www.leadvilleraceseries.com/?p=5017",
    "second": "https://www.irunfar.com/unforgettable-moments-in-ultrarunning-1994-leadville-100-mile",
    "read": "2026-12-23"
@@ -104,7 +104,7 @@
   },
   {
    "type": "finish",
-   "say": "In nineteen ninety-three, Victoriano Churro won. His teammates came second and fifth.",
+   "say": "In nineteen ninety-three, the team took first, second and fifth.",
    "label": "Leadville",
    "yaw": [
     232,
@@ -116,17 +116,13 @@
    ],
    "lines": [
     [
-     "Winner in 1993:",
-     100
+     "In 1993 they came",
+     108
     ],
     [
-     "Victoriano Churro",
-     112,
+     "1st, 2nd, 5th",
+     140,
      1
-    ],
-    [
-     "Team: 1st, 2nd, 5th",
-     92
     ]
    ]
   },
@@ -151,7 +147,7 @@
  "fine_print": "Not affiliated. Facts: race series, Spokesman-Review.",
  "post": {
   "hook": "All 5 dropped OUT. A year later, the team WON.",
-  "caption": "All 5 dropped OUT. A year later, the team WON. What would you try again?\n\nLeadville 100, Colorado\n1992: five Rarámuri (Tarahumara) runners came from Mexico. The trail was new to them, and none finished\n1993: the team came back with six runners. Victoriano Churro won, and his teammates were 2nd and 5th\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from leadvilleraceseries.com, the Spokesman-Review (1995) and Wikipedia. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
+  "caption": "All 5 dropped OUT. A year later, the team WON. What would you try again?\n\nLeadville 100, Colorado\n1992: five Rarámuri (Tarahumara) runners came from Mexico. The trail was new to them, and none finished\n1993: the team came back with six runners. They came 1st, 2nd and 5th\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from leadvilleraceseries.com, the Spokesman-Review (1995) and Wikipedia. The course line is approximate.\n\n#ultrarunning #trailrunning #running",
   "first_comment": "What would you try again?",
   "cta": "app"
  }

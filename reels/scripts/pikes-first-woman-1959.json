@@ -162,16 +162,16 @@
   },
   {
    "type": "end",
-   "say": "Arlene Pieper found out in two thousand and nine.",
+   "say": "She only found out in two thousand and nine.",
    "hold": 0.5,
    "lines": [
     [
-     "Arlene Pieper",
+     "She found out",
      124
     ],
     [
-     "found out in 2009.",
-     112,
+     "in 2009.",
+     140,
      1
     ]
    ]
@@ -181,7 +181,7 @@
  "fine_print": "Not affiliated. Facts: 1959 race results, Wikipedia, WBUR.",
  "post": {
   "hook": "She made HISTORY. Nobody told her for 50 YEARS.",
-  "caption": "She made HISTORY. Nobody told her for 50 YEARS. Who got you into running?\n\nArlene Pieper, 29, Pikes Peak Marathon, Colorado, 1959\nFinished in 9 hours 16 minutes\nThe first woman to officially finish a marathon in the United States\nHer daughter, 9, made it to the summit\nShe found out in 2009\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from the race's 1959 results, WBUR and Wikipedia. The video shows today's course; the 1959 one was about 2 miles shorter. The course line is approximate.\n\n#marathon #trailrunning #running",
+  "caption": "She made HISTORY. Nobody told her for 50 YEARS. Who got you into running?\n\nShe was 29. Pikes Peak Marathon, Colorado, 1959\nFinished in 9 hours 16 minutes\nThe first woman to officially finish a marathon in the United States\nHer daughter, 9, made it to the summit\nShe found out in 2009\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Facts are from the race's 1959 results, WBUR and Wikipedia. The video shows today's course; the 1959 one was about 2 miles shorter. The course line is approximate.\n\n#marathon #trailrunning #running",
   "first_comment": "Who got you into running?",
   "cta": "app"
  }

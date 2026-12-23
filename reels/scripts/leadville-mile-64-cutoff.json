@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "course": "leadville-100",
+ "format": "cutoff clock",
+ "use_by": "2027-08-10",
+ "facts": [
+  {
+   "claim": "2026 cutoffs on the race page: Winfield, the turnaround, mile 52 (52.2 on the page), 6:50 PM (spoken as 6 50). Hope Pass is in between. Twin Lakes on the way back, mile 64, 11:00 PM (11 PM), so 11:01 is too late. That is 4 hours 10 minutes after 6:50 PM. The finish is in Leadville. The limit is 30 hours. The 2026 course was rerouted near the start and end; 2027 times are not out yet, checked December 23, 2026. The older 2025 list had 6:00 PM and mile 61.8, 10:15 PM",
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run",
+   "read": "2026-12-23"
+  },
+  {
+   "claim": "Hope Pass is about 12,500 ft (12,526 on the race page)",
+   "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run",
+   "read": "2026-12-23"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "You have run sixty-four miles. You are one minute late. You are out.",
+   "from": "Twin Lakes",
+   "to": "Hope Pass",
+   "yaw": [
+    232,
+    196
+   ],
+   "hour": [
+    18.2,
+    19.2
+   ],
+   "lines": [
+    [
+     "64 miles.",
+     140
+    ],
+    [
+     "1 minute late.",
+     124
+    ],
+    [
+     "You're OUT.",
+     150,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "reveal",
+   "say": "That is the Leadville One Hundred, in Colorado.",
+   "sub": "Classic course shown. Cutoffs from 2026",
+   "yaw": [
+    170,
+    184
+   ],
+   "hour": [
+    7,
+    8.4
+   ],
+   "start_label": "Leadville",
+   "lines": [
+    [
+     "Leadville 100",
+     150
+    ]
+   ]
+  },
+  {
+   "type": "peak",
+   "say": "Leave the turnaround at six fifty P M, and Hope Pass is still in your way.",
+   "at": "Hope Pass",
+   "label": "Hope Pass",
+   "yaw": [
+    200,
+    250
+   ],
+   "hour": [
+    18.0,
+    19.2
+   ],
+   "lines": [
+    [
+     "Out by 6:50 PM. Then",
+     100
+    ],
+    [
+     "12,500 ft again",
+     130,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "finish",
+   "say": "Four hours and ten minutes later, Twin Lakes closes.",
+   "label": "Leadville, the finish",
+   "yaw": [
+    232,
+    262
+   ],
+   "hour": [
+    17.0,
+    18.2
+   ],
+   "lines": [
+    [
+     "Mile 64 closes",
+     118
+    ],
+    [
+     "11:00 PM",
+     160,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "end",
+   "say": "Would you make it back in time?",
+   "hold": 0.4,
+   "lines": [
+    [
+     "Would you make",
+     124
+    ],
+    [
+     "it back?",
+     150,
+     1
+    ]
+   ]
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated with the race. Cutoffs: race page, 2026.",
+ "post": {
+  "hook": "64 miles. 1 minute late. You're OUT.",
+  "caption": "64 miles. 1 minute late. You're OUT. Would you make it back in time?\n\nLeadville 100, Colorado, 2026 cutoffs\nTurnaround at Winfield, mile 52: 6:50 PM\nHope Pass, about 12,500 ft, in between\nBack at Twin Lakes, mile 64: 11:00 PM\n2027 times and course details are not out yet\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nWe're not affiliated with the race. Cutoffs are from leadvilleraceseries.com, checked December 23, 2026. The classic course is shown and the line is approximate.\n\n#ultrarunning #trailrunning #running",
+  "first_comment": "Would you make it back in time?",
+  "cta": "app"
+ }
+}

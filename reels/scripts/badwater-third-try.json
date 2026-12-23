@@ -5,9 +5,10 @@
  "use_by": "2027-07-01",
  "facts": [
   {
-   "claim": "1975: stopped at mile 18, then at mile 50. 1977: from Death Valley to the top of Mount Whitney in 84 hours",
-   "source": "https://en.wikipedia.org/wiki/Badwater_Ultramarathon",
-   "read": "2026-12-22"
+   "claim": "1974: stopped at mile 18. 1975: knee, stopped at mile 50. 1977: from Death Valley to the top of Mount Whitney in 84 hours. Wikipedia gives 1975 for both failed tries, which is a slip",
+   "source": "https://www.badwater.com/wp-content/uploads/2014/07/arnoldreprint.pdf",
+   "second": "https://www.californiasun.co/miles-triple-digit-heat-and-a-bit-of-insanity-how-al-arnold-invented-the-toughest-run-on-earth/",
+   "read": "2026-12-23"
   },
   {
    "claim": "The start is at -282 ft",
@@ -82,7 +83,7 @@
  "fine_print": "Not affiliated with the race. Facts: Wikipedia, badwater.com.",
  "post": {
   "hook": "The first man to run this FAILED at mile 18.",
-  "caption": "The first man to run this FAILED at mile 18.\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nDeath Valley to the top of Mount Whitney\n1975: stopped at mile 18, then at mile 50\n1977: made it in 84 hours\n\nWe're not affiliated with the race. Facts are from Wikipedia (Badwater Ultramarathon). The course line is approximate.\n\n#ultrarunning #ultramarathon #running",
+  "caption": "The first man to run this FAILED at mile 18.\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nDeath Valley to the top of Mount Whitney\n1974: stopped at mile 18\n1975: stopped at mile 50\n1977: made it in 84 hours\n\nWe're not affiliated with the race. Facts are from badwater.com and the California Sun. The course line is approximate.\n\n#ultrarunning #ultramarathon #running",
   "first_comment": "How many tries would you give it?",
   "cta": "app"
  }
