@@ -7,6 +7,7 @@ published: 2026-12-18
 updated: 2026-12-22
 plan_before: Learn to walk
 plan_line: This plan turns the training above into 12 weeks of runs, with the long run already in place each week.
+app_lead: Want a plan built around your own running?
 ---
 A 50K is 31 miles, about five miles longer than a marathon. That doesn't sound like much, but most 50Ks are on trails, with hills, roots, rocks, and aid stations spread across the course. It is the most common first step into ultrarunning, and it is a very reachable goal. Here is how to get to the finish line.
 

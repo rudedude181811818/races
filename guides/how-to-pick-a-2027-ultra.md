@@ -4,6 +4,7 @@ category: start
 description: Three facts tell you most of what a race will ask of you. We compared 56 hundred-mile races by month, climb per mile and time limit.
 source: race-selection-2027-guide-draft.md
 published: 2026-12-22
+app_lead: Picked your race?
 ---
 Most people pick a race by its photos. Then they spend six months training for the wrong thing.
 

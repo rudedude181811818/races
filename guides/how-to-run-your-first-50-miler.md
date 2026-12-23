@@ -5,6 +5,7 @@ description: How to train for a first 50-mile race: weekly miles, long runs, fue
 source: first-50-miler-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-22
+app_lead: Training for a 50-miler?
 ---
 A 50-miler is a real jump from a 50K. It is not just 19 more miles. For most runners it means 10 to 15 hours or more on your feet, sometimes finishing in the dark, with a lot more eating and problem-solving along the way. It is also the race that tells you whether a 100 might be next. Here is how to get ready.
 

@@ -5,6 +5,7 @@ description: In most trail ultras, the climbs decide your day. Strong runners wa
 source: hill-power-hiking-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-22
+app_lead: Need the weeks around these hill sessions?
 ---
 In most trail ultras, the climbs decide your day. Strong runners walk a lot of them, and the ones who walk them well finish faster and fresher. Hill and power-hiking training is one of the best things you can add to an ultra plan.
 

@@ -6,6 +6,7 @@ source: first-100-faq-ideas.md
 faq: yes
 published: 2026-12-22
 updated: 2026-12-23
+app_lead: Training for your first 100?
 ---
 These are questions first-time 100-mile runners often ask. Each answer says what is backed by research and what is just common practice, and links to the full guide.
 

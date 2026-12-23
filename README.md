@@ -109,3 +109,8 @@ It never calls the live export: any request that leaves the computer stops the t
 
 `tests/browser/pages.test.mjs` opens every made-up page in Chrome at 390 and 1366 px and fails on sideways scrolling, low contrast, small taps,
 headings out of order and controls without a name. It needs `npm install --no-save playwright-core@1.66.1` first (set `CHROME` to use another Chrome).
+
+## The app sentence
+
+`appline.mjs` puts one sentence and one App Store link for 100 Mile Coach after the training part of every race guide, on the first 50K list, and on each how-to guide with
+`app_lead:` in its front matter. Clicks are counted as `line:<slug>`. Android phones don't see it. **Switch it off:** set `on: false` in `appline.mjs`.

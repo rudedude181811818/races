@@ -16,7 +16,7 @@ const ROAD = /^(the course is )?(entirely|all|fully) paved|paved road course|roa
 const r1 = (n) => Math.round(n * 10) / 10;
 
 export function first50kPage(races, h) {
-  const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup, plan } = h;
+  const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, distGroup, plan, app = "" } = h;
   const pool = races.filter((r) => distGroup(r).slug === "50k");
   if (pool.length < 3) return null;
 
@@ -143,6 +143,7 @@ ${fits.length ? `<p class="note" style="margin-top:12px"><b>Plan start dates for
 <p class="sub">We scored all ${n} US 50K races in our guides by how kind they are to a first ultra: the pace the time limit needs, climbing per mile, course format, aid spacing, altitude, race-week heat and how hard it is to get in. ${also.length ? `Below that, ${also.length} more races we cover that also hold a 50K. ` : ""}Every number comes from the race's published information. Updated ${esc(fmtDate(buildTime.slice(0, 10)))}.</p>
 <div class="capture noprint"><p><b>Picking your first 50K?</b> Get an email when we add races and when registration news changes for the races we cover. Free.</p>${signupBox("", "Send me race updates", "hub:first50k:top")}</div></section>
 ${planBox}
+${app}
 
 <h2>${top.length < 10 ? `All ${top.length}, ranked for a first ultra` : "The top 10 for a first 50K"}</h2>
 <div class="cards">${top.map(card).join("")}</div>
