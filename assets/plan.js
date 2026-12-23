@@ -64,7 +64,7 @@
         '<div id="weeks"></div>';
       if (canRemake()) html = remakeForm() + html;
     }
-    var k = p.kit || {};
+    var k = {}; Object.keys(p.kit || {}).forEach(function (x) { k[x] = Array.isArray(p.kit[x]) && V.noAmount ? V.noAmount(p.kit[x]) : p.kit[x]; });
     html += '<h2>Race Day Kit</h2><div id="pt" style="margin-bottom:10px"></div>';
     [["Pacing", k.pacing], ["Fueling and hydration", k.fueling], ["Drop bags", k.drop_bags], ["Gear", k.gear], ["Crew", k.crew], ["Running at night", k.night]].forEach(function (s) {
       if (s[1] && s[1].length) html += '<div class="card" style="margin-bottom:10px"><h3>' + s[0] + "</h3>" + list(s[1]) + "</div>";

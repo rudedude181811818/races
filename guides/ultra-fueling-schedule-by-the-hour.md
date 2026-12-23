@@ -14,7 +14,7 @@ These are common starting points. Your own numbers will depend on your size, pac
 
 - **Calories:** many runners aim for about {{calories_start}} per hour.
 - **Carbs:** start with {{carbs}} per hour for anything past six hours. Some runners train their gut to handle up to about {{carbs_trained}}.
-- **Fluids:** drink when you are thirsty. To fill your bottles, plan on about {{fluid_oz}} ({{fluid}}) per hour, or {{fluid_hot_oz}} ({{fluid_hot}}) on hot days. You do not have to finish them.
+- **Fluids:** drink when you are thirsty. There is no set amount. Fill your bottles at each aid station and carry enough to reach the next one, more when it is hot. You do not have to finish them.
 - **Sodium:** about {{sodium}} per hour from drinks and salty food together, or {{sodium_hot}} on hot days. [Where these numbers come from](/races/guides/where-our-fueling-numbers-come-from/).
 
 Eat a little every 20 to 30 minutes instead of a lot once an hour.

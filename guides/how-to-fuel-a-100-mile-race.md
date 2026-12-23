@@ -17,7 +17,7 @@ This guide covers the three numbers that matter most: carbohydrate per hour, sod
 | Calories | 150 to 400 kcal per hour (200 to 400 for races over 50 miles) | [1] |
 | Carbohydrate | {{carbs}} per hour to start with, up to about {{carbs_trained}} per hour if your gut is trained | [1], [3] |
 | Protein | 5 to 10 g per hour | [1] |
-| Fluid | {{fluid}} per hour, or {{fluid_hot}} on hot days. This is for filling bottles: thirst decides what you drink | [1], [5] |
+| Fluid | No set amount: drink when you are thirsty | [5] |
 | Sodium | About {{sodium}} per hour, or {{sodium_hot}} on hot days | [1] |
 
 Treat these as starting points to test in training, not as rules. [Where these numbers come from](/races/guides/where-our-fueling-numbers-come-from/) goes through them one by one.
@@ -44,7 +44,7 @@ For reference, 30 to 50 g of carbohydrate is only 120 to 200 kcal. To reach 200 
 
 Sodium advice is where marketing gets furthest ahead of the evidence.
 
-**What the guidelines say.** The ISSN position stand suggests drinks containing roughly 500 to 700 mg of sodium per liter, and about 300 to 600 mg of sodium per hour in hot or humid conditions [1]. If you drink 450 to 750 mL per hour at that concentration, you land at roughly 225 to 525 mg of sodium per hour. That is where our {{sodium}} range for ordinary days comes from.
+**What the guidelines say.** The ISSN position stand suggests drinks containing roughly 500 to 700 mg of sodium per liter, and about 300 to 600 mg of sodium per hour in hot or humid conditions [1]. Our {{sodium}} range for ordinary days is worked out from that review too, see [where these numbers come from](/races/guides/where-our-fueling-numbers-come-from/).
 
 **What runners actually do.** In a study of runners at the 2014 Western States Endurance Run, where the temperature on course peaked at 39 °C (102 °F), 93% of the runners studied used electrolyte capsules, and average sodium intake was 438 mg per hour. On average, about 60% of that sodium came from ordinary food and drink, not capsules [2].
 
@@ -62,7 +62,7 @@ Exercise-associated hyponatremia is a dangerous drop in blood sodium. The intern
 
 In practice:
 
-- Fill your bottles for about {{fluid}} per hour, or {{fluid_hot}} on hot days. Then let thirst decide how much of it you drink [1], [5].
+- Fill your bottles at each aid station and carry enough to reach the next one, more when it is hot. Then let thirst decide how much of it you drink [5].
 - Do not force fluid on a schedule when you are not thirsty.
 - Gaining weight during a race is a warning sign, not a success.
 - Swollen hands, a sloshing stomach, headache, or confusion deserve attention from medical staff.

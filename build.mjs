@@ -332,11 +332,11 @@ export function kitTimes(r) {
   if (stops < 2) return "your times at the mile marks (this race has no station list yet)";
   return `your time at ${r.facts?.aid_list_note ? "the stations we know" : "each aid station"}${cut ? " and what you have to spare before the cutoffs" : ""}`;
 }
-// A kit somebody could really have bought, word for word, so a buyer sees what the money gets. It comes from the shop (setting kit_sample), and nothing is shown without it.
+// A kit somebody could really have bought, as the buyer's page shows it (same noAmount), so a buyer sees what the money gets. It comes from the shop (setting kit_sample), and nothing is shown without it.
 function kitSample() {
   const s = offers?.kit?.sample, k = s?.kit; if (!s?.race || !k) return "";
   const parts = [["Pacing", k.pacing], ["Fueling and hydration", k.fueling], ["Crew", k.crew]].filter(([, l]) => Array.isArray(l) && l.length);
-  return parts.length ? `<details><summary>See a real one: from the ${esc(s.race)} kit</summary>${parts.map(([h, l]) => `<h4>${h}</h4><ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}<p class="note">Copied from a finished kit as it is. Yours is written for your race.</p></details>` : "";
+  return parts.length ? `<details><summary>See a real one: from the ${esc(s.race)} kit</summary>${parts.map(([h, l]) => `<h4>${h}</h4><ul>${globalThis.PlanView.noAmount(l).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}<p class="note">This is what a finished kit says on the buyer's page. Yours is written for your race.</p></details>` : "";
 }
 const seller = (link) => sellerNote(link) ? ` ${esc(sellerNote(link))}` : "";
 // The kit on its own, for guides where the plan is already offered next to the calculator.

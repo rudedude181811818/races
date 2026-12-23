@@ -1,11 +1,11 @@
 ---
-title: Where These Numbers Come From: Carbs, Fluid and Sodium
+title: Where These Numbers Come From: Carbs and Sodium
 category: fuel
-description: The published research behind our carb, fluid and sodium numbers for ultras, what experts agree on, and where they still disagree.
+description: The published research behind our carb and sodium numbers for ultras, why we give no amount to drink, what experts agree on, and where they still disagree.
 published: 2026-12-23
 updated: 2026-12-23
 ---
-Our guides give numbers for carbs, fluid and sodium. This page shows which published papers they come from, and where the experts disagree.
+Our guides give numbers for carbs and sodium. They give no amount to drink. This page shows which published papers they come from, and where the experts disagree.
 
 These are general starting ranges for healthy adults, not medical advice. If you are pregnant, take medicine, or have a heart, kidney or blood pressure condition or diabetes, ask your doctor first.
 
@@ -16,10 +16,8 @@ These are general starting ranges for healthy adults, not medical advice. If you
 | Carbs, for efforts past 6 hours | {{carbs}} | [1] |
 | Sodium | {{sodium}} | Worked out from [1], see below |
 | Sodium, hot days | {{sodium_hot}} | [1] |
-| Fluid | {{fluid}} | [1] |
-| Fluid, hot days | {{fluid_hot}} ({{fluid_hot_oz}}) | Our planning range, see below |
 
-**The fluid numbers are for filling your bottles.** Drink when you are thirsty. You do not have to finish what you carry.
+**There is no number for water on purpose.** Drink when you are thirsty. You do not have to finish what you carry.
 
 ## Carbs
 
@@ -35,15 +33,15 @@ If you have practiced eating more on long runs and your stomach is fine with it,
 
 ## Fluid
 
-**The biggest danger is drinking too much.** It can push the sodium in your blood too low, which can kill. Two expert groups give the same advice: drink when you are thirsty [5][6]. No amount per hour is right for everyone.
+**The biggest danger is drinking too much.** It can push the sodium in your blood too low, which can kill. Two expert groups give the same advice: drink when you are thirsty [5][6]. No amount per hour is right for everyone, so we don't give one: a number is easy to read as a target.
 
-The 2019 review gives {{fluid}} an hour for racing and says you need more in the heat, without giving an exact amount [1]. For hot days we use {{fluid_hot}} to plan how much to carry. That range is our own choice, close to the review's.
+To know how much to carry, look at your long runs: how much did you use between two refills, on a cool day and on a hot one? Carry enough to reach the next aid station, with some to spare.
 
 Stop drinking and tell the medical team if you feel bloated, your hands are puffy, or you have a headache and no thirst. Confusion, collapse or a seizure is an emergency: call 911 or get the race medical team, and do not give more water.
 
 ## Sodium
 
-The 2019 review suggests 500 to 700 mg of sodium in each liter you drink. With {{fluid}} an hour, that is about 225 to 525 mg. We round it to {{sodium}}. For hot or humid days the review itself gives about {{sodium_hot}} [1].
+The 2019 review suggests 500 to 700 mg of sodium in each liter you drink. Together with the range of fluid it gives for racing, that is about 225 to 525 mg an hour. We round it to {{sodium}}. It is not a reason to drink more. For hot or humid days the review itself gives about {{sodium_hot}} [1].
 
 **Salt does not make extra water safe.** It will not protect you if you drink past your thirst [5][6]. It is not a proven fix for cramps or nausea either. In a study of 30 runners at a hot Western States, runners with cramps or nausea took about as much sodium as those without [7].
 

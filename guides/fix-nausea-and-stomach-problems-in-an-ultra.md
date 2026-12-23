@@ -20,9 +20,9 @@ Do this at the first sign of real nausea. Do not wait for it to pass on its own.
 
 1. **Slow down.** Drop to an easy hike for 10 to 15 minutes. Easier effort lets more blood go back to the gut.
 2. **Cool off.** If it is warm, put ice in your hat, sleeves, or neck buff, and wet your head and shirt. In [a lab study](https://pubmed.ncbi.nlm.nih.gov/29234915/), runners had far worse stomach symptoms at 95°F than at 72°F, and nausea rose with body temperature.
-3. **Sip, don't gulp.** Take small sips of plain water or weak sports drink every couple of minutes.
+3. **Sip, don't gulp.** If you are thirsty, take small sips of plain water or weak sports drink.
 4. **Pause the fuel briefly.** Give the stomach 15 to 20 minutes with no gels or solid food, then restart small.
-5. **Restart with tiny amounts.** A bite or a sip every five minutes beats one big serving every hour.
+5. **Restart with tiny amounts.** A small bite every five minutes beats one big serving every hour.
 
 Fifteen slow minutes usually costs far less than hours of running on empty.
 

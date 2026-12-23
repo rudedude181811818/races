@@ -37,7 +37,7 @@ In practice:
 - Expect to want more in the heat of the day and less at night. Follow that.
 - Do not chug at aid stations "to catch up."
 - Let thirst, not a set number of bottles, decide how much you drink.
-- For filling bottles, plan on about {{fluid}} an hour, or {{fluid_hot}} ({{fluid_hot_oz}}) on a hot day. That is what you carry, not what you must finish. [Where these numbers come from](/races/guides/where-our-fueling-numbers-come-from/).
+- Fill your bottles at each aid station. Your long runs show how much you use on a cool day and on a hot one, so you know how much to carry. You do not have to finish it. [Where our food and sodium numbers come from](/races/guides/where-our-fueling-numbers-come-from/).
 
 ## Weight loss is normal
 

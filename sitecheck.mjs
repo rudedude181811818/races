@@ -48,7 +48,7 @@ export function changedPrices(before, now) {
   return Object.entries(before.prices).flatMap(([k, was]) => {
     const is = now.prices?.[k], id = `price:${k}`;
     if (!is) return [{ id, why: `the live site sells it for ${was.price} and the new build doesn't sell it` }];
-    if (is.price !== was.price) return [{ id, why: `the price is ${was.price} on the live site and ${is.price} in the new build` }];
+    if (is.price !== was.price) return [{ id, why: `the price is ${was.price} on the live site and ${is.price} in the new build${k === "plan" ? ". 100milesupply.com/start names it too: change that page by hand (Netlify)" : ""}` }];
     return is.link !== was.link ? [{ id, why: "its buy link is another one than on the live site" }] : [];
   });
 }
