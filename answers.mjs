@@ -52,7 +52,7 @@ ${crew.map((q) => `<h3>${esc(q.q)}</h3><p>${esc(q.a)}</p>`).join("\n")}` : "";
 export function answersBlock(r, { esc }, has) {
   const es = entryStatus(r);
   const cells = [["Race day", dayText(r)], ["Start", startText(r)], ["Time limit", limitText(r)], ["Entry", { main: es.text }]];
-  const links = [["must-do", "Don't lose your place"], ["cutoffs", "Cutoffs"], ["entry", "How to get in"], ["crew", "Crew and pacers"], ["gear", "Required gear"]].filter(([id]) => has[id]);
+  const links = [["week-answers", "Race week"], ["must-do", "Don't lose your place"], ["cutoffs", "Cutoffs"], ["entry", "How to get in"], ["crew", "Crew and pacers"], ["gear", "Required gear"]].filter(([id]) => has[id]);
   return `<div class="key">${cells.map(([k, v]) => `<div><small>${k}</small><b>${esc(v.main)}</b>${v.more ? `<i>${esc(v.more)}</i>` : ""}</div>`).join("")}</div>
 ${links.length ? `<p class="jump noprint">${links.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</p>` : ""}`;
 }

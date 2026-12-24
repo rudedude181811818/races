@@ -52,6 +52,7 @@ import { raceDataPage, dataCsv, DATA_PATH, DATA_CSV } from "./racedata.mjs";
 import { toolPages, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
+import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
 import { appLine, hubStart, smartBar, janLine, raceLead, stateLead, HUB_APP, APP_LINE, APP_FACT } from "./appline.mjs";
@@ -107,7 +108,7 @@ async function loadExport() {
 }
 const data = await loadExport();
 const warn = (l) => console.log(`::warning::${l}`);
-const races = usableRaces(data).map((r) => cleanRace(climb(correct(r, warn), warn)));
+const races = usableRaces(data).map((r) => cleanRace(agreeTexts(climb(correct(r, warn), warn), warn)));
 for (const l of climbWarnings(races)) warn(`Climbing. ${l}`);
 if (skippedRaces(data).length) console.log(`::warning::No page for ${skippedRaces(data).join(", ")}: the export has no title or no facts for it`);
 for (const l of guideWarnings(races, (r) => r.slug === "western-states-100" || isWsQualifier(r.slug))) console.log(`::warning::Guide check. ${l}`);
@@ -207,7 +208,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;colo
 .pill{display:inline-block;background:rgba(146,190,43,.12);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 /* Long source links and stat text wrap on phones instead of making the page scroll sideways (sitecheck Dec 16). */
 a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min-width:0}
-${ANSWERS_CSS}/* Free 12-week plan box (lead magnet, Dec 18): on every indexable page. */
+${ANSWERS_CSS}${RACE_WEEK_CSS}/* Free 12-week plan box (lead magnet, Dec 18): on every indexable page. */
 html{scroll-padding-top:76px}.planbox{background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:16px;margin:28px 0}.planbox.top{margin:6px 0 22px}
 .planbox h2,.planbox h3{font-size:18px;margin:0 0 4px}.planbox p{margin:0 0 10px;color:#d4d4d4;font-size:15px;line-height:1.45}
 .planbox form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.planbox label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
@@ -548,7 +549,7 @@ function racePage(r0, all) {
   ].filter(([, v]) => v != null && v !== "");
   const related = similarRaces(r, all);
   const calcData = planData(r, rows), faq = realFaq(c.faq), { crew, rest } = splitCrew(faq), gear = gearSection(r);
-  const has = { "must-do": mustDo(r).length > 0, cutoffs: !!(rows.length || f.aid_list_note), entry: !!(f.registration || f.entry), crew: crew.length > 0, gear: !!gear };
+  const has = { "week-answers": !!raceWeek(r), "must-do": mustDo(r).length > 0, cutoffs: !!(rows.length || f.aid_list_note), entry: !!(f.registration || f.entry), crew: crew.length > 0, gear: !!gear };
   // The true two-week sample and its offer, only once the shop delivers exactly that plan (planoffer.mjs).
   const sample = offerOn(offers) ? planSection(r, { BASE, esc, shortName, offers, buyLink, times: kitTimes(r), later: FIRST_WEEK.on ? weekLink(BASE, r.slug, "guide_plan") : "", app: APP_LINE.on ? { url: appUrl("raceguide"), fact: APP_FACT } : null }) : "";
   const dist = distGroup(r), distPath = groups.get(dist.slug)?.items.length >= 2 ? `${BASE}/distance/${dist.slug}/` : "", statePath = states.get(r.state)?.length >= 2 ? `${BASE}/state/${r.state.toLowerCase()}/` : "";
@@ -576,6 +577,7 @@ ${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
 <p class="herolinks noprint">${sample ? `<a href="#plan">Your first two weeks of training, free</a>` : `${FIRST_WEEK.on ? `<a href="${esc(weekLink(BASE, r.slug, "guide_top"))}">Free first week of training</a> · ` : ""}<a href="#plan">See the race plan</a>`} · <a href="#pacing">Pace calculator</a> · <a href="#free-plan">Free 50K plan</a></p>
 </section>
 ${((x) => (x ? `\n${x}` : ""))(stretchBlock(r, rows, { esc, name: shortName(r) }))}
+${raceWeekBlock(r, { esc, name: shortName(r) })}
 <h2>${esc(r.name)} at a glance</h2>
 ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
