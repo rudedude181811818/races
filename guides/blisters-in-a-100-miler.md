@@ -1,14 +1,19 @@
 ---
-title: Running Blisters: How to Treat and Prevent Them in an Ultra
+title: Marathon Blisters: How to Treat and Prevent Them
 category: body
-description: Should you pop a blister from running? When to leave it, how to drain and cover it mid-race, blood blisters, and how to stop the next one. For marathons and ultras.
+description: Blister after a marathon or long run? Clean it, cover it and leave it closed. How long it takes to heal, when draining is allowed, and how to stop the next one.
 source: blister-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-23
+updated: 2026-12-24
+plan_before: After the finish
+plan_line: Marathon done, feet healed? A 50K is the next step up. The 12-week plan builds toward a first one.
+app_lead: Feet healed and picking the next race?
 ---
-*The medical points in this guide were checked against the sources listed at the end. Where a tip is common ultrarunning practice and not proven, we say so.*
+**Got a blister from a marathon or a long run? Wash it gently, cover it with a soft bandage or blister patch, and leave the skin closed.** Most heal without a doctor: [the NHS](https://www.nhs.uk/conditions/blisters/) says often within a week, [the American Academy of Dermatology](https://www.aad.org/public/everyday-care/injured-skin/burns/prevent-treat-blisters) says one to two weeks. See a doctor if it looks infected or is very painful.
 
 Blisters are one of the most common reasons a 100-mile race turns into a slow walk. In [a survey of two big 100-milers](https://pubmed.ncbi.nlm.nih.gov/21487147/), 40 percent of finishers said blisters hurt their race. They are rarely dangerous, but a hot spot at mile 30 that gets ignored can become a race-ending problem by mile 70. Most blisters are predictable, and most can be managed without stopping for long. This guide covers what causes them, how to stop them before they start, and what to do at an aid station when one shows up anyway.
+
+*The medical points in this guide were checked against the sources listed at the end. Where a tip is common ultrarunning practice and not proven, we say so.*
 
 ## Quick answers
 
@@ -16,6 +21,7 @@ Blisters are one of the most common reasons a 100-mile race turns into a slow wa
 - **Under the ball of the foot or the heel?** Put a donut-shaped pad around it, so your weight is on the pad and not on the blister.
 - **Between the toes?** Cover it, and try toe socks on your next training runs.
 - **Blood blister?** Leave it sealed and pad around it.
+- **When can you run in those shoes again?** The NHS says not to wear the shoes that caused the blister until it heals.
 - **Red skin that spreads, pus, heat or growing pain?** Those are signs of infection. See a doctor.
 
 The care is the same after a marathon or a long training run. An ultra only gives a small hot spot more hours to grow.
