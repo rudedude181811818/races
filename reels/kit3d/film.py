@@ -1,7 +1,7 @@
 import sys,json,math,subprocess,os,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from engine import *
-FPS=30;W,H=1080,1920
+FPS=30;W,H=1080,1920;SIDE=96  # tall phones cut about 53 px off each side, so no words closer than this
 from dem import RACE
 HERE=os.path.dirname(os.path.abspath(__file__)); SC=RACE['scenes']; T=json.load(open('build/t.json')); T=[T[str(i)] for i in range(len(SC))]; END=T[-1][1]; OB=bool(RACE.get('out_and_back')); WN=[w[0] for w in RACE['waypoints']]+['Finish']*OB; ST=RACE.get('start_hour',6)
 ORANGE=(255,122,46);CREAM=(255,248,236);DIM=(214,218,226)
@@ -63,7 +63,7 @@ def head(img,i,b=1.):
 PRO=None
 def profile(L,t,t0,t1,lim=12000,a=1.):
     """elevation profile, the part above 12,000 ft lit up"""
-    x0,x1,yb,yt=80,900,1500,1330; z=F.rz/EX/.3048; n=x1-x0; v=np.interp(np.linspace(0,F.n-1,n),np.arange(F.n),z); lo,hi=v.min()-300,v.max()+150
+    x0,x1,yb,yt=104,900,1500,1330; z=F.rz/EX/.3048; n=x1-x0; v=np.interp(np.linspace(0,F.n-1,n),np.arange(F.n),z); lo,hi=v.min()-300,v.max()+150
     yy=yb-(v-lo)/(hi-lo)*(yb-yt); k=int(n*seg(t,t0,t1)); d=L.d; A=int(255*a); y12=yb-((lim or lo)-lo)/(hi-lo)*(yb-yt)
     for i in range(k):
         d.line([x0+i,yy[i],x0+i,yb],fill=(255,248,236,int(A*.20)))
@@ -75,16 +75,20 @@ def pin(L,x,y,z,k,up,l1,l2):
     p=F.project(x,y,z,1.05)
     if not p or k<=0: return
     sx,sy=p[0],p[1]; h=up*out(k); L.d.line([sx,sy,sx,sy-h],fill=CREAM+(255,),width=4); L.d.ellipse([sx-9,sy-9,sx+9,sy+9],fill=ORANGE+(255,),outline=CREAM+(255,),width=3)
-    a=seg(k,.4,1); hw=font(40,100,700).getlength(l1)/2+50; L.t(min(max(sx,hw),W-hw),sy-h-(24 if not l2 else 92),l1,font(40,100,700),CREAM,a,'ms')
-    if l2: L.t(sx,sy-h-20,l2,font(80,88,850),ORANGE,a,'ms')
+    a=seg(k,.4,1); hw=font(40,100,700).getlength(l1)/2+SIDE; L.t(min(max(sx,hw),W-hw),sy-h-(24 if not l2 else 92),l1,font(40,100,700),CREAM,a,'ms')
+    if l2: hw=font(80,88,850).getlength(l2)/2+SIDE; L.t(min(max(sx,hw),W-hw),sy-h-20,l2,font(80,88,850),ORANGE,a,'ms')
 def wp(n): return int(F.m['marks'][WN.index(n)])
+def fits(s,z,w,g):
+    """the font for a small line, shrunk until it stays off the edge"""
+    while font(z,w,g).getlength(s)>W-2*SIDE-4: z-=1
+    return font(z,w,g)
 def head_lines(L,t,a,lines,y=330,anim=True):
     """[text, size, orange?] stacked; size 100 = 100 px, shrunk to fit the safe width"""
     for q,ln in enumerate(lines):
         s,z,o=(list(ln)+[0,0])[:3]; z=z or 100; f=font(z,84,850)
-        while f.getlength(s)>W-150: z-=2; f=font(z,84,850)
+        while f.getlength(s)>W-2*SIDE: z-=2; f=font(z,84,850)
         if q: y+=int(z*1.04)
-        rise(L,t,a+.05+q*.12 if anim else -9,72,y,s,f,ORANGE if o else CREAM)
+        rise(L,t,a+.05+q*.12 if anim else -9,SIDE,y,s,f,ORANGE if o else CREAM)
     return y
 APP=None
 def rrect(w,h,r,q=4):
@@ -108,11 +112,11 @@ def app_card(img,t,a,s):
     # search bar
     v=out(seg(t,a+.55,a+1.)); 
     if v>0:
-        S=Text(); y0=y+52+int((1-v)*40); S.im.alpha_composite(ic,(72,y0)); D=S.d; D.rounded_rectangle([216,y0+4,1008,y0+120],58,fill=(255,255,255,255)); D.ellipse([252,y0+38,288,y0+74],outline=(120,124,130,255),width=6); D.line([283,y0+69,299,y0+85],fill=(120,124,130,255),width=7)
-        ta=a+s.get('type_at',1.5); q=s.get('search','100 Mile Coach'); n=int(len(q)*seg(t,ta,ta+.9)); f=font(64,92,750)
-        if n==0: S.t(326,y0+84,'Search the App Store',font(48,96,550),(142,146,152))
-        else: S.t(326,y0+85,q[:n],f,(16,18,20))
-        if n: S.t(976,y0+80,'App Store',font(36,92,600),(120,124,130),seg(t,ta+.9,ta+1.15),'rs')
+        S=Text(); y0=y+52+int((1-v)*40); S.im.alpha_composite(ic,(SIDE,y0)); D=S.d; D.rounded_rectangle([240,y0+4,984,y0+120],58,fill=(255,255,255,255)); D.ellipse([276,y0+38,312,y0+74],outline=(120,124,130,255),width=6); D.line([307,y0+69,323,y0+85],fill=(120,124,130,255),width=7)
+        ta=a+s.get('type_at',1.5); q=s.get('search','100 Mile Coach'); n=int(len(q)*seg(t,ta,ta+.9)); f=font(60,92,750)
+        if n==0: S.t(346,y0+84,'Search the App Store',font(48,96,550),(142,146,152))
+        else: S.t(346,y0+85,q[:n],f,(16,18,20))
+        if n: S.t(956,y0+80,'App Store',font(36,92,600),(120,124,130),seg(t,ta+.9,ta+1.15),'rs')
         if n and (n<len(q) or int((t-ta)*2.2)%2==0): x=330+f.getlength(q[:n]); D.rectangle([x+4,y0+34,x+9,y0+92],fill=(120,170,20,255))
         al=S.im.getchannel('A').point(lambda c:int(c*v)); S.im.putalpha(al); im.alpha_composite(S.im)
     return np.array(im.convert('RGB'))
@@ -125,27 +129,27 @@ def frame(t):
         img=F.scene(orbit(*[mix(q[c],h[c],w) for c in range(3)],mix(d0,d1,k),mix(y0,y1,k),mix(u0,u1,k),150),hr,pr,lamp=.8,fog=fog); head(img,pr); img=finish(img,1.05,grain)
         y=head_lines(L,t,a,s['lines'],anim=i>0)
         if 'count' in s:
-            c=s['count']; f=font(92,100,800); te=min(3.3,(z-a)*.75); g=c['to']*(ease(seg(t,a,a+te))*.6+.4*seg(t,a,a+te)); wd=max(f.getlength(ch) for ch in '0123456789'); L.num(72,y+130,f'{int(g):,}',f); L.t(72+sum(wd if ch.isdigit() else f.getlength(ch) for ch in f"{c['to']:,}")+18,y+130,c['unit'],font(50,100,650))
+            c=s['count']; f=font(92,100,800); te=min(3.3,(z-a)*.75); g=c['to']*(ease(seg(t,a,a+te))*.6+.4*seg(t,a,a+te)); wd=max(f.getlength(ch) for ch in '0123456789'); L.num(SIDE,y+130,f'{int(g):,}',f); L.t(SIDE+sum(wd if ch.isdigit() else f.getlength(ch) for ch in f"{c['to']:,}")+18,y+130,c['unit'],font(50,100,650))
             if 'mark' in c:
-                gx,gb,gt=968,1330,760; D=L.d; D.rounded_rectangle([gx-9,gt,gx+9,gb],9,fill=(255,248,236,70)); D.rounded_rectangle([gx-9,min(mix(gb,gt,g/c['to']),gb-18),gx+9,gb],9,fill=ORANGE+(255,)); ye=mix(gb,gt,c['mark'][1]/c['to']); D.line([gx-34,ye,gx+34,ye],fill=CREAM+(255,),width=5); L.t(gx-44,ye+8,f"{c['mark'][0]} {c['mark'][1]:,}",font(34,100,700),CREAM,1,'rs')
+                gx,gb,gt=948,1330,760; D=L.d; D.rounded_rectangle([gx-9,gt,gx+9,gb],9,fill=(255,248,236,70)); D.rounded_rectangle([gx-9,min(mix(gb,gt,g/c['to']),gb-18),gx+9,gb],9,fill=ORANGE+(255,)); ye=mix(gb,gt,c['mark'][1]/c['to']); D.line([gx-34,ye,gx+34,ye],fill=CREAM+(255,),width=5); L.t(gx-44,ye+8,f"{c['mark'][0]} {c['mark'][1]:,}",font(34,100,700),CREAM,1,'rs')
         dark=s.get('dark',.36)
     elif ty=='reveal':       # from the start line up to the whole course, line drawing itself
         s0=F.at(0); u=ease(min(1,k*1.3)); lg=lambda p,q:math.exp(mix(math.log(p),math.log(q),u)); w=u**1.6; pr=n*(.5 if OB else 1)*ease(seg(t,a+.2,z-.55))
         img=F.scene(orbit(mix(s0[0],F.cx,w),mix(s0[1],F.cy,w),mix(s0[2],F.cz,w),lg(5600,OD),mix(y0,y1,ease(k)),lg(2300,OU)),hr,pr,fog=mix(.03,O.get('fog',.022),u)); head(img,pr); img=finish(img,1.,grain)
-        y=head_lines(L,t,a+.2,s['lines'],360); rise(L,t,a+.45,76,y+76,s.get('sub',''),font(48,100,600)); pin(L,*s0,seg(t,a+.1,a+.7),120,s.get('start_label','Start'),'')
+        y=head_lines(L,t,a+.2,s['lines'],360); rise(L,t,a+.45,SIDE+4,y+76,s.get('sub',''),fits(s.get('sub',''),48,100,600)); pin(L,*s0,seg(t,a+.1,a+.7),120,s.get('start_label','Start'),'')
         if s.get('finish_label'): pin(L,*F.at(n*(.5 if OB else 1)),seg(t,z-1.3,z-.8),120,s['finish_label'],'')
     elif ty=='stat':         # travel along a stretch, one number, course profile
         i0=mix(wp(s['from']),wp(s['to']),k); q=smooth_at(i0,300); d0,d1=s.get('dist',[7200,6200]); u0,u1=s.get('up',[2300,1900]); pr=i0+s.get('lead',250); img=F.scene(orbit(*q,mix(d0,d1,k),mix(y0,y1,k),mix(u0,u1,k),100),hr,pr,fog=fog); head(img,pr); img=finish(img,1.,grain)
-        v=int(round(s['number']*out(seg(t,a,a+.9)))); f=font(s.get('size',330),84,850); L.num(66,s.get('num_y',520),f'{max(1,v):,}',f,ORANGE); head_lines(L,t,a,s['lines'],s.get('num_y',520)+(104 if s['number']>999 else 80)); profile(L,t,a+.1,a+1.6,s.get('above_ft')); L.t(80,1552,'Course profile, approximate',font(28,100,500),CREAM,.9)
+        v=int(round(s['number']*out(seg(t,a,a+.9)))); f=font(s.get('size',330),84,850); L.num(SIDE-6,s.get('num_y',520),f'{max(1,v):,}',f,ORANGE); head_lines(L,t,a,s['lines'],s.get('num_y',520)+(104 if s['number']>999 else 80)); profile(L,t,a+.1,a+1.6,s.get('above_ft')); L.t(SIDE+4,1552,'Course profile, approximate',font(28,100,500),CREAM,.9)
     elif ty=='peak':         # circle a summit
         i1=wp(s['at']); h=F.at(i1); kk=mix(k,ease(k),.5); d0,d1=s.get('dist',[7000,5400]); u0,u1=s.get('up',[1700,1250]); img=F.scene(orbit(*h,mix(d0,d1,kk),mix(y0,y1,kk),mix(u0,u1,kk),250),hr,n,fog=fog); img=finish(img,1.05,grain); head_lines(L,t,a,s['lines'],360); pin(L,*h,seg(t,a+.35,a+.95),150,s['label'],''); dark=s.get('dark',.28)
     elif ty=='clock':        # the whole time limit, sun and moon included
         lim=s['hours']; hh=lim*seg(t,a+.15,z-.35); pr=n*hh/lim; img=F.scene(over(mix(y0,y1,k)),ST+hh,pr,fog=O.get('fog',.022)); lights(img,ST+hh); head(img,pr); img=finish(img,1.,grain)
-        x=L.num(66,480,f'{int(hh):02d}',font(290,84,850),ORANGE); L.t(x+22,480,'hours',big(120)); rise(L,t,a+.1,76,580,f'of the {lim} you get',big(84)); N=s.get('nights',1); nn=min(N,sum(ST+hh>20.6+24*q for q in range(N)))
+        x=L.num(SIDE-6,480,f'{int(hh):02d}',font(290,84,850),ORANGE); L.t(x+22,480,'hours',big(120)); rise(L,t,a+.1,SIDE+4,580,f'of the {lim} you get',big(84)); N=s.get('nights',1); nn=min(N,sum(ST+hh>20.6+24*q for q in range(N)))
         for q in range(N):
-            cx=100+q*64; on=nn>q; L.d.ellipse([cx-22,618,cx+22,662],fill=(CREAM+(255,)) if on else (255,248,236,60))
+            cx=SIDE+28+q*64; on=nn>q; L.d.ellipse([cx-22,618,cx+22,662],fill=(CREAM+(255,)) if on else (255,248,236,60))
             if on: L.d.ellipse([cx-6,612,cx+34,652],fill=(0,0,0,0))
-        if nn: L.t(84+N*64,654,f"{nn} night{'s' if nn>1 else ''}",font(44,100,650))
+        if nn: L.t(SIDE+12+N*64,654,f"{nn} night{'s' if nn>1 else ''}",font(44,100,650))
     elif ty=='field':        # one light per starter, then the ones who did not finish go out
         img=F.scene(over(mix(y0,y1,k),mix(1,.98,k)),mix(22.6,23.6,k),n,lin=.20,fog=O.get('fog',.022)); lights(img,23,.8); go=ease(seg(t,a+.1,a+1.9)); dim=min(1,150/s['start']*(.6 if OB else 1)); rad=5.2*max(.55,dim**.35); q0=a+s.get('drop_at',3.35); lost=0
         for u,b,o in F.dots:
@@ -154,17 +158,17 @@ def frame(t):
             if p:
                 fl=1 if p[3] else .30; splat(img,p[0],p[1],rad,dim**.6*(np.array([13,9,5.0]) if al==1 else np.array([5+12*al,2.2*al,1.2*al]))*fl*al*b)
                 if o>=0 and 0<al<1: splat(img,p[0],p[1],5+26*(1-al),np.array([2.4,.35,.2])*al*fl)
-        img=finish(img,1.,grain); L.num(66,440,str(s['start']-lost if t>q0 else int(round(s['start']*out(seg(t,a,a+1.5))))),font(210,84,850)); rise(L,t,a+.1,76,530,(s['started'] if t<q0 else 'still in the race' if t<q0+1.72 else s['finished']),big(84))
-        if t>q0: L.t(76,622,f"{lost} didn't" if t>=q0+1.72 else f"{lost} out",big(76),ORANGE,seg(t,q0,q0+.25))
-        L.t(80,1552,'Each light is one runner. Spots are illustrative.',font(28,100,500),CREAM,.9)
+        img=finish(img,1.,grain); L.num(SIDE-6,440,str(s['start']-lost if t>q0 else int(round(s['start']*out(seg(t,a,a+1.5))))),font(210,84,850)); rise(L,t,a+.1,SIDE+4,530,(s['started'] if t<q0 else 'still in the race' if t<q0+1.72 else s['finished']),big(84))
+        if t>q0: L.t(SIDE+4,622,f"{lost} didn't" if t>=q0+1.72 else f"{lost} out",big(76),ORANGE,seg(t,q0,q0+.25))
+        L.t(SIDE+4,1552,'Each light is one runner. Spots are illustrative.',font(28,100,500),CREAM,.9)
     else:                    # 'finish', 'end' and 'app' share one unbroken shot of the finish line
         j=max(q for q in range(i+1) if SC[q]['type']=='finish'); b=T[j][0]; sh=SC[j]; kk=seg(t,b,END); u=mix(kk,ease(kk),.4); s0=F.at(n); y0,y1=sh.get('yaw',[90,108]); d0,d1=sh.get('dist',[6200,8400]); u0,u1=sh.get('up',[2700,3900]); pr=mix(n-900,n,ease(seg(t,b,b+2.4)))
         hr=mix(*sh.get('hour',[4.9,6.5]),kk); img=F.scene(orbit(*s0,mix(d0,d1,u),mix(y0,y1,u),mix(u0,u1,u),0),hr,pr,lamp=1.,fog=sh.get('fog',.045)); lights(img,hr); head(img,pr); img=finish(img,1.05,grain)
         if ty=='finish': head_lines(L,t,a,s['lines'],340); pin(L,*s0,seg(t,a+.3,a+.9),130,s['label'],'')
         elif ty=='app': return app_card(img,t,a,s)
         else:
-            y=head_lines(L,t,a,s['lines'],350); [rise(L,t,a+.45+.05*q,76,y+104+62*q,x,font(50,100,700)) for q,x in enumerate(s.get('small',[]))]
-            q=seg(t,a+.6,a+.9); [L.t(76,1440+c*38,x,font(28,100,500),CREAM,q) for c,x in enumerate(s['fine_print'])]
+            y=head_lines(L,t,a,s['lines'],350); [rise(L,t,a+.45+.05*q,SIDE+4,y+104+62*q,x,fits(x,50,100,700)) for q,x in enumerate(s.get('small',[]))]
+            q=seg(t,a+.6,a+.9); [L.t(SIDE+4,1440+c*38,x,font(28,100,500),CREAM,q) for c,x in enumerate(s['fine_print'])]
     return shadow_comp(img,L,dark)
 def init():
     global F,GR

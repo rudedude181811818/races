@@ -4,7 +4,7 @@ import json, sys
 import numpy as np
 import film
 
-SAFE = (36, 215, 1044, 1600)  # Instagram covers the top and bottom with its own buttons
+SAFE = (84, 215, 996, 1600)  # Instagram covers the top and bottom with its own buttons; tall phones cut about 53 pixels off each side
 BUTTONS = (960, 1000)  # right of 960 and below 1000 are its like, comment and share buttons
 drawn = []
 real_t, real_num = film.Text.t, film.Text.num
