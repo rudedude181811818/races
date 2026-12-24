@@ -1,7 +1,7 @@
 ---
 title: What Is an Ultra Lottery? Tickets and Qualifiers
 category: start
-description: An ultra lottery is a random draw for places in a race that too many runners want. How tickets and qualifiers work, and what skipping a year does at three races.
+description: An ultra lottery is a random draw for places in a race too many runners want. How tickets and qualifiers work, and what a skipped year does at three races.
 source: lotteries-and-qualifiers-draft.md
 published: 2026-12-18
 updated: 2026-12-24
