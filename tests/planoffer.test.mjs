@@ -6,13 +6,13 @@ import { crowd } from "./fixtures/export.mjs";
 import "../assets/planmaker.js";
 const shop = (maker) => { const f = crowd(); f.races.find((r) => r.slug === "full-50").edition_date = "2026-12-12"; return { ...f, offers: { plan: { link: "https://buy.example/plan", price: "$39", ...(maker == null ? {} : { maker }) }, kit: { link: "https://buy.example/kit", price: "$19" } } }; };
 test("until the shop has the plan maker, guides keep the old offer and nothing promises the sample", async () => {
-  for (const [maker, env] of [[null, {}], [0, {}], [2, {}], [3, { PLAN_OFFER: "off" }]]) {
+  for (const [maker, env] of [[null, {}], [0, {}], [2, {}], [3, {}], [4, { PLAN_OFFER: "off" }]]) {
     const s = await build(shop(maker), { env }); assert.equal(s.code, 0, s.log); const g = read(s.out, "bear-100/index.html");
     assert.doesNotMatch(g, /yp-data|planoffer\.js/); assert.match(g, /Get the race plan/); assert.match(g, /id="plan"/); assert.doesNotMatch(read(s.out, "first-week/index.html"), /"sample":1/);
   }
 });
 test("with it: one plan offer, after the calculator, with a stated example, the same price and the numbers in the page", async () => {
-  const s = await build(shop(3)); assert.equal(s.code, 0, s.log); const g = read(s.out, "bear-100/index.html"), t = words(g);
+  const s = await build(shop(4)); assert.equal(s.code, 0, s.log); const g = read(s.out, "bear-100/index.html"), t = words(g);
   assert.equal(g.split('id="plan"').length, 2); assert.ok(g.indexOf('id="calc-out"') < g.indexOf('id="plan"') && g.indexOf('id="plan"') < g.indexOf("Race-day tips")); assert.doesNotMatch(g, /Free preview: the first two weeks|id="week-link"/);
   assert.match(t, /An example for someone who runs 35 miles a week now/); assert.match(g, /Sat: 1\d(\.5)? miles, easy/); assert.match(t, /One real week from later: week \d\d of \d\d/); assert.match(t, /Copied from the same example plan/);
   assert.equal(g.split('id="yp-card"').length, 2); assert.ok(g.indexOf('id="yp-card"') < g.indexOf("The course</h2>")); assert.match(t, /Can you be ready for Bear 100\?/); assert.match(t, /The full plan is \$39/);

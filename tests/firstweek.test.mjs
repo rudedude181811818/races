@@ -56,3 +56,12 @@ test("switched off: no page, no links, its address goes to the planner, the plan
   for (const p of ["index.html", "soon-50k/index.html", "bear-100/index.html", "full-50/index.html", "planner/index.html"]) assert.doesNotMatch(read(s.out, p), /first-week\//, p);
   assert.doesNotMatch(read(s.out, "bear-100/index.html"), /buy\.example\/plan/);
 });
+// ---- the line between "too soon" and a plan (db-4100-h, Dec 24 2026) ----
+test("the fewest weeks fall mile by mile: no cliff, never more weeks for more miles, and the same line as before at both ends", () => {
+  const { shortest, needs, size } = F; for (const d of [13.1, 26.2, 31, 50, 62.2, 100, 240]) { const s = size(d); assert.equal(shortest(d, s.ready), Math.ceil(s.weeks * 0.8 - 1e-9)); assert.equal(shortest(d, s.peak[0]), Math.ceil(Math.ceil(s.weeks / 2) * 0.8 - 1e-9));
+    for (let m = s.ready; m < 80; m++) { const a = shortest(d, m), b = shortest(d, m + 1); assert.ok(a >= b && a - b <= (d < 27 ? 2 : 1), `${d} miles: ${m} a week needs ${a} weeks, ${m + 1} needs ${b}`); } for (let m = 5; m < 80; m++) assert.ok(shortest(d, m) <= Math.ceil(needs(d, m) * 0.8), "nobody needs more weeks than before"); }
+});
+test("a little short: the number of miles that is enough, only within 10%, in miles and in kilometres", () => {
+  const r = { name: "R", date: "2027-02-13", distance: 62.2 }, on = "2026-12-24", per = 1.609344; assert.equal(F.status(r, on, 44), "tight"); assert.equal(F.status(r, on, 43), "soon"); assert.equal(F.justShort(r, on, 43), 44); assert.equal(F.justShort(r, on, 40), 44); assert.equal(F.justShort(r, on, 39), null); assert.equal(F.justShort(r, on, 44), null);
+  const k = F.justShort(r, on, 68 / per, per); assert.notEqual(F.status(r, on, k / per), "soon"); assert.equal(F.status(r, on, (k - 1) / per), "soon");
+});
