@@ -14,4 +14,5 @@ test("the page has the four subjects the shop knows, and is not for search engin
 test("legal, the footer and the buyer's page lead there", () => {
   assert.match(read(out, "legal/index.html"), /\/help\/\?topic=refund/); assert.match(read(out, "index.html"), /\/help\/">Help and refunds/);
   assert.match(readFileSync(new URL("../assets/plan.js", import.meta.url), "utf8"), /\/help\/\?topic=refund/);
+  assert.match(read(out, "legal/index.html"), /Claude, an AI made by Anthropic, helps write your plan/);
 });
