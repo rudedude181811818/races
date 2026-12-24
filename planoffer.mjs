@@ -15,10 +15,11 @@ export const offerOn = (offers) => PLAN_OFFER.on && Number(offers?.plan?.maker) 
 export const sellerNote = (link) => /\/races-engine\?route=checkout\b/.test(link || "") ? "100 Mile Supply is sold through our store, Pocket Props. That name may appear on your receipt or card statement." : "";
 export const bonusLine = (label) => label ? `${label}. It is up to you: if you turn it on, the app renews at its normal yearly price after 3 months unless you cancel` : "";
 
-/** What the plan maker needs to know about a race. races-engine builds the same object from the same row (planRaceOf there). */
+/** What the plan maker needs to know about a race. races-engine builds the same object from the same row (planRaceOf there).
+ * A course that ends where it starts comes down as much as it goes up, so a race that only publishes its climbing (Leadville) still gets its downhill practice. */
 export function planRace(r, name = r.name) {
   const f = r.facts || {}, w = r.weather || {}, n = (v) => Number(v) || null, gap = n(r.content?.stats?.longest_gap?.miles), hard = (r.content?.key_challenges || []).map((k) => k.title).join(" ");
-  return { name, date: r.edition_date || null, distance: Number(f.distance_mi || r.distance_mi || 0), gain: n(f.elevation_gain_ft), loss: n(f.elevation_loss_ft), limit: n(f.time_limit_hours),
+  return { name, date: r.edition_date || null, distance: Number(f.distance_mi || r.distance_mi || 0), gain: n(f.elevation_gain_ft), loss: n(f.elevation_loss_ft) || (/loop|out.and.back|lollipop/i.test(f.course_type || "") && !/point/i.test(f.course_type) ? n(f.elevation_gain_ft) : null), limit: n(f.time_limit_hours),
     ...(r.date_estimated ? { est: 1 } : {}), ...(gap >= 7 && gap < 25 && !f.aid_list_note ? { gap } : {}), ...(w.avg_high_f >= 80 || w.hottest_f >= 95 || f.race_weather?.hot === true || /\bheat\b|\bhot\b/i.test(hard) ? { hot: 1 } : {}), ...(nightStart(f.start_time) ? { night: 1 } : {}), ...(n(f.high_point_ft) >= 8000 ? { high: n(f.high_point_ft) } : {}) };
 }
 

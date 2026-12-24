@@ -13,8 +13,9 @@ import { audit } from "./audit.mjs";
 
 const SIZES = { phone: { width: 390, height: 844 }, laptop: { width: 1366, height: 768 } };
 const TYPES = { ".css": "text/css", ".js": "text/javascript", ".html": "text/html" };
+const LONG = "Wed: 9 miles, with one or two long climbs, 15 to 25 min each, as hard as you will climb in the race. Run down slowly, with short steps";
 const PLAN = { status: "ready", tier: "plan", race: { name: "Bear 100", edition_date: "2027-08-20", date_estimated: true, aid_stations: [{ name: "Creek", mile: 15, cutoff: "Sat 11:00 AM" }] }, app: { code: "MADEUPCODE", url: "https://apps.apple.com/" },
-  plan: { summary: "A made-up plan.", weeks: [{ n: 1, phase: "Base", focus: "Easy miles", hours: 5, vert_ft: 1200, days: ["Mon: rest", "Tue: 5 mi"] }], kit: { pacing: ["Start slow."], fueling: ["Eat early."] } } };
+  plan: { summary: "A made-up plan.", weeks: [{ n: 1, phase: "Base", focus: "Easy miles", hours: 5, vert_ft: 1200, days: ["Mon: rest", "Tue: 5 mi", LONG] }], kit: { pacing: ["Start slow."], fueling: ["Eat early."] } } };
 const REPLY = { "races-engine?route=plan": PLAN, "races-engine?route=subscribe": { ok: true }, "ms-club?route=plan": { ok: true }, "ms-club?route=spotlight": { ok: true } };
 
 /** The crowd of made-up races, one of them with the longest words and lists a race could send. */
@@ -156,7 +157,8 @@ test("buyer's page: progress while it is written, a changed date is kept, an emp
     await show({ error: "bad id" }); await page.waitForFunction(() => /couldn't find/.test(document.getElementById("plan-title").textContent));
     await show(keep); await page.waitForSelector("#weeks .week"); await page.fill("#race-date", "2027-09-04"); await page.fill("#race-date", ""); assert.equal(await page.inputValue("#race-date"), "2027-09-04");
     await page.reload(); await page.waitForSelector("#weeks .week"); assert.equal(await page.inputValue("#race-date"), "2027-09-04");
-    const [file] = await Promise.all([page.waitForEvent("download"), page.click("#ics")]); assert.doesNotMatch(readFileSync(await file.path(), "utf8"), /cs_test/, "the private order code stays out of shared calendars");
+    const [file] = await Promise.all([page.waitForEvent("download"), page.click("#ics")]); const cal = readFileSync(await file.path(), "utf8"); assert.doesNotMatch(cal, /cs_test/, "the private order code stays out of shared calendars");
+    assert.ok(cal.split("\r\n").every((l) => Buffer.byteLength(l) <= 75), "calendar lines are folded"); assert.ok(cal.replace(/\r\n /g, "").includes(LONG.slice(5).replace(/,/g, "\\,")), "the whole session stands in the calendar, not its first 70 letters"); assert.match(cal.replace(/\r\n /g, ""), /SUMMARY:9 miles\\, with one or two long climbs[^\r]* \w+\u2026\r\n/);
     await show({ ...keep, tier: "kit", app: null, plan: { ...keep.plan, weeks: undefined } }); await page.waitForSelector("#plan-root .card"); assert.equal(await page.locator("#plan-root button", { hasText: "Print" }).count(), 1);
     assert.deepEqual(await t.look(), []);
   } finally { REPLY[root] = keep; await t.close(); }

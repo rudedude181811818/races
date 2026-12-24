@@ -58,7 +58,7 @@
   // Base weeks. A race more than 20 weeks away used to get a plan that began months later ("until then, keep running what you run now"), and a runner on few miles was
   // turned down although there was time to build up. Now easy weeks fill the time from next Monday, and the 20 weeks of race training start from the miles built in them.
   // They grow no faster than the plan itself may (LIMITS), stop at a modest level, and end on an easier week. check() reads the whole thing back as one plan.
-  var BASE = { least: 3, most: 32, far: 15 }; // fewest and most base weeks; no 100-mile plan for a runner under 15 miles a week, however far off the race is
+  var BASE = { least: 3, most: 32, far: 15, climb: 0.12 }; // fewest and most base weeks; no 100-mile plan for a runner under 15 miles a week, however far off the race is; climb: base weeks go from 25% to 37% of the race's feet per mile
   function make(race, runner, o) {
     var asked = num(o.weeks, 1, 60), p = core(race, runner, { today: o.today, weeks: asked && asked <= 20 ? asked : null }), R = p.runner, d = race.distance;
     if (!race.date || !p.weeks.length || (asked && asked <= 20) || p.weeks.length !== 20 || !/^(|soon|base)$/.test(p.why) || (d >= 95 && R.miles < BASE.far)) return p;
@@ -68,7 +68,8 @@
     if (R.before && F.add(race.date, -R.before) < F.add(p.start, 14)) return p; // the other race would fall in the base weeks
     var b = baseWeeks(race, R, F.add(p.start, -7 * K), K), R2 = {}; for (var k in R) R2[k] = R[k];
     R2.miles = b.miles; R2.longest = b.longest;
-    var q = core(race, R2, { today: o.today, weeks: 20 }), out = {}; for (var x in q) out[x] = q[x];
+    // from: the biggest week is planned from what the runner runs today, not from the miles built since. Otherwise 25 miles a week grew to 61 (Dec 24 2026).
+    var q = core(race, R2, { today: o.today, weeks: 20, from: R.miles, climb: b.climb }), out = {}; for (var x in q) out[x] = q[x];
     out.runner = R; out.need = p.need; out.start = b.weeks[0].start; out.base = { weeks: K, until: q.start, miles: b.miles };
     out.weeks = b.weeks.concat(q.weeks.map(function (w) { var c = {}; for (var y in w) c[y] = w[y]; c.n = w.n + K; if (w.n === 1) c.focus = "Race training starts, from the miles you have built"; return c; }));
     out.notes = ["Base weeks: the first " + K + " weeks are easy miles, so you start race training on " + F.nice(q.start) + " from about " + b.miles + " miles a week. If you run less than that by then, put in what you run and make the plan again."]
@@ -81,15 +82,17 @@
   function baseWeeks(race, R, start, K) {
     var d = race.distance, ultra = d >= 27, s = F.size(d), older = R.age >= LIMITS.older, senior = R.age >= LIMITS.senior, back = R.hurt === 2, grow = growth(R), ev = every(R), rate = race.gain ? race.gain / d : 0, hilly = rate >= 70;
     var pace = clamp((R.goal || (race.limit ? race.limit * 60 * 0.85 : d * (12 + rate / 40))) * 0.8 / d, 8.5, 18), quick = Math.min(EASY, pace), known = Math.min(R.longest || R.miles * 0.33, 45);
-    var target = Math.max(R.miles, R.miles >= s.ready ? Math.min(R.miles * 1.25, s.peak[0] * 0.8) : s.ready * 1.1), top = Math.min(Math.max(s.long[0] * 0.6, Math.min(known, s.long[0] * 0.8)), HOURS[s.key] * 0.6 * 60 / pace);
-    var easy = {}, e = K - 1; for (; e > 1; e -= ev) easy[e] = 1; if (e === 1) easy[ev - 1] = 1; // counted back from race training, so that starts rested
+    var target = Math.max(R.miles, R.miles >= s.ready ? Math.min(R.miles * 1.25, s.peak[0] * 0.8) : s.ready * 1.1, Math.min(R.miles * 1.1, s.peak[0])), top = Math.min(Math.max(s.long[0] * 0.6, Math.min(known, s.long[0] * 0.8)), HOURS[s.key] * 0.6 * 60 / pace);
+    var easy = {}, e = K - 1; for (; e > 1; e -= ev) easy[e] = 1; if (e === 1) easy[2] = 1; // counted back from race training, so that starts rested. The odd weeks at the start are shared out: never one full week between two easier ones and three before them
     var ups = 0, u; for (u = 1; u < K; u++) if (!easy[u]) ups++;
-    var step = target > R.miles ? Math.min(grow, Math.max(1.02, Math.pow(target / R.miles, 1 / Math.max(1, ups * 0.75)))) : 1, high = R.miles, seen = R.miles, longs = [known], climb = 0, weeks = [], hard = 0;
+    var step = target > R.miles ? Math.min(grow, Math.max(1.02, Math.pow(target / R.miles, 1 / Math.max(1, ups * 0.75)))) : 1, high = R.miles, seen = R.miles, longs = [known], climb = 0, weeks = [], hard = 0, flat = 0;
     for (var i = 0; i < K; i++) {
       if (i && !easy[i]) high = Math.min(target, high * step);
       var base = Math.min(easy[i] ? high * 0.75 : high, Math.max(seen * grow, seen + 1)), n = R.days || (base < 12 ? 3 : base < 20 ? 4 : base >= 60 && !older ? 6 : 5), when = WHEN[n], q = older ? (n < 5 ? 1 : 2) : 3;
       var recent = Math.max.apply(null, longs.slice(-(i < 3 ? i + 1 : 4))), L = Math.min(Math.max(recent * LIMITS.long + 0.25, recent + 0.5), top, base * (easy[i] ? 0.35 : n === 3 ? 0.45 : 0.4), easy[i] ? recent * 0.7 : Infinity);
       L = Math.max(down5(L), 1);
+      // Once the long run stops growing, every other one is shorter: not the same Saturday for three months.
+      if (!easy[i] && n > 3) { if (L <= flat && L >= 10) { L = down5(L * 0.8); flat = 0; } else flat = L; }
       var sun = n > 3 ? down5(Math.min(L * 0.5, (base - L) / (n - 1) * 1.1, 10)) : 0, mids = when.filter(function (x) { return x < 5; }), most = Math.min(Math.max(L * 0.75, R.miles / n), LIMITS.weekday), each = Math.max(1, down5(Math.min((base - L - sun) / mids.length, most))), run = {};
       if (each >= LIMITS.weekday) L = Math.min(L, down5((each * mids.length + sun) * 1.2));
       var spare = each + 0.5 > most ? 0 : base - L - sun - each * mids.length, h = easy[i] || i < 2 || (back && i < 4) || each < 2 ? 0 : ++hard, hours = Math.round(L * pace / 30) / 2;
@@ -101,13 +104,14 @@
       var wk = { n: i + 1, start: F.add(start, 7 * i), phase: easy[i] ? "Easier week" : "Base" }, total = 0;
       wk.days = DAYS.map(function (D, k) { var r = run[k]; if (r) { total += r.mi; return D + ": " + mi(r.mi) + ", " + r.text; } return D + ": Rest" + (k === 0 || (k === 2 && n < 5) ? ", or 15 to 20 min of strength: step-ups, squats, calf raises, planks" : ""); });
       wk.miles = Math.round(total * 2) / 2; wk.long = L; seen = Math.max(seen, wk.miles); longs.push(L);
-      if (rate >= 30) { var v = Math.min(rate * wk.miles * 0.25, R.hills ? 14000 : 1000, climb ? climb * (easy[i] ? 0.75 : LIMITS.climb) : Infinity); climb = Math.max(climb, v); wk.vert_ft = Math.floor(v / 50) * 50 || null; } else wk.vert_ft = null;
-      wk.hours = Math.round(((wk.miles - L) * quick + L * pace) / 30) / 2;
+      if (rate >= 30) { var v = Math.min(rate * wk.miles * (0.25 + BASE.climb * i / (K - 1)), R.hills ? 14000 : 1000, climb ? climb * (easy[i] ? 0.75 : LIMITS.climb) : Infinity); climb = Math.max(climb, v); wk.vert_ft = Math.floor(v / 50) * 50 || null; } else wk.vert_ft = null;
+      wk.hours = Math.round(((wk.miles - L) * quick + L * pace + uphill(wk, L)) / 30) / 2;
+      if (hilly && !easy[i]) wk.days[5] += longClimb(R, wk, L);
       var was = weeks[i - 1], up = weeks.reduce(function (a, w) { return Math.max(a, w.miles); }, 0);
       wk.focus = easy[i] ? i === K - 1 ? "Fewer miles, so you start race training rested" : "Fewer miles, so your legs catch up" : !was ? wk.miles < R.miles * 0.93 ? "A little under what you run now" : "The miles you run now" : wk.miles > up ? "A few more easy miles" : "Easy miles you can repeat every week";
       weeks.push(wk);
     }
-    return { weeks: weeks, miles: Math.max.apply(null, weeks.slice(-ev - 1).map(function (w) { return w.miles; })), longest: Math.max.apply(null, longs.slice(-4)) };
+    return { weeks: weeks, miles: Math.max.apply(null, weeks.slice(-ev - 1).map(function (w) { return w.miles; })), longest: Math.max.apply(null, longs.slice(-4)), climb: climb && K >= 8 ? 0.25 + BASE.climb : 0 };
   }
 
   function core(race, runner, o) {
@@ -131,8 +135,8 @@
     var B = N - taper, step = grow, every_ = every(R);
     var rate = race.gain ? race.gain / d : 0, hilly = rate >= 70, n = R.days || (R.miles < 12 ? 3 : R.miles < 20 ? 4 : R.miles >= 60 && !older ? 6 : 5), when = WHEN[n];
     var pace = clamp((R.goal || (race.limit ? race.limit * 60 * 0.85 : d * (12 + rate / 40))) * 0.8 / d, 8.5, 18); // minutes a mile on the long run: quicker than race day, which has stops and a night
-    var target = R.miles >= s.peak[1] ? R.miles * 1.05 : Math.min(s.peak[1], Math.max(s.peak[0], R.miles * (senior ? 1.4 : 1.6))), top = Math.min(s.long[1], HOURS[s.key] * 60 / pace);
-    var known = Math.min(R.longest || R.miles * 0.33, 45), quick = Math.min(EASY, pace), longs = [known], high = R.miles, bigLong = 0, bigClimb = 0, base = 0, seen = R.miles; // seen = the biggest week really written down
+    var from = o.from || R.miles, target = R.miles >= s.peak[1] ? R.miles * 1.05 : Math.min(s.peak[1], Math.max(s.peak[0], from * (senior ? 1.4 : 1.6))), top = Math.min(s.long[1], HOURS[s.key] * 60 / pace);
+    var known = Math.min(R.longest || R.miles * 0.33, 45), quick = Math.min(EASY, pace), longs = [known], high = R.miles, bigLong = 0, bigClimb = 0, base = 0, seen = R.miles, tired = false; // seen = the biggest week really written down
     var longDay = race.night || (R.goal || (race.limit || 0) * 60 * 0.85) >= 14 * 60, q = older ? (n === 4 || n === 3 ? 1 : 2) : 3;
 
     // Easier weeks are counted back from the biggest one, so the last hard week is never an easier one, with an extra one early when the first would come late.
@@ -183,15 +187,18 @@
         else if (!r && !toRace && (k === 1 || k === 3) && gone > 2) r = { mi: clamp(down5(R.miles * 0.1), 2, 4), text: "very easy" };
         if (r && k === 5 && gone > 6) sat = r.mi;
         if (r) { total += r.mi; list.push(DAYS[k] + ": " + mi(r.mi) + (r.text[0] === "." ? "" : ", ") + r.text + (heat(gone) && k < 5 ? ". Heat practice after it (see the notes)" : "")); }
-        else list.push(DAYS[k] + ": Rest" + ((k === 0 || (k === 2 && n < 5)) && toRace > 1 && !recover && !inOther ? ", or 15 to 20 min of strength: step-ups, squats, calf raises, planks" : ""));
+        else list.push(DAYS[k] + ": Rest" + ((k === 0 || (k === 2 && n < 5)) && toRace > 1 && !recover && !inOther && !(k === 0 && tired) ? ", or 15 to 20 min of strength: step-ups, squats, calf raises, planks" : ""));
       }
       wk.miles = Math.round(total * (inOther ? 10 : 2)) / (inOther ? 10 : 2); if (!inOther) seen = Math.max(seen, wk.miles); wk.long = sat; wk.days = list; longs.push(sat);
       if (inOther) wk.phase = "Other race"; else if (recover && toRace) wk.phase = "Recover"; else if (soon2 && build) wk.phase = "Easier week"; // the other race is early next week
       if (build) bigLong = Math.max(bigLong, sat);
       // Climbing: from a quarter of the race's feet per mile up to 85% of it, never a big jump. Without hills it is on a treadmill or stairs, so less of it.
-      var full = rate * wk.miles * (build ? 0.25 + 0.6 * (B > 1 ? i / (B - 1) : 1) : 0.4), cap = R.hills ? 14000 : 1000 + 2000 * (B > 1 ? Math.min(1, i / (B - 1)) : 1);
+      var low = o.climb || (B < 8 ? clamp(45 / rate, 0.25, 0.4) : 0.25), // a short plan has no time to work up to the course, so it starts at up to 45 ft a mile
+        full = rate * wk.miles * (build ? low + (0.85 - low) * (B > 1 ? i / (B - 1) : 1) : 0.4), cap = R.hills ? 14000 : 1000 + 2000 * (B > 1 ? Math.min(1, i / (B - 1)) : 1);
       if (rate >= 30 && toRace) { full = Math.min(full, cap, !build && bigClimb ? bigClimb * (toRace > 1 ? 0.6 : 0.4) : Infinity, bigClimb ? bigClimb * (easy ? 0.75 : LIMITS.climb) : full); bigClimb = Math.max(bigClimb, full); wk.vert_ft = Math.floor(full / 50) * 50 || null; } else wk.vert_ft = null;
-      wk.hours = Math.round(((wk.miles - wk.long - (inOther ? od : 0)) * quick + (wk.long + (inOther ? od * 1.15 : 0)) * pace) / 30) / 2;
+      wk.hours = Math.round(((wk.miles - wk.long - (inOther ? od : 0)) * quick + (wk.long + (inOther ? od * 1.15 : 0)) * pace + uphill(wk, wk.long)) / 30) / 2;
+      if (hilly && build && !easy && !recover && !inOther && !soon2 && sat) wk.days[5] += longClimb(R, wk, sat);
+      tired = b2b || last;
       wk.focus = soon2 && build ? "Rest up for your other race" : focus(wk, i, toRace, b2b, last, easy);
       out.weeks.push(wk);
     }
@@ -242,26 +249,33 @@
     function notes() {
       var P = out.peak, add = function (t) { out.notes.push(t); };
       if (out.why === "base") add("Not enough yet: from " + R.miles + " miles a week this plan does not get you ready for this race. Use it to build a base, and race something shorter first.");
+      if (d >= 150) add("First time this far: if you have not finished a 100-mile race yet, do that before one this long. Plan where and when you will sleep on the course.");
+      else if (d >= 95 && R.miles < s.peak[0]) add("First time this far: if you have not finished a 50K and then a 50-miler or 100K yet, do those before a race this long.");
       if (status === "tight") add("Short on time: you have fewer weeks than usual for this distance. Treat finishing as the goal, and don't make up missed days.");
       if (back) add("Back from injury: your miles grow in smaller steps, every third week is easier, and the first three weeks have no hard session. If the old pain is there during a run or the next morning, stop and see a physical therapist or doctor.");
       if (N > 3 && ultra && P.long < s.long[0] * 0.85) add("Your longest run: it is " + mi(P.long) + ". First-timers' plans for this distance often reach " + mi(s.long[0]) + ". We stop lower because of " + (HOURS[s.key] * 60 / pace <= P.long + 1 ? "the hours it would take you" : "what you run now and the weeks left") + ", so walk early and often on race day.");
       if (!R.longest) add("Our guess: you didn't give your longest recent run, so we assumed " + mi(down5(known)) + ". If it was shorter, make the first long runs shorter too.");
       if (R.miles / n > LIMITS.weekday) add("Days: " + n + " days can't hold " + R.miles + " miles a week without very long weekday runs, so we stop those at " + LIMITS.weekday + " miles. With one more day you could keep more of your miles.");
       if (rb && gap(rb, race.date) > 0 && rb >= F.add(start, -rest2.back)) add("Two races: use the first one as a long training run, not a race for time. After it, don't run for " + rest2.rest + " days, and keep every run short and easy until day " + rest2.back + ". If you are still sore or sleep badly then, take another easy week.");
+      if (d >= 95 && n === 3) add("Three days a week: it can work, but it is few for this distance, so your weekday runs get long. If you can, add a fourth day of 30 to 60 minutes of walking uphill or cycling, and two or three times in the last three months move the Thursday run to Sunday, the day after the long run.");
       if (older) add("Age: from 50 we add miles more slowly, plan an easier week every third week, and keep two days between the hard session and the long run." + (senior ? " From 65 the steps are smaller again. If you still feel a hard day two days later, take another easy one, and tell your doctor what you are training for." : ""));
       if (!R.hills && hilly) add("No hills near you: do the climbing on a treadmill (1 mile at 10% is 528 ft), a bridge or stairs. The part you can't copy there is the downhill. A few short sessions on any hill, or a treadmill that tilts down, 4 to 6 weeks before the race do the most.");
+      if (R.hills && !back && race.loss && (race.loss >= d * 100 || race.loss - (race.gain || 0) >= 1500)) add("Downhill: this course drops " + comma(Math.round(race.loss / 100) * 100) + " ft, and downhill running is what makes thighs give up late in a race. They get used to it only by doing it. Finish one easy run a week with a gentle downhill, short quick steps, a little longer each time, and stop two weeks before the race.");
+      if (N > 5) add("Strength: 2 or 3 rounds are enough: 8 to 12 step-ups, squats and calf raises, slow on the way down, then a plank for 30 to 60 seconds. When that is easy, hold a weight. Skip it when your legs are sore.");
       if (longDay && ultra) add("Night: " + (race.night ? "this race starts late in the day, so you run tired from the first hours. Start two of your easy runs at the race's start time, and rest in the afternoon on race day. " : "you will probably run in the dark. ") + "Your long runs in the dark are for testing your headlamp, spare battery, warm layer and food.");
       if (race.high >= 8000) add("Altitude: the course goes up to " + comma(race.high) + " ft. If you live low, travel there either 1 or 2 days before the race or 2 to 3 weeks before. Days 4 to 7 are often the worst. Go by effort, not pace. With a bad headache, vomiting, confusion or trouble breathing at rest, go down and get help.");
       if (race.hot) add("Heat: this race is often hot. From about two and a half weeks out, add heat after your easy runs: 15 minutes in a sauna or hot bath, building to 25 or 30, or an easy run in the warm part of the day. Drink when you are thirsty, never do it alone, stop if you feel dizzy or sick, and stop 3 days before the race. Ask a doctor first if you are 65 or older or pregnant, take medicine, or have heart, kidney or blood pressure trouble.");
       if (rate >= 100) add("Steep trail: go by time. If a run takes much longer than the hours shown, stop there.");
-      if (ultra) add("Food and drink: practise on your long runs, 200 to 300 calories an hour. Drink when you are thirsty, not more. Don't take ibuprofen or similar painkillers on long runs or in the race: they can upset your stomach and hurt your kidneys.");
-      if (d >= 150) add("First time this far: if you have not finished a 100-mile race yet, do that before one this long. Plan where and when you will sleep on the course.");
-      else if (d >= 95 && R.miles < s.peak[0]) add("First time this far: if you have not finished a 50K and then a 50-miler or 100K yet, do those before a race this long.");
-      add("Sick: with a fever, a chesty cough or aching muscles, don't run. When they are gone, start with a few short easy runs. If you have been ill for more than a week, see a doctor before you train again.");
+      if (ultra) add("Food and drink: practice on your long runs, 200 to 300 calories an hour. Drink when you are thirsty, not more. Don't take ibuprofen or similar painkillers on long runs or in the race: they can upset your stomach and hurt your kidneys.");
+      add("Sick: with a fever, a cough deep in your chest or aching muscles, don't run. When they are gone, start with a few short easy runs. If you have been ill for more than a week, see a doctor before you train again.");
       add("Pain: if it changes how you run, stop. Don't push. With chest pain, fainting or a racing heart, stop and get medical help the same day.");
       add("Missed days: a missed day is gone. After a missed week, put in what you run now and make the plan again.");
     }
   }
+  // Easy running up hills takes longer than the same miles on the flat: about 10 minutes for every 1,000 ft. The long run's pace already has the race's climbing in it.
+  function uphill(w, long) { return w.vert_ft && w.miles ? w.vert_ft * (w.miles - long) / w.miles / 100 : 0; }
+  // The long run's share of the week's climbing, so "11,000 ft" is something a runner can plan a route for.
+  function longClimb(R, w, L) { var ft = w.vert_ft && Math.round(w.vert_ft * L / w.miles / 100) * 100; return R.hills && L >= 8 && ft >= 1000 ? ". Pick a route with about " + comma(ft) + " ft of climbing" : ""; }
   function dow(iso) { return (new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7; }
   function gap(a, b) { return Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 864e5); }
 
@@ -331,5 +345,5 @@
   // A cautious stand-in for buyers whose order has no miles in it (an old payment link): the low end of their hours, at an easy pace, cut in half: hours free are not hours run.
   function guess(hours) { var m = /\d+/.exec(String(hours || "")); return { miles: Math.round(clamp(m ? Number(m[0]) : 4, 2, 12) * 60 / EASY * 0.5) }; }
 
-  root.PlanMaker = { version: 2, make: make, check: check, sample: sample, inKm: inKm, textKm: textKm, km: km, metres: metres, clean: clean, toRef: toRef, fromRef: fromRef, guess: guess, LIMITS: LIMITS, comma: comma };
+  root.PlanMaker = { version: 3, make: make, check: check, sample: sample, inKm: inKm, textKm: textKm, km: km, metres: metres, clean: clean, toRef: toRef, fromRef: fromRef, guess: guess, LIMITS: LIMITS, comma: comma };
 })(typeof globalThis !== "undefined" ? globalThis : this);
