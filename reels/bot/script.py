@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SCRIPTS, COURSES, FONT = HERE.parent / "scripts", HERE.parent / "courses", HERE.parent / "kit3d/fonts/Archivo.ttf"
 LENGTH = [20, 28]  # seconds, end card included
-LINE_PX = 1080 - 150  # the kit shrinks a longer line until it fits this
+LINE_PX = 1080 - 192  # the kit shrinks a longer line until it fits this
 FORMATS = {"race story", "weather", "cutoff clock", "who makes it", "pace math"}
 GROUND = ["Real elevation data, hills drawn 1.2x taller. Course line and", "ground colors are approximate."]
 END_CARD = {"type": "app", "say": "See how ready you are. Search One Hundred Mile Coach, on the App Store.",
