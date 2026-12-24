@@ -155,3 +155,30 @@ test("the check finds every kind of broken plan, and make() then refuses it", ()
   const p = M.make({ ...r, name: "undefined 100" }, o, { today: TODAY }); assert.equal(p.ok, false); assert.equal(p.why, "check"); assert.match(p.faults[0], /broken text/);
 });
 test("the sample week is a real week of the plan", () => { assert.equal(M.sample(make(race(35, 31), { miles: 45, longest: 20 })), null, "too short a plan to hold one back"); for (const x of team.filter((x) => x.p.ok && x.p.weeks.length > 5)) { const w = M.sample(x.p); assert.ok(x.p.weeks.includes(w) && w.n > 2 && /Build|Peak/.test(w.phase), x.who); } });
+// ---- read by a coach, five runners (db-3600-d, Dec 24 2026) ----
+const HARDROCK = { name: "Mountain 100", date: "2027-07-09", distance: 101.8, gain: 33441, loss: 33441, limit: 48, high: 14048, gap: 10.6 }, DEC24 = { today: "2026-12-24" }, coach = (r, o) => { const p = M.make(r, o, DEC24); assert.ok(p.ok, p.why); return p; };
+test("base weeks don't inflate the race training: the biggest week is planned from what the runner runs today", () => {
+  const p = coach(HARDROCK, { miles: 25, longest: 10 }), q = coach({ ...HARDROCK, date: "2027-09-24", distance: 100, gain: 20363, loss: 20363, limit: 36 }, { miles: 28, longest: 12, age: 60, days: 3 });
+  assert.ok(p.base && p.peak.miles <= 51, `25 miles a week grew to ${p.peak.miles}`); assert.ok(q.base && q.peak.miles <= 51, `28 a week at 60, in 3 days, grew to ${q.peak.miles}`);
+  assert.match(q.notes.join("\n"), /Three days a week: it can work/); assert.doesNotMatch(p.notes.join("\n"), /Three days a week/); assert.match(p.notes[1], /^First time this far/, "the most important warning stands near the top");
+});
+test("fourteen base weeks are not the same week fourteen times, and climb a little more each month", () => {
+  const p = coach({ ...HARDROCK, date: "2027-08-21", distance: 99.7, gain: 15492, loss: 15492, limit: 30 }, { miles: 45, longest: 18 }), b = p.weeks.slice(0, p.base.weeks), full = b.filter((w) => w.phase === "Base");
+  assert.equal(p.base.weeks, 14); assert.ok(new Set(full.map((w) => w.long)).size > 1); full.slice(1).forEach((w, i) => assert.ok(w.long !== full[i].long, `week ${w.n} has the long run of the one before`));
+  b.forEach((w, i) => { if (i > 1 && b[i - 1].phase === "Base") assert.ok(!(b[i].phase !== "Base" && b[i - 2].phase !== "Base"), `one full week between two easier ones, week ${w.n}`); });
+  assert.ok(full.at(-1).vert_ft > full[0].vert_ft * 1.3); assert.ok(p.weeks[p.base.weeks].vert_ft >= full.at(-1).vert_ft * 0.9, "race training goes on from the climbing already built");
+});
+test("the long run says how much of the week's climbing it holds, only on hills, and the parts fit the whole", () => {
+  const p = coach(HARDROCK, { miles: 40, longest: 16 }), flat = coach(HARDROCK, { miles: 40, longest: 16, hills: 0 }); let n = 0;
+  for (const w of p.weeks) { const m = /about ([\d,]+) ft of climbing/.exec(w.days[5]); if (!m) continue; n++; const ft = Number(m[1].replace(",", "")); assert.ok(ft >= 1000 && ft <= w.vert_ft, `week ${w.n}`); assert.ok(!/Easier|Taper|Race/.test(w.phase)); }
+  assert.ok(n > 8); assert.doesNotMatch(flat.weeks.flatMap((w) => w.days).join(), /Pick a route/); assert.match(M.inKm(p.weeks).flatMap((w) => w.days).join(), /about [\d,]+ m of climbing/);
+  const s = p.weeks.reduce((a, w) => (w.vert_ft > a.vert_ft ? w : a)); assert.ok(s.hours > (s.miles - s.long) * 11 / 60 + s.long * 15 / 60 + 0.5, "hours count the climbing of the easy runs too");
+});
+test("seven weeks to a downhill 100K: climbing starts nearer the course, and the plan speaks of the downhill", () => {
+  const p = coach({ name: "Canyon 100K", date: "2027-02-13", distance: 62.2, gain: 5219, loss: 7337, limit: 20, gap: 9.2 }, { miles: 45, longest: 20 }), top = Math.max(...p.weeks.map((w) => w.vert_ft || 0)); assert.equal(p.weeks.length, 7);
+  assert.ok(top >= 2000, `most climbing in a week: ${top}`); assert.match(p.notes.join("\n"), /Downhill: this course drops 7,300 ft/);
+  assert.doesNotMatch(M.make(race(145), { miles: 40, longest: 16, hurt: 2 }, { today: TODAY }).notes.join(), /Downhill:/, "not for a runner just back from an injury"); assert.doesNotMatch(M.make(race(145, 100, { gain: 6000, loss: 6000 }), { miles: 40 }, { today: TODAY }).notes.join(), /Downhill:/);
+});
+test("the Monday after the biggest weekends is plain rest, and the plan says how to do the strength work", () => {
+  const p = coach(HARDROCK, { miles: 45, longest: 18 }); p.weeks.forEach((w, i) => { if (i && /Two long days|Your longest run/.test(p.weeks[i - 1].focus)) assert.equal(w.days[0], "Mon: Rest"); }); assert.match(p.weeks[1].days[0], /strength/); assert.match(p.notes.join("\n"), /Strength: 2 or 3 rounds/);
+});

@@ -152,6 +152,10 @@
       return V.week(Object.assign({ n: i + 1 }, w), weekStart(weeks, raceDate, w.n || i + 1));
     }).join("");
   }
+  // The calendar's day title: the miles and the first part, cut between words. The whole text stands in the event itself (it used to end in the middle of a word there too).
+  function brief(t) { var s = t.split(". ")[0].replace(/\.$/, ""); return s.length <= 70 ? s : s.slice(0, 68).replace(/[,;:]?\s+\S*$/, "") + "\u2026"; }
+  // Calendar files break lines after 75 bytes, so long texts go on in a next line that starts with a space.
+  function fold(l) { var out = [], cur = "", size = 0; Array.from(l).forEach(function (ch) { var b = unescape(encodeURIComponent(ch)).length; if (size + b > 73) { out.push(cur); cur = " "; size = 1; } cur += ch; size += b; }); out.push(cur); return out.join("\r\n"); }
   function ics(weeks, raceDate, name) {
     var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//100 Mile Supply//Race Plan//EN", "CALSCALE:GREGORIAN"];
     // Calendars get shared, and the order code opens the private page, so events carry a short number made from it instead.
@@ -166,12 +170,12 @@
         if (/^rest\b/i.test(text)) return;
         lines.push("BEGIN:VEVENT", "UID:" + uid + "-" + n + "-" + j + "@100milesupply.com", "DTSTAMP:" + stamp,
           "DTSTART;VALUE=DATE:" + date, "DTEND;VALUE=DATE:" + next,
-          "SUMMARY:" + clean(text.slice(0, 70)), "DESCRIPTION:" + clean(name + " plan, week " + n + ": " + (w.focus || "")), "END:VEVENT");
+          "SUMMARY:" + clean(brief(text)), "DESCRIPTION:" + clean(text + (/[.!?]$/.test(text) ? "" : ".") + "\n\n" + name + " plan, week " + n + ": " + (w.focus || "")), "END:VEVENT");
       });
     });
     lines.push("BEGIN:VEVENT", "UID:" + uid + "-race@100milesupply.com", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + raceDate.replace(/-/g, ""),
       "DTEND;VALUE=DATE:" + addDays(raceDate, 1).replace(/-/g, ""), "SUMMARY:" + clean("RACE DAY: " + name), "END:VEVENT", "END:VCALENDAR");
-    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
+    var blob = new Blob([lines.map(fold).join("\r\n")], { type: "text/calendar" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "race-plan.ics"; a.click();
   }
 

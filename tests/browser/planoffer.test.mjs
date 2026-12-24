@@ -13,7 +13,7 @@ import "../../assets/planmaker.js";
 const M = globalThis.PlanMaker, F = globalThis.FirstWeek, NOW = "2027-05-01T12:00:00Z", TYPES = { ".css": "text/css", ".js": "text/javascript", ".html": "text/html" };
 let site, server, origin, browser;
 before(async () => {
-  site = await build({ ...crowd(), offers: { plan: { link: "https://buy.example/plan", price: "$39", maker: 2, app_bonus: "A made-up bonus" }, kit: { link: "https://buy.example/kit", price: "$19" } } }, { env: { BUILD_TIME: NOW } }); assert.equal(site.code, 0, site.log);
+  site = await build({ ...crowd(), offers: { plan: { link: "https://buy.example/plan", price: "$39", maker: 3, app_bonus: "A made-up bonus" }, kit: { link: "https://buy.example/kit", price: "$19" } } }, { env: { BUILD_TIME: NOW } }); assert.equal(site.code, 0, site.log);
   server = createServer((q, r) => { const p = new URL(q.url, "http://x").pathname.replace(/^\/races\//, ""), f = join(site.out, p === "" || p.endsWith("/") ? `${p}index.html` : p); if (!existsSync(f)) return r.writeHead(404).end(); r.writeHead(200, { "content-type": TYPES[extname(f)] || "application/octet-stream" }).end(readFileSync(f)); });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok)); origin = `http://127.0.0.1:${server.address().port}/races/`;
   browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ["--no-sandbox"] } : { channel: "chrome" });
