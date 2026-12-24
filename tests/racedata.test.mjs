@@ -40,7 +40,7 @@ test("the miles are the measured course, not the round number in the name", () =
 });
 test("finish rates: every race of the counted list has a guide name, and the rate is finishers over starters", () => {
   const rates = finishRates();
-  assert.equal(rates.size, 11); assert.ok(!rates.has(undefined)); assert.deepEqual([...rates.keys()].sort(), Object.values(RATE_SLUGS).sort());
+  assert.equal(rates.size, 13); assert.ok(!rates.has(undefined)); assert.deepEqual([...rates.keys()].sort(), Object.values(RATE_SLUGS).sort());
   for (const [slug, r] of rates) { assert.ok(Math.abs((r.finishers / r.starters) * 100 - r.pct) < 0.06, slug); assert.match(r.url, /^https:\/\//); }
   const lead = dataRows([race([], { elevation_gain_ft: CLIMB["leadville-100"].ft }, { slug: "leadville-100", distance_mi: 100 })], H)[0];
   assert.match(lead.note, /2026 finish rate is from a course with 13,357 ft/);

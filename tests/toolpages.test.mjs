@@ -1,7 +1,7 @@
 // The three runner tools (toolpages.mjs): start dates follow the race data, and links to guides that are not built become text.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { planStart, SCORE_URL, startRaces, TOOLS, TOOL_FILES } from "../toolpages.mjs";
+import { planStart, SCORE_URL, startRaces, TOOLS, TOOL_FILES, toolFile } from "../toolpages.mjs";
 import { build, has, read } from "./helpers.mjs";
 import { fixture } from "./fixtures/export.mjs";
 
@@ -32,4 +32,10 @@ test("tools and their files are built and linked from the front page and the gui
   for (const [p] of TOOL_FILES) assert.ok(has(now.out, p.slice(1)), p);
   const s = read(now.out, "100-mile-race-finish-rates/index.html");
   assert.match(s, /href="\/races\/western-states-100\/"|Course guide/); assert.doesNotMatch(s, /\{\{\w+\}\}/);
+});
+test("HURT 100 by year: the download, the table and the script on the page hold the same numbers", () => {
+  const page = toolFile("100-mile-race-finish-rates.html"), rows = toolFile("hurt-100-finish-rates.csv").trim().split("\n").slice(1).map((l) => l.split(","));
+  const sum = (i) => rows.reduce((n, r) => n + Number(r[i]), 0);
+  assert.equal(rows.length, 25); assert.ok(page.includes(`${sum(2).toLocaleString("en-US")} of ${sum(1).toLocaleString("en-US")} starters`));
+  for (const [y, s, f, p] of rows) { assert.equal(p, ((f / s) * 100).toFixed(1), y); assert.ok(page.includes(`<tr><td>${y}</td><td>${s}</td><td>${f}</td><td>${p}%</td></tr>`), y); assert.ok(page.includes(`[${y},${s},${f}]`), y); }
 });

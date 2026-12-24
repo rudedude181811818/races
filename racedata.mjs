@@ -50,7 +50,7 @@ export function sourceOf(kind, value, r) {
 
 // ---------- finish rates ----------
 // Name in tools/100-mile-finish-rates-2026.csv -> guide. A race is only here when starters and finishers were counted.
-export const RATE_SLUGS = { "Western States 100": "western-states-100", "Hardrock 100": "hardrock-100", "Burning River 100": "burning-river-100", "Run Rabbit Run 100": "run-rabbit-run-100", "Canyons 100M": "canyons-100", "Wasatch Front 100": "wasatch-100", "Leadville Trail 100": "leadville-100", "Superior 100": "superior-100", "Massanutten (MMT) 100": "massanutten-mountain-trails-100-mile-run-mmt-100", "Grindstone 100": "grindstone-100", "Eastern States 100": "eastern-states-100" };
+export const RATE_SLUGS = { "Western States 100": "western-states-100", "Hardrock 100": "hardrock-100", "Burning River 100": "burning-river-100", "Run Rabbit Run 100": "run-rabbit-run-100", "Canyons 100M": "canyons-100", "Wasatch Front 100": "wasatch-100", "Leadville Trail 100": "leadville-100", "Superior 100": "superior-100", "Massanutten (MMT) 100": "massanutten-mountain-trails-100-mile-run-mmt-100", "Grindstone 100": "grindstone-100", "Eastern States 100": "eastern-states-100", "Kodiak 100": "kodiak-100", "HURT 100": "hurt-100" };
 export function finishRates(csv = toolFile("100-mile-finish-rates-2026.csv")) {
   const [head, ...rows] = csv.trim().split(/\r?\n/).map((l) => l.split(","));
   return new Map(rows.map((c) => { const x = Object.fromEntries(head.map((k, i) => [k, c[i]])); return [RATE_SLUGS[x.race], { year: x.year, starters: Number(x.starters), finishers: Number(x.finishers), pct: Number(x.finish_rate_pct), climb: Number(x.climb_ft), url: x.source }]; }));
