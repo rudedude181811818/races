@@ -75,8 +75,8 @@ def pin(L,x,y,z,k,up,l1,l2):
     p=F.project(x,y,z,1.05)
     if not p or k<=0: return
     sx,sy=p[0],p[1]; h=up*out(k); L.d.line([sx,sy,sx,sy-h],fill=CREAM+(255,),width=4); L.d.ellipse([sx-9,sy-9,sx+9,sy+9],fill=ORANGE+(255,),outline=CREAM+(255,),width=3)
-    a=seg(k,.4,1); hw=font(40,100,700).getlength(l1)/2+50; L.t(min(max(sx,hw),W-hw),sy-h-(24 if not l2 else 92),l1,font(40,100,700),CREAM,a,'ms')
-    if l2: L.t(sx,sy-h-20,l2,font(80,88,850),ORANGE,a,'ms')
+    a=seg(k,.4,1); hw=font(40,100,700).getlength(l1)/2+SIDE; L.t(min(max(sx,hw),W-hw),sy-h-(24 if not l2 else 92),l1,font(40,100,700),CREAM,a,'ms')
+    if l2: hw=font(80,88,850).getlength(l2)/2+SIDE; L.t(min(max(sx,hw),W-hw),sy-h-20,l2,font(80,88,850),ORANGE,a,'ms')
 def wp(n): return int(F.m['marks'][WN.index(n)])
 def fits(s,z,w,g):
     """the font for a small line, shrunk until it stays off the edge"""

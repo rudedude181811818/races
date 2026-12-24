@@ -119,9 +119,10 @@ class Checker(unittest.TestCase):
         film = types.SimpleNamespace(Text=types.SimpleNamespace(t=None, num=None), CREAM=0)
         with mock.patch.dict(sys.modules, {"film": film}):
             import textcheck
-        self.assertEqual(textcheck.look([("a", (60, 300, 1040, 400)), ("b", (60, 1500, 950, 1530))]), [])
-        self.assertIn("Instagram's buttons", textcheck.look([("c", (60, 1200, 990, 1240))])[0])
-        self.assertIn("safe area", textcheck.look([("d", (60, 1590, 500, 1630))])[0])
+        self.assertEqual(textcheck.look([("a", (96, 300, 984, 400)), ("b", (96, 1500, 950, 1530))]), [])
+        self.assertIn("Instagram's buttons", textcheck.look([("c", (96, 1200, 990, 1240))])[0])
+        self.assertIn("safe area", textcheck.look([("d", (96, 1590, 500, 1630))])[0])
+        self.assertIn("safe area", textcheck.look([("e", (60, 300, 900, 400))])[0])  # too close to the side of a tall phone
 
 
 class Finished(unittest.TestCase):
