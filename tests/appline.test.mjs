@@ -71,7 +71,7 @@ const TAG = '<meta name="apple-itunes-app" content="app-id=6773119878, affiliate
 const WITH = { "the race list": "index.html", "a race guide": "bear-100/index.html", "a crew card": "bear-100/crew-card/index.html", "a distance list": "distance/50k/index.html", "a state list, also a small one": "state/ut/index.html",
   "entry dates": "registration-2027/index.html", "first 100s": "first-100-mile-races/index.html", "first 50Ks": "first-50k-races/index.html", "the planner": "planner/index.html", "the pace calculator": "100-mile-pace-calculator/index.html",
   "the first week tool": "first-week/index.html", "a how-to": "guides/how-to-run-downhill-in-an-ultra/index.html", "a race week kit": "guides/cactus-rose-100-race-week-kit/index.html", "a crew sheet": "guides/leadville-100-crew-sheet/index.html" };
-const WITHOUT = ["404.html", "help/index.html", "plan/index.html", "unsubscribed/index.html"]; // not found, refunds, the paid plan, goodbye
+const WITHOUT = ["404.html", "help/index.html", "plan/index.html", "plan/week/index.html", "unsubscribed/index.html"]; // not found, refunds, the paid plan and its Sunday question, goodbye
 test("Safari's install bar: which pages have it, which don't, once, in the head, and off with either switch", async () => {
   const without = [];
   for (const p of files(site.out)) if (p.endsWith(".html")) {
