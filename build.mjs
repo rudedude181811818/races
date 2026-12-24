@@ -13,6 +13,7 @@ import { cleanRace, sourceNote } from "./racetext.mjs";
 import { correct } from "./corrections.mjs";
 import { climb, climbWarnings, perMile } from "./climbing.mjs";
 import { oddsBlock } from "./lotteryodds.mjs";
+import { stretchBlock } from "./cutoffstretch.mjs";
 import { backupLine } from "./backup.mjs";
 import { fitTitle, fitDesc, guideTitle, guideDesc, realFaq, compareBlock, listDesc } from "./search.mjs";
 import { entryTablePage, hasEntryTable, entryEmbed, entryCsv, TABLE_PATH, EMBED_PATH, CSV_PATH } from "./entrytable.mjs";
@@ -574,7 +575,7 @@ ${answersBlock(r, { esc }, has)}
 ${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
 <p class="herolinks noprint">${sample ? `<a href="#plan">Your first two weeks of training, free</a>` : `${FIRST_WEEK.on ? `<a href="${esc(weekLink(BASE, r.slug, "guide_top"))}">Free first week of training</a> · ` : ""}<a href="#plan">See the race plan</a>`} · <a href="#pacing">Pace calculator</a> · <a href="#free-plan">Free 50K plan</a></p>
 </section>
-
+${((x) => (x ? `\n${x}` : ""))(stretchBlock(r, rows, { esc, name: shortName(r) }))}
 <h2>${esc(r.name)} at a glance</h2>
 ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>

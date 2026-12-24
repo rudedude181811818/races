@@ -27,6 +27,8 @@ const TITLES = {
   "wasatch-100": (y, r, rows) => isLottery(r) && hasCutoffs(rows) && `Wasatch 100 ${y}: Lottery Dates, Cutoffs, Aid Stations`,
   "gorge-waterfalls-100k": (y, r, rows) => hasCutoffs(rows) && hasCrew(rows) && `Gorge Waterfalls 100K ${y}: Cutoffs, Aid Stations, Crew`,
   "zion-100": (y, r, rows) => hasCrew(rows) && `Zion Ultras 100 Mile ${y}: Aid Stations, Crew and Pacers`,
+  // Job 1165, read Jan 21 2027: "brink 100 mile trail run" and "the brink 100" stood at 8 to 9 with nobody opening the page.
+  "brink-100": (y, r, rows) => hasCutoffs(rows) && hasCrew(rows) && `Brink 100 Mile Trail Run ${y}: Cutoffs, Aid Stations, Crew`,
 };
 
 /**

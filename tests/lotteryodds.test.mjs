@@ -61,7 +61,7 @@ test("entry dates page: the lotteries that close next, soonest first, none that 
 });
 test("the blister guide answers first and its three neighbours link to it", () => {
   const s = read(site.out, "guides/blisters-in-a-100-miler/index.html");
-  assert.ok(s.indexOf("Quick answers") < s.indexOf("Why blisters happen")); assert.match(s, /<title>Running Blisters: How to Treat and Prevent Them in an Ultra/);
+  assert.ok(s.indexOf("Quick answers") < s.indexOf("Why blisters happen")); assert.match(s, /<title>Marathon Blisters: How to Treat and Prevent Them/);
   for (const g of ["running-ultras-in-rain-and-mud", "how-to-choose-trail-shoes-for-ultras", "recovering-after-a-100-mile-race"]) assert.match(read(site.out, `guides/${g}/index.html`), /href="\/races\/guides\/blisters-in-a-100-miler\/"/, g);
 });
 test("Wasatch, Gorge and Zion descriptions use the race's own numbers and stay silent without them", () => {

@@ -1,18 +1,22 @@
 ---
-title: Ultra Race Lotteries and Qualifiers, Explained
+title: What Is an Ultra Lottery? Tickets and Qualifiers
 category: start
-description: Some of the most wanted ultras have far more applicants than spots. They use two tools to manage that: qualifiers and lotteries.
+description: An ultra lottery is a random draw for places in a race too many runners want. How tickets and qualifiers work, and what a skipped year does at three races.
 source: lotteries-and-qualifiers-draft.md
 published: 2026-12-18
+updated: 2026-12-24
+plan_before: What to do if you miss
+plan_line: A 50K with open entry is a good race to run while you wait for a draw. The 12-week plan builds toward a first one.
+app_lead: Training for a qualifier while you wait for a draw?
 ---
-Some of the most wanted ultras have far more applicants than spots. They use two tools to manage that: qualifiers and lotteries. Here is how both work and how to plan around them.
+**An ultra lottery is a random draw for places in an ultramarathon that more runners want than the race can take.** You apply during a set window, often after finishing a qualifying race. The race then draws names, and only the runners drawn can enter. At many races, every year you miss gives you more tickets for the next draw.
 
 ## The short version
 
 - A qualifier is a race you must finish, often under a set time, before you can apply.
-- A lottery is a random draw among everyone who applied and qualified.
+- A lottery is a random draw among everyone who applied and met the rules.
 - Many lotteries reward patience. Your odds improve each year you apply and miss.
-- Missing a year can reset your progress, so know the rules before you start.
+- What a skipped year does to your tickets differs from race to race. Three examples are below.
 - Always have a backup race with open registration.
 
 ## How qualifiers work
@@ -23,9 +27,18 @@ A qualifier does not get you in. It only earns you the right to apply.
 
 ## How lotteries work
 
-After the application window closes, the race draws names. Most big lotteries use a ticket system. A first-time applicant gets one ticket. Each year in a row that you apply and are not picked, you get more tickets, and at some races the count grows much faster than one per year. Long-time applicants can hold dozens or hundreds of times the chances of a newcomer.
+After the application window closes, the race draws names. Many big lotteries use tickets. Each time you apply and are not picked, you get more of them, and at some races the count doubles. Long-time applicants can hold hundreds of times the tickets of a newcomer.
 
-The catch is the streak. At many races you must qualify and apply every single year to keep your tickets. Skip one year and you may start again from one.
+| Race | How tickets grow | If you skip a year |
+|---|---|---|
+| [Western States 100](https://www.wser.org/lottery/) | 1 ticket the first time, then double after each miss: 2, 4, 8 | The race dropped its consecutive-year rule in 2021 |
+| [Hardrock 100](https://hardrock100.com/hardrock-lottery.php), never finished | Double for each year you were in the draw and did not start | Earlier years still count |
+| [Hardrock 100](https://hardrock100.com/hardrock-lottery.php), finished before | 1 for applying, 1 per finish, 1 per year you did not start since your last start | Earlier years still count |
+| [High Lonesome 100](https://www.highlonesome100.com/registration) | 2 tickets the first time, then double after each miss. Finishes, volunteering and trail work add more | Tickets reset after three years without applying |
+
+Read on the races' own pages in December 2026.
+
+**What are the odds with one ticket?** For the 2027 Western States draw, 11,618 runners held 118,618 tickets for 259 places. We estimate about a 1 in 410 chance with one ticket. The [Western States guide](/races/western-states-100/) has the table for every ticket count.
 
 Other races use different systems, such as points or tokens you collect by finishing races in the same series. The idea is the same: you earn chances over time.
 
@@ -39,6 +52,6 @@ Other races use different systems, such as points or tokens you collect by finis
 
 ## What to do if you miss
 
-Most applicants miss most years. Apply again, keep your streak alive and run something else. Our [100-mile races still open for 2027](/races/100-mile-races-still-open-2027/) page lists races you can enter right now.
+At the most wanted races, most applicants miss. Apply again when you can and run something else. Our [100-mile races still open for 2027](/races/100-mile-races-still-open-2027/) page lists races you can enter right now.
 
 Rules, ticket counts and qualifier lists change every year. Confirm everything on the race's official site before you plan a season around it.
