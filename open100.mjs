@@ -105,7 +105,7 @@ ${isU ? `<h2>The UTMB 2027 lottery dates</h2>
 <div class="card"><h3>${U.prereg2026}</h3><p>Runners who pre-registered for the 2026 UTMB, up 16% on 2025. Bib numbers are unchanged since 2006.</p></div>
 </div>
 <p class="note">Dates: ${uOff}. Entrant figure: ${uSrc}. We're independent and not affiliated with UTMB or any race.</p>
-<p class="noprint">Training for a 100 either way? Start with the <a href="${esc(planUrl("utmb_lottery_plan"))}" rel="noopener" target="_blank">free 100-mile training plan</a> and the <a href="${esc(crewUrl)}?utm_source=guides&amp;utm_medium=hub&amp;utm_content=utmb_lottery_crew" rel="noopener" target="_blank">free crew sheet</a>.</p>` : ""}
+<p class="noprint">Training for a 100 either way? Start with the <a href="${esc(planUrl)}">free 100-mile training plan</a> and the <a href="${esc(crewUrl)}?utm_source=guides&amp;utm_medium=hub&amp;utm_content=utmb_lottery_crew" rel="noopener" target="_blank">free crew sheet</a>.</p>` : ""}
 
 <h2 id="open">Open now: no lottery, no qualifier (${openFree.length})</h2>
 <p>Sign up today, first come. Many raise prices on set dates, listed in each row.</p>

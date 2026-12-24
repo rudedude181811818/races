@@ -28,7 +28,7 @@ export const SMART_BAR = { on: APP_LINE.on && process.env.SMART_BAR !== "off", c
 export const smartBar = ({ appId, pt }) => !SMART_BAR.on ? "" : `<meta name="apple-itunes-app" content="app-id=${appId}, affiliate-data=pt=${pt}&amp;ct=smartbanner&amp;mt=8">`;
 
 // "100 miles in January" (test 436): one line on every race guide while there is still time to join in. Gone by itself after the last day.
-export const JAN100 = { until: "2027-01-10", url: "https://100mile.ai-systems.cc/100-miles-in-january/?utm_source=races&utm_medium=guide&utm_campaign=jan100" };
+export const JAN100 = { until: "2027-01-10", url: "/races/100-miles-in-january/" };
 export const janLine = ({ esc, today }) => today > JAN100.until ? "" : `<p class="note noprint" style="margin-top:12px"><b>New Year:</b> run 100 miles in January. <a href="${esc(JAN100.url)}">Free day-by-day plan and tracker</a>, no sign-up.</p>`;
 
 // The words before the app's name on the pages most people opened (Dec 9 to 23 2026, db-2500-b): they say what THAT page is about and where the app takes over.

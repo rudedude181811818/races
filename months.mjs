@@ -111,7 +111,7 @@ ${coverage}
 <div class="cards">${glance.join("")}</div>
 ${open.length ? `<h2 id="open">How to enter the ${plural(open.length, "open race")}</h2>
 <div class="cards">${open.map((r) => { const s = reg(r).source_url || r.facts?.official_website || r.website; return `<div class="card"><h3><a href="${url(r)}">${esc(shortName(r))}</a></h3><p style="font-size:14px">${esc(entrySummary(r, 200))}${s ? ` <a href="${esc(s)}" rel="nofollow noopener" target="_blank">Official site</a>` : ""}</p></div>`; }).join("")}</div>` : ""}
-${planRaces.length ? `<p class="noprint" style="margin-top:20px"><b>Running a ${M} 50K?</b> Free 12-week plan dated to your race: ${planRaces.map((r) => `<a href="${esc(planUrl("month_page", r.edition_date, shortName(r)))}">${esc(shortName(r))}</a>`).join(", ")}.</p>` : ""}
+${planRaces.length ? `<p class="noprint" style="margin-top:20px"><b>Running a ${M} 50K?</b> Free 12-week plan dated to your race: ${planRaces.map((r) => `<a href="${esc(planUrl(r.edition_date, shortName(r)))}">${esc(shortName(r))}</a>`).join(", ")}.</p>` : ""}
 ${marathons.length ? `<p style="margin-top:20px"><b>Not ready for an ultra?</b> Shorter ${M} races we cover: ${marathons.map((r) => `<a href="${url(r)}">${esc(shortName(r))}</a> (${esc(short(r.edition_date))})`).join(", ")}.</p>` : ""}
 ${questions(faq)}
 <h2>Other months</h2>

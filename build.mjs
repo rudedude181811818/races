@@ -49,7 +49,7 @@ import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides, stageGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { raceDataPage, dataCsv, DATA_PATH, DATA_CSV } from "./racedata.mjs";
-import { toolPages, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
+import { toolPages, staticToolPages, janStub, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.mjs";
@@ -73,13 +73,14 @@ const APP_URL = `https://apps.apple.com/app/id${APP_ID}`;
 const APP_PT = "128939698";
 const appUrl = (ct) => `${APP_URL}?pt=${APP_PT}&ct=${encodeURIComponent(String(ct).slice(0, 40))}&mt=8`;
 const STORE_URL = "https://100milesupply.com/";
-const PLAN50K_URL = "https://100mile.ai-systems.cc/?utm_source=guides&utm_medium=race_guide&utm_content=pace_chart";
-// Free dated 12-week 50K plan (100mile.ai-systems.cc, test 72). Week 1 starts on the Monday 11 weeks before race week
+const PLAN50K_URL = `${BASE}${PLAN50K_PATH}`;
+// Free dated 12-week 50K plan (tools/static/50k-training-plan.html, on 100mile.ai-systems.cc until Dec 24 2026, test 72). Week 1 starts on the Monday 11 weeks before race week
 // (same maths as the plan site's plan.js), so a 50K on Sat Mar 27 / Sun Mar 28 2027 starts on Mon Jan 4 (New Year push, job 207).
-// The plan site reads ?race=YYYY-MM-DD (and ?for=<race name>) and ignores a date that is under 12 weeks away.
+// The plan page reads ?race=YYYY-MM-DD (and ?for=<race name>) and ignores a date that is under 12 weeks away.
 const PLAN_NY_RACE = "2027-03-27", PLAN_NY_UNTIL = "2027-01-05";
 const planStart = (iso) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) - 77); return d.toISOString().slice(0, 10); };
-const planUrl = (content, race, name) => `https://100mile.ai-systems.cc/?${race ? `race=${race}&` : ""}${name ? `for=${encodeURIComponent(name)}&` : ""}utm_source=guides&utm_medium=race_guide&utm_content=${content}`;
+// No utm tags on links inside our own site: they would hide where the visitor came from. The tracker stores the page a visitor clicked on.
+const planUrl = (race, name) => `${PLAN50K_URL}${race ? `?race=${race}${name ? `&for=${encodeURIComponent(name)}` : ""}` : ""}`;
 // A guide's own date works for the plan only when it is a confirmed date at least a full plan away.
 const planFits = (r, today) => !!(r.edition_date && !r.date_estimated && planStart(r.edition_date) >= today);
 // Race reports form on our own domain (share.mjs, job 191); guides pass ?race=<slug> so the race name is filled in.
@@ -494,8 +495,8 @@ function gapChart(rows) {
 
 const planLine = (r) => {
   const today = buildTime.slice(0, 10);
-  if (distGroup(r).slug === "50k" && planFits(r, today)) return `<p class="note noprint" style="margin-top:12px"><b>Training for ${esc(shortName(r))}?</b> <a href="${esc(planUrl("guide_dated", r.edition_date, shortName(r)))}">Get the free 12-week 50K plan dated to race day</a>: week 1 starts Monday, ${esc(fmtDate(planStart(r.edition_date)))}.</p>`;
-  if (today < PLAN_NY_UNTIL) return `<p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${esc(planUrl("guide_newyear", PLAN_NY_RACE))}">Start the free 12-week 50K plan on Monday, January 4</a>, ready for a 50K on March 27 or 28.</p>`;
+  if (distGroup(r).slug === "50k" && planFits(r, today)) return `<p class="note noprint" style="margin-top:12px"><b>Training for ${esc(shortName(r))}?</b> <a href="${esc(planUrl(r.edition_date, shortName(r)))}">Get the free 12-week 50K plan dated to race day</a>: week 1 starts Monday, ${esc(fmtDate(planStart(r.edition_date)))}.</p>`;
+  if (today < PLAN_NY_UNTIL) return `<p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${esc(planUrl(PLAN_NY_RACE))}">Start the free 12-week 50K plan on Monday, January 4</a>, ready for a 50K on March 27 or 28.</p>`;
   return `<p class="note noprint" style="margin-top:12px"><b>First ultra?</b> <a href="${PLAN50K_URL}">Get the free dated 12-week 50K plan</a>.</p>`;
 };
 // What the free plan box on a guide offers: this race's own dated plan (50Ks), a first 50K after a marathon or on the way to a longer race, or the plain box.
@@ -812,6 +813,8 @@ ${withStates ? [...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) 
 <a class="chip" href="${BASE}${DATA_PATH}"><b>Race data (CSV)</b></a>
 <a class="chip" href="${BASE}/first-100-mile-races/"><b>Best first 100-milers</b></a>
 <a class="chip" href="${esc(SCORE_URL)}"><b>${SCORE_TEXT}</b></a>
+<a class="chip" href="${BASE}${JAN_PATH}"><b>100 miles in January</b></a>
+<a class="chip" href="${PLAN50K_URL}"><b>12-week 50K plan</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
 ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free first week of training</b></a>\n` : ""}<a class="chip" href="${PACE100_URL}"><b>100-mile pace calculator</b></a>
 <a class="chip" href="${BASE}${START_TOOL_PATH}"><b>When to start training for a 100</b></a>
@@ -872,7 +875,7 @@ urls.push(`${ORIGIN}${BASE}/first-100-mile-races/`);
 const open100 = open100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows });
 if (open100) { writeDir(`${BASE}${OPEN100_PATH.slice(0, -1)}`, open100); urls.push(`${ORIGIN}${BASE}${OPEN100_PATH}`); }
 // Same page for runners in the UTMB 2027 lottery (results Feb 2 2027): open100.mjs "utmb" variant, test 165.
-const utmb100 = open100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewUrl: CREW_URL, planUrl: (c) => planUrl(c) }, "utmb");
+const utmb100 = open100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewUrl: CREW_URL, planUrl: `${BASE}${GUIDES_PATH}first-100-mile-training-plan/` }, "utmb");
 if (utmb100) { writeDir(`${BASE}${UTMB100_PATH.slice(0, -1)}`, utmb100); urls.push(`${ORIGIN}${BASE}${UTMB100_PATH}`); }
 
 // "Best first 50-mile races" ranking hub, with 100Ks as the next step (first50.mjs).
@@ -910,7 +913,9 @@ write(`${BASE}${DATA_CSV}`, dataCsv(races, tableHelp));
 
 // Runner tools (toolpages.mjs, tools/*.html): pace calculator, training start dates, finish rates with two CSV files.
 for (const c of [...clashes(races, aidRows), ...dateClashes(races), ...emailClash(), ...(process.env.CHECK_COPIES === "true" ? await outsideClashes(races, aidRows) : [])]) console.log(`::warning::Two of our pages disagree. ${c.replace(/\s+/g, " ")}`);
-for (const t of toolPages(races, { BASE, ORIGIN, esc, page, planBox, shortName, buildTime, has: (p) => urls.includes(`${ORIGIN}${BASE}${p}`) || p === GUIDES_PATH || HOWTO.some((g) => p === `${GUIDES_PATH}${g.slug}/`) || TOOLS.some(([t]) => p === t) })) { writeDir(`${BASE}${t.path.slice(0, -1)}`, t.html); urls.push(`${ORIGIN}${BASE}${t.path}`); }
+const inBuild = (p) => p === "/legal/" || p === "/help/" || urls.includes(`${ORIGIN}${BASE}${p}`) || p === GUIDES_PATH || HOWTO.some((g) => p === `${GUIDES_PATH}${g.slug}/`) || [...TOOLS, ...STATIC_TOOLS].some(([t]) => p === t);
+for (const t of [...toolPages(races, { BASE, ORIGIN, esc, page, planBox, shortName, buildTime, has: inBuild }), ...staticToolPages({ buildTime, has: inBuild })]) { writeDir(`${BASE}${t.path.slice(0, -1)}`, t.html); urls.push(`${ORIGIN}${BASE}${t.path}`); }
+write(`${BASE}/jan/index.html`, janStub()); write(`${BASE}/jan.html`, janStub());
 for (const [path, f] of TOOL_FILES) write(`${BASE}${path}`, toolFile(f));
 
 // Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.

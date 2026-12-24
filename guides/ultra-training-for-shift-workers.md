@@ -21,7 +21,7 @@ You can still train for an ultra. You need a plan built around your sleep and yo
 - Grow your long run in small steps. A big jump in one run is where injury risk goes up.
 - If you are too sleepy to drive, you are too sleepy to train.
 
-Want this for your own shifts? Our [free shift planner](https://100mile.ai-systems.cc/shift-work-running-plan/) puts four weeks of runs around them.
+Want this for your own shifts? Our [free shift planner](https://100milesupply.com/races/shift-work-running-plan/) puts four weeks of runs around them.
 
 ## Sleep comes before miles
 
