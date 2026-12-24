@@ -80,7 +80,14 @@ for (const size of Object.keys(SIZES)) {
     await page.goto(`${origin}bear-100/`);
     await page.fill("#goal", "70:00"); await page.click("#calc");
     assert.match(await page.innerText("#calc-out"), /misses by/); await look("pace calculator, too slow");
-    await page.fill("#goal", "soon"); await page.click("#calc"); await look("pace calculator, not a time");
+    const box = page.locator("#calc-out + .card"), sent = [];
+    page.on("request", (r) => { if (r.url().includes("route=subscribe") && r.method() === "POST") sent.push(r.postDataJSON()); });
+    await page.fill("#goal", "soon"); await page.click("#calc"); await look("pace calculator, not a time"); assert.equal(await box.isVisible(), false, "no chart, no box to keep it");
+    await page.fill("#goal", "30:30"); await page.click("#calc"); assert.equal(await box.locator("button").innerText(), "Email me my 30:30 chart");
+    assert.match(await box.locator("a").getAttribute("href"), /^\/races\/planner\/\?race=bear-100&goal=30:30&fade=\d+$/);
+    await box.locator("input").fill("runner@example.com"); await box.locator("button").click(); await box.getByText(/^Sent!/).waitFor(); await look("chart asked for");
+    assert.equal(sent.length, 1); assert.equal(sent[0].slug, "bear-100"); assert.equal(sent[0].goal, 1830); assert.equal(typeof sent[0].fade, "number");
+    await page.reload();
     const form = page.locator("form[data-signup]").first();
     await form.locator("input").fill("runner@example.com"); await form.locator("button").click();
     await page.waitForSelector("[data-plan-offer]"); await look("signup sent");
