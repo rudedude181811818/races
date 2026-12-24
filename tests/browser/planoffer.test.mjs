@@ -13,7 +13,7 @@ import "../../assets/planmaker.js";
 const M = globalThis.PlanMaker, F = globalThis.FirstWeek, NOW = "2027-05-01T12:00:00Z", TYPES = { ".css": "text/css", ".js": "text/javascript", ".html": "text/html" };
 let site, server, origin, browser;
 before(async () => {
-  site = await build({ ...crowd(), offers: { plan: { link: "https://buy.example/plan", price: "$39", maker: 3, app_bonus: "A made-up bonus" }, kit: { link: "https://buy.example/kit", price: "$19" } } }, { env: { BUILD_TIME: NOW } }); assert.equal(site.code, 0, site.log);
+  site = await build({ ...crowd(), offers: { plan: { link: "https://buy.example/plan", price: "$39", maker: 4, app_bonus: "A made-up bonus" }, kit: { link: "https://buy.example/kit", price: "$19" } } }, { env: { BUILD_TIME: NOW } }); assert.equal(site.code, 0, site.log);
   server = createServer((q, r) => { const p = new URL(q.url, "http://x").pathname.replace(/^\/races\//, ""), f = join(site.out, p === "" || p.endsWith("/") ? `${p}index.html` : p); if (!existsSync(f)) return r.writeHead(404).end(); r.writeHead(200, { "content-type": TYPES[extname(f)] || "application/octet-stream" }).end(readFileSync(f)); });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok)); origin = `http://127.0.0.1:${server.address().port}/races/`;
   browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ["--no-sandbox"] } : { channel: "chrome" });
@@ -36,6 +36,10 @@ for (const [size, w, h] of [["phone", 390, 844], ["laptop", 1366, 768]]) test(`f
   const href = await page.getAttribute("#yp-buy a.btn", "href"), ref = new URL(href).searchParams.get("client_reference_id"); assert.ok(href.startsWith("https://buy.example/plan?")); assert.match(ref, /^bear-100_m40_l15_g1980_w\d\d$/); assert.match(await page.innerText("#yp-buy"), /\$39[\s\S]*day by day|day by day[\s\S]*\$39/);
   // Not sold: too soon, hurt. Not a number: said so, nothing sold.
   await type("miles", "12"); assert.match(await page.innerText("#yp-out"), /too soon/); assert.equal(await page.locator("#yp-buy").count(), 0); await look("too soon");
+  // One or two miles short: the page says the number, the number is right, and typing it gives the plan. The same in kilometres.
+  await page.clock.setFixedTime(new Date(`${F.add(JSON.parse(await page.textContent("#yp-data")).race.date, -54)}T12:00:00Z`)); await type("miles", "46"); assert.match(await page.innerText("#yp-out"), /at least 9 weeks[\s\S]*8 are left/); await look("close");
+  const near = /starts at (\d+) miles/.exec(await page.innerText("#yp-near"))[1]; await type("miles", String(near - 1)); assert.equal(await page.locator("#yp-buy").count(), 0); await type("miles", near); assert.equal(await page.locator("#yp-buy").count(), 1);
+  await page.selectOption("#yp-unit", "km"); await type("long", "24"); await type("miles", "73"); const metric = /starts at (\d+) km/.exec(await page.innerText("#yp-near"))[1]; await type("miles", metric); assert.equal(await page.locator("#yp-buy").count(), 1); await page.selectOption("#yp-unit", "mi"); await type("long", "15"); await page.clock.setFixedTime(new Date(NOW));
   await type("miles", "40"); await page.selectOption("#yp-hurt", "1"); await page.waitForTimeout(420); assert.match(await page.innerText("#yp-out"), /looked at first/); assert.equal(await page.locator("#yp-buy").count(), 0); await page.selectOption("#yp-hurt", "0");
   // One real week from later is the week the plan holds. Another race too close is refused, one that fits travels in the link. Kilometres in, kilometres out.
   const own = M.make(JSON.parse(await page.textContent("#yp-data")).race, M.fromRef(ref).runner, { today: NOW.slice(0, 10), weeks: M.fromRef(ref).runner.weeks }), one = M.sample(own); assert.match(await page.innerText("#yp-later"), new RegExp(`week ${one.n} of ${own.weeks.length}`)); assert.deepEqual(await page.$$eval("#yp-later ~ .week li[data-d]", (a) => a.slice(0, 7).map((x) => x.getAttribute("data-d"))), one.days);

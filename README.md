@@ -91,6 +91,11 @@ near the top of a guide when the race is too near for any plan (`planSells()`), 
 What a visitor typed stays in the tab (`sessionStorage`, `yp:<slug>`); nothing is sent.
 **Help and refunds:** `/races/help/` (`assets/help.js`) posts to races-engine `route=contact`. The message is saved in `races_contact`, whose trigger makes a to-do and a phone alert. No system reads support@100milesupply.com, so refund lines lead to the form first.
 
+## Keep this chart
+
+Under the pace calculator of a guide, `assets/race.js` adds a box: the chart on screen by email (`goal` in minutes and `fade` in percent go to races-engine `route=subscribe`, races-mail writes the chart) or as a crew sheet to print.
+No box without a station list, without a time, or for a race through a clock change (`shift`). Sign-ups from it are counted as `chart:<slug>`, the other form as `race:<slug>`.
+
 ## What search results show
 
 `search.mjs` works out titles, descriptions and the tables on `/races/distance/` and `/races/state/` from the race data. A guide whose stored title only says "X Race Guide"
