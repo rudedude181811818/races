@@ -26,7 +26,7 @@
     return "Saved.";
   }
   function stopBox() {
-    return '<p class="note" id="wk-stop">' + (S.stopped ? 'The Sunday emails are off. <button class="btn ghost" type="button" id="wk-on">Turn them on again</button>' : 'Don\'t want these on Sundays? <button class="btn ghost" type="button" id="wk-off">Stop the Sunday emails</button>') + "</p>";
+    return '<p class="note" id="wk-stop">' + (S.stopped ? 'The Sunday emails are off. <button class="btn ghost" type="button" id="wk-on">Turn them on again</button>' : 'Don\'t want these on Sundays? <button class="btn ghost" type="button" id="wk-off">Stop the Sunday emails</button>') + '</p><p class="note" id="wk-stop-say" role="status"></p>';
   }
   function draw() {
     var a = S.answer, paused = S.kind === "paused", stop = Q.get("stop") === "1", tap = Q.get("r"), f = Q.get("f"), html = "";
@@ -56,7 +56,7 @@
     }).catch(function () { busy = false; say("That didn't save. Please check your connection and try again."); });
   }
   function wire() {
-    var el = function (id) { return document.getElementById(id); }, note = function (x) { var n = el("wk-say") || el("wk-stop"); n.textContent = x; };
+    var el = function (id) { return document.getElementById(id); }, note = function (x) { var n = el("wk-say") || el("wk-stop-say"); n.textContent = x; }; // never into #wk-stop: that would wipe the button he has to press again
     if (el("wk-off")) el("wk-off").addEventListener("click", function () { send({ do: "stop" }, note); });
     if (el("wk-on")) el("wk-on").addEventListener("click", function () { send({ do: "start" }, note); });
     if (el("wk-form")) el("wk-form").addEventListener("submit", function (e) {
