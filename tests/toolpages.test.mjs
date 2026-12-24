@@ -1,7 +1,7 @@
-// The three runner tools (toolpages.mjs): start dates follow the race data, and links to guides that are not built become text.
+// The runner tools (toolpages.mjs): start dates follow the race data, and links to guides that are not built become text.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { planStart, SCORE_URL, startRaces, TOOLS, TOOL_FILES, toolFile } from "../toolpages.mjs";
+import { planStart, SCORE_URL, startRaces, STATIC_TOOLS, TOOLS, TOOL_ASSETS, TOOL_FILES, toolFile } from "../toolpages.mjs";
 import { build, has, read } from "./helpers.mjs";
 import { fixture } from "./fixtures/export.mjs";
 
@@ -38,4 +38,22 @@ test("HURT 100 by year: the download, the table and the script on the page hold 
   const sum = (i) => rows.reduce((n, r) => n + Number(r[i]), 0);
   assert.equal(rows.length, 25); assert.ok(page.includes(`${sum(2).toLocaleString("en-US")} of ${sum(1).toLocaleString("en-US")} starters`));
   for (const [y, s, f, p] of rows) { assert.equal(p, ((f / s) * 100).toFixed(1), y); assert.ok(page.includes(`<tr><td>${y}</td><td>${s}</td><td>${f}</td><td>${p}%</td></tr>`), y); assert.ok(page.includes(`[${y},${s},${f}]`), y); }
+});
+test("the four finished tools are built, dated, linked and in the sitemap, and /jan leads to the January page", () => {
+  const map = read(now.out, "sitemap.xml"), guides = read(now.out, "guides/index.html"), front = read(now.out, "index.html");
+  for (const [p] of STATIC_TOOLS) {
+    const s = read(now.out, `${p.slice(1)}index.html`);
+    assert.ok(s.includes(`<link rel="canonical" href="https://100milesupply.com/races${p}">`), p); assert.ok(map.includes(`/races${p}</loc>`), p); assert.ok(guides.includes(`href="/races${p}"`), p);
+    assert.equal((s.match(/<h1/g) || []).length, 1, p); assert.ok(has(now.out, `${p.slice(1, -1)}.html`), `${p} without its slash`);
+    assert.match(s, /<a href="\/races\/legal\/">Privacy<\/a>|\/races\/legal\//, p);
+    for (const [, f] of s.matchAll(/\/races\/assets\/(tool-[\w-]+\.js)/g)) { assert.ok(TOOL_ASSETS.includes(f), f); assert.ok(has(now.out, `assets/${f}`), f); }
+    assert.doesNotMatch(s, /\?v=2026-12-24/, `${p}: the build's own day, not the day the file was made`);
+  }
+  for (const p of ["100-miles-in-january", "50k-training-plan"]) assert.ok(front.includes(`href="/races/${p}/"`), p);
+  for (const f of ["jan.html", "jan/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/100-miles-in-january\/"/); assert.match(s, /\+location\.hash/); }
+  assert.ok(!map.includes("/races/jan</loc>") && !map.includes("/races/jan/</loc>"));
+});
+test("plan links stay on this site, with the race day and its name, and no utm tags", () => {
+  const s = read(now.out, "soon-50k/index.html") + read(now.out, "bear-100/index.html"), links = [...s.matchAll(/href="(\/races\/50k-training-plan\/[^"]*)"/g)].map((m) => m[1]);
+  assert.ok(links.length); for (const l of links) assert.match(l, /^\/races\/50k-training-plan\/(\?race=\d{4}-\d\d-\d\d(&amp;for=[^&]+)?)?$/);
 });

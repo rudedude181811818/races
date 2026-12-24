@@ -3,15 +3,28 @@
 // after "<!-- body -->" and its scripts after "<!-- scripts -->". Header, footer, plan box and counter come from build.mjs.
 // The race list and table of the start-date tool are filled in from the export ({{races}}, {{rows}}), so a moved race day moves here too.
 import { readFileSync } from "node:fs";
+import { APP_LINE, SMART_BAR } from "./appline.mjs";
 
 export const PACE_TOOL_PATH = "/100-mile-pace-calculator/", START_TOOL_PATH = "/when-to-start-training-for-a-100-miler/", FINISH_RATES_PATH = "/100-mile-race-finish-rates/";
 /** Address and link text, for the hub and the guides page. */
 export const TOOLS = [[PACE_TOOL_PATH, "100-mile pace calculator"], [START_TOOL_PATH, "When to start training for a 100"], [FINISH_RATES_PATH, "How many people finish a 100?"]];
-/** Free score that lives on 100mile.ai-systems.cc, not a page of this site: linked from the hub and the guides page, never copied here. */
-export const SCORE_URL = "https://100mile.ai-systems.cc/how-far-can-i-run/?utm_source=guides&utm_medium=tool", SCORE_TEXT = "How far could you run today?";
-export const TOOL_ASSETS = ["tool-pace.js", "tool-race-data.js"];
+export const SCORE_URL = "/races/how-far-can-i-run/", SCORE_TEXT = "How far could you run today?";
+// Four more tools moved here on Dec 24 2026 (job 1238). They are finished pages (tools/static/<slug>.html, with their own header and footer) and go out as they are:
+// only the date behind ?v= is new at each build, and a link to a page that is not in this build becomes plain text. The switches of appline.mjs work here too.
+export const PLAN50K_PATH = "/50k-training-plan/", JAN_PATH = "/100-miles-in-january/", SHIFT_PATH = "/shift-work-running-plan/";
+export const STATIC_TOOLS = [[PLAN50K_PATH, "12-week 50K training plan"], [JAN_PATH, "100 miles in January: plan and printable tracker"], [SHIFT_PATH, "Running plan around your shifts"], [SCORE_URL.slice("/races".length), SCORE_TEXT]];
+export const staticToolPages = (h) => STATIC_TOOLS.map(([path]) => ({ path, html: toolFile(`static${path.slice(0, -1)}.html`)
+  .replace(/(\/races\/assets\/[\w.-]+\?v=)[\d-]+/g, `$1${h.buildTime.slice(0, 10)}`)
+  .replace(/<meta name="apple-itunes-app"[^>]*>\n?/, (m) => SMART_BAR.on ? m : "").replace(/<p class="appline[\s\S]*?<\/p>\n?/g, (m) => APP_LINE.on ? m : "")
+  .replace(/<main[\s\S]*<\/main>/, (m) => liveLinks(m, h.has)) }));
+/** /races/jan, printed on the charts and share cards: a short way to the January page, kept out of Google. */
+export const janStub = () => toolFile("static/jan.html");
+export const TOOL_ASSETS = ["tool-pace.js", "tool-race-data.js", "tool-january.js", "tool-50k-plan.js", "tool-score.js", "tool-shift.js"];
 export const TOOL_FILES = ["100-mile-finish-rates-2026.csv", "western-states-finish-rates.csv", "hurt-100-finish-rates.csv"].map((f) => [`${FINISH_RATES_PATH}${f}`, f]);
 export const toolFile = (f) => readFileSync(new URL(`./tools/${f}`, import.meta.url), "utf8");
+
+/** A link to a page that is not in this build becomes its text. */
+const liveLinks = (html, has) => html.replace(/<a href="\/races(\/[^"?#]*)"[^>]*>([\s\S]*?)<\/a>/g, (a, p, text) => p === "/" || /\.csv$/.test(p) || has(p) ? a : text);
 
 const CSS = `.tool{--card:#141414;--ink:#f5f5f5;--soft:#a3a3a3;--line:#262626;--brown:#d4d4d4;--sage:#92be2b;--orange:#92be2b;--orange-ink:#0a0a0a;--rest:#262626;--paper:#0a0a0a}
 .tool [hidden]{display:none!important}.tool .wrap{padding:0;max-width:none}.tool section{padding:10px 0 6px}.tool .hero{padding:4px 0 4px;display:block}.tool h2{margin:26px 0 12px}.tool .card h2,.tool .card h3{margin-top:0}.tool .card p{margin:0 0 12px}.tool .lead{font-size:18px;color:var(--soft);max-width:680px}
@@ -53,7 +66,7 @@ export function toolPages(races, h) {
     const [, front, head, main, scripts] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*?)<!-- body -->\n([\s\S]*?)<!-- scripts -->\n([\s\S]*)$/);
     const meta = Object.fromEntries(front.split("\n").map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1).trim()]));
     const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => data[k]);
-    const linked = fill(main).replace(/<a href="\/races(\/[^"?#]*)"[^>]*>([\s\S]*?)<\/a>/g, (a, p, text) => p === "/" || /\.csv$/.test(p) || has(p) ? a : text);
+    const linked = liveLinks(fill(main), has);
     return { path, html: page({
       title: meta.title, description: meta.description, path: `${BASE}${path}`, plan: false, extraHead: `<style>\n${CSS}\n</style>\n${head.trim()}`,
       jsonld: [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [

@@ -102,6 +102,6 @@ test("the California list names the app once, after its table", async () => {
   assert.equal(h.match(LINE)?.length, 1); assert.ok(h.lastIndexOf("</table>") < at && at < h.indexOf("<h2>More lists and tools</h2>")); assert.ok(words(h).includes(stateLead("CA", "California"))); assert.match(h, /ct=races-hub&amp;mt=8/);
 });
 test("the January line is on every race guide until Jan 10 and gone the day after", async () => {
-  assert.match(get("bear-100/index.html"), /<a href="https:\/\/100mile\.ai-systems\.cc\/100-miles-in-january\/\?utm_source=races&amp;utm_medium=guide&amp;utm_campaign=jan100">/);
-  for (const [day, there] of [["2027-01-10", true], ["2027-01-11", false]]) { const b = await build(crowd(), { env: { BUILD_TIME: `${day}T15:00:00Z` } }); assert.equal(b.code, 0, b.log); assert.equal(read(b.out, "bear-100/index.html").includes("100-miles-in-january"), there, day); }
+  assert.match(get("bear-100/index.html"), /<a href="\/races\/100-miles-in-january\/">Free day-by-day plan/);
+  for (const [day, there] of [["2027-01-10", true], ["2027-01-11", false]]) { const b = await build(crowd(), { env: { BUILD_TIME: `${day}T15:00:00Z` } }); assert.equal(b.code, 0, b.log); assert.equal(read(b.out, "bear-100/index.html").includes("<b>New Year:</b> run 100 miles in January"), there, day); }
 });

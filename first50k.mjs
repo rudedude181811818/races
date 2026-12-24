@@ -117,10 +117,10 @@ export function first50kPage(races, h) {
   // Lists each 50K in our guides whose confirmed date is still a full plan away, with its own week-1 date.
   const today = buildTime.slice(0, 10), ny = plan && today < plan.nyUntil;
   const fits = plan ? pool.filter((r) => plan.fits(r, today)).sort((a, b) => a.edition_date.localeCompare(b.edition_date)) : [];
-  const fitsTxt = fits.map((r) => `<a href="${esc(plan.url("hub_race", r.edition_date, shortName(r)))}">${esc(shortName(r))}</a> (${esc(fmtDate(r.edition_date))}${regType(r) === "full" ? ", sold out" : regType(r) === "closed" ? ", entry closed" : ""}): start ${esc(fmtDate(plan.start(r.edition_date)))}`).join(" · ");
+  const fitsTxt = fits.map((r) => `<a href="${esc(plan.url(r.edition_date, shortName(r)))}">${esc(shortName(r))}</a> (${esc(fmtDate(r.edition_date))}${regType(r) === "full" ? ", sold out" : regType(r) === "closed" ? ", entry closed" : ""}): start ${esc(fmtDate(plan.start(r.edition_date)))}`).join(" · ");
   const planBox = !plan ? "" : `<div class="card nyplan noprint" id="plan"><h2 style="margin-top:0">${ny ? "New Year start: Monday, January 4" : "Free 12-week plan, dated to your race"}</h2>
 <p>Our free first-50K plan puts every run on a real date, with easy weeks, a taper and a calendar file for your phone. ${ny ? "Start on the first Monday of 2027 and you are ready for a 50K on Saturday, March 27 or Sunday, March 28. Racing later? Start one week later for each week your race is later." : "Pick your race day and week 1 is counted back from it."}</p>
-<a class="btn" href="${esc(ny ? plan.url("hub_newyear", plan.nyRace) : plan.url("hub_plan"))}">${ny ? "Start Jan 4: get the free plan" : "Get the free dated plan"}</a>
+<a class="btn" href="${esc(ny ? plan.url(plan.nyRace) : plan.url())}">${ny ? "Start Jan 4: get the free plan" : "Get the free dated plan"}</a>
 ${fits.length ? `<p class="note" style="margin-top:12px"><b>Plan start dates for 50Ks in our guides:</b> ${fitsTxt}</p>` : ""}</div>`;
   const faq = [
     { q: "What is the best first 50K in the US?", a: `Of the ${n} US 50K races in our guides, the friendliest for a first ultra by our scoring${ranked.some((s) => isOver(s.r)) ? ", of those still ahead," : ""} are ${names(ranked.slice(0, 3))}. ${shortName(ranked[0].r)} scores best: ${ranked[0].pros.slice(0, 2).join("; ").toLowerCase()}.` },
