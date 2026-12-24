@@ -96,6 +96,12 @@ What a visitor typed stays in the tab (`sessionStorage`, `yp:<slug>`); nothing i
 Under the pace calculator of a guide, `assets/race.js` adds a box: the chart on screen by email (`goal` in minutes and `fade` in percent go to races-engine `route=subscribe`, races-mail writes the chart) or as a crew sheet to print.
 No box without a station list, without a time, or for a race through a clock change (`shift`). Sign-ups from it are counted as `chart:<slug>`, the other form as `race:<slug>`.
 
+## The day a page changed
+
+`pagedates.mjs` compares the words of every page with the live site (`LAST_SITE`, saved by the workflow) and gives `sitemap.xml` the day they last changed:
+20 new words or more count, today's date and a new line on 25 pages at once don't. The same list goes to IndexNow (`changed` in `manifest.json`).
+Google still picks its own moment: a page that matters this week needs "Request indexing" in Search Console as well.
+
 ## What search results show
 
 `search.mjs` works out titles, descriptions and the tables on `/races/distance/` and `/races/state/` from the race data. A guide whose stored title only says "X Race Guide"

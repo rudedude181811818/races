@@ -44,9 +44,11 @@ jobs:
           for i in 1 2 3; do rc=0; git ls-remote --exit-code "$REPO" refs/heads/gh-pages >/dev/null || rc=$?; case $rc in 0|2) break;; esac; sleep 10; done
           if [ "$rc" = 2 ]; then echo "manifest=none" >> "$GITHUB_OUTPUT"; echo "No gh-pages branch: first publish"; exit 0; fi
           [ "$rc" = 0 ] || { echo "::error::Could not read gh-pages, so nothing is published"; exit 1; }
-          git clone -q --depth 1 --filter=blob:none --no-checkout --branch gh-pages "$REPO" "$RUNNER_TEMP/last"
+          git clone -q --depth 1 --no-checkout --branch gh-pages "$REPO" "$RUNNER_TEMP/last"
           git -C "$RUNNER_TEMP/last" ls-tree -r -z --name-only HEAD > "$RUNNER_TEMP/last-files"
           echo "files=$RUNNER_TEMP/last-files" >> "$GITHUB_OUTPUT"
+          # The live pages, so the sitemap can say which ones really changed (pagedates.mjs). Without them the build still runs, with the old dates.
+          if git -C "$RUNNER_TEMP/last" checkout -q HEAD -- '*.html' sitemap.xml manifest.json; then echo "site=$RUNNER_TEMP/last" >> "$GITHUB_OUTPUT"; else echo "::warning::The live pages could not be read, so the sitemap uses the day of the race data"; fi
           if ! git -C "$RUNNER_TEMP/last" show HEAD:manifest.json > "$RUNNER_TEMP/last-manifest.json" || ! node -e 'if (!JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).races.length) throw 0' "$RUNNER_TEMP/last-manifest.json" 2>/dev/null; then
             if [ "$ALLOW_SMALLER" = true ]; then echo "manifest=none" >> "$GITHUB_OUTPUT"; echo "::warning::The live race list cannot be read; publishing anyway, as asked"; exit 0; fi
             echo "::error::The live race list (manifest.json on gh-pages) cannot be read, so nothing is published. Run this workflow by hand with allow_smaller ticked to repair it"; exit 1
@@ -71,6 +73,7 @@ jobs:
         if: steps.join.outputs.build == 'true'
         env:
           LAST_MANIFEST: ${{ steps.last.outputs.manifest }}
+          LAST_SITE: ${{ steps.last.outputs.site }}
           ALLOW_SMALLER: ${{ inputs.allow_smaller || false }}
           CHECK_COPIES: "true" # agree.mjs also reads our two race lists on 100mile.ai-systems.cc and warns when they differ
         run: BUILD_SHA=$(git rev-parse HEAD) node build.mjs

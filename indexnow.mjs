@@ -1,4 +1,4 @@
-// Tells Bing/IndexNow about race pages published or updated in the last 26 hours (the "every 3h"
+// Tells Bing/IndexNow about the pages whose words changed in this build, and about race pages published or updated in the last 26 hours (the "every 3h"
 // cron really fires every ~16-20h, so a 6h window missed most edits), plus the hub pages that list them,
 // plus the 2027 registration calendar and the first-100 / first-50K rankings (they list every race), but only once 100milesupply.com/races is actually serving this site (proxy live).
 // Runs after the site is published, so it never reads the database again (everything it needs is in the manifest.json and sitemap.xml
@@ -11,9 +11,10 @@ const HUBS = ["", "registration-2027/", "100-mile-races-still-open-2027/", "entr
 export function changedUrls(manifest, locs, now = Date.now()) {
   const since = now - 26 * 3600 * 1000, isNew = (t) => Date.parse(t || 0) > since;
   const fresh = (manifest.races || []).filter((r) => isNew(r.published_at) || isNew(r.updated_at)).map((r) => `${SITE}/${r.slug}/`);
-  if (!fresh.length) return [];
+  const words = manifest.changed || []; // pages whose words this build changed, also when the race row did not (pagedates.mjs)
+  if (!fresh.length) return words.filter((u) => locs.includes(u));
   const lists = locs.filter((u) => /\/races\/(?:distance\/|state\/|ultramarathon)/.test(u)); // they list the changed races
-  return [...new Set([...HUBS.map((h) => `${SITE}/${h}`), ...fresh, ...lists])].filter((u) => locs.includes(u));
+  return [...new Set([...HUBS.map((h) => `${SITE}/${h}`), ...fresh, ...lists, ...words])].filter((u) => locs.includes(u));
 }
 
 async function ping() {

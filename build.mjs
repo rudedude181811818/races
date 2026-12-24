@@ -53,6 +53,7 @@ import { toolPages, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FI
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.mjs";
+import { pageDates } from "./pagedates.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
 import { appLine, hubStart, smartBar, janLine, raceLead, stateLead, HUB_APP, APP_LINE, APP_FACT } from "./appline.mjs";
@@ -406,6 +407,16 @@ function startClock(s) {
   if (ap === "a" && h === 12) h = 0;
   return `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
 }
+/** The day the time limit runs out, for search data. No start time or limit: unknown, so left out. */
+function endDate(r) {
+  const clock = startClock(r.facts.start_time), h = Number(r.facts.time_limit_hours);
+  return clock && h > 0 ? new Date(Date.parse(`${r.edition_date}T${clock}:00Z`) + h * 36e5).toISOString().slice(0, 10) : "";
+}
+/** One plain sentence about the race for search data. Day and place have their own fields there. */
+function eventText(r) {
+  const f = r.facts, has = [f.elevation_gain_ft && `${num(f.elevation_gain_ft)} ft of climbing`, f.time_limit_hours && `a ${f.time_limit_hours}-hour time limit`].filter(Boolean);
+  return `${f.distance_label || (f.distance_mi ? `${f.distance_mi} mile` : "Running")} race${has.length ? ` with ${has.join(" and ")}` : ""}.`;
+}
 function crewSheetLink(r, rows) {
   const key = CREW_KEYS[r.slug];
   if (key) return { url: `${CREW_URL}?race=${key}&${crewUtm("crew_sheet")}`, prefilled: true };
@@ -560,6 +571,7 @@ function racePage(r0, all) {
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };
   const eventLd = r.edition_date && !r.date_estimated ? [{
     "@context": "https://schema.org", "@type": "SportsEvent", name: f.official_name || r.name, startDate: r.edition_date, sport: "Running",
+    ...(endDate(r) ? { endDate: endDate(r) } : {}), description: eventText(r), image: [`${ORIGIN}${BASE}/pins/${r.slug}.png`],
     eventStatus: "https://schema.org/EventScheduled", url: r.website,
     location: { "@type": "Place", name: place(r), address: { "@type": "PostalAddress", addressLocality: r.city, addressRegion: r.state, addressCountry: "US" } },
   }] : [];
@@ -977,11 +989,13 @@ for (const [path, to] of [[OPEN100_PATH, "/registration-2027"], [UTMB100_PATH, "
 // The Long Run podcast (podcast.mjs, idea #87): /races/podcast/ + feed.xml
 if (buildPodcast({ BASE, ORIGIN, OUT, esc, page, writeDir, write, fmtDate }).count) urls.push(`${ORIGIN}${BASE}${PODCAST_PATH}`);
 
-// sitemap + indexnow key + assets
-write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => {
-  const r = races.find((x) => u.endsWith(`/${x.slug}/`));
-  return `<url><loc>${u}</loc><lastmod>${(r?.updated_at || newest.get(u) || buildTime).slice(0, 10)}</lastmod></url>`;
-}).join("\n")}\n</urlset>\n`);
+// sitemap + indexnow key + assets. The day is the day the words of the page changed (pagedates.mjs), compared with the live site in LAST_SITE.
+const dated = pageDates(urls.map((url) => {
+  const r = races.find((x) => url === `${ORIGIN}${BASE}/${x.slug}/`), week = r && raceWeek(r);
+  return { url, file: `${url.slice(`${ORIGIN}${BASE}/`.length)}index.html`, day: (r?.updated_at || newest.get(url) || buildTime).slice(0, 10),
+    floor: week ? week.rows.map((x) => x.read).sort().at(-1) : url.includes(`${BASE}/guides/`) ? newest.get(url) : "" };
+}), { liveDir: process.env.LAST_SITE, read: (f) => readFileSync(`${OUT}/${f}`, "utf8"), today: buildTime.slice(0, 10) });
+write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${dated.days.get(u)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
@@ -1028,5 +1042,5 @@ ${["Course and aid stations", "Cutoffs and pacing", "Training plans", "2027 regi
 <text x="500" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#0a0a0a">100milesupply.com/races</text>
 </svg>`);
 // Also read by the next build (publishguard.mjs, sitecheck.mjs, and joinbuilds.mjs: built is taken before the export is read) and by indexnow.mjs right after publishing.
-writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, sha: process.env.BUILD_SHA || null, offers: offerKeys(data), prices: prices(data.offers), indexnow_key: data.indexnow_key || null, races: races.map((r) => ({ slug: r.slug, name: r.name, ...raceDay(r), published_at: r.published_at, updated_at: r.updated_at, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls }, null, 1));
-console.log(`built ${races.length} race pages, ${urls.length} urls`);
+writeFileSync(`${OUT}/manifest.json`, JSON.stringify({ built: buildTime, sha: process.env.BUILD_SHA || null, offers: offerKeys(data), prices: prices(data.offers), indexnow_key: data.indexnow_key || null, races: races.map((r) => ({ slug: r.slug, name: r.name, ...raceDay(r), published_at: r.published_at, updated_at: r.updated_at, url: `${ORIGIN}${BASE}/${r.slug}/`, pin: `${BASE}/pins/${r.slug}.png`, pin_title: r.content?.pin_title, pin_description: r.content?.pin_description })), urls, changed: dated.changed }, null, 1));
+console.log(`built ${races.length} race pages, ${urls.length} urls, ${dated.changed.length} changed since the live site`);
