@@ -14,10 +14,10 @@
 
   function verdict(D, w, miles) {
     var day = F.nice(D.date || today()), exp = D.est ? "The date is expected, not confirmed. " : "", has = "<b>" + esc(D.name) + " is " + weeks(w.weeks) + " away</b>";
-    var need = "From " + few(miles) + " miles a week, plan on about " + weeks(w.need) + " for this distance.";
+    var need = "From " + few(miles) + " miles a week, plan on about " + weeks(w.need) + " for this distance.", least = /tight|soon/.test(w.status) && w.least < w.need ? " The shortest we would start is " + weeks(w.least) + "." : "", near = w.status === "soon" ? F.justShort(D, today(), miles) : null;
     var how = { good: ["", has + ", enough to train for it.", need], early: ["", has + ", so there is no rush.", need + " Use the extra weeks to run easy and often."],
-      tight: ["warn", has + ". That is short.", need + " It can work if you are healthy and miss little. Treat finishing as the goal, and don't make up lost weeks with bigger ones."],
-      soon: ["bad", has + ". That is too soon to train for it.", need + " We would not start a training plan for this race now, and we won't sell you one here. Pick a later race below. The week under it is still right for you, because it starts from what you run today."],
+      tight: ["warn", has + ". That is short.", need + least + " It can work if you are healthy and miss little. Treat finishing as the goal, and don't make up lost weeks with bigger ones."],
+      soon: ["bad", has + ". That is too soon to train for it.", need + least + " We would not start a training plan for this race now, and we won't sell you one here." + (near ? " With " + weeks(w.weeks) + " left it takes " + near + " miles a week. If you really averaged that over the last four weeks, type it in. If not, don't add miles in a hurry." : "") + " Pick a later race below. The week under it is still right for you, because it starts from what you run today."],
       rest: ["bad", has + ". That is too late to train for it.", "Miles you add now make you tired, not fitter. If you are entered and ready, this is an easy week. If you are not ready, pick a later race below."] }[w.status];
     if (w.status === "past") how = ["bad", "<b>" + esc(D.name) + " was on " + day + ".</b>", "We don't have the next date yet. Pick a race you have time for below."];
     if (w.weeks === 0) how = ["bad", "<b>" + esc(D.name) + " is this week.</b>", "There is nothing left to train. Rest, eat, sleep and pack. The planner gives you your times and cutoffs."];

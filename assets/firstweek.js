@@ -31,6 +31,13 @@
     if (m >= s.peak[0]) return Math.ceil(s.weeks / 2);
     return s.weeks + (m >= s.ready ? 0 : Math.ceil(Math.log(s.ready / m) / Math.log(1.07)));
   }
+  // The fewest weeks a plan is started with: four fifths of the plan. Between the starting miles and the biggest weeks it gets shorter mile by mile: the half-length plan,
+  // plus two weeks for every 7% still missing (one to get there, one to get used to it), or more for 200 miles, so that it meets the full plan at the starting miles. It was a cliff: 7 weeks before a 100K, 44 miles a week was refused and 45 sold (Dec 24 2026).
+  function shortest(d, miles) {
+    var s = size(d), n = needs(d, miles), half = Math.ceil(s.weeks / 2), steps = function (m) { return Math.log(s.peak[0] / m) / Math.log(1.07); };
+    if (miles >= s.ready && miles < s.peak[0]) n = Math.min(n, half + steps(miles) * Math.max(2, (n - half) / steps(s.ready)));
+    return Math.ceil(n * 0.8 - 1e-9);
+  }
   // Weeks from the first Monday (today, if it is one) to race week, both counted. 0 = the race is before that Monday.
   function count(today, race) { var first = dow(today) ? add(monday(today), 7) : today; return { first: first, weeks: Math.max(0, gap(first, monday(race)) / 7 + 1) }; }
   // The $39 plan as the shop builds it (races-engine advanceOrder): whole weeks to race day, at least 4 and at most 20, ending with race week.
@@ -40,13 +47,21 @@
     if (!race.date) return "nodate";
     if (race.date < today) return "past";
     var w = count(today, race.date).weeks, need = needs(race.distance, miles);
-    return w <= 3 ? "rest" : w >= need + 8 ? "early" : w >= need ? "good" : w >= need * 0.8 ? "tight" : "soon";
+    return w <= 3 ? "rest" : w >= need + 8 ? "early" : w >= need ? "good" : w >= shortest(race.distance, miles) ? "tight" : "soon";
+  }
+
+  /** Too soon by a little: the fewest whole miles a week (per = 1.609344: kilometres) that are enough for the weeks left, or null when that is more than 10% away. */
+  function justShort(race, today, miles, per) {
+    per = per || 1;
+    if (status(race, today, miles) !== "soon") return null;
+    for (var n = Math.floor(miles * per) + 1; n <= miles * per * 1.1 + 1e-9; n++) if (status(race, today, n / per) !== "soon") return n;
+    return null;
   }
 
   function make(race, o) {
     var d = race.distance, s = size(d), miles = Math.max(0, Math.min(150, o.miles)), today = o.today, st = status(race, today, miles), ultra = d >= 27;
     var c = race.date ? count(today, race.date) : { first: count(today, add(today, 200)).first, weeks: null };
-    var out = { status: st, size: s.key, start: c.first, weeks: c.weeks, need: needs(d, miles), ready: s.ready, days: [], ahead: [] };
+    var out = { status: st, size: s.key, start: c.first, weeks: c.weeks, need: needs(d, miles), least: shortest(d, miles), ready: s.ready, days: [], ahead: [] };
     if (st === "past" || c.weeks === 0) return out;
 
     var raceWeek = c.weeks === 1, share = c.weeks == null || c.weeks > 3 ? 1 : c.weeks === 3 ? 0.75 : c.weeks === 2 ? 0.5 : 0.3, total = miles * share;
@@ -117,5 +132,5 @@
     return out.slice(0, 3);
   }
 
-  root.FirstWeek = { make: make, status: status, needs: needs, size: size, count: count, paidPlan: paidPlan, instead: instead, nice: nice, add: add, hm: hm };
+  root.FirstWeek = { make: make, status: status, needs: needs, shortest: shortest, justShort: justShort, size: size, count: count, paidPlan: paidPlan, instead: instead, nice: nice, add: add, hm: hm };
 })(typeof globalThis !== "undefined" ? globalThis : this);

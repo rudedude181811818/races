@@ -30,10 +30,18 @@
     for (var m = 10; m <= p.peak.ready; m += 5) { var r = {}; for (var k in p.runner) r[k] = p.runner[k]; r.miles = m; r.longest = null; if (m > miles && M.make(D.race, r, { today: today() }).ok) return m; }
     return p.peak.ready;
   }
+  // Too soon: the fewest weeks needed from these miles, the weeks that are left and, when a mile or two is missing, how many miles are enough. The number is tried out first.
+  function soon(p, miles) {
+    var d = D.race.distance, unit = km() ? " km" : " miles", per = km() ? 1.609344 : 1, least = F.shortest(d, miles), left = F.count(today(), D.race.date).weeks, n = F.justShort(D.race, today(), miles, per), r = {};
+    for (var k in p.runner) r[k] = p.runner[k]; r.miles = n / per;
+    if (n && !M.make(D.race, r, { today: today() }).ok) n = null;
+    return "<p><b>That is too soon for this race.</b></p><p>From " + Math.round(miles * per * 10) / 10 + unit + " a week you need at least " + least + " weeks for " + esc(D.race.name) + ", and " + left + " are left. A plan that got you there faster would be more likely to hurt you, so we don't sell you one.</p>" +
+      (n ? '<p id="yp-near"><b>You are close.</b> With ' + left + " weeks left, the plan starts at " + n + unit + " a week. If that is what you really averaged over the last four weeks, type it in above. If not, don't add miles in a hurry.</p>" : "");
+  }
   function no(p, miles) { // the reasons we don't sell this plan, in words
     var name = esc(D.race.name), other = D.later ? '<p><a href="' + esc(D.later) + "&miles=" + miles + '">Races you have time for, and a free week at your level</a></p>' : "";
     return '<div class="yp-say no">' + words({
-      soon: "<p><b>That is too soon for this race.</b></p><p>From " + miles + " miles a week, plan on about " + p.need + " weeks for " + name + ". A plan that got you there faster would be more likely to hurt you, so we don't sell you one.</p>" + (miles >= F.size(D.race.distance).ready ? kit(name) : "") + other,
+      soon: (p.why === "soon" ? soon(p, miles) : "") + (miles >= F.size(D.race.distance).ready ? kit(name) : "") + other,
       late: "<p><b>It is too late to train for this one.</b></p><p>With less than 4 weeks left, more miles make you tired, not fitter.</p>" + (miles >= F.size(D.race.distance).ready ? kit(name) : "") + other,
       hurt: "<p><b>Get that looked at first.</b></p><p>Don't start a training plan on an injury. See a doctor or physical therapist, and come back when you can run easy without pain.</p>",
       few: "<p><b>Build a base first.</b></p><p>Run or walk three or four times a week until you run about " + F.size(D.race.distance).ready + " miles a week.</p>" + other,

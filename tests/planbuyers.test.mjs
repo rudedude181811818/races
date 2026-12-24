@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { build, read, words } from "./helpers.mjs";
 import { crowd } from "./fixtures/export.mjs";
 const KIT = { race: "Made-up 50", kit: { pacing: ["Walk the first climb."], fueling: ["Thirst decides <how much>."], crew: [] } };
-const shop = (sample, change = () => {}) => { const f = crowd(); change(f); return { ...f, offers: { plan: { link: "https://buy.example/plan", price: "$39", maker: 3 }, kit: { link: "https://buy.example/kit", price: "$19", ...(sample ? { sample } : {}) } } }; };
+const shop = (sample, change = () => {}) => { const f = crowd(); change(f); return { ...f, offers: { plan: { link: "https://buy.example/plan", price: "$39", maker: 4 }, kit: { link: "https://buy.example/kit", price: "$19", ...(sample ? { sample } : {}) } } }; };
 const bear = (f) => f.races.find((r) => r.slug === "bear-100");
 
 test("the kit promises only the table the buyer's page can draw", async () => {

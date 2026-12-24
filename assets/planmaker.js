@@ -17,6 +17,7 @@
     weekSenior: 1.05, // and from age 65
     enough: 0.65, enough200: 0.8, // no plan is sold that would not reach this share of the usual biggest week and longest run for the distance
     older: 50, senior: 65, adult: 18, down: 4, downOlder: 3, // an easier week every 4th week, every 3rd from age 50
+    full: 3,         // never more full weeks in a row than this, for anybody, also in the first weeks
     weekday: 14,     // the longest run on a weekday. Three days a week can't hold every mile
     downhill: 14     // no hard downhill running in the last 14 days
   };
@@ -64,7 +65,8 @@
     if (!race.date || !p.weeks.length || (asked && asked <= 20) || p.weeks.length !== 20 || !/^(|soon|base)$/.test(p.why) || (d >= 95 && R.miles < BASE.far)) return p;
     var first = F.count(o.today, race.date).first, K = gap(first, p.start) / 7;
     if (asked && F.add(p.start, -7 * (asked - 20)) >= F.add(o.today, -6)) K = asked - 20; // the length the buyer was shown
-    K = Math.min(K, BASE.most); if (K < BASE.least) return p;
+    K = Math.min(K, BASE.most); if (K === 5 && every(R) === 4) K = 4; // five base weeks would be four full ones in a row, so they start a week later
+    if (K < BASE.least) return p;
     if (R.before && F.add(race.date, -R.before) < F.add(p.start, 14)) return p; // the other race would fall in the base weeks
     var b = baseWeeks(race, R, F.add(p.start, -7 * K), K), R2 = {}; for (var k in R) R2[k] = R[k];
     R2.miles = b.miles; R2.longest = b.longest;
@@ -83,7 +85,8 @@
     var d = race.distance, ultra = d >= 27, s = F.size(d), older = R.age >= LIMITS.older, senior = R.age >= LIMITS.senior, back = R.hurt === 2, grow = growth(R), ev = every(R), rate = race.gain ? race.gain / d : 0, hilly = rate >= 70;
     var pace = clamp((R.goal || (race.limit ? race.limit * 60 * 0.85 : d * (12 + rate / 40))) * 0.8 / d, 8.5, 18), quick = Math.min(EASY, pace), known = Math.min(R.longest || R.miles * 0.33, 45);
     var target = Math.max(R.miles, R.miles >= s.ready ? Math.min(R.miles * 1.25, s.peak[0] * 0.8) : s.ready * 1.1, Math.min(R.miles * 1.1, s.peak[0])), top = Math.min(Math.max(s.long[0] * 0.6, Math.min(known, s.long[0] * 0.8)), HOURS[s.key] * 0.6 * 60 / pace);
-    var easy = {}, e = K - 1; for (; e > 1; e -= ev) easy[e] = 1; if (e === 1) easy[2] = 1; // counted back from race training, so that starts rested. The odd weeks at the start are shared out: never one full week between two easier ones and three before them
+    var easy = {}, e = K - 1; for (; e > 1; e -= ev) easy[e] = 1; if (e === 1) easy[2] = 1; if (ev === 4 && K > 5 && K % 4 === 1) { delete easy[4]; easy[2] = easy[5] = 1; } // not four full weeks at the start
+    // counted back from race training, so that starts rested. The odd weeks at the start are shared out: never one full week between two easier ones and three before them
     var ups = 0, u; for (u = 1; u < K; u++) if (!easy[u]) ups++;
     var step = target > R.miles ? Math.min(grow, Math.max(1.02, Math.pow(target / R.miles, 1 / Math.max(1, ups * 0.75)))) : 1, high = R.miles, seen = R.miles, longs = [known], climb = 0, weeks = [], hard = 0, flat = 0;
     for (var i = 0; i < K; i++) {
@@ -140,17 +143,19 @@
     var longDay = race.night || (R.goal || (race.limit || 0) * 60 * 0.85) >= 14 * 60, q = older ? (n === 4 || n === 3 ? 1 : 2) : 3;
 
     // Easier weeks are counted back from the biggest one, so the last hard week is never an easier one, with an extra one early when the first would come late.
-    function isEasy(i) { return i < B && ((i >= 2 && (B - 1 - i) % every_ === every_ - 1) || (i === 2 && B > 3 && (B - 2) % every_ === every_ - 1)); }
+    // When that would leave four full weeks at the start (a build of 4, 8, 12 or 16 weeks), the first easier one comes in week 3 and the next in week 6.
+    function isEasy(i) { if (every_ === 4 && B % 4 === 0 && i < 6 && i < B) return i === 2 || (i === 5 && B > 4); return i < B && ((i >= 2 && (B - 1 - i) % every_ === every_ - 1) || (i === 2 && B > 3 && (B - 2) % every_ === every_ - 1)); }
     var ups = 0; for (var u = 1; u < B; u++) if (!isEasy(u)) ups++;
     step = Math.min(step, Math.max(1.02, Math.pow(target / Math.max(1, R.miles), 1 / Math.max(1, ups * 0.75)))); // spread the climb over the build, not all of it in the first weeks
     for (var i = 0; i < N; i++) {
       var toRace = N - 1 - i, build = i < B, g2 = rb ? gap(F.add(start, 7 * i), rb) : -999, inOther = g2 >= 0 && g2 < 7, recover = g2 < 0 && g2 >= -rest2.back, easy = isEasy(i) && !inOther && !(g2 < 0 && g2 >= -rest2.back - 7), slot = (B - 1 - i) % every_, wk = { n: i + 1, start: F.add(start, 7 * i) };
       if (build) { if (i && !easy) high = Math.min(Math.max(target, high), high * step); base = Math.min(easy ? high * 0.75 : high, Math.max(seen * grow, seen + 1)); }
       else base = high * (taper === 3 ? [0.65, 0.45, 0.2] : taper === 2 ? [0.6, 0.25] : [0.3])[i - B];
+      var again = build && !!rb && g2 < 0 && !recover && g2 >= -rest2.back - 7; // the first normal week after it: at most 70% of the miles, so it is an easier week and says so
       // inOther: this week holds the other race. recover: the days after it. Then two weeks to get back to full miles.
       if (build && rb && g2 < 0 && !recover && g2 >= -rest2.back - 14) base = Math.min(base, seen * (g2 >= -rest2.back - 7 ? 0.7 : 0.85));
       if (inOther && rb >= today && od > Math.max.apply(null, longs) * 1.9 && !out.why) out.why = "other";
-      var last = build && i === B - 1 && !recover && !inOther, soon2 = g2 >= 7 && g2 <= 10, b2b = build && !easy && !last && !recover && !inOther && !(g2 >= 7 && g2 <= 12) && !(back && i < 8) && ultra && d >= 45 && n > 3 && i >= 4 && slot === 1, first = i < Math.max(2, Math.round(B * 0.3));
+      var last = build && i === B - 1 && !recover && !inOther, soon2 = g2 >= 7 && g2 <= 10, b2b = build && !easy && !again && !last && !recover && !inOther && !(g2 >= 7 && g2 <= 12) && !(back && i < 8) && ultra && d >= 45 && n > 3 && i >= 4 && slot === 1, first = i < Math.max(2, Math.round(B * 0.3));
       var recent = Math.max.apply(null, longs.slice(-(i < 3 ? i + 1 : Math.min(4, i)))), L;
       if (rb && !recover && !inOther && g2 < 0 && g2 >= -rest2.back - 7) { var had = Math.max(bigLong, known); recent = Math.max(recent, 5 - g2 <= 30 ? Math.min(had * 0.65, Math.max(od / 2, Math.min(od, had))) : R.miles / 3); } // back to long runs after the recovery weeks, not from zero
       if (build) L = Math.min(Math.max(recent * LIMITS.long + 0.25, recent + 0.5), top, top * (b2b ? 0.8 : slot === 0 || ultra === false ? 1 : 0.8), base * (easy ? 0.35 : b2b ? 0.38 : !first ? LIMITS.share : n >= 6 ? 0.33 : 0.45), easy ? recent * 0.7 : Infinity);
@@ -167,8 +172,8 @@
       wk.phase = !toRace ? "Race" : !build ? "Taper" : easy ? "Easier week" : first ? "Base" : i >= B - Math.max(2, Math.round(B * 0.3)) ? "Peak" : "Build";
 
       // One harder session a week, matched to the course. None in an easier week, in race week, or for a runner who is hurt.
-      if (!easy && toRace && !recover && !soon2 && !(back && i < 3) && R.hurt !== 1 && run[q] && each >= 2) run[q].text = session(wk.phase, toRace, i);
-      if (L && toRace) run[5].text = longText(wk.phase, i, L, toRace, last, b2b, easy);
+      if (!easy && !again && toRace && !recover && !soon2 && !(back && i < 3) && R.hurt !== 1 && run[q] && each >= 2) run[q].text = session(wk.phase, toRace, i);
+      if (L && toRace) run[5].text = longText(wk.phase, i, L, toRace, last, b2b, easy || again);
 
       // Race week, and any day close to a race that is not on a weekend.
       var total = 0, list = [], race0 = false, sat = 0;
@@ -190,16 +195,16 @@
         else list.push(DAYS[k] + ": Rest" + ((k === 0 || (k === 2 && n < 5)) && toRace > 1 && !recover && !inOther && !(k === 0 && tired) ? ", or 15 to 20 min of strength: step-ups, squats, calf raises, planks" : ""));
       }
       wk.miles = Math.round(total * (inOther ? 10 : 2)) / (inOther ? 10 : 2); if (!inOther) seen = Math.max(seen, wk.miles); wk.long = sat; wk.days = list; longs.push(sat);
-      if (inOther) wk.phase = "Other race"; else if (recover && toRace) wk.phase = "Recover"; else if (soon2 && build) wk.phase = "Easier week"; // the other race is early next week
+      if (inOther) wk.phase = "Other race"; else if (recover && toRace) wk.phase = "Recover"; else if ((soon2 && build) || again) wk.phase = "Easier week"; // again: the first normal week after the other race; the other race is early next week
       if (build) bigLong = Math.max(bigLong, sat);
       // Climbing: from a quarter of the race's feet per mile up to 85% of it, never a big jump. Without hills it is on a treadmill or stairs, so less of it.
       var low = o.climb || (B < 8 ? clamp(45 / rate, 0.25, 0.4) : 0.25), // a short plan has no time to work up to the course, so it starts at up to 45 ft a mile
         full = rate * wk.miles * (build ? low + (0.85 - low) * (B > 1 ? i / (B - 1) : 1) : 0.4), cap = R.hills ? 14000 : 1000 + 2000 * (B > 1 ? Math.min(1, i / (B - 1)) : 1);
       if (rate >= 30 && toRace) { full = Math.min(full, cap, !build && bigClimb ? bigClimb * (toRace > 1 ? 0.6 : 0.4) : Infinity, bigClimb ? bigClimb * (easy ? 0.75 : LIMITS.climb) : full); bigClimb = Math.max(bigClimb, full); wk.vert_ft = Math.floor(full / 50) * 50 || null; } else wk.vert_ft = null;
       wk.hours = Math.round(((wk.miles - wk.long - (inOther ? od : 0)) * quick + (wk.long + (inOther ? od * 1.15 : 0)) * pace + uphill(wk, wk.long)) / 30) / 2;
-      if (hilly && build && !easy && !recover && !inOther && !soon2 && sat) wk.days[5] += longClimb(R, wk, sat);
+      if (hilly && build && !easy && !again && !recover && !inOther && !soon2 && sat) wk.days[5] += longClimb(R, wk, sat);
       tired = b2b || last;
-      wk.focus = soon2 && build ? "Rest up for your other race" : focus(wk, i, toRace, b2b, last, easy);
+      wk.focus = soon2 && build ? "Rest up for your other race" : again ? "Normal runs again, but fewer miles" : focus(wk, i, toRace, b2b, last, easy);
       out.weeks.push(wk);
     }
     var bw = out.weeks.filter(function (w) { return /Base|Build|Peak|Easier/.test(w.phase); }), src = bw.length ? bw : out.weeks;
@@ -282,7 +287,7 @@
   var HARD = /hard uphill|strong uphill|long climbs|steady climbing|steady, an effort|goal pace/;
   /** Reads a finished plan the way the runner will, and lists what is wrong with it. An empty list means it may be shown and sold. */
   function check(race, runner, p) {
-    var R = clean(runner), bad = [], W = p.weeks, cap = growth(R), max = every(R), rb = R.before ? F.add(race.date, -R.before) : null, rest = after(R.other);
+    var R = clean(runner), bad = [], W = p.weeks, cap = growth(R), max = Math.min(every(R), LIMITS.full), rb = R.before ? F.add(race.date, -R.before) : null, rest = after(R.other);
     var big = R.miles, off = 0, climb = 0, raced = 0, prev = R.miles, tail = null, hist = [{ d: -7, mi: R.longest || R.miles * 0.33 }], top = 0, topDay = 0, most = R.longest || R.miles * 0.33, toStart = gap(p.start, race.date), at2 = rb ? gap(p.start, rb) : null, rate = race.gain ? race.gain / race.distance : 0, eat = 0;
     function no(w, t) { if (bad.length < 20) bad.push("week " + w.n + ": " + t); }
     if (!W.length) return ["no weeks"];
@@ -345,5 +350,5 @@
   // A cautious stand-in for buyers whose order has no miles in it (an old payment link): the low end of their hours, at an easy pace, cut in half: hours free are not hours run.
   function guess(hours) { var m = /\d+/.exec(String(hours || "")); return { miles: Math.round(clamp(m ? Number(m[0]) : 4, 2, 12) * 60 / EASY * 0.5) }; }
 
-  root.PlanMaker = { version: 3, make: make, check: check, sample: sample, inKm: inKm, textKm: textKm, km: km, metres: metres, clean: clean, toRef: toRef, fromRef: fromRef, guess: guess, LIMITS: LIMITS, comma: comma };
+  root.PlanMaker = { version: 4, make: make, check: check, sample: sample, inKm: inKm, textKm: textKm, km: km, metres: metres, clean: clean, toRef: toRef, fromRef: fromRef, guess: guess, LIMITS: LIMITS, comma: comma };
 })(typeof globalThis !== "undefined" ? globalThis : this);

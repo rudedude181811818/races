@@ -40,7 +40,7 @@ test("nobody is given a jump that hurts: every size of race, start date and runn
     for (const w of p.weeks) {
       const total = w.days.reduce((s, x) => s + miles(x), 0); assert.ok(Math.abs(total - w.miles) < 0.01, id);
       assert.ok(total <= Math.max(big * weekCap, big + 1.5) + 0.5, `${id}: week ${w.n} is ${total} after ${big}`); big = Math.max(big, total);
-      off = /Base|Build|Peak/.test(w.phase) ? off + 1 : 0; assert.ok(off <= (older ? 3 : 4), `${id}: ${off} weeks without an easier one`);
+      off = /Base|Build|Peak/.test(w.phase) ? off + 1 : 0; assert.ok(off <= 3, `${id}: ${off} weeks without an easier one`);
       if (w.long) assert.ok(w.long <= total * 0.56 + 1, `${id}: long run ${w.long} of ${total}`);
     }
     const hist = [{ date: F.add(p.start, -7), mi: known }];
@@ -176,9 +176,27 @@ test("the long run says how much of the week's climbing it holds, only on hills,
 });
 test("seven weeks to a downhill 100K: climbing starts nearer the course, and the plan speaks of the downhill", () => {
   const p = coach({ name: "Canyon 100K", date: "2027-02-13", distance: 62.2, gain: 5219, loss: 7337, limit: 20, gap: 9.2 }, { miles: 45, longest: 20 }), top = Math.max(...p.weeks.map((w) => w.vert_ft || 0)); assert.equal(p.weeks.length, 7);
-  assert.ok(top >= 2000, `most climbing in a week: ${top}`); assert.match(p.notes.join("\n"), /Downhill: this course drops 7,300 ft/);
+  assert.ok(top >= 1900, `most climbing in a week: ${top}`); assert.match(p.notes.join("\n"), /Downhill: this course drops 7,300 ft/);
   assert.doesNotMatch(M.make(race(145), { miles: 40, longest: 16, hurt: 2 }, { today: TODAY }).notes.join(), /Downhill:/, "not for a runner just back from an injury"); assert.doesNotMatch(M.make(race(145, 100, { gain: 6000, loss: 6000 }), { miles: 40 }, { today: TODAY }).notes.join(), /Downhill:/);
 });
 test("the Monday after the biggest weekends is plain rest, and the plan says how to do the strength work", () => {
   const p = coach(HARDROCK, { miles: 45, longest: 18 }); p.weeks.forEach((w, i) => { if (i && /Two long days|Your longest run/.test(p.weeks[i - 1].focus)) assert.equal(w.days[0], "Mon: Rest"); }); assert.match(p.weeks[1].days[0], /strength/); assert.match(p.notes.join("\n"), /Strength: 2 or 3 rounds/);
+});
+// ---- a fair line and a rest week for everyone (db-4100-h, Dec 24 2026) ----
+const CANYON = { name: "Canyon 100K", date: "2027-02-13", distance: 62.2, gain: 5219, loss: 7337, limit: 20, gap: 9.2 };
+test("Black Canyon bought seven weeks out: the third week is easier, and the biggest week is not bigger than before", () => {
+  const p = coach(CANYON, { miles: 45, longest: 20 }); assert.deepEqual(p.weeks.map((w) => w.phase), ["Base", "Base", "Easier week", "Peak", "Taper", "Taper", "Race"]); assert.ok(p.peak.miles <= 55 && p.peak.long <= 26.5);
+  assert.ok(p.weeks[2].miles < p.weeks[1].miles * 0.8 && p.weeks[3].miles <= p.weeks[1].miles * 1.1 + 0.5);
+});
+test("one mile a week less no longer turns a plan into a refusal: 44 and 45 both get one, and it says it is short", () => {
+  for (const miles of [44, 45]) { const p = coach(CANYON, { miles, longest: 20 }); assert.equal(p.status, "tight"); assert.match(p.notes.join(), /Short on time/); } assert.equal(M.make(CANYON, { miles: 42, longest: 20 }, DEC24).why, "soon");
+});
+test("never more than three full weeks in a row: every length of plan, with base weeks, an injury or another race in it", () => {
+  let sold = 0; for (const d of [31, 62, 100]) for (let off = 28; off < 300; off += 5) for (const o of [{ miles: 30 }, { miles: 55, longest: 20 }, { miles: 45, age: 56 }, { miles: 55, hurt: 2 }, { miles: 55, before: 70, other: 50 }, { miles: 40, longest: 20, before: 40, other: 31 }]) {
+    const p = make(race(off, d), o); if (!p.ok) continue; sold++; let row = 0; for (const w of p.weeks) { row = /Base|Build|Peak/.test(w.phase) ? row + 1 : 0; assert.ok(row <= 3, `${d} miles, ${off} days, ${JSON.stringify(o)}: week ${w.n}`); if (/Easier/.test(w.phase)) assert.doesNotMatch(w.days.join(), /hard uphill|strong uphill|long climbs|steady|tired legs/); }
+  } assert.ok(sold > 500, `${sold}`);
+});
+test("a race 25 weeks away: four base weeks, not five in a row up to the first easier one, and the order gets the same", () => {
+  const r = race(178), p = make(r, { miles: 40 }); assert.equal(p.base.weeks, 4); assert.equal(p.weeks.length, 24); assert.deepEqual(p.weeks.slice(0, 4).map((w) => w.phase), ["Base", "Base", "Base", "Easier week"]);
+  const ref = M.fromRef(M.toRef("x", p.runner, 24)).runner; assert.deepEqual(M.make(r, ref, { today: F.add(TODAY, 1), weeks: ref.weeks }).weeks, p.weeks);
 });
