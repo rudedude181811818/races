@@ -10,7 +10,7 @@ export const TOOLS = [[PACE_TOOL_PATH, "100-mile pace calculator"], [START_TOOL_
 /** Free score that lives on 100mile.ai-systems.cc, not a page of this site: linked from the hub and the guides page, never copied here. */
 export const SCORE_URL = "https://100mile.ai-systems.cc/how-far-can-i-run/?utm_source=guides&utm_medium=tool", SCORE_TEXT = "How far could you run today?";
 export const TOOL_ASSETS = ["tool-pace.js", "tool-race-data.js"];
-export const TOOL_FILES = ["100-mile-finish-rates-2026.csv", "western-states-finish-rates.csv"].map((f) => [`${FINISH_RATES_PATH}${f}`, f]);
+export const TOOL_FILES = ["100-mile-finish-rates-2026.csv", "western-states-finish-rates.csv", "hurt-100-finish-rates.csv"].map((f) => [`${FINISH_RATES_PATH}${f}`, f]);
 export const toolFile = (f) => readFileSync(new URL(`./tools/${f}`, import.meta.url), "utf8");
 
 const CSS = `.tool{--card:#141414;--ink:#f5f5f5;--soft:#a3a3a3;--line:#262626;--brown:#d4d4d4;--sage:#92be2b;--orange:#92be2b;--orange-ink:#0a0a0a;--rest:#262626;--paper:#0a0a0a}

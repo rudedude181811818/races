@@ -85,10 +85,10 @@ const STORY_URL = `${BASE}/share-your-race/`;
 const RD_URL = "https://100mile.ai-systems.cc/for-race-directors/";
 // General 100-mile pace calculator with slowdown levels, cutoff buffer and headlamp hours (toolpages.mjs).
 const PACE100_URL = `${BASE}${PACE_TOOL_PATH}`;
-// How many runners finish a 100 (toolpages.mjs, Dec 22 2026): 2026 starters and finishers of these 11 races, slug -> starters.
+// How many runners finish a 100 (toolpages.mjs, Dec 22 2026): 2026 starters and finishers of these 13 races, slug -> starters.
 // While a guide's field size is that same number it is a starter count, not an entry cap, so the guide says so.
 const FINISH_URL = `${BASE}${FINISH_RATES_PATH}`;
-const STARTERS_2026 = { "western-states-100": 370, "hardrock-100": 147, "burning-river-100": 254, "run-rabbit-run-100": 506, "canyons-100": 243, "wasatch-100": 396, "leadville-100": 656, "superior-100": 256, "massanutten-mountain-trails-100-mile-run-mmt-100": 182, "grindstone-100": 230, "eastern-states-100": 268 };
+const STARTERS_2026 = { "western-states-100": 370, "hardrock-100": 147, "burning-river-100": 254, "run-rabbit-run-100": 506, "canyons-100": 243, "wasatch-100": 396, "leadville-100": 656, "superior-100": 256, "massanutten-mountain-trails-100-mile-run-mmt-100": 182, "grindstone-100": 230, "eastern-states-100": 268, "kodiak-100": 428, "hurt-100": 139 };
 // Guides whose race is preloaded in 100mile.ai-systems.cc/race-data.js (slug -> key). These guides already have their own
 // pace calculator, so they link the race director page preset to that race instead of embedding a second calculator.
 const RD_KEYS = { "western-states-100": "ws", "hardrock-100": "hr", "bear-100": "bear", "wasatch-100": "was", "superior-100": "sup", "bighorn-100": "big", "leadville-100": "lead", "javelina-jundred": "jav", "vermont-100": "ver", "eastern-states-100": "eas", "waldo-100k": "wal" };
@@ -579,7 +579,7 @@ ${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
 ${f.official_name && f.official_name !== r.name ? `<p class="note" style="margin-top:-6px">Official name: ${esc(f.official_name)}</p>` : ""}
 <div class="grid">${stats.map(([k, v]) => `<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
 ${sample ? planCard(r, { esc, shortName, offers, fmtDate, buyLink }) : ""}
-${f.finish_rate_pct && distGroup(r).slug === "100-mile" ? `<p class="note noprint" style="margin-top:12px"><a href="${FINISH_URL}">${STARTERS_2026[r.slug] ? "Compare this finish rate with 10 other 100-mile races" : "Compare with the finish rates of 11 US 100-mile races"}</a></p>` : ""}
+${f.finish_rate_pct && distGroup(r).slug === "100-mile" ? `<p class="note noprint" style="margin-top:12px"><a href="${FINISH_URL}">${STARTERS_2026[r.slug] ? "Compare this finish rate with 12 other 100-mile races" : "Compare with the finish rates of 13 US 100-mile races"}</a></p>` : ""}
 ${has.entry ? `<h2 id="entry">How to get into ${esc(r.name)}</h2>` : ""}
 ${f.registration ? `<p class="note" id="entry-status" data-status="${es.key}" style="margin-top:12px"><b>Entry status:</b> ${esc(es.long)}${es.source ? ` <a href="${esc(es.source)}" rel="nofollow noopener" target="_blank">Race page</a>` : ""}</p>` : ""}
 ${f.entry ? `<p class="note"${f.registration ? "" : ` style="margin-top:12px"`}><b>${f.registration ? "How entry works" : "Entry"}:</b> ${esc(f.entry)}</p>` : ""}

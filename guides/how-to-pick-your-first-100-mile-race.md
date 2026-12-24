@@ -32,7 +32,7 @@ Most 100-milers give you somewhere between 24 and 36 hours. Turn the limit into 
 
 A generous limit is the cheapest insurance you can buy. It lets you sit down, fix a blister or get through a bad stomach and still finish. Check the intermediate cutoffs too. Some races have a soft final limit but strict early cutoffs that catch runners who start conservatively.
 
-Then look at how many people finish. In 11 US 100-milers in 2026, 63 percent of starters did, from 46 percent at Eastern States to 87 percent at Western States. A second sample looks much the same: across 25 hundred-milers around the world in 2023, 38 percent did not finish on average ([iRunFar](https://irunfar.com/diving-into-ultramarathon-dnf-data)). See [the finish rates race by race](/races/100-mile-race-finish-rates/).
+Then look at how many people finish. In 13 US 100-milers in 2026, 63 percent of starters did, from 46 percent at Eastern States to 87 percent at Western States. A second sample looks much the same: across 25 hundred-milers around the world in 2023, 38 percent did not finish on average ([iRunFar](https://irunfar.com/diving-into-ultramarathon-dnf-data)). See [the finish rates race by race](/races/100-mile-race-finish-rates/).
 
 ## 3. Loops and out-and-backs make everything easier
 

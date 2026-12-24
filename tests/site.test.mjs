@@ -50,8 +50,8 @@ test("a guide with a finish rate links the finish-rate page, and only a real sta
   const g = (slug) => sites["every hub"].pages.get(`${slug}/index.html`), ws = g("western-states-100"), cc = g("cascade-crest-100");
   assert.equal(stat(ws, "Starters in 2026"), "370"); assert.equal(stat(ws, "Field size"), null);
   assert.equal(stat(cc, "Field size"), "180"); assert.equal(stat(cc, "Starters in 2026"), null);
-  assert.match(ws, /href="\/races\/100-mile-race-finish-rates\/">Compare this finish rate with 10 other/);
-  assert.match(cc, /finish rates of 11 US 100-mile races/);
+  assert.match(ws, /href="\/races\/100-mile-race-finish-rates\/">Compare this finish rate with 12 other/);
+  assert.match(cc, /finish rates of 13 US 100-mile races/);
   assert.doesNotMatch(g("bear-100"), /finish-rates\/">Compare/, "no rate, no link");
   assert.match(pages.get("index.html"), /How many finish a 100\?/);
 });
