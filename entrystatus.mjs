@@ -91,6 +91,10 @@ export function regType(r, day = DAY) {
   if (s.lottery) return "lottery";
   return { open: "open", opened: "opened" }[s.key] || "notyet";
 }
+/** The race day we know of has passed: such a guide is not a goal race, a suggestion or a top pick any more. */
+export const isOver = (r, day = DAY) => !!r.edition_date && r.edition_date < day;
+/** For sort(): races still ahead first, the ones already run last. */
+export const aheadFirst = (a, b) => isOver(a) - isOver(b);
 export const isLottery = (r) => entryStatus(r).lottery;
 
 /** Short entry label for the ranking tables, with the date when one is ahead. */

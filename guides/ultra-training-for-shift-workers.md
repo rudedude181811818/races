@@ -145,7 +145,7 @@ Look for a date you can get off, a fair time limit and a course you can copy nea
 - **[Tunnel Hill 100](/races/tunnel-hill-100/), Illinois.** A flat, crushed limestone rail trail with a 30 hour limit. You can train for it on any flat path near work. Set for November 13, 2027.
 - **[JFK 50 Mile](/races/jfk-50/), Maryland.** No qualifier and a 13 hour limit. The 2026 race sold out in record time, so be ready when entry opens. The 2027 date is not announced yet.
 - **[Loopy Looper 100](/races/loopy-looper-100-mile/), New Jersey.** 27 laps of a 3.75 mile loop, so you are never far from your car or your food. It is in August, so plan for heat. Set for August 7, 2027.
-- **[Kettle Moraine 100](/races/kettle-moraine-100/), Wisconsin.** Hillier, with a 30 hour limit. Entry for June 12, 2027 is by lottery. Sign-up closes December 30, 2026 and the draw is January 1, so you know early enough to ask for time off.
+- **[Kettle Moraine 100](/races/kettle-moraine-100/), Wisconsin.** Hillier, with a 30 hour limit. Entry for June 12, 2027 is by lottery. Sign-up is December 10 to 30, 2026, with the draw on January 1, so you know early enough to ask for time off.
 
 First ultra? Start with a 50K. Our [free 50K plan](#plan) runs 12 weeks. Slide its days around to match your shifts, and keep the long run on a day off.
 
