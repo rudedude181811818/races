@@ -2,7 +2,7 @@
 // to a first ultra, using only fact-checked fields from races.facts (time limit, climbing, course format, aid spacing, altitude,
 // entry rules). No AI text, no invented facts: every number and every "why" line comes straight from the data, and the scoring
 // rules are shown on the page. Same pattern as first100.mjs, with thresholds sized for 31 miles.
-import { regType, isLottery, entryLabel } from "./entrystatus.mjs";
+import { regType, isLottery, entryLabel, isOver, aheadFirst } from "./entrystatus.mjs";
 
 const FORMAT = {
   "multi-loop": { pts: 1, label: "Loops", why: "Loop course: you pass the same aid station and your drop bag again" },
@@ -74,7 +74,7 @@ export function first50kPage(races, h) {
     return { r, f, dist, gain, gpm, tl, pace, hp, gap, type, qualifier, road, score, pros, cons, blocked: NOT_FOR_FIRST.test(entry) };
   });
 
-  const ranked = scored.filter((s) => !s.blocked).sort((a, b) => b.score - a.score || (a.gpm ?? 999) - (b.gpm ?? 999) || (b.pace || 0) - (a.pace || 0));
+  const ranked = scored.filter((s) => !s.blocked).sort((a, b) => aheadFirst(a.r, b.r) || b.score - a.score || (a.gpm ?? 999) - (b.gpm ?? 999) || (b.pace || 0) - (a.pace || 0));
   const blocked = scored.filter((s) => s.blocked);
   const tier = (s) => s.score >= 4 ? "Great first 50K" : s.score >= 1 ? "Good with the right training" : "Better as a second ultra";
   const top = ranked.slice(0, 10);
@@ -123,7 +123,7 @@ export function first50kPage(races, h) {
 <a class="btn" href="${esc(ny ? plan.url("hub_newyear", plan.nyRace) : plan.url("hub_plan"))}">${ny ? "Start Jan 4: get the free plan" : "Get the free dated plan"}</a>
 ${fits.length ? `<p class="note" style="margin-top:12px"><b>Plan start dates for 50Ks in our guides:</b> ${fitsTxt}</p>` : ""}</div>`;
   const faq = [
-    { q: "What is the best first 50K in the US?", a: `Of the ${n} US 50K races in our guides, the friendliest for a first ultra by our scoring are ${names(ranked.slice(0, 3))}. ${shortName(ranked[0].r)} scores best: ${ranked[0].pros.slice(0, 2).join("; ").toLowerCase()}.` },
+    { q: "What is the best first 50K in the US?", a: `Of the ${n} US 50K races in our guides, the friendliest for a first ultra by our scoring${ranked.some((s) => isOver(s.r)) ? ", of those still ahead," : ""} are ${names(ranked.slice(0, 3))}. ${shortName(ranked[0].r)} scores best: ${ranked[0].pros.slice(0, 2).join("; ").toLowerCase()}.` },
     { q: "Which 50K races are the flattest?", a: `By climbing per mile: ${flattest.map((s) => `${shortName(s.r)} (${s.gpm} ft per mile)`).join(", ")}. The steepest we cover are ${steepest.map((s) => `${shortName(s.r)} (${s.gpm} ft per mile)`).join(", ")}: those are mountain races where most runners hike a lot of the course.` },
     ...(timed.length >= 2 ? [{ q: "How long do you get to finish a 50K?", a: `Across the ${timed.length} races here with a published limit, you get ${Math.min(...timed.map((s) => s.tl))} to ${Math.max(...timed.map((s) => s.tl))} hours. What matters for a first ultra is the pace that limit needs: ${shortName(fastest.r)} needs about ${Math.round(fastest.pace)} minutes per mile, while ${shortName(slowest.r)} allows about ${Math.round(slowest.pace)}${slowest.gpm > (fastest.gpm || 0) + 50 ? " (it has far more climbing)" : ""}. Each guide has a free pace calculator against every cutoff.` }] : []),
     ...(openNow.length ? [{ q: "Which first 50Ks can I sign up for right now?", a: `Open now with no lottery and no qualifier, from our list: ${names(openNow)}. Each guide links to the official registration page. Popular races can sell out, so check the race site.` }] : []),
@@ -149,7 +149,7 @@ ${app}
 <div class="cards">${top.map(card).join("")}</div>
 
 <h2 id="all">Side by side</h2>
-<p class="note">Climb = elevation gain per mile. Longest aid gap counts aid and water points and is shown only when the race publishes a full list. Tap a race for its course, cutoffs and free pace calculator.</p>
+<p class="note">Climb = elevation gain per mile. Longest aid gap counts aid and water points and is shown only when the race publishes a full list. Tap a race for its course, cutoffs and free pace calculator.${ranked.some((s) => isOver(s.r)) ? " Races already run this season are at the end." : ""}</p>
 <div class="scroll"><table class="f100t"><thead><tr><th class="n">#</th><th>Race</th><th class="n">Distance</th><th class="n">Limit</th><th class="n">Climb/mi</th><th>Format</th><th class="n">Longest aid gap</th><th class="n">High point</th><th>${year} entry</th><th class="n">Score</th></tr></thead><tbody>
 ${ranked.map(row).join("\n")}
 </tbody></table></div>

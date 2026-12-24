@@ -2,7 +2,7 @@
 // first-timer, using only fact-checked fields from races.facts (time limit, climbing, course format, aid spacing, altitude, entry rules).
 // Same idea as first100.mjs, scaled for the distance: time limits are scored as the average pace they require, so a 12-hour 50-miler
 // and a 15-hour 100K are compared fairly. No AI text, no invented facts, and the scoring rules are shown on the page.
-import { regType, isLottery, entryLabel } from "./entrystatus.mjs";
+import { regType, isLottery, entryLabel, isOver, aheadFirst } from "./entrystatus.mjs";
 
 const FORMAT = {
   "multi-loop": { pts: 2, label: "Loops", why: "Loop course: you pass the same aid stations and your drop bag every lap" },
@@ -62,7 +62,7 @@ function score(r, h) {
   return { r, f, dist, gain, gpm, tl, ppm, hp, gap, type, qualifier, score: r1(pts.reduce((a, b) => a + b, 0)), pros, cons, blocked: NOT_FOR_FIRST.test(entry) };
 }
 
-const rank = (list) => list.filter((s) => !s.blocked).sort((a, b) => b.score - a.score || (a.gpm ?? 999) - (b.gpm ?? 999) || (b.ppm || 0) - (a.ppm || 0));
+const rank = (list) => list.filter((s) => !s.blocked).sort((a, b) => aheadFirst(a.r, b.r) || b.score - a.score || (a.gpm ?? 999) - (b.gpm ?? 999) || (b.ppm || 0) - (a.ppm || 0));
 
 export function first50Page(races, h) {
   const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page } = h;
@@ -103,7 +103,7 @@ ${list.map(row).join("\n")}
   const tls = limits.map((s) => s.tl);
 
   const faq = [
-    { q: "What is the easiest 50-mile race in the US?", a: `No 50-miler is easy, but of the ${n} US 50-mile races we cover, the friendliest for a first attempt by our scoring are ${names(ranked.slice(0, 3))}. ${shortName(ranked[0].r)} scores best: ${ranked[0].pros.slice(0, 2).join("; ").toLowerCase()}.` },
+    { q: "What is the easiest 50-mile race in the US?", a: `No 50-miler is easy, but of the ${n} US 50-mile races we cover, the friendliest for a first attempt by our scoring${ranked.some((s) => isOver(s.r)) ? ", of those still ahead," : ""} are ${names(ranked.slice(0, 3))}. ${shortName(ranked[0].r)} scores best: ${ranked[0].pros.slice(0, 2).join("; ").toLowerCase()}.` },
     ...(flattest.length ? [{ q: "Which 50-mile races are the flattest?", a: `By climbing per mile, among the races that publish their total climb: ${flattest.map((s) => `${shortName(s.r)} (${s.gpm} ft per mile)`).join(", ")}. Flat races are still hard: you run more of the distance and use the same muscles all day.` }] : []),
     ...(tls.length ? [{ q: "How long do you get to finish a 50-mile race?", a: `Across the ${tls.length} 50-mile races here that publish a limit, you get from ${Math.min(...tls)} to ${Math.max(...tls)} hours. The most forgiving by pace are ${loosest.map((s) => `${shortName(s.r)} (${r1(s.tl)} hours, a ${pace(s.ppm)} per mile average)`).join(", ")}. For scale, a 12-hour limit means averaging ${pace(720 / 50)} per mile for 50 miles, aid station stops included.` }] : []),
     ...(openNow.length ? [{ q: "Which first 50-milers can I sign up for now without a lottery?", a: `Open now with no lottery and no qualifier, from our list: ${names(openNow)}. Each guide links to the official registration page.` }] : []),
@@ -125,7 +125,7 @@ ${list.map(row).join("\n")}
 <div class="cards">${top.map(card).join("")}</div>
 
 <h2 id="all">All ${ranked.length} 50-mile races, ranked</h2>
-<p class="note">Pace to finish = the average pace per mile that beats the time limit, stops included. Climb = elevation gain per mile. Longest aid gap is shown only when the race publishes a full aid station list. Tap a race for its course, cutoffs and free pace calculator.</p>
+<p class="note">Pace to finish = the average pace per mile that beats the time limit, stops included. Climb = elevation gain per mile. Longest aid gap is shown only when the race publishes a full aid station list. Tap a race for its course, cutoffs and free pace calculator.${ranked.some((s) => isOver(s.r)) ? " Races already run this season are at the end." : ""}</p>
 ${table(ranked)}
 ${rankedK.length ? `<h2 id="100k">Next step: ${rankedK.length} 100K races, ranked the same way</h2>
 <p class="note">Done a 50? A 100K adds about 12 miles and usually a finish in the dark. Same scoring as above.</p>

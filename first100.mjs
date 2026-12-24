@@ -1,7 +1,7 @@
 // "Best first 100-mile races" hub: ranks every published 100-miler by how beginner-friendly it is, using only fact-checked
 // fields from races.facts (time limit, climbing, course format, aid spacing, altitude, entry rules). No AI text, no invented facts:
 // every number and every "why" line on the page comes straight from the data, and the scoring rules are shown on the page.
-import { regType, isLottery, entryLabel } from "./entrystatus.mjs";
+import { regType, isLottery, entryLabel, isOver, aheadFirst } from "./entrystatus.mjs";
 
 const FORMAT = {
   "multi-loop": { pts: 2, label: "Loops", why: "Loop course: you pass the same aid stations and your drop bag every lap" },
@@ -64,7 +64,7 @@ export function rankFirst100(races, aidRows) {
     return { r, f, dist, gain, gpm, tl, hp, gap, type, qualifier, score, pros, cons, blocked: NOT_FOR_FIRST.test(entry), known: pts.length };
   });
 
-  const ranked = scored.filter((s) => !s.blocked).sort((a, b) => b.score - a.score || (a.gpm ?? 999) - (b.gpm ?? 999) || (b.tl || 0) - (a.tl || 0));
+  const ranked = scored.filter((s) => !s.blocked).sort((a, b) => aheadFirst(a.r, b.r) || b.score - a.score || (a.gpm ?? 999) - (b.gpm ?? 999) || (b.tl || 0) - (a.tl || 0));
   const blocked = scored.filter((s) => s.blocked);
   return { pool, scored, ranked, blocked };
 }
@@ -101,7 +101,7 @@ export function first100Page(races, h) {
   const names = (list) => list.map((s) => shortName(s.r)).join(", ").replace(/, ([^,]*)$/, " and $1");
 
   const faq = [
-    { q: "What is the easiest 100-mile race in the US?", a: `No 100 is easy, but of the ${n} US 100-mile races we cover, the friendliest for a first attempt by our scoring are ${names(ranked.slice(0, 3))}. ${shortName(ranked[0].r)} scores best: ${ranked[0].pros.slice(0, 2).join("; ").toLowerCase()}.` },
+    { q: "What is the easiest 100-mile race in the US?", a: `No 100 is easy, but of the ${n} US 100-mile races we cover, the friendliest for a first attempt by our scoring${ranked.some((s) => isOver(s.r)) ? ", of those still ahead," : ""} are ${names(ranked.slice(0, 3))}. ${shortName(ranked[0].r)} scores best: ${ranked[0].pros.slice(0, 2).join("; ").toLowerCase()}.` },
     { q: "Which 100-mile races are the flattest?", a: `By climbing per mile: ${flattest.map((s) => `${shortName(s.r)} (${s.gpm} ft per mile)`).join(", ")}. Flat courses are still hard: you run more of the distance and use the same muscles all day.` },
     ...(openNoLottery.length ? [{ q: "Which first 100-milers can I still sign up for without a lottery?", a: `Open now with no lottery and no qualifier, from our list: ${names(openNoLottery)}. Each guide links to the official registration page.` }] : []),
     ...(commonLimit ? [{ q: "How long do you get to finish a 100-mile race?", a: `Across the ${limits.length} races here, time limits run from ${Math.min(...limits)} to ${Math.max(...limits)} hours. The most common is ${commonLimit[0]} hours (${commonLimit[1]} races). A longer limit gives you more room to walk the climbs and rest at aid stations.` }] : []),
@@ -123,7 +123,7 @@ export function first100Page(races, h) {
 <div class="cards">${top.map(card).join("")}</div>
 
 <h2 id="all">All ${ranked.length} races, ranked</h2>
-<p class="note">Climb = elevation gain per mile. Longest aid gap is shown only when the race publishes a full aid station list. Tap a race for its course, cutoffs and free pace calculator.</p>
+<p class="note">Climb = elevation gain per mile. Longest aid gap is shown only when the race publishes a full aid station list. Tap a race for its course, cutoffs and free pace calculator.${ranked.some((s) => isOver(s.r)) ? " Races already run this season are at the end." : ""}</p>
 <div class="scroll"><table class="f100t"><thead><tr><th class="n">#</th><th>Race</th><th class="n">Limit</th><th class="n">Climb/mi</th><th>Format</th><th class="n">Longest aid gap</th><th class="n">High point</th><th>${year} entry</th><th class="n">Score</th></tr></thead><tbody>
 ${ranked.map(row).join("\n")}
 </tbody></table></div>

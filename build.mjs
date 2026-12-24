@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node
 import { dirname } from "node:path";
 import { registrationPage } from "./registration.mjs";
 import { raceWeather } from "./raceweather.mjs";
-import { regType, entryStatus, buildTime, DAY } from "./entrystatus.mjs";
+import { regType, entryStatus, buildTime, DAY, isOver, aheadFirst } from "./entrystatus.mjs";
 import { entrySoon, reminderComing, entryEvent, ics, googleLink } from "./entrycal.mjs";
 import { refusal, usableRaces, skippedRaces, offerKeys, lastCount, lastOffers } from "./publishguard.mjs";
 import { raceDay, prices } from "./sitecheck.mjs";
@@ -508,6 +508,9 @@ function appCta(r, withPlan) {
 <p class="ios"><b>Running all year, with an iPhone:</b> take 100 Mile Coach. It builds a week-by-week plan from your current running and how many days a week you can train, for the goal race you set, and eases it off after two hard runs. The app is free to download. The full plan needs a paid subscription; the App Store shows the price before you pay.</p>
 <p class="droid">Our app, 100 Mile Coach, is for iPhone only, so on this phone the race plan is the one for you.</p>
 <p class="ios" style="margin:14px 0 0"><a class="btn ghost" data-ax-app="${esc(r.slug)}" href="${esc(appUrl("raceguide"))}" rel="noopener">See the iPhone app</a></p></div>`;
+  if (isOver(r)) return `${NO_IPHONE}<style>.android #app{display:none}</style><div class="card noprint" id="app" style="margin-top:28px"><h2 style="margin-top:0">Picked your next race?</h2>
+<p>Set it as your goal race. 100 Mile Coach builds a week-by-week plan from your current running and how many days a week you can train, and eases it off after two hard runs. The iPhone app is free to download. The full plan needs a paid subscription; the App Store shows the price before you pay.</p>
+<p style="margin:14px 0 0"><a class="btn" data-ax-app="${esc(r.slug)}" href="${esc(appUrl("raceguide"))}" rel="noopener">Get the app</a></p></div>`;
   return `${NO_IPHONE}<style>.android #app{display:none}</style><div class="card noprint" id="app" style="margin-top:28px"><h2 style="margin-top:0">Build your ${esc(n)} training plan in the 100 Mile Coach app</h2>
 <p>Set ${esc(n)}${info ? ` (${esc(info)})` : ""} as your goal race. 100 Mile Coach builds a week-by-week plan from your current running and how many days a week you can train, and eases it off after two hard runs. The iPhone app is free to download. The full plan needs a paid subscription; the App Store shows the price before you pay.</p>
 <p style="margin:14px 0 0"><a class="btn" data-ax-app="${esc(r.slug)}" href="${esc(appUrl("raceguide"))}" rel="noopener">Get the app for ${esc(n)}</a></p></div>`;
@@ -571,7 +574,7 @@ function racePage(r0, all) {
 <h1>${esc(c.title)}</h1>
 ${answersBlock(r, { esc }, has)}
 <p class="sub">${esc(c.intro)}</p>
-<div class="meta"><span class="chip">${esc(dateLabel(r))}</span><span class="chip">${esc(place(r))}</span>${f.distance_label ? `<span class="chip">${esc(f.distance_label)}</span>` : ""}${f.elevation_gain_ft ? `<span class="chip">${num(f.elevation_gain_ft)} ft gain</span>` : ""}</div>
+${isOver(r) && !r.date_estimated ? `<p class="note" id="over"><b>Race day has passed.</b> This guide was written for the ${esc(fmtDate(r.edition_date))} edition. Check the race's own page for the next one.</p>\n` : ""}<div class="meta"><span class="chip">${esc(dateLabel(r))}</span><span class="chip">${esc(place(r))}</span>${f.distance_label ? `<span class="chip">${esc(f.distance_label)}</span>` : ""}${f.elevation_gain_ft ? `<span class="chip">${num(f.elevation_gain_ft)} ft gain</span>` : ""}</div>
 <div class="capture noprint"><p>${heroHook}</p>
 ${signupBox(r.slug, heroBtn)}${entryCal(r)}</div>
 <p class="herolinks noprint">${sample ? `<a href="#plan">Your first two weeks of training, free</a>` : `${FIRST_WEEK.on ? `<a href="${esc(weekLink(BASE, r.slug, "guide_top"))}">Free first week of training</a> · ` : ""}<a href="#plan">See the race plan</a>`} · <a href="#pacing">Pace calculator</a> · <a href="#free-plan">Free 50K plan</a></p>
@@ -732,7 +735,7 @@ function milesApart(a, b) {
 const monthOf = (r) => (r.edition_date ? Number(r.edition_date.slice(5, 7)) : null);
 function rankSimilar(r, all) {
   const g = DIST_ORDER.indexOf(distGroup(r).slug), m = monthOf(r);
-  return all.filter((x) => x.slug !== r.slug).map((x) => {
+  return all.filter((x) => x.slug !== r.slug && !isOver(x)).map((x) => {
     const gap = Math.abs(DIST_ORDER.indexOf(distGroup(x).slug) - g), mi = milesApart(r, x), mx = monthOf(x);
     const mGap = m && mx ? Math.min(Math.abs(m - mx), 12 - Math.abs(m - mx)) : 3;
     const score = gap * 2000 + (mi == null ? (x.state && x.state === r.state ? 150 : 1500) : mi) + mGap * 150;
@@ -752,7 +755,7 @@ function similarRaces(r, all) {
     similarMap = new Map([...ranked].map(([s, l]) => [s, l.slice(0, SIMILAR_N)]));
     const inbound = new Map(all.map((x) => [x.slug, 0]));
     for (const l of similarMap.values()) for (const { race } of l) inbound.set(race.slug, inbound.get(race.slug) + 1);
-    for (const x of all) {
+    for (const x of all.filter((y) => !isOver(y))) { // a race already run is suggested nowhere
       let need = SIMILAR_MIN_IN - inbound.get(x.slug);
       for (const { race } of [...ranked.get(x.slug)].sort((a, b) => a.back - b.back)) {
         if (need <= 0) break;
@@ -768,7 +771,7 @@ function similarRaces(r, all) {
 
 function listPage({ path, title, h1, intro, description = intro, items, extra = "", start = "", noindex = false, compare = false, app = "" }) {
   const byMonth = new Map();
-  for (const r of items) { const k = r.edition_date ? monthKey(r.edition_date) : "Date to be announced"; if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(r); }
+  for (const r of [...items].sort(aheadFirst)) { const k = isOver(r) ? "Already run" : r.edition_date ? monthKey(r.edition_date) : "Date to be announced"; if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(r); }
   const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div><h1>${esc(h1)}</h1><p class="sub">${esc(intro)}</p>
 ${start}<div class="capture noprint${start ? " later" : ""}"><p><b>New race guides every week.</b> Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:top")}</div></section>
 ${compare ? "" : extra}
@@ -811,7 +814,7 @@ ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free firs
 <a class="chip" href="${BASE}${GUIDES_PATH}"><b>Free ultra guides &amp; checklists</b></a>
 ${EPISODES.length ? `<a class="chip" href="${BASE}${PODCAST_PATH}">The Long Run podcast</a>\n` : ""}<a class="chip" href="${STORY_URL}">Share your race report</a></div>`;
 const hubLinks = hubChips(true), listLinks = hubChips(false);
-const byNext = (items) => [...items].sort((a, b) => String(a.edition_date || "9999").localeCompare(String(b.edition_date || "9999"))).map(shortName);
+const byNext = (items) => [...items].sort((a, b) => aheadFirst(a, b) || String(a.edition_date || "9999").localeCompare(String(b.edition_date || "9999"))).map(shortName);
 
 write(`${BASE}/index.html`, listPage({
   path: `${BASE}/`, title: "Ultra Race Guides 2027: Courses, Cutoffs, Pace Charts",
