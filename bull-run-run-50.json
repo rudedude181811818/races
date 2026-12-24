@@ -1,0 +1,29 @@
+{
+ "url": "https://new.vhtrc.org/races/brr/entry",
+ "tried": "2026-12-24",
+ "read": "2026-12-24",
+ "misses": 0,
+ "keys": [
+  "dates closes",
+  "dates d:10-1 t:9:00a y:2026",
+  "dates d:3-20 y:2027",
+  "dates d:3-30 t:11:59p y:2027 closes",
+  "dates d:4-3 y:2027",
+  "dates n:18y must",
+  "dates n:50mi closes",
+  "dates not",
+  "dates open",
+  "dates opens",
+  "fees $110 not credit",
+  "fees $125",
+  "fees $125 n:50mi",
+  "fees $15",
+  "fees $15 refund",
+  "fees d:3-20 y:2027 refund",
+  "fees d:3-30 t:11:59p y:2027 refund",
+  "fees defer deferral",
+  "fees not",
+  "fees refund",
+  "fees transfer disqualified"
+ ]
+}

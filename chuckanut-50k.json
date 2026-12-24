@@ -1,0 +1,19 @@
+{
+ "url": "https://chuckanut50k.com/",
+ "tried": "2026-12-24",
+ "read": "2026-12-24",
+ "misses": 0,
+ "keys": [
+  "dates d:11-12 y:2026",
+  "dates d:12-3 y:2026",
+  "dates d:3-20 t:8:00a",
+  "dates d:3-20 y:2027",
+  "dates d:3-23 y:2026",
+  "dates t:10:00",
+  "dates t:4:00 closes",
+  "dates t:7:00",
+  "dates t:8:00",
+  "dates y:2027 opens",
+  "fees $30000 n:800h y:2026"
+ ]
+}

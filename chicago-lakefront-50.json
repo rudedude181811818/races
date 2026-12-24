@@ -1,0 +1,20 @@
+{
+ "url": "https://www.chicagoultra.org/",
+ "tried": "2026-12-24",
+ "read": "2026-12-24",
+ "misses": 0,
+ "keys": [
+  "cutoff n:11h n:50mi t:7:00a",
+  "cutoff n:8h t:8:30a",
+  "cutoff n:9h t:8:00a",
+  "cutoff not",
+  "dates d:10-27 d:10-28 d:10-30 y:2027 y:2028 y:2029",
+  "dates d:3-25 d:3-27 d:3-31 y:2027 y:2028 y:2029",
+  "dates d:3-27 y:2027",
+  "dates must",
+  "dates no",
+  "dates not only",
+  "gear bottles #bb7451fade",
+  "gear drop-bag #ec386f0969"
+ ]
+}
