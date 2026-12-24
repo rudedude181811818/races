@@ -51,7 +51,12 @@ function unpack(t){var p=String(t).split("~"),r={l:{},o:{},c:0};if(p.length<4||!
 function save(){try{localStorage.setItem(KEY,pack())}catch(_){}}
 function load(){var a=null,b=null,m;try{a=unpack(localStorage.getItem(KEY)||"")}catch(_){}
   m=/#t=([^&]+)/.exec(location.hash);if(m){b=unpack(decodeURIComponent(m[1]));try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
-  if(a&&b){for(var k in b.l)if(a.l[k]==null)a.l[k]=b.l[k];S=a}else if(a||b)S=a||b;return!!(a||b)}
+  // a phone with no miles of its own takes the whole plan from the link; one that has miles keeps its plan and adds the days it lacks. Then keep it, or it is gone on the next visit.
+  if(a&&b&&Object.keys(a.l).length){for(var k in b.l)if(a.l[k]==null)a.l[k]=b.l[k];S=a}else if(a||b)S=b||a;if(b)save();return!!(a||b)}
+/* A phone keeps this tab open for days: on a new day start again with that day, and take over miles logged in another tab. */
+function sync(){
+  if(!q.get("today")&&new Date().toDateString()!==now.toDateString()){location.reload();return}
+  var t=null;try{t=localStorage.getItem(KEY)}catch(_){}if(!t||t===pack())return;t=unpack(t);if(t){S=t;sel=null;draw()}}
 function myLink(){return location.origin+"/races/100-miles-in-january/#t="+pack()}
 
 /* ---- the same miles on a real 100-mile race course. Station miles from the races' own lists, read Dec 23 2026: re-check each December ---- */
@@ -102,7 +107,7 @@ function verdict(){
   return t+"That's a big jump from "+b+" a week. Run about "+Math.max(5,S.g-walk)+" of the miles and walk the other "+Math.min(S.g-5,walk)+(S.g>50?", or go for 50 this time.":".")}
 function status(){
   var d=done(),any=Object.keys(S.l).length;
-  if(d>=S.g)return["That's "+S.g+". You did it.",mi(d)+(TODAY>31?" in January.":", with "+Math.max(0,31-TODAY)+" days to spare.")];
+  if(d>=S.g){var day=0,sum=0;while(day<31&&Math.round(sum*10)/10<S.g)sum+=S.l[++day]||0;return["That's "+S.g+". You did it.",mi(d)+" in January. You got to "+S.g+" on "+DOW[dow(day)]+", January "+day+"."]}
   if(TODAY>31)return["January is over",any?"You covered "+mi(d)+" of "+S.g+". That still counts.":"Nothing was logged this time. The page starts again next year."];
   if(TODAY<1)return[S.g+" miles, "+P.n+" running days",(TODAY===0?"It starts tomorrow. ":"It starts in "+(1-TODAY)+" days. ")+"Your first run is "+first()+"."];
   if(!P.n)return[fmt(d)+" of "+S.g+" miles","No running days are left. Tap a rest day below to turn it into a running day."];
@@ -163,6 +168,7 @@ $("print").onclick=pr(false);$("pcalb").onclick=pr(false);$("pblank").onclick=pr
 $("mylink").onclick=function(){copy(myLink(),"Copied. Send it to yourself, and open it on any phone or computer.")};
 $("applink").href=APP;
 draw();if(had)$("back").hidden=false;
+document.addEventListener("visibilitychange",function(){if(!document.hidden)sync()});window.addEventListener("pageshow",function(e){if(e.persisted)sync()});window.addEventListener("storage",function(e){if(e.key===KEY)sync()});
 if(window.wire)wire($("signup"),"plan",function(){return{email:$("email").value.trim(),base:20,race:N.iso}},function(j,f){f.reset();say(f.querySelector(".msg"),j.queued?"You're on the list. The plan arrives soon.":"Sent. Check your inbox, and the spam folder if you don't see it.",true)});
 window.JAN={S:S,course:course,spot:spot,RACE:RACE,plan:plan,pack:pack,unpack:unpack,card:card,verdict:verdict,draw:draw};
 })();

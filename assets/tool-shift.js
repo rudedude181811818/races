@@ -97,7 +97,7 @@ function pack(){var o="",k;for(k in S.o)o+=(o?"_":"")+k+S.o[k];return[S.p,S.t,S.
 function unpack(x){var p=String(x).split("~"),r={o:{}};if(p.length<4||!PRE[p[0]]||!/^20\d\d-\d\d-\d\d$/.test(p[1])||isNaN(Date.parse(p[1])))return null;r.p=p[0];r.t=p[1];r.w=MIL.some(function(m){return m[0]===+p[2]})?+p[2]:20;r.l=LON.some(function(m){return m[0]===+p[3]})?+p[3]:8;(p[4]||"").split("_").forEach(function(k){var m=/^(\d\d?)([ODENFT])$/.exec(k);if(m&&+m[1]<N)r.o[+m[1]]=m[2]});return r}
 function save(){try{localStorage.setItem(KEY,pack())}catch(_){}}
 function load(){var m=/#s=([^&]+)/.exec(location.hash),a=null;if(m){a=unpack(decodeURIComponent(m[1]));try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
-  if(!a)try{a=unpack(localStorage.getItem(KEY)||"")}catch(_){}if(a)S=a}
+  if(!a)try{a=unpack(localStorage.getItem(KEY)||"")}catch(_){}if(a)S=a;if(a&&m)save()} // a plan opened from its link stays on this phone
 function link(){return location.origin+"/races/shift-work-running-plan/#s="+pack()}
 function seg(id,opts,get,set){var el=$(id);el.textContent="";opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o[1];b.setAttribute("aria-pressed",String(get()===o[0]));b.onclick=function(){set(o[0]);sel=null;once("plan_shift_start",id+":"+o[1]);save();draw();var x=$(id).querySelector('[aria-pressed=true]');if(x)x.focus({preventScroll:true})};el.appendChild(b)})}
 var LAB={long:"Long",medium:"Medium",easy:"Easy",rest:"Rest",sleep:"Sleep",nap:"Rest"},SH={O:"Off",D:"Days",E:"Eves",N:"Nights",F:"24 hr",T:"Road"};

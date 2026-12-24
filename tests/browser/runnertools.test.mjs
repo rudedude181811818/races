@@ -1,0 +1,29 @@
+// The January tracker and the shift plan on a phone, over several visits: what a runner logged must still be there. Run: see pages.test.mjs. Nothing leaves this computer.
+import { test, before, after } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { chromium } from "playwright-core";
+const root = new URL("../../", import.meta.url), HOST = "https://site.example", JAN = `${HOST}/races/100-miles-in-january/`, SHIFT = `${HOST}/races/shift-work-running-plan/`;
+let browser; before(async () => { browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ["--no-sandbox"] } : { channel: "chrome" }); }); after(() => browser?.close());
+async function phone(day) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: "America/Chicago" }), errors = [];
+  await ctx.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.origin !== HOST) return r.abort(); const p = u.pathname.replace(/^\/races\//, "");
+    try { return r.fulfill({ contentType: p.endsWith(".js") ? "text/javascript" : "text/html", body: readFileSync(new URL(p.startsWith("assets/") ? p : `tools/static/${p.replace(/\/$/, "")}.html`, root)) }); } catch { return r.fulfill({ status: 404, body: "" }); } });
+  const tab = async (url) => { const p = await ctx.newPage(); p.setDefaultTimeout(5000); p.on("pageerror", (e) => errors.push(String(e))); await p.clock.install({ time: new Date(day) }); await p.goto(url); return p; };
+  return { tab, done: async () => { assert.deepEqual(errors, []); await ctx.close(); } };
+}
+const log = async (p, n, miles) => { await p.locator("#cal button").nth(n - 1).click(); await p.fill("#mi", miles); await p.click("#ed button[type=submit]"); };
+const back = async (p) => { await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await p.waitForTimeout(400); };
+
+test("a plan opened from its own link is still there on the next visit", async () => {
+  const f = await phone("2027-01-05T18:00:00-06:00"), p = await f.tab(`${JAN}#t=150~30~1111111~2-5_3-4~~2`); assert.equal(await p.innerText("#st"), "9 of 150 miles");
+  await p.goto(`${JAN}?again=1`); assert.equal(await p.innerText("#st"), "9 of 150 miles"); assert.match(await p.innerText("#rcg"), /Vermont 100/);
+  const s = await f.tab(`${SHIFT}#s=f1~2027-01-04~30~10~`); await s.goto(`${SHIFT}?again=1`); assert.equal(await s.innerText("#pre [aria-pressed=true]"), "24 on, 48 off"); assert.equal(await s.inputValue("#start"), "2027-01-04"); await f.done(); });
+test("the link brings the goal to a phone without miles, and never replaces miles that are there", async () => {
+  const f = await phone("2027-01-05T18:00:00-06:00"), p = await f.tab(JAN); await p.locator("#goal button").first().click(); await p.goto("about:blank"); await p.goto(`${JAN}#t=150~30~1111111~2-5_3-4~~2`); assert.equal(await p.innerText("#st"), "9 of 150 miles");
+  await p.goto("about:blank"); await p.goto(`${JAN}#t=50~x~1011101~2-1_4-3~~0`); assert.equal(await p.innerText("#st"), "12 of 150 miles"); await f.done(); });
+test("a tab left open overnight lets the runner log the new day", async () => {
+  const f = await phone("2027-01-05T21:00:00-06:00"), p = await f.tab(JAN); await log(p, 2, "5"); await p.clock.setFixedTime(new Date("2027-01-06T18:00:00-06:00")); await back(p); await p.waitForLoadState();
+  await log(p, 6, "4"); assert.equal(await p.innerText("#st"), "9 of 100 miles"); await f.done(); });
+test("two open tabs do not wipe each other's miles, and coming back does not close a day that is being filled in", async () => {
+  const f = await phone("2027-01-05T18:00:00-06:00"), a = await f.tab(JAN), b = await f.tab(JAN); await log(a, 2, "5"); await b.waitForFunction(() => /^5 of/.test(document.getElementById("st").textContent)); await log(b, 3, "4"); await a.goto(`${JAN}?again=1`); assert.equal(await a.innerText("#st"), "9 of 100 miles");
+  await a.locator("#cal button").nth(3).click(); await a.fill("#mi", "7.5"); await back(a); assert.equal(await a.inputValue("#mi"), "7.5"); await f.done(); });
+test("the finish names the day the goal was reached, also when the page is opened later", async () => {
+  for (const day of ["2027-01-30", "2027-01-31", "2027-02-02"]) { const f = await phone(`${day}T18:00:00-06:00`), p = await f.tab(`${JAN}#t=100~20~1011101~2-50_3-40_9-10_12-3~~0`); assert.equal(await p.innerText("#su"), "103 miles in January. You got to 100 on Sat, January 9."); await f.done(); } });
