@@ -84,7 +84,7 @@ export function raceWeekBlock(r, { esc, name }, day = DAY, list = WEEK) {
   const w = raceWeek(r, day, list);
   if (!w) return "";
   return `<h2 id="week-answers">Race week at ${esc(name)}</h2>
-<ul class="rw">${w.rows.map((x) => `<li><b>${esc(x.label)}:</b> ${esc(x.text)} <small><a href="${esc(x.url)}" rel="nofollow noopener" target="_blank">Race's page</a>, read ${esc(short(x.read))}</small></li>`).join("")}</ul>
+<ul class="rw">${w.rows.map((x) => `<li><b>${esc(x.label)}:</b> ${esc(x.text)} <small><a href="${esc(x.url)}" rel="nofollow noopener" target="_blank">${/ultrasignup\.com/.test(x.url) ? "Sign-up page" : "Race's page"}</a>, read ${esc(short(x.read))}</small></li>`).join("")}</ul>
 ${w.open.length ? `<p class="note"><b>Not published on the pages we read:</b> ${w.open.map(esc).join(" ")}</p>` : ""}`;
 }
 export const RACE_WEEK_CSS = `

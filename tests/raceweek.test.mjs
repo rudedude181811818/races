@@ -37,6 +37,7 @@ test("a passed deadline leaves, the block leaves after the race, and a moved rac
   assert.equal(raceWeek(r, "2027-02-14"), null);
   assert.equal(raceWeek({ ...r, edition_date: "2027-02-19" }, "2027-01-01"), null);
   assert.equal(raceWeek({ ...r, date_estimated: true }, "2027-01-01"), null);
+  assert.match(raceWeekBlock(r, { esc, name: "Outlaw" }, "2027-01-01"), />Sign-up page<\/a>, read Dec 24, 2026/);
   assert.equal(raceWeekBlock(race("bear-100"), { esc, name: "Bear" }), "");
 });
 test("an old sentence is put right everywhere; newer words in the database win and the log says so", () => {
