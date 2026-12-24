@@ -21,7 +21,9 @@ function* everyone() {
 test("nobody is given a jump that hurts: every size of race, start date and runner", () => {
   let count = 0;
   for (const [r, o] of everyone()) {
-    const p = make(r, o), id = JSON.stringify({ d: r.distance, date: r.date, ...o }), list = days(p); count++;
+    let p = make(r, o); const id = JSON.stringify({ d: r.distance, date: r.date, ...o }); count++;
+    if (p.base && p.faults.length) { assert.equal(p.ok, false, id); p = M.make(r, { miles: 35, ...o }, { today: TODAY, weeks: 20 }); } // never sold; the buyer's page (plan.js, run) leaves the base weeks out like this
+    const list = days(p);
     if (!p.weeks.length) { assert.equal(p.why, "raceweek", id); continue; }
     const older = o.age >= 50, weekCap = o.age >= 65 ? CAP.weekSenior : older ? CAP.weekOlder : CAP.week, known = o.longest || o.miles * 0.33;
     // dates: whole weeks from a Monday, ending with race week
@@ -57,10 +59,17 @@ test("nobody is given a jump that hurts: every size of race, start date and runn
 test("who is not sold a plan: too soon, too late, hurt, hardly running, a goal over the limit", () => {
   assert.equal(make(race(53, 62), { miles: 15 }).why, "soon"); assert.equal(make(race(25)).why, "late"); assert.equal(make(race(145), { hurt: 1 }).why, "hurt");
   assert.equal(make(race(330, 31), { miles: 3 }).why, "few"); assert.equal(make(race(145), { goal: 37 * 60 }).why, "goal"); assert.equal(make(race(-1)).why, "past"); assert.equal(make({ ...race(100), date: null }).why, "nodate");
-  // a year away, but the plan only ever holds the last 20 weeks: 6 miles a week would get to a longest run of 8 miles for a 100-mile race
-  for (const [d, o] of [[100, { miles: 6, longest: 3 }], [50, { miles: 12, longest: 5 }], [31, { miles: 8, longest: 3 }], [240, { miles: 24 }]]) { const p = make(race(360, d), o); assert.equal(p.why, "base", d); assert.equal(p.ok, false); assert.match(p.notes[0], /does not get you ready/); }
+  // a year away, but nobody under 15 miles a week is sold a 100-mile plan: from 6 the race training alone would get to a longest run of 8.5 miles
+  for (const [d, o] of [[100, { miles: 6, longest: 3 }], [100, { miles: 12 }], [100, { miles: 14.5 }], [240, { miles: 14 }]]) { const p = make(race(360, d), o); assert.equal(p.why, "base", d); assert.equal(p.ok, false); assert.match(p.notes[0], /does not get you ready/); }
   assert.equal(make(race(200, 62), { age: 16 }).why, "young"); assert.equal(M.fromRef(M.toRef("x", { miles: 40, age: 16 }, 20)).runner.age, 16); assert.ok(make(race(200, 62), { age: 18 }).ok);
   assert.ok(make(race(145)).ok); assert.ok(make(race(74, 31), { miles: 22, longest: 9 }).ok);
+});
+test("a race far away: easy base weeks from next Monday, then the same 20 weeks of race training", () => {
+  for (const [d, o] of [[50, { miles: 12, longest: 5 }], [31, { miles: 8, longest: 3 }], [240, { miles: 24 }], [100, { miles: 15 }]]) {
+    const p = make(race(360, d), o); assert.ok(p.ok, `${d}: ${p.why}`); assert.deepEqual(p.faults, []); assert.equal(p.start, "2026-12-28"); assert.equal(p.weeks.length, p.base.weeks + 20);
+    assert.equal(p.weeks[p.base.weeks].start, p.base.until); assert.equal(p.weeks[p.base.weeks - 1].phase, "Easier week"); assert.ok(p.weeks[0].miles <= o.miles * 1.1 + 1); assert.match(p.notes[0], /^Base weeks: the first \d+ weeks are easy miles/); }
+  // turned down, and its base weeks have a run of 10.5 miles after a longest of 9: check() has to say so, because the buyer's page then leaves them out
+  const no = make({ ...race(165, 100), hot: 1 }, { miles: 22, longest: 14, age: 58, hills: 0 }); assert.equal(no.why, "base"); assert.ok(no.base && no.faults.length);
 });
 test("every plan that is sold gets the runner near the distance", () => {
   const usual = { 13.1: [20, 10], 26.2: [35, 18], 31: [35, 20], 50: [45, 26], 62: [45, 26], 100: [50, 30], 240: [50, 30] }; let sold = 0;
@@ -97,7 +106,7 @@ const team = RUNNERS.map((r) => { const x = person(r); return { ...x, p: M.make(
 test("60 made-up runners: who gets a plan, who doesn't, and not one plan with a fault", () => {
   assert.equal(team.length, 60); const no = Object.fromEntries(team.filter((x) => !x.p.ok).map((x) => [x.who, x.p.why]));
   assert.deepEqual(no, { "beginner, 3 miles a week": "few", "beginner, 100 miles in a year": "base", "20 a week, 10 weeks, 50 miles": "soon", "20 a week, 10 weeks, 100 miles": "soon", "20 a week, 10 weeks, marathon": "soon",
-    "hurt now": "hurt", "just back, was 50 now 15, 50 miles": "soon", "100K two weeks before a 100": "other", "race next week": "late", "race in 3 days": "raceweek", "race in 28 days": "soon", "a year away, 15 a week, 50 miles": "base" });
+    "hurt now": "hurt", "just back, was 50 now 15, 50 miles": "soon", "100K two weeks before a 100": "other", "race next week": "late", "race in 3 days": "raceweek", "race in 28 days": "soon" });
   for (const x of team.filter((x) => x.p.ok)) { assert.deepEqual(x.p.faults, [], x.who); assert.ok(x.p.weeks.some((w) => w.days.some((d) => d.includes("RACE DAY") && w.days.indexOf(d) === gap(w.start, x.race.date))), x.who); }
 });
 test("weekday runs stop at 14 miles, also for 80 miles in 3 days, and the plan says why", () => {

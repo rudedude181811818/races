@@ -14,7 +14,7 @@ test("until the shop has the plan maker, guides keep the old offer and nothing p
 test("with it: one plan offer, after the calculator, with a stated example, the same price and the numbers in the page", async () => {
   const s = await build(shop(2)); assert.equal(s.code, 0, s.log); const g = read(s.out, "bear-100/index.html"), t = words(g);
   assert.equal(g.split('id="plan"').length, 2); assert.ok(g.indexOf('id="calc-out"') < g.indexOf('id="plan"') && g.indexOf('id="plan"') < g.indexOf("Race-day tips")); assert.doesNotMatch(g, /Free preview: the first two weeks|id="week-link"/);
-  assert.match(t, /An example for someone who runs 35 miles a week now/); assert.match(g, /Sat: 1\d(\.5)? miles, easy/); assert.match(t, /One real week from later: week 1\d of \d\d/); assert.match(t, /Copied from the same example plan/);
+  assert.match(t, /An example for someone who runs 35 miles a week now/); assert.match(g, /Sat: 1\d(\.5)? miles, easy/); assert.match(t, /One real week from later: week \d\d of \d\d/); assert.match(t, /Copied from the same example plan/);
   assert.equal(g.split('id="yp-card"').length, 2); assert.ok(g.indexOf('id="yp-card"') < g.indexOf("The course</h2>")); assert.match(t, /Can you be ready for Bear 100\?/); assert.match(t, /The full plan is \$39/);
   const d = JSON.parse(g.match(/id="yp-data">([\s\S]*?)<\/script>/)[1]); assert.equal(d.price, "$39"); assert.equal(d.kit, "$19"); assert.equal(d.race.distance, 100); assert.equal(d.race.limit, 36); assert.ok(d.link.startsWith("https://buy.example/plan"));
   for (const f of ["firstweek", "planmaker", "planview", "planoffer"]) { assert.match(g, new RegExp(`assets/${f}\\.js`)); assert.ok(read(s.out, `assets/${f}.js`).length > 500); }

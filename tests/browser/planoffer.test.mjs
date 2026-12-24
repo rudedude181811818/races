@@ -56,11 +56,21 @@ for (const [size, w, h] of [["phone", 390, 844], ["laptop", 1366, 768]]) test(`f
   await ctx.close(); assert.deepEqual(bad, []);
 });
 
-// A plan that starts months from now leaves a runner in January with nothing: that is where the app is offered (appline.mjs). Not on Android, not when the plan starts now.
-test("a plan that starts later offers the app for the weeks before, on an iPhone only", async () => {
-  const ask = async (now, userAgent) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, userAgent }), page = await ctx.newPage(); await ctx.route((u) => u.hostname !== "127.0.0.1", (r) => r.abort());
-    await page.clock.setFixedTime(new Date(now)); await page.goto(`${origin}bear-100/`); await page.fill("#yp-miles", "40"); await page.waitForTimeout(500); const say = await page.innerText("#yp-out .yp-say"), links = await page.locator('#yp-out a[data-ax-app="wait:bear-100"]').count(); await ctx.close(); return { say, links }; };
-  const jan = await ask("2027-01-04T15:00:00Z", "iPhone"); assert.match(jan.say, /The plan starts on/); assert.match(jan.say, /weeks before that\? Set an earlier race, 5K or longer, in our iPhone app, 100 Mile Coach\. It builds a week-by-week plan/); assert.equal(jan.links, 1);
-  const droid = await ask("2027-01-04T15:00:00Z", "Android"); assert.match(droid.say, /The plan starts on/); assert.equal(droid.links, 0);
-  const near = await ask("2027-06-10T15:00:00Z", "iPhone"); assert.doesNotMatch(near.say, /The plan starts on/); assert.equal(near.links, 0);
+// A race months away: easy base weeks from next Monday. Only with another race in those weeks does the plan still start later, and there the app is offered (appline.mjs), not on Android.
+test("a race months away starts next Monday with base weeks; the app for the weeks before only when another race is in them, on an iPhone", async () => {
+  const ask = async (now, userAgent, other) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, userAgent }), page = await ctx.newPage(); await ctx.route((u) => u.hostname !== "127.0.0.1", (r) => r.abort());
+    await page.clock.setFixedTime(new Date(now)); await page.goto(`${origin}bear-100/`); await page.fill("#yp-miles", "40"); if (other) { await page.fill("#yp-odate", other); await page.selectOption("#yp-odist", "31"); } await page.waitForTimeout(500);
+    const say = await page.innerText("#yp-out .yp-say"), links = await page.locator('#yp-out a[data-ax-app="wait:bear-100"]').count(); await ctx.close(); return { say, links }; };
+  const jan = await ask("2027-01-04T15:00:00Z", "iPhone"); assert.match(jan.say, /33 weeks to Bear 100[\s\S]*It starts on January 4, 2027 with 13 easy base weeks\. Race training follows from April 5, 2027/); assert.equal(jan.links, 0);
+  const two = await ask("2027-01-04T15:00:00Z", "iPhone", "2027-03-20"); assert.match(two.say, /The plan starts on/); assert.match(two.say, /weeks before that\? Set an earlier race, 5K or longer, in our iPhone app, 100 Mile Coach\. It builds a week-by-week plan/); assert.equal(two.links, 1);
+  const droid = await ask("2027-01-04T15:00:00Z", "Android", "2027-03-20"); assert.match(droid.say, /The plan starts on/); assert.equal(droid.links, 0);
+  const near = await ask("2027-06-10T15:00:00Z", "iPhone"); assert.doesNotMatch(near.say, /starts on/); assert.equal(near.links, 0);
+});
+test("buyer's page: numbers we would not sell a plan for never show base weeks that miss a limit", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = await ctx.newPage(), race = { name: "Test 100", date: "2027-06-05", distance: 100, gain: 20000, loss: 20000, limit: 36, hot: 1 }, p = M.make(race, { miles: 45 }, { today: "2026-12-22" });
+  const order = { status: "ready", tier: "plan", app: null, race: { name: race.name, edition_date: race.date, aid_stations: [] }, make: { race, runner: p.runner, assumed: false }, plan: { summary: "Made up.", weeks: p.weeks, notes: p.notes, kit: { pacing: ["Start slow."] } } };
+  await ctx.route((u) => u.hostname !== "127.0.0.1", (r) => /route=plan&/.test(r.request().url()) ? r.fulfill({ json: order, headers: { "access-control-allow-origin": "*" } }) : r.abort());
+  await page.clock.setFixedTime(new Date("2026-12-22T15:00:00Z")); await page.goto(`${origin}plan/?sid=cs_test_madeup2`); await page.waitForSelector("#weeks .week"); assert.equal(await page.locator("#weeks .week").count(), p.weeks.length); assert.ok(p.base);
+  await page.evaluate(() => { document.getElementById("remake").open = true; }); await page.fill("#rm-miles", "22"); await page.fill("#rm-long", "14"); await page.fill("#rm-age", "58"); await page.selectOption("#rm-hills", "0"); await page.click("#rm-go");
+  assert.match(await page.innerText("#rm-say"), /does not get you ready/); assert.equal(await page.locator("#weeks .week").count(), 20); await ctx.close();
 });

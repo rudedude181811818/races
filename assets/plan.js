@@ -119,7 +119,9 @@
   function wireRemake(use, raceDate) {
     var el = function (id) { return document.getElementById("rm-" + id); }, first = { weeks: state.plan.weeks, notes: state.plan.notes }, metric = !!(state.make.runner || {}).km;
     function run(o, date, quiet) {
-      var race = Object.assign({}, state.make.race, { date: raceDate() }), made = window.PlanMaker.make(race, Object.assign({}, state.make.runner, o), { today: date }), why = made.why;
+      var race = Object.assign({}, state.make.race, { date: raceDate() }), runner = Object.assign({}, state.make.runner, o), made = window.PlanMaker.make(race, runner, { today: date }), why;
+      if (made.base && made.faults.length) made = window.PlanMaker.make(race, runner, { today: date, weeks: 20 }); // we wouldn't sell this one, but it is shown here: then without base weeks that miss a limit
+      why = made.why;
       if (o.miles == null || !made.weeks.length) { if (!quiet) el("say").textContent = o.miles == null ? "Type how much you run in a week as a number, like 25." : "There are no weeks left to plan before this race date."; return false; }
       if (why === "hurt") { el("say").textContent = "Don't train on an injury. Stop the plan, see a doctor or physical therapist, and make your weeks again when you can run easy without pain. If you want your money back, use the link at the end of this page."; return false; }
       if (why === "check") { el("say").textContent = "These numbers make a plan that did not pass our own check, so we kept the one you had. Look at the numbers once more, or use the refund and help link at the end of this page."; return false; }
