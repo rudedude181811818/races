@@ -926,6 +926,15 @@ writeDir(`${BASE}/plan`, page({
 <script src="${BASE}/assets/firstweek.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/planmaker.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/planview.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/pace.js?v=${buildTime.slice(0, 10)}" defer></script><script src="${BASE}/assets/plan.js?v=${buildTime.slice(0, 10)}" defer></script>`,
 }));
 
+// The page behind the Sunday email of a plan (races-mail v29). Private: the signed link is after the "#", so no server and no other site gets to see it.
+writeDir(`${BASE}/plan/week`, page({
+  title: "Your week | 100 Mile Supply", description: "Tell your race plan how your week went.", path: `${BASE}/plan/week/`, noindex: true,
+  body: `<section class="hero"><div class="kicker">Your race plan</div><h1 id="wk-title">Opening your week…</h1><p class="sub" id="wk-sub" role="status"></p></section>
+<style>#wk form{max-width:560px}#wk .wk-n{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}#wk .wk-n input{min-height:44px;font:inherit;font-size:18px;width:8em;max-width:100%;box-sizing:border-box}#wk fieldset{border:0;padding:0;margin:0 0 16px}#wk legend{padding:0;margin:0 0 6px}#wk .wk-r{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}#wk .wk-r input{width:20px;height:20px;flex:none}#wk .card{margin:0 0 20px}#wk li{margin-bottom:8px}@media screen{#wk{color-scheme:dark}}</style>
+<div id="wk"></div><noscript><p>This page needs JavaScript. You can also <a href="${BASE}/help/">write to us</a>.</p></noscript>
+<script>window.RACES_API=${JSON.stringify(API)};window.RACES_BASE=${JSON.stringify(BASE)};</script><script src="${BASE}/assets/weekly.js?v=${buildTime.slice(0, 10)}" defer></script>`,
+}));
+
 writeDir(`${BASE}/legal`, page({
   title: "Terms, refunds & privacy | 100 Mile Supply race guides", description: "Terms, refund policy and privacy for 100 Mile Supply race plans.", path: `${BASE}/legal/`,
   body: `<section class="hero"><h1>Terms, refunds &amp; privacy</h1><p class="sub">For race guides and race plans sold at 100milesupply.com/races.</p></section>
@@ -973,7 +982,7 @@ write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xm
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
-for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planview.js", "planoffer.js", "help.js", "shop.js", ...TOOL_ASSETS]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
+for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planview.js", "weekly.js", "planoffer.js", "help.js", "shop.js", ...TOOL_ASSETS]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
 write(`${BASE}/assets/planbox.js`, readFileSync(new URL("./assets/planbox.js", import.meta.url), "utf8"));
 for (const f of ["favicon.ico", "apple-touch-icon.png"]) write(`${BASE}/${f}`, readFileSync(new URL(`./assets/icons/${f}`, import.meta.url)));

@@ -1,0 +1,169 @@
+{
+ "open": {
+  "race": "Bear 100",
+  "date": "2027-06-19",
+  "estimated": false,
+  "start": "2027-01-25",
+  "unit": "miles",
+  "kind": "week",
+  "old_date": null,
+  "ask": true,
+  "planned": 44,
+  "choices": [
+   {
+    "ran": 44
+   },
+   {
+    "ran": 33
+   },
+   {
+    "ran": 22
+   },
+   {
+    "ran": 0
+   }
+  ],
+  "week": {
+   "n": 5,
+   "of": 25,
+   "phase": "Easier week",
+   "focus": "Fewer miles, so you start race training rested",
+   "miles": 33,
+   "vert_ft": 2200,
+   "days": [
+    "Mon: Rest, or 15 to 20 min of strength: step-ups, squats, calf raises, planks",
+    "Tue: 5.5 miles, easy",
+    "Wed: 5.5 miles, easy",
+    "Thu: 5 miles, easy",
+    "Fri: Rest",
+    "Sat: 11.5 miles, easy, about 3 hours",
+    "Sun: 5.5 miles, easy, walk when you want"
+   ]
+  },
+  "closed": null,
+  "stopped": false,
+  "answer": null
+ },
+ "made": {
+  "race": "Bear 100",
+  "date": "2027-06-19",
+  "estimated": false,
+  "start": "2027-01-25",
+  "unit": "miles",
+  "kind": "week",
+  "old_date": null,
+  "ask": true,
+  "planned": 44,
+  "choices": [
+   {
+    "ran": 44
+   },
+   {
+    "ran": 33
+   },
+   {
+    "ran": 22
+   },
+   {
+    "ran": 0
+   }
+  ],
+  "week": {
+   "n": 5,
+   "of": 25,
+   "phase": "Easier week",
+   "focus": "Fewer miles, so you start race training rested",
+   "miles": 33,
+   "vert_ft": 2200,
+   "days": [
+    "Mon: Rest, or 15 to 20 min of strength: step-ups, squats, calf raises, planks",
+    "Tue: 5.5 miles, easy",
+    "Wed: 5.5 miles, easy",
+    "Thu: 5 miles, easy",
+    "Fri: Rest",
+    "Sat: 11.5 miles, easy, about 3 hours",
+    "Sun: 5.5 miles, easy, walk when you want"
+   ]
+  },
+  "closed": null,
+  "stopped": false,
+  "answer": {
+   "ran": 20,
+   "feel": "ok",
+   "what": "made",
+   "few": false,
+   "short": false,
+   "from": 24,
+   "week": {
+    "n": 1,
+    "of": 21,
+    "phase": "Easier week",
+    "focus": "A lighter week, to get back into it",
+    "miles": 24,
+    "vert_ft": null,
+    "days": [
+     "Mon: Rest, or 15 to 20 min of strength: step-ups, squats, calf raises, planks",
+     "Tue: 3.5 miles, easy",
+     "Wed: 3.5 miles, easy",
+     "Thu: 3 miles, easy",
+     "Fri: Rest",
+     "Sat: 10.5 miles, easy",
+     "Sun: 3.5 miles, easy"
+    ]
+   }
+  }
+ },
+ "paused": {
+  "race": "Bear 100",
+  "date": "2027-06-19",
+  "estimated": false,
+  "start": "2027-01-25",
+  "unit": "miles",
+  "kind": "week",
+  "old_date": null,
+  "ask": true,
+  "planned": 44,
+  "choices": [
+   {
+    "ran": 44
+   },
+   {
+    "ran": 33
+   },
+   {
+    "ran": 22
+   },
+   {
+    "ran": 0
+   }
+  ],
+  "week": {
+   "n": 5,
+   "of": 25,
+   "phase": "Easier week",
+   "focus": "Fewer miles, so you start race training rested",
+   "miles": 33,
+   "vert_ft": 2200,
+   "days": [
+    "Mon: Rest, or 15 to 20 min of strength: step-ups, squats, calf raises, planks",
+    "Tue: 5.5 miles, easy",
+    "Wed: 5.5 miles, easy",
+    "Thu: 5 miles, easy",
+    "Fri: Rest",
+    "Sat: 11.5 miles, easy, about 3 hours",
+    "Sun: 5.5 miles, easy, walk when you want"
+   ]
+  },
+  "closed": null,
+  "stopped": false,
+  "answer": {
+   "ran": 10,
+   "feel": "hurt",
+   "what": "paused",
+   "few": false,
+   "short": false,
+   "from": null,
+   "week": null
+  }
+ }
+}

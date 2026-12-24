@@ -76,4 +76,4 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.66.1
-      - run: node --test tests/browser/pages.test.mjs
+      - run: node --test tests/browser/pages.test.mjs tests/browser/weekly.test.mjs

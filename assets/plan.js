@@ -104,6 +104,7 @@
     }
   }
 
+  // state.plan.answered: the time of his last answer to the Sunday email that changed the plan. The weeks from the shop are newer than the ones this browser kept before that.
   // Plans made by assets/planmaker.js come with what they were made from (state.make), so the buyer can put in new numbers after a missed week
   // and get the weeks from today to the race again. It happens in the page and is kept in this browser; the plan we stored stays as it was.
   var AGAIN = "ms_remake:" + sid;
@@ -134,10 +135,10 @@
     el("go").addEventListener("click", function () {
       var o = { miles: typed("miles"), longest: typed("long"), days: typed("days"), age: typed("age"), hills: Number(el("hills").value), hurt: Number(el("hurt").value) }, d = localToday();
       try { var g = window.RacePace.goal((JSON.parse(localStorage.getItem("ms_goal:" + sid) || "null") || {}).goal); if (g) o.goal = g; } catch (e) { /* no goal changed below */ }
-      if (run(o, d)) try { localStorage.setItem(AGAIN, JSON.stringify({ o: o, d: d })); } catch (e) { /* private window */ }
+      if (run(o, d)) try { localStorage.setItem(AGAIN, JSON.stringify({ o: o, d: d, at: new Date().toISOString() })); } catch (e) { /* private window */ }
     });
-    el("undo").addEventListener("click", function () { use(first); el("undo").hidden = true; el("say").textContent = "This is the plan as we first made it."; try { localStorage.removeItem(AGAIN); } catch (e) { /* private window */ } });
-    try { var k = JSON.parse(localStorage.getItem(AGAIN) || "null"); if (k && k.o && /^\d{4}-\d{2}-\d{2}$/.test(k.d)) run(k.o, k.d, true); } catch (e) { /* nothing kept */ }
+    el("undo").addEventListener("click", function () { use(first); el("undo").hidden = true; el("say").textContent = state.plan.answered ? "These are the weeks from your last answer to our Sunday email." : "This is the plan as we first made it."; try { localStorage.removeItem(AGAIN); } catch (e) { /* private window */ } });
+    try { var k = JSON.parse(localStorage.getItem(AGAIN) || "null"); if (k && k.o && /^\d{4}-\d{2}-\d{2}$/.test(k.d) && !(state.plan.answered && (k.at ? state.plan.answered > k.at : state.plan.answered.slice(0, 10) >= k.d))) run(k.o, k.d, true); } catch (e) { /* nothing kept */ }
   }
 
   function weekStart(weeks, raceDate, n) {
