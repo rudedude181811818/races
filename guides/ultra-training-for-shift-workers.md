@@ -1,15 +1,15 @@
 ---
-title: Ultra Training for Shift Workers and Trades: Sample Weeks That Fit Real Jobs
+title: Ultramarathon Training for Nurses, First Responders and Truck Drivers
 category: training
-description: Nights, 12s, rotating shifts or ten hours on a roof: how to train for an ultra around the job, with three sample schedules and sleep-first rules.
+description: How to train for an ultra around night shifts, 12s, 24 on 48 off or a week on the road. Sample weeks, sleep-first rules and a free planner for your own shifts.
 source: shift-worker-training-guide-draft.md
 published: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-24
 app_lead: Running around shifts?
 ---
 Most ultra plans assume you sleep at night, sit most of the day and have every Saturday free. If you work nights, rotate shifts, pull 12s or spend ten hours on a roof, that plan breaks in the first week.
 
-You can still train for an ultra. You need a plan built around your sleep and your work, and you need to be honest about what the job already takes out of you. This guide shows how to do that, with sample weeks for three common schedules.
+You can still train for an ultra. You need a plan built around your sleep and your work, and you need to be honest about what the job already takes out of you. This guide shows how to do that, with sample weeks for five common schedules.
 
 ## The short version
 
@@ -20,6 +20,8 @@ You can still train for an ultra. You need a plan built around your sleep and yo
 - Count a hard day on the job as a hard day.
 - Grow your long run in small steps. A big jump in one run is where injury risk goes up.
 - If you are too sleepy to drive, you are too sleepy to train.
+
+Want this for your own shifts? Our [free shift planner](https://100mile.ai-systems.cc/shift-work-running-plan/) puts four weeks of runs around them.
 
 ## Sleep comes before miles
 
@@ -111,6 +113,21 @@ These suit someone who already runs about 20 to 25 miles a week. Change the days
 
 If your nights are split up through the week, give the long run the day off that comes after your best sleep.
 
+### Firefighters and medics: 24 on, 48 off
+
+- **On shift:** No run. You need what you have for the calls.
+- **Day off 1:** Sleep if calls kept you up. If the night was quiet, an easy 20 to 30 minutes after a nap.
+- **Day off 2:** The long run once a week, a medium run on the next one. Start early, because you are back on the next morning.
+
+On a 48/96, use the third day off for the long run and the fourth for the medium run.
+
+### Truck drivers: a week on the road, weekends home
+
+- **On the road:** Two easy runs or walks of 20 to 30 minutes where you park for your 10 hours off [15], before you sleep. Skip it if the stop is not a safe place to run.
+- **On your 30-minute break [15]:** Walk 10 minutes.
+- **First full day home:** Long run, after a full sleep.
+- **Second day home:** Medium run, 60 to 90 minutes, easy.
+
 ### Rotating shifts that change every week
 
 - **Day shift week:** Normal training. Long run on a day off, medium run the day after, hills midweek.
@@ -186,5 +203,6 @@ See a doctor for fainting, pain that changes how you walk, or sleep trouble that
 12. How much running is too much? Identifying high-risk running sessions in a 5200-person cohort study. British Journal of Sports Medicine, 2025: https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110
 13. NHTSA, Drowsy Driving: https://www.nhtsa.gov/risky-driving/drowsy-driving
 14. NIOSH, same course, Module 11, preventing drowsy driving: https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod11/04.html
+15. FMCSA, Summary of Hours of Service Regulations (10 hours off duty, 30-minute break): https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations
 
 The sample schedules, the three key runs and the advice on counting work as training are our own coaching sense. We did not find a study that tests an ultra plan on shift workers.
