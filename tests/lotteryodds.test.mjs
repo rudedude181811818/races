@@ -41,6 +41,13 @@ test("only the two races we read get the block, and a description never invents 
   }
   assert.equal(oddsBlock({ slug: "bear-100" }), ""); assert.equal(searchDesc({ slug: "bear-100" }), "");
 });
+test("Leadville: what happens on results day and the ways in that are left; a guide is linked only when it exists", () => {
+  const s = oddsBlock({ slug: "leadville-100" }), l = oddsBlock({ slug: "leadville-100" }, (slug, name) => `<a href="/races/${slug}/">${name}</a>`);
+  assert.match(s, /one week to pay/); assert.match(s, /sold out for 2027, with a waitlist/); assert.doesNotMatch(s, /\/races\//); assert.doesNotMatch(s, /undefined/);
+  assert.match(l, /href="\/races\/silver-rush-50\/">Silver Rush 50 Run/);
+  const d = searchDesc({ slug: "leadville-100", facts: { elevation_gain_ft: 15492, time_limit_hours: 30 } });
+  assert.ok(d.length <= 160, `${d.length}`); assert.equal(fitDesc(d), d); assert.equal(searchDesc({ slug: "leadville-100", facts: {} }), "");
+});
 
 let site;
 before(async () => { site = await build(crowd()); assert.equal(site.code, 0, site.log); });
@@ -49,6 +56,8 @@ test("the Western States page shows the table once, inside the entry section", (
   assert.equal(s.split('id="odds"').length, 2);
   assert.ok(s.indexOf('id="entry"') < s.indexOf('id="odds"') && s.indexOf('id="odds"') < s.indexOf("<h2>The course</h2>"));
   assert.doesNotMatch(read(site.out, "bear-100/index.html"), /id="odds"/);
+  const v = read(site.out, "leadville-100/index.html");
+  assert.ok(v.indexOf('id="entry"') < v.indexOf("Leadville 100 lottery results") && v.indexOf("Leadville 100 lottery results") > 0);
 });
 test("entry dates page: the lotteries that close next, soonest first, none that has closed; no line without a lottery", async () => {
   const f = fixture(), v = (slug) => f.races.find((r) => r.slug === slug);

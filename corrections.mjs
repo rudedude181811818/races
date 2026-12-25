@@ -2,7 +2,17 @@
 // FIXES: one note of facts.registration, old and new. It is used only while the database still has exactly the old note. Once the database has
 // anything else, the database wins, and the build log says that the line here can go.
 // MORE: ultras we have no guide for, whose 2027 entry opens in the next weeks. A race leaves the page by itself when its last day has passed.
+// A fix may carry `text`: sentences of facts.entry or the questions that say the same thing, old and new. All or nothing.
+import { swap } from "./climbing.mjs";
 export const FIXES = [
+  { slug: "leadville-100", checked: "2026-12-25",
+    was: "Other routes: qualifier coins, camps, charity.",
+    now: "Other routes: qualifier coins, charity and coaching entries. Run Camp + Entry is sold out, with a waitlist.",
+    text: [
+      ["facts", "entry", "Other routes are Leadville Race Series qualifier coins, Run Camp + Entry packages, charity entries and coaching packages with entry.", "Other routes are Leadville Race Series qualifier coins, charity entries and coaching packages with entry. Run Camp + Entry is sold out, with a waitlist (seen Dec 25, 2026)."],
+      ["content", "faq", "Other routes are Leadville Race Series qualifier coins, Run Camp + Entry packages, charity entries and coaching packages with entry.", "Other routes are Leadville Race Series qualifier coins, charity entries and coaching packages with entry. Run Camp + Entry is sold out, with a waitlist (seen Dec 25, 2026)."],
+      ["content", "faq", "qualifier coins, camp packages and charity entries are the other ways in.", "qualifier coins, charity entries and coaching packages are the other ways in."],
+    ] },
   { slug: "mohican-100", checked: "2026-12-23",
     was: "Open on RunReg, no lottery (opening date not published). 100-mile $260 until early January 2027, then $280, then $310 after May 10. Closes June 3, 2027 at 9 PM ET.",
     now: "Open on RunReg, no lottery. The race page has the 100-mile at $260 before January 1, 2027, then $280, and $310 after May 10. Closes June 3, 2027 at 9 PM ET." },
@@ -51,8 +61,11 @@ export function correct(r, say = () => {}, fixes = FIXES) {
   const x = fixes.find((f) => f.slug === r.slug), reg = r.facts?.registration;
   if (!x) return r;
   const note = String(reg?.note || "");
-  if (count(note, x.was) !== 1) { say(`The fix for ${x.slug} in corrections.mjs is not used: the database has another entry note now. Take the line out.`); return r; }
-  return { ...r, facts: { ...r.facts, registration: { ...reg, note: note.replace(x.was, () => x.now), checked: reg.checked > x.checked ? reg.checked : x.checked, ...(x.source_url ? { source_url: x.source_url } : {}) } } };
+  const gone = () => { say(`The fix for ${x.slug} in corrections.mjs is not used: the database has another entry note now. Take the line out.`); return r; };
+  if (count(note, x.was) !== 1) return gone();
+  const side = { facts: { ...r.facts }, content: { ...r.content } };
+  for (const [part, key, was, now] of x.text || []) { const v = swap(side[part][key], was, now); if (v == null) return gone(); side[part][key] = v; }
+  return { ...r, ...(x.text ? { content: side.content } : {}), facts: { ...side.facts, registration: { ...reg, note: note.replace(x.was, () => x.now), checked: reg.checked > x.checked ? reg.checked : x.checked, ...(x.source_url ? { source_url: x.source_url } : {}) } } };
 }
 
 /** Races without a guide whose entry has not opened yet, or whose lottery is still running, on a day. The first to open comes first. */
