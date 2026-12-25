@@ -1,0 +1,26 @@
+// The year page, "Run 1,000 miles in 2027" (Dec 25 2026). Job 1273.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const js = readFileSync(new URL("../assets/tool-year.js", import.meta.url), "utf8");
+const page = readFileSync(new URL("../tools/static/1000-miles-in-a-year.html", import.meta.url), "utf8");
+test("every id the script asks for is on the page", () => {
+  for (const [, id] of js.matchAll(/\$\("([a-z0-9]+)"\)/gi)) assert.ok(page.includes(`id="${id}"`), id);
+});
+test("the calendar button is a link to our calendar function, and the plan goes with it", () => {
+  assert.ok(js.includes("/functions/v1/races-cal?route=year")); assert.match(js, /"&t="\+pack\(true\)/); assert.match(page, /<a class="btn" id="cal2"/);
+});
+test("Android gets no iPhone store button in the app card", () => {
+  assert.match(js, /if\(DROID\)\{\$\("appios"\)\.hidden=true/); assert.match(page, /id="appdroid" hidden/);
+});
+test("the monthly plan adds up to the goal and never grows by more than 35 percent a month", () => {
+  const cut = (a, b) => js.slice(js.indexOf(a), js.indexOf(b));
+  const f = new Function("Y", "N", "S", `var UP=1.35;function date(d){return new Date(Date.UTC(Y,0,d))}${cut("function mEnd(m)", "function days()")}${cut("function rates(", "function walk(")}return rates`);
+  for (const [Y, N] of [[2027, 365], [2028, 366]]) for (const u of ["mi", "km"]) { const rates = f(Y, N, { u });
+    for (const g of [50, 500, 1000, 2027, 9999]) for (const b of [null, 0, 5, 15, 30]) for (const from of [1, 31, 32, 60, 200, N]) {
+      const R = rates(from, g, b); assert.ok(Math.abs(R.w.reduce((t, o) => t + o.w * o.d / 7, 0) - g) < .01, `${g} from ${b} on day ${from}`);
+      if (!R.hard) R.w.slice(1).forEach((o, i) => assert.ok(o.w <= R.w[i].w * 1.3501 && o.w >= R.w[i].w - 1e-6)); } }
+});
+test("the numbers in the text are right for 365 days", () => {
+  assert.equal((1000 / 365 * 7).toFixed(1), "19.2"); assert.ok(page.includes("19.2 miles a week, or 2.74 miles a day")); assert.equal((2027 / 365 * 7).toFixed(1), "38.9"); assert.ok(page.includes("5.55 miles a day, every day, or 38.9 a week"));
+});
