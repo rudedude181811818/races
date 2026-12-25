@@ -4,7 +4,7 @@ category: start
 description: How to train for and finish a first 50K: picking a race, 12 to 16 weeks of training, long runs, walking the hills, food, gear and race day.
 source: first-50k-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-25
 plan_before: Learn to walk
 plan_line: This plan turns the training above into 12 weeks of runs, with the long run already in place each week.
 app_lead: Want a plan built around your own running?
@@ -24,7 +24,7 @@ For a first 50K, look for:
 - **Good aid station spacing.** Stations every 4 to 7 miles mean you can carry less.
 - **A course near home, if you can.** Training on similar terrain makes race day much easier.
 
-Give yourself at least 12 to 16 weeks to train after you sign up.
+Give yourself at least 12 to 16 weeks to train after you sign up. Want an app to plan it, and maybe a longer race later? [See which training apps go to 100 miles](/races/ultramarathon-training-apps/).
 
 ## Training basics
 
