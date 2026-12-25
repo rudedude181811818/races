@@ -1,0 +1,16 @@
+{
+ "url": "https://www.fall50.com",
+ "tried": "2026-12-25",
+ "read": "2026-12-25",
+ "misses": 0,
+ "keys": [
+  "dates d:10-1 y:2026",
+  "dates d:10-19 y:2026",
+  "dates d:10-23 y:2027 opens",
+  "dates d:10-6 y:2026",
+  "dates d:4-1 opens",
+  "dates d:4-1 y:2027 opens",
+  "dates t:10:00a t:6:30a t:7:30a t:8:20a t:9:10a",
+  "dates y:2026"
+ ]
+}

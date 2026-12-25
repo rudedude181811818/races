@@ -1,0 +1,24 @@
+{
+ "url": "https://dumassevents.com/cruel-jewel-100/",
+ "tried": "2026-12-25",
+ "read": "2026-12-25",
+ "misses": 0,
+ "keys": [
+  "dates d:5-13 t:4:00p t:7:00p tbd",
+  "dates d:5-14 d:5-16 y:2027",
+  "dates d:5-14 t:11:00a t:9:00a",
+  "dates d:5-14 t:12:00p",
+  "dates n:100mi",
+  "dates n:20h",
+  "dates n:50mi",
+  "dates open",
+  "dates y:2027 open",
+  "dates y:2027 y:2028",
+  "fees 50% d:3-14 d:4-13 n:60d y:2027 refund",
+  "fees 75% d:2-13 d:3-14 n:90d y:2027 refund",
+  "fees d:4-14 n:30d y:2027 no refund",
+  "fees n:91d refund",
+  "fees refund",
+  "gear allowed poles #8cdbaa0a94"
+ ]
+}
