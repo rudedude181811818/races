@@ -42,5 +42,19 @@
     "kind": "race",
     "db_id": 11,
     "hosts": "Jess and Mike (AI voices)"
+  },
+  {
+    "n": 4,
+    "title": "Indiana Trail 100: entry, loop course, cutoff and pacer rules",
+    "summary": "A deep dive on the 2027 Indiana Trail 100: the loop course, entry prices and deadlines, the thirty hour limit, crew and pacer rules, and a training run to try this week. This episode is voiced by AI.",
+    "file": "004.mp3",
+    "transcript": "004.txt",
+    "pub": "2026-12-25T16:19:20Z",
+    "duration_s": 547,
+    "bytes": 4375030,
+    "race_slug": "indiana-trail-100",
+    "kind": "race",
+    "db_id": 12,
+    "hosts": "Jess and Mike (AI voices)"
   }
 ]
