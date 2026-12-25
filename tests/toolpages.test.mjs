@@ -39,7 +39,7 @@ test("HURT 100 by year: the download, the table and the script on the page hold 
   assert.equal(rows.length, 25); assert.ok(page.includes(`${sum(2).toLocaleString("en-US")} of ${sum(1).toLocaleString("en-US")} starters`));
   for (const [y, s, f, p] of rows) { assert.equal(p, ((f / s) * 100).toFixed(1), y); assert.ok(page.includes(`<tr><td>${y}</td><td>${s}</td><td>${f}</td><td>${p}%</td></tr>`), y); assert.ok(page.includes(`[${y},${s},${f}]`), y); }
 });
-test("the finished tools are built, dated, linked and in the sitemap, and /jan leads to the January page", () => {
+test("the finished tools are built, dated, linked and in the sitemap, and /jan and /1000 lead to their pages", () => {
   const map = read(now.out, "sitemap.xml"), guides = read(now.out, "guides/index.html"), front = read(now.out, "index.html");
   for (const [p] of STATIC_TOOLS) {
     const s = read(now.out, `${p.slice(1)}index.html`);
@@ -49,8 +49,10 @@ test("the finished tools are built, dated, linked and in the sitemap, and /jan l
     for (const [, f] of s.matchAll(/\/races\/assets\/(tool-[\w-]+\.js)/g)) { assert.ok(TOOL_ASSETS.includes(f), f); assert.ok(has(now.out, `assets/${f}`), f); }
     assert.doesNotMatch(s, /\?v=2026-12-2[45]/, `${p}: the build's own day, not the day the file was made`);
   }
-  for (const p of ["100-miles-in-january", "50k-training-plan"]) assert.ok(front.includes(`href="/races/${p}/"`), p);
+  for (const p of ["100-miles-in-january", "1000-miles-in-a-year", "50k-training-plan"]) assert.ok(front.includes(`href="/races/${p}/"`), p);
   for (const f of ["jan.html", "jan/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/100-miles-in-january\/"/); assert.match(s, /\+location\.hash/); }
+  for (const f of ["1000.html", "1000/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/1000-miles-in-a-year\/"/); assert.match(s, /\+location\.hash/); }
+  assert.ok(!map.includes("/races/1000</loc>") && !map.includes("/races/1000/</loc>"));
   assert.ok(!map.includes("/races/jan</loc>") && !map.includes("/races/jan/</loc>"));
 });
 test("plan links stay on this site, with the race day and its name, and no utm tags", () => {
