@@ -5,7 +5,7 @@ description: A first 100-mile training plan takes 16 to 24 weeks in four phases.
 source: first-100-training-plan-overview-draft.md
 app: yes
 published: 2026-12-18
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 A first 100-mile training plan usually takes 16 to 24 weeks. You start from 30 to 40 easy miles a week, peak at about 50 to 70, and your longest single run is 30 to 40 miles.
 
@@ -30,7 +30,7 @@ You should also be able to run comfortably for 30 to 40 miles a week before a de
 
 ## How long the plan should be
 
-A focused 100-mile block usually runs 16 to 24 weeks. Shorter plans can work for runners who already have a big base. Longer ones give more room for life, setbacks, and slow, safe increases in volume. Pick your race, count back, and give yourself a few spare weeks for illness or travel.
+A focused 100-mile block usually runs 16 to 24 weeks. Shorter plans can work for runners who already have a big base. Longer ones give more room for life, setbacks, and slow, safe increases in volume. Pick your race, count back, and give yourself a few spare weeks for illness or travel. Want an app to plan it? [See which training apps go to 100 miles](/races/ultramarathon-training-apps/).
 
 ## The four phases
 
