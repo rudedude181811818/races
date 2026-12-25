@@ -4,7 +4,7 @@ import { build, read, words } from "./helpers.mjs";
 import { fixture } from "./fixtures/export.mjs";
 import { startText, limitText, dayText, mustDo, splitCrew } from "../answers.mjs";
 import { readFileSync } from "node:fs";
-import { clashes, toolRaces, finishRows, toolSlugs, readList, outsideClashes, emailClash, dateClashes } from "../agree.mjs";
+import { clashes, crewRaces, toolRaces, finishRows, toolSlugs, readList, outsideClashes, emailClash, dateClashes } from "../agree.mjs";
 
 const race = (facts, o = {}) => ({ slug: "x", edition_date: "2027-07-09", facts, ...o });
 test("a start time only an earlier year published is not shown as this year's", () => {
@@ -80,6 +80,9 @@ test("the crew sheet's race list is read without running it, and compared with t
   // Not comparable is never silent: page gone, another file, a new way of writing times, a race without a guide address.
   for (const get of [from("gone", 404), from("<html>"), from(crewJs("Sun 1am")), async () => { throw new Error("no network"); }]) { const r = await go(get); assert.equal(r.length, 2); assert.ok(r.every((x) => /not compared/.test(x))); }
   assert.match((await go(from(crewJs("1 00:45", `zzz:{n:"New",d:50,s:"2027-01-01T05:00",lim:10,a:[]}`))))[0], /no guide address known for zzz/);
+});
+test("the crew sheet's own races all have a guide address and a readable list", () => {
+  const list = crewRaces(); assert.equal(Object.keys(list).length, 11); assert.ok(list["western-states-100"].a.length > 15 && list["waldo-100k"].l === 18); assert.ok(!("undefined" in list));
 });
 test("the calculator's own file reads the same both ways", () => {
   const read = readList(readFileSync(new URL("../assets/tool-race-data.js", import.meta.url), "utf8")), slugs = toolSlugs(), run = toolRaces();

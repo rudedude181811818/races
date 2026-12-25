@@ -4,6 +4,7 @@
 // Not indexed: it repeats the guide's data. Switch off: on: false.
 import "./assets/pace.js";
 import { planData, PLANNER_PATH } from "./planner.mjs";
+import { crewSheetUrl } from "./toolpages.mjs";
 const P = globalThis.RacePace;
 export const CREW_CARD = { on: true };
 export const cardPath = (slug) => `/${slug}/crew-card/`;
@@ -33,7 +34,7 @@ export function crewCard(r, rows, h) {
 <h1>${esc(name)} crew card</h1>
 <p><b>${r.date_estimated ? "Expected " : ""}${esc(fmtDate(r.edition_date))}</b> · Start ${esc(P.clock(c.slow.start, c.slow.dow))} · ${D.distance} miles · ${D.limit}-hour limit${year ? ` · ${year}` : ""}</p>
 <p class="noprint">When to be at each stop, whatever pace your runner ends up at. Print it and keep it in the car.</p></section>
-<p class="noprint"><button class="btn" type="button" onclick="window.print()">Print the crew card</button> <a class="btn ghost" href="${BASE}${PLANNER_PATH}?race=${esc(r.slug)}">Make one for an exact goal time</a></p>
+<p class="noprint" style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" type="button" onclick="window.print()">Print the crew card</button> <a class="btn ghost" href="${BASE}${PLANNER_PATH}?race=${esc(r.slug)}">Make one for an exact goal time</a>${crewSheetUrl(r) ? ` <a class="btn ghost" href="${esc(crewSheetUrl(r))}">Send it to your crew's phones</a>` : ""}</p>
 <div class="boxes"><span>Runner / bib:</span><span>Runner's phone:</span><span>Crew phone:</span></div>
 <div class="scroll" role="group" aria-label="Times at each stop, scrolls sideways" tabindex="0"><table><thead><tr><th scope="col">Stop</th><th scope="col">Early</th><th scope="col">Likely</th><th scope="col">Last safe</th><th scope="col">Cutoff</th><th scope="col" class="w">In</th><th scope="col" class="w">Out</th><th scope="col" class="w wide">Crew allowed? Bring</th></tr></thead><tbody>
 ${lines}

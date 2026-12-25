@@ -31,7 +31,7 @@ const guide = (slug) => pages.get(`${slug}/index.html`);
 const none = (list, what) => assert.deepEqual([...new Set(list)], [], what);
 const stat = (html, label) => unesc(html.match(new RegExp(`<small>${label}</small><b>(.*?)</b>`))?.[1] || "") || null;
 const aidTable = (html) => [...(html.match(/<th>Aid station<\/th>[\s\S]*?<\/table>/)?.[0] || "").matchAll(/<tr><td>(.*?)<\/td><td class="n">([\d.]+)<\/td>/g)].map((m) => [unesc(m[1]), Number(m[2])]);
-const crewSheet = (html) => { const h = html.match(/crew-sheet\/\?[^"#]*#([\w-]+)"/); return h && JSON.parse(Buffer.from(h[1], "base64url").toString("utf8")); };
+const crewLink = (html) => unesc(html.match(/<p class="note noprint"><b>Crewing or pacing [\s\S]*?<\/p>/)?.[0] || "");
 
 test("every kind of page was built", () => {
   for (const f of ["index.html", "404.html", "sitemap.xml", "robots.txt", "manifest.json", `${INDEXNOW_KEY}.txt`, "assets/site.css", "soon-50k/entry-opens.ics", "podcast/feed.xml", "pins/_races.svg"]) assert.ok(all.has(f), f);
@@ -74,7 +74,6 @@ test("a finish listed just short of the distance, under its own name, is still t
   assert.deepEqual(aidTable(s).map(([n]) => n), ["Mill", "Gap", "Village Finish"], "no second finish row");
   assert.equal(stat(s, "Aid stations"), "2");
   assert.match(s, /at both aid stations/);
-  assert.equal(crewSheet(s).ol, "Mill, 30\nGap, 60", "crew sheet stations");
 });
 test("a missing finish row is added, and a 'no aid' checkpoint is not an aid station", () => {
   const s = guide("full-50");
@@ -87,7 +86,16 @@ test("a lap race counts its stations once and its stops on every lap", () => {
   assert.equal(stat(s, "Aid stations"), "2");
   assert.match(s, /at all 7 aid station stops/); // 4 x Far Side + 3 passes of Start/Finish; not the start, not the finish
   assert.equal(aidTable(s).length, 9);
-  assert.equal(crewSheet(s).ol.split("\n").length, 7);
+});
+
+test("crew sheet links stay on this site and name the race by its guide address, without a typed copy or utm tags", () => {
+  for (const [which, { pages }] of Object.entries(sites)) for (const [f, html] of pages) for (const [, l] of html.matchAll(/<a\b[^>]*href="([^"]*\/crew-sheet\/[^"]*)"/g)) {
+    const m = l.match(/^\/races\/crew-sheet\/(?:\?race=([a-z0-9-]+))?$/); assert.ok(m, `${which} ${f}: ${l}`); if (m[1] && !f.startsWith("guides/")) assert.ok(pages.has(`${m[1]}/index.html`), `${f}: ${m[1]} is a guide`);
+  }
+  assert.match(crewLink(guide("bear-100")), /crew-sheet\/\?race=bear-100">.*arrival time at each aid station/);
+  assert.match(crewLink(guide("no-list-100")), /crew-sheet\/\?race=no-list-100">.*type in the aid stations/);
+  assert.match(pages.get("bear-100/crew-card/index.html"), /crew-sheet\/\?race=bear-100">Send it to your crew's phones/);
+  assert.match(pages.get("first-100-mile-races/index.html"), /href="\/races\/crew-sheet\/">Make a free crew sheet/);
 });
 
 // ---------- the other fixture races ----------

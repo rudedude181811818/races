@@ -6,7 +6,7 @@ source: tunnel-hill-100-crew-sheet.md
 race: tunnel-hill-100
 published: 2026-12-22
 ---
-*Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Tunnel Hill 100 course guide](https://100milesupply.com/races/tunnel-hill-100/). To print one with your own runner's goal time, use the free [crew sheet maker](https://100mile.ai-systems.cc/crew-sheet/).*
+*Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Tunnel Hill 100 course guide](https://100milesupply.com/races/tunnel-hill-100/). To print one with your own runner's goal time, use the free [crew sheet maker](/races/crew-sheet/?race=tunnel-hill-100).*
 
 Unofficial, not affiliated with the race. Read from the race's [2027 runner instructions](https://www.tunnelhill100.com/runner-instructions.html) and [race details](https://www.tunnelhill100.com/race-details.html) on Dec 21, 2026. The race says the instructions can still change a little before race weekend.
 
