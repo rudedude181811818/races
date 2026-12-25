@@ -1,8 +1,8 @@
-// Two of our own pages must not say different things about one race. Three tools keep hand-copied lists: the 100-mile pace calculator
-// (assets/tool-race-data.js), and the finish-rate page with its download (tools/). The guides come from the database, so a correction there
+// Two of our own pages must not say different things about one race. Four tools keep hand-copied lists: the 100-mile pace calculator
+// (assets/tool-race-data.js), the crew sheet (assets/tool-crew.js, 11 races with checked crew rules), and the finish-rate page with its download (tools/). The guides come from the database, so a correction there
 // leaves the copies behind: Vermont's calculator showed cutoffs up to 15 minutes later than the guide, and Rio del Lago's showed
 // cutoffs the race does not have. Each build compares them and prints a ::warning:: per difference. It never stops a build.
-// Three more places are compared too: the crew sheet maker and the calculator for race sites, which live on 100mile.ai-systems.cc (outsideClashes),
+// Three more places are compared too: the old crew sheet maker (crews and emails still open it) and the calculator for race sites, which live on 100mile.ai-systems.cc (outsideClashes),
 // the pace chart email, which runs on a copy of assets/pace.js (emailClash), and the guide's own texts against its own date fields (dateClashes).
 import "./assets/pace.js";
 import { planData } from "./planner.mjs";
@@ -53,6 +53,11 @@ export function clashes(races, rowsOf, tools = toolRaces(), finish = finishRows(
   return out;
 }
 
+/** The crew sheet's own races (the ones with checked crew rules) by guide address, read from the file the page uses. */
+export function crewRaces() {
+  const src = readFileSync(new URL("./assets/tool-crew.js", import.meta.url), "utf8"), slug = new Function(`return ${src.match(/var CREW_SLUG=(\{[^}]*\})/)[1]}`)();
+  return Object.fromEntries(Object.entries(readList(src)).map(([k, v]) => [slug[k], v]));
+}
 /** The copies on 100mile.ai-systems.cc. The crew sheet email holds no race times itself: it links to a sheet that takes them from crew.js. */
 export const COPIES = [["crew sheet (crew.js)", "https://100mile.ai-systems.cc/crew.js"], ["calculator for race sites (race-data.js)", "https://100mile.ai-systems.cc/race-data.js"]];
 /** Races these lists have and the 100-mile calculator does not. */

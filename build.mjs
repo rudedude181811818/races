@@ -49,7 +49,7 @@ import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides, stageGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { raceDataPage, dataCsv, DATA_PATH, DATA_CSV } from "./racedata.mjs";
-import { toolPages, staticToolPages, janStub, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
+import { toolPages, staticToolPages, janStub, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, CREW_PATH, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.mjs";
@@ -57,7 +57,7 @@ import { pageDates } from "./pagedates.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
 import { appLine, hubStart, smartBar, janLine, raceLead, stateLead, HUB_APP, APP_LINE, APP_FACT } from "./appline.mjs";
-import { clashes, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
+import { clashes, crewRaces, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
 const EXPORT_URL = process.env.EXPORT_URL || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-engine?route=export";
@@ -392,11 +392,9 @@ ${kitList(r)}
 }
 
 // ---------- crew sheet (test 112, job 208) ----------
-// Free crew sheet maker on the 100 Mile Coach site. 10 races are built in (cutoffs and crew rules); any other guide
-// with a published aid list opens it prefilled as "Another race" through the same #hash format crew.js reads.
-const CREW_URL = "https://100mile.ai-systems.cc/crew-sheet/";
-const CREW_KEYS = { "western-states-100": "ws", "hardrock-100": "hr", "bear-100": "bear", "wasatch-100": "was", "superior-100": "sup", "bighorn-100": "big", "leadville-100": "lead", "javelina-jundred": "jav", "vermont-100": "ver", "eastern-states-100": "eas" };
-const crewUtm = (content) => `utm_source=guides&utm_medium=race_guide&utm_content=${content}`;
+// Free crew sheet maker (tools/static/crew-sheet.html, on 100mile.ai-systems.cc until Dec 25 2026). It takes the race by guide address and reads its
+// stations, cutoffs and start from the planner page, so a link never carries a typed copy of them.
+const CREW_URL = `${BASE}${CREW_PATH}`;
 // First clock time in a free-text start ("6:00 AM CST, Saturday", "16:00", "12:00 p.m."), as "HH:MM"; null if unclear.
 function startClock(s) {
   if (!s || /wave/i.test(s)) return null;
@@ -418,27 +416,12 @@ function eventText(r) {
   const f = r.facts, has = [f.elevation_gain_ft && `${num(f.elevation_gain_ft)} ft of climbing`, f.time_limit_hours && `a ${f.time_limit_hours}-hour time limit`].filter(Boolean);
   return `${f.distance_label || (f.distance_mi ? `${f.distance_mi} mile` : "Running")} race${has.length ? ` with ${has.join(" and ")}` : ""}.`;
 }
-function crewSheetLink(r, rows) {
-  const key = CREW_KEYS[r.slug];
-  if (key) return { url: `${CREW_URL}?race=${key}&${crewUtm("crew_sheet")}`, prefilled: true };
-  const f = r.facts, d = Number(f.distance_mi || r.distance_mi || 0), clock = startClock(f.start_time);
-  const aids = rows.filter((a, i) => a.mile > 0 && a.mile < d && a.name && !isFinishRow(a, i, rows, d));
-  if (!clock || !r.edition_date || !d || d > 300) return { url: `${CREW_URL}?${crewUtm("crew_sheet_blank")}`, prefilled: false };
-  // No full aid list: still open "Another race" with the name, start and limit filled in, so only the stations are left to type.
-  // The sheet caps hours at 120, so a longer limit (Cocodona 125) is left blank rather than shown wrong.
-  const full = !f.aid_list_note && aids.length >= 2, lim0 = Number(f.time_limit_hours) || 0, lim = lim0 <= 120 ? lim0 : 0;
-  const o = { r: "own", g: lim ? Math.max(3, Math.round(lim - 2)) : lim0 ? 118 : 30, f: "l", on: r.name.slice(0, 50), od: d,
-    ol: full ? aids.slice(0, 40).map((a) => `${String(a.name).replace(/[\r\n,]+/g, " ").trim().slice(0, 40)}, ${a.mile}`).join("\n") : "",
-    os: `${r.edition_date}T${clock}`, ox: lim };
-  const hash = Buffer.from(JSON.stringify(o), "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  return { url: `${CREW_URL}?${crewUtm(full ? "crew_sheet" : "crew_sheet_own")}#${hash}`, prefilled: full };
-}
 function crewSheetNote(r, rows) {
   if (!["100-mile", "200-plus"].includes(distGroup(r).slug)) return "";
-  const { url, prefilled } = crewSheetLink(r, rows);
-  return prefilled
-    ? `<p class="note noprint"><b>Crewing or pacing ${esc(r.name)}?</b> <a href="${url}">Make a free crew sheet</a> with the runner's arrival time at each aid station for their goal. Print it, or text your crew a link they can update on race day.</p>`
-    : `<p class="note noprint"><b>Crewing or pacing ${esc(r.name)}?</b> <a href="${url}">Make a free crew sheet</a>: type in the aid stations from the runner's manual and get the runner's arrival time at each one, a printable page and a link for your crew.</p>`;
+  const aids = rows.filter((a, i) => a.mile > 0 && a.name && !isFinishRow(a, i, rows, Number(r.facts.distance_mi || r.distance_mi || 0))), url = crewSheetUrl(r);
+  const link = `<p class="note noprint"><b>Crewing or pacing ${esc(r.name)}?</b> <a href="${esc(url || CREW_URL)}">Make a free crew sheet</a>`;
+  if (!url || !aids.length) return `${link}: type in the aid stations from the runner's manual and get the runner's arrival time at each one, a printable page and a link for your crew.</p>`;
+  return `${link} with the runner's arrival time at ${r.facts.aid_list_note ? "the aid stations we know so far" : "each aid station"} for their goal. Print it, or text your crew a link they can update on race day.</p>`;
 }
 
 // Required gear from the race's own rules (facts.gear, sourced; Dec 18 2026, sprint job 305).
@@ -868,7 +851,7 @@ writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, es
 urls.push(`${ORIGIN}${BASE}/registration-2027/`);
 
 // "Best first 100-mile races" ranking hub (first100.mjs), built from the same facts so it stays in sync.
-writeDir(`${BASE}/first-100-mile-races`, first100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewHubUrl: `${CREW_URL}?utm_source=guides&utm_medium=hub&utm_content=first100_crew_sheet` }));
+writeDir(`${BASE}/first-100-mile-races`, first100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewHubUrl: CREW_URL }));
 urls.push(`${ORIGIN}${BASE}/first-100-mile-races/`);
 
 // "Didn't get into Western States?" post-lottery hub: 100-milers still open for 2027 (open100.mjs, test 151).
@@ -912,7 +895,7 @@ writeDir(`${BASE}${DATA_PATH.slice(0, -1)}`, raceDataPage(races, { ...tableHelp,
 write(`${BASE}${DATA_CSV}`, dataCsv(races, tableHelp));
 
 // Runner tools (toolpages.mjs, tools/*.html): pace calculator, training start dates, finish rates with two CSV files.
-for (const c of [...clashes(races, aidRows), ...dateClashes(races), ...emailClash(), ...(process.env.CHECK_COPIES === "true" ? await outsideClashes(races, aidRows) : [])]) console.log(`::warning::Two of our pages disagree. ${c.replace(/\s+/g, " ")}`);
+for (const c of [...clashes(races, aidRows), ...clashes(races, aidRows, crewRaces(), {}, "crew sheet"), ...dateClashes(races), ...emailClash(), ...(process.env.CHECK_COPIES === "true" ? await outsideClashes(races, aidRows) : [])]) console.log(`::warning::Two of our pages disagree. ${c.replace(/\s+/g, " ")}`);
 const inBuild = (p) => p === "/legal/" || p === "/help/" || urls.includes(`${ORIGIN}${BASE}${p}`) || p === GUIDES_PATH || HOWTO.some((g) => p === `${GUIDES_PATH}${g.slug}/`) || [...TOOLS, ...STATIC_TOOLS].some(([t]) => p === t);
 for (const t of [...toolPages(races, { BASE, ORIGIN, esc, page, planBox, shortName, buildTime, has: inBuild }), ...staticToolPages({ buildTime, has: inBuild })]) { writeDir(`${BASE}${t.path.slice(0, -1)}`, t.html); urls.push(`${ORIGIN}${BASE}${t.path}`); }
 write(`${BASE}/jan/index.html`, janStub()); write(`${BASE}/jan.html`, janStub());

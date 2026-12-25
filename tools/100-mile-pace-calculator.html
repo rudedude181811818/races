@@ -71,7 +71,7 @@ crumb: Tools
 <div class="card"><h3>Plan the dark hours</h3><p>Night slows most people down. Look at which sections you run with a headlamp, pack a spare light, and expect those section paces to be your slowest.</p></div>
 </div></div></section>
 
-<section class="noprint"><div class="wrap"><div class="card"><h2>Hand it to your crew</h2><p>The free crew sheet turns the same race into a page your crew can open on race day: when to be at each stop, what to bring, and an update button that shifts the times if you're ahead or behind.</p><div class="btnrow"><a class="btn" id="crewl" href="https://100mile.ai-systems.cc/crew-sheet/?utm_source=races&amp;utm_medium=tool">Make a crew sheet</a><a class="btn alt" href="/races/guides/how-to-pace-a-100-mile-race/">Read: how to pace a 100-mile race</a></div></div></div></section>
+<section class="noprint"><div class="wrap"><div class="card"><h2>Hand it to your crew</h2><p>The free crew sheet turns the same race into a page your crew can open on race day: when to be at each stop, what to bring, and an update button that shifts the times if you're ahead or behind.</p><div class="btnrow"><a class="btn" id="crewl" href="/races/crew-sheet/">Make a crew sheet</a><a class="btn alt" href="/races/guides/how-to-pace-a-100-mile-race/">Read: how to pace a 100-mile race</a></div></div></div></section>
 
 <section><div class="wrap"><h2>Questions runners ask</h2>
 <details><summary>What pace is a 24-hour 100 miler?</summary><p>14:24 per mile on average (8:57 per kilometer), counting every minute at aid stations. With some slowdown you'd reach halfway in about 11 hours 21 minutes and need about 12 hours 39 minutes for the second half.</p></details>
@@ -134,7 +134,7 @@ function draw(){
   $("sum").innerHTML='<div><b>'+pace(o.g,o.d)+'</b><span>average per mile</span></div><div><b>'+dur(half)+'</b><span>at halfway</span></div><div><b>'+dur(darkMin/60).replace(" 0m","")+'</b><span>in the dark</span></div><div><b>'+(low?(low.b<0?"Missed":dur(low.b)):"Finish "+clock(wl(o,o.st+o.g*60)))+'</b><span>'+(low?"smallest buffer, at "+low.n.replace(/&/g,"&amp;"):"finish time of day")+'</span></div>';
   var q="?race="+o.k+"&g="+o.g+"&f="+o.f+(o.R?"":"&d="+o.d+"&s="+$("start").value)+"&dk="+$("dusk").value+"&dw="+$("dawn").value;
   try{history.replaceState(null,"",location.pathname+q)}catch(_){}
-  $("crewl").href="https://100mile.ai-systems.cc/crew-sheet/"+(o.R?"?race="+o.k:"");
+  $("crewl").href="/races/crew-sheet/?race="+o.k+"&g="+o.g+"&f="+o.f+(o.R?"":"&d="+o.d+"&s="+$("start").value);
 }
 [].forEach.call(document.querySelectorAll(".pre button"),function(b){b.addEventListener("click",function(){var o=get();$("goal").value=b.dataset.g==="cut"?(o.R&&o.R.l):b.dataset.g;draw()})});
 ["race","fade","start","dusk","dawn"].forEach(function(i){$(i).addEventListener("change",draw)});

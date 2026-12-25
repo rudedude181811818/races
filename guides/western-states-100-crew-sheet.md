@@ -6,7 +6,7 @@ source: western-states-100-crew-sheet.md
 race: western-states-100
 published: 2026-12-22
 ---
-*Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Western States 100 course guide](https://100milesupply.com/races/western-states-100/). To print one with your own runner's goal time, use the free [crew sheet maker](https://100mile.ai-systems.cc/crew-sheet/).*
+*Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Western States 100 course guide](https://100milesupply.com/races/western-states-100/). To print one with your own runner's goal time, use the free [crew sheet maker](/races/crew-sheet/?race=western-states-100).*
 
 Unofficial, not affiliated with the race. Read from the [WSER aid station chart](https://www.wser.org/aid-stations/) and the [2027 participant guide](https://www.wser.org/participant-guide/) on Dec 21, 2026. The guide's race week agenda is still the 2026 one, so recheck shuttle times and the agenda in June.
 

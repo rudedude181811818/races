@@ -9,17 +9,19 @@ export const PACE_TOOL_PATH = "/100-mile-pace-calculator/", START_TOOL_PATH = "/
 /** Address and link text, for the hub and the guides page. */
 export const TOOLS = [[PACE_TOOL_PATH, "100-mile pace calculator"], [START_TOOL_PATH, "When to start training for a 100"], [FINISH_RATES_PATH, "How many people finish a 100?"]];
 export const SCORE_URL = "/races/how-far-can-i-run/", SCORE_TEXT = "How far could you run today?";
-// Four more tools moved here on Dec 24 2026 (job 1238). They are finished pages (tools/static/<slug>.html, with their own header and footer) and go out as they are:
+// Four more tools moved here on Dec 24 2026 (job 1238), the crew sheet on Dec 25 (job 1250). They are finished pages (tools/static/<slug>.html, with their own header and footer) and go out as they are:
 // only the date behind ?v= is new at each build, and a link to a page that is not in this build becomes plain text. The switches of appline.mjs work here too.
-export const PLAN50K_PATH = "/50k-training-plan/", JAN_PATH = "/100-miles-in-january/", SHIFT_PATH = "/shift-work-running-plan/";
-export const STATIC_TOOLS = [[PLAN50K_PATH, "12-week 50K training plan"], [JAN_PATH, "100 miles in January: plan and printable tracker"], [SHIFT_PATH, "Running plan around your shifts"], [SCORE_URL.slice("/races".length), SCORE_TEXT]];
+export const PLAN50K_PATH = "/50k-training-plan/", JAN_PATH = "/100-miles-in-january/", SHIFT_PATH = "/shift-work-running-plan/", CREW_PATH = "/crew-sheet/";
+/** A race's own crew sheet, or "" when the sheet can't list it: it takes races of 30 miles and up with a race day (catalogue() in assets/tool-crew.js). */
+export const crewSheetUrl = (r) => r.edition_date && Number(r.facts?.distance_mi || r.distance_mi) >= 30 ? `/races${CREW_PATH}?race=${r.slug}` : "";
+export const STATIC_TOOLS = [[PLAN50K_PATH, "12-week 50K training plan"], [JAN_PATH, "100 miles in January: plan and printable tracker"], [SHIFT_PATH, "Running plan around your shifts"], [CREW_PATH, "Crew sheet maker"], [SCORE_URL.slice("/races".length), SCORE_TEXT]];
 export const staticToolPages = (h) => STATIC_TOOLS.map(([path]) => ({ path, html: toolFile(`static${path.slice(0, -1)}.html`)
   .replace(/(\/races\/assets\/[\w.-]+\?v=)[\d-]+/g, `$1${h.buildTime.slice(0, 10)}`)
   .replace(/<meta name="apple-itunes-app"[^>]*>\n?/, (m) => SMART_BAR.on ? m : "").replace(/<p class="appline[\s\S]*?<\/p>\n?/g, (m) => APP_LINE.on ? m : "")
   .replace(/<main[\s\S]*<\/main>/, (m) => liveLinks(m, h.has)) }));
 /** /races/jan, printed on the charts and share cards: a short way to the January page, kept out of Google. */
 export const janStub = () => toolFile("static/jan.html");
-export const TOOL_ASSETS = ["tool-pace.js", "tool-race-data.js", "tool-january.js", "tool-50k-plan.js", "tool-score.js", "tool-shift.js"];
+export const TOOL_ASSETS = ["tool-pace.js", "tool-race-data.js", "tool-january.js", "tool-50k-plan.js", "tool-score.js", "tool-shift.js", "tool-crew.js"];
 export const TOOL_FILES = ["100-mile-finish-rates-2026.csv", "western-states-finish-rates.csv", "hurt-100-finish-rates.csv"].map((f) => [`${FINISH_RATES_PATH}${f}`, f]);
 export const toolFile = (f) => readFileSync(new URL(`./tools/${f}`, import.meta.url), "utf8");
 

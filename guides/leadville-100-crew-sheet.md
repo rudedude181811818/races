@@ -6,7 +6,7 @@ source: leadville-100-crew-sheet.md
 race: leadville-100
 published: 2026-12-22
 ---
-*Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Leadville 100 course guide](https://100milesupply.com/races/leadville-100/). To print one with your own runner's goal time, use the free [crew sheet maker](https://100mile.ai-systems.cc/crew-sheet/).*
+*Free crew sheet from 100 Mile Supply. Full course guide and pace calculator: [Leadville 100 course guide](https://100milesupply.com/races/leadville-100/). To print one with your own runner's goal time, use the free [crew sheet maker](/races/crew-sheet/?race=leadville-100).*
 
 Unofficial, not affiliated with the race. Read from the [official Leadville Trail 100 Run page](https://www.leadvilleraceseries.com/run/leadvilletrail100run/) on Dec 21, 2026.
 
