@@ -72,6 +72,6 @@ test("texts: one per block, tags and entities do not split a sentence", () => {
 test("search data of a race: its picture, one sentence, and the day the time limit runs out", () => {
   const ld = (slug) => [...read(first.out, `${slug}/index.html`).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])).find((x) => x["@type"] === "SportsEvent");
   const bear = ld("bear-100");
-  assert.deepEqual(bear.image, [`${SITE}/pins/bear-100.png`]); assert.equal(bear.description, "100 miles race with 21,000 ft of climbing and a 36-hour time limit.");
+  assert.deepEqual(bear.image, [`${SITE}/pins/bear-100.png`]); assert.equal(bear.description, "100-mile race with 21,000 ft of climbing and a 36-hour time limit.");
   assert.equal(bear.endDate, "2027-08-21", "6 AM on August 20 and 36 hours");
 });

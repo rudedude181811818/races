@@ -414,7 +414,7 @@ function endDate(r) {
 /** One plain sentence about the race for search data. Day and place have their own fields there. */
 function eventText(r) {
   const f = r.facts, has = [f.elevation_gain_ft && `${num(f.elevation_gain_ft)} ft of climbing`, f.time_limit_hours && `a ${f.time_limit_hours}-hour time limit`].filter(Boolean);
-  return `${f.distance_label || (f.distance_mi ? `${f.distance_mi} mile` : "Running")} race${has.length ? ` with ${has.join(" and ")}` : ""}.`;
+  return `${f.distance_label?.replace(/^([\d.]+) miles?$/, "$1-mile") || (f.distance_mi ? `${f.distance_mi}-mile` : "Running")} race${has.length ? ` with ${has.join(" and ")}` : ""}.`;
 }
 function crewSheetNote(r, rows) {
   if (!["100-mile", "200-plus"].includes(distGroup(r).slug)) return "";
