@@ -2,6 +2,7 @@
 // Button words stay free of times, because our visit counter keeps the words of a tapped button.
 // Climb: 528 ft counts as one more flat mile (10 m of flat for each metre up: Naismith's rule as used by ITRA and by Brian Tomas in UltraRunning).
 // Distance: time grows with (effort miles) to the power b. b was read from pairs of results by the same runner: fast runners 1.07 to 1.25, midpack runners 1.24 to 1.36.
+// Under the answer (added the same day, after the first two people from Instagram): what a faster result would change, and every race that this result fits.
 // Race distance, climb and time limit come from our open data file, so there is no second list to keep up to date.
 (function (root) {
   "use strict";
@@ -31,7 +32,7 @@
     var h = rows.shift(); return rows.filter(function (r) { return r.length === h.length; }).map(function (r) { var o = {}; h.forEach(function (k, j) { o[k] = r[j]; }); return o; });
   }
   function races(t) {
-    return csv(t).map(function (o) { return { slug: (/\/races\/([a-z0-9-]+)\//.exec(o.guide) || [])[1], name: o.race, state: o.state, miles: Number(o.distance_mi), ft: o.climb_ft ? Number(o.climb_ft) : null, limit: o.time_limit_hours ? Number(o.time_limit_hours) * 60 : null, date: o.race_date, rate: o.finish_rate_pct ? Math.round(Number(o.finish_rate_pct)) : null, year: o.finish_rate_year }; })
+    return csv(t).map(function (o) { return { slug: (/\/races\/([a-z0-9-]+)\//.exec(o.guide) || [])[1], name: o.race, state: o.state, miles: Number(o.distance_mi), ft: o.climb_ft ? Number(o.climb_ft) : null, limit: o.time_limit_hours ? Number(o.time_limit_hours) * 60 : null, date: o.race_date, soon: o.race_date_status === "expected", rate: o.finish_rate_pct ? Math.round(Number(o.finish_rate_pct)) : null, year: o.finish_rate_year }; })
       .filter(function (r) { return r.slug && r.miles > 20 && r.miles <= 135; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
   }
   function hm(min) { min = Math.round(min); return Math.floor(min / 60) + ":" + ("0" + min % 60).slice(-2); }
@@ -39,12 +40,22 @@
   function words(min) { min = Math.round(min); var h = Math.floor(min / 60), m = min % 60; return (h ? h + " h" : "") + (h && m ? " " : "") + (m || !h ? m + " min" : ""); }
   // Against the race's time limit, in one sentence. The caller turns it into words on the page.
   function verdict(p, limit) { return !limit ? "" : p.hard <= limit ? "safe" : p.plan <= limit ? "likely" : p.good <= limit ? "only-good" : "out"; }
-  var API = { predict: predict, needed: needed, minutes: minutes, races: races, verdict: verdict, hm: hm, five: five, words: words, RISE: RISE, B: B, effort: effort };
+  var KIND = [["50K to 40 miles", 0, 45, "races from 50K to 40 miles"], ["50 miles", 45, 58, "50-mile races"], ["100K", 58, 75, "100K races"], ["100 miles", 75, 136, "100-mile races"]];
+  function kind(miles) { for (var i = 0; i < KIND.length; i++) if (miles > KIND[i][1] && miles <= KIND[i][2]) return i; return -1; }
+  // Every race still to come where we know climb and limit, judged by this result. fits = the plan time is inside the limit. Soonest first, no date last. Badwater (135 miles) can be picked above, but it is no "100-mile race".
+  function judged(known, list, now) {
+    var from = new Date(now + 12096e5).toISOString().slice(0, 10); // two weeks from now: nobody picks a race for next Saturday
+    return list.filter(function (r) { return r.miles <= 110 && r.ft != null && r.limit && (!r.date || r.date >= from); }).map(function (r) {
+      var p = predict(known, r), q = { good: five(p.good), plan: five(p.plan), hard: five(p.hard) }, v = verdict(q, r.limit);
+      return { r: r, p: q, v: v, fits: v === "safe" || v === "likely", kind: kind(r.miles) };
+    }).sort(function (a, b) { return (a.r.date || "9") < (b.r.date || "9") ? -1 : (a.r.date || "9") > (b.r.date || "9") ? 1 : a.r.name < b.r.name ? -1 : 1; });
+  }
+  var API = { judged: judged, kind: kind, KIND: KIND, predict: predict, needed: needed, minutes: minutes, races: races, verdict: verdict, hm: hm, five: five, words: words, RISE: RISE, B: B, effort: effort };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
   root.FinishTime = API;
 
   // ---- the page ----
-  var $ = function (id) { return document.getElementById(id); }, LIST = [], q = new URLSearchParams(location.search), HERE = null, counted = {};
+  var $ = function (id) { return document.getElementById(id); }, LIST = [], LAST = null, OPEN = false, q = new URLSearchParams(location.search), HERE = null, counted = {};
   if (!$("ft-go")) return;
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function ev(n, l) { if (counted[n]) return; counted[n] = 1; try { if (root.axEv) root.axEv(n, l); } catch (e) { /* not loaded */ } }
@@ -88,12 +99,52 @@
     if (raw.ratio < 0.8) notes.push("Your race was harder than this one, so expect to be limited by leg speed, not by staying power.");
     if (r.guess) notes.push("We used " + Math.round(r.ft).toLocaleString("en-US") + " ft of climbing for this race.");
     var over = r.limit && p.plan > r.limit, goal = over ? five(r.limit * 0.97) : p.plan, link = r.slug ? "/races/planner/?race=" + r.slug + "&goal=" + hm(goal) + "&fade=20" : "/races/100-mile-pace-calculator/", weeks = r.date ? Math.floor((new Date(r.date + "T12:00:00") - new Date()) / 6048e5) : null;
+    LAST = { k: k, r: r, v: v }; var all = judged(k, LIST, Date.now()), some = all.some(function (x) { return x.fits; });
     $("ft-res").innerHTML = "<h2>" + (r.slug ? "Your likely finish at " + name : "Your likely finish") + '</h2><p class="note">' + r.miles + " miles, " + Math.round(r.ft).toLocaleString("en-US") + " ft of climbing" + (r.limit ? ", " + hm(r.limit) + " limit" : "") + ". From your " + hm(k.min) + " " + label(k) + '.</p><div class="ft-t"><div><b>' + hm(p.good) + '</b>Good day</div><div class="on"><b>' + hm(p.plan) + "</b>Plan for this</div><div><b>" + hm(p.hard) + "</b>Hard day</div></div>" + bar(p, r.limit) + (say ? "<p>" + say + "</p>" : "") + (more ? "<p>" + more + "</p>" : "") + notes.map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("") +
-      '<div class="btnrow"><a class="btn" id="ft-next" href="' + link + '">' + (r.slug ? (over ? "See what a finish inside the limit takes" : "See the plan time at every aid station") : "Open the pace calculator") + "</a>" + (r.slug ? '<a class="btn alt" href="/races/' + r.slug + '/">Read the race guide</a>' : "") + "</div>";
+      '<div class="btnrow">' + (over && some ? '<a class="btn" href="#ft-fits">See the races that do fit</a>' : "") + '<a class="btn' + (over && some ? " alt" : "") + '" id="ft-next" href="' + link + '">' + (r.slug ? (over ? "See what a finish inside the limit takes" : "See the plan time at every aid station") : "Open the pace calculator") + "</a>" + (r.slug ? '<a class="btn alt" href="/races/' + r.slug + '/">Read the race guide</a>' : "") + "</div>";
+    var phone = !/Android/i.test(navigator.userAgent);
     $("ft-train").textContent = v === "safe" || !v ? "The estimate counts on you being trained for the distance." : "Training is what moves that number.";
-    $("ft-weeks").textContent = weeks != null && weeks > 3 && weeks < 80 ? "Race day is " + weeks + " weeks away. " : "";
+    $("ft-weeks").textContent = weeks != null && weeks > 3 && weeks < 80 ? r.name + " is " + weeks + " weeks away. " : "";
+    show("ft-ios", phone); show("ft-android", !phone);
+    faster(0); $("ft-kind").value = String(Math.max(0, kind(r.miles))); states(); OPEN = false; fits();
     show("ft-out", true); $("ft-go").textContent = "Work it out again";
     if (!quiet) { ev("plan_finish_done", (r.slug || "own") + ":" + (v || "nolimit")); $("ft-out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); $("ft-res").focus({ preventScroll: true }); }
+  }
+  // "What if I ran that faster?" One sentence per button, the answer above stays as it is.
+  var SAY = { safe: "Even a hard day fits.", likely: "You make the limit on a normal day.", "only-good": "Only a good day makes the limit.", out: "Still outside the limit." };
+  function faster(pct) {
+    var on = LAST && LAST.r.limit && LAST.v !== "safe"; show("ft-try", !!on); if (!on) return;
+    $("ft-try").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.pct) === pct && pct > 0)); });
+    $("ft-tryk").textContent = "that " + label(LAST.k);
+    if (!pct) { $("ft-trysay").textContent = "Pick one. It shows what that would mean for " + LAST.r.name + "."; return; }
+    var k = { miles: LAST.k.miles, ft: LAST.k.ft, min: LAST.k.min * (1 - pct / 100) }, p = predict(k, LAST.r), q5 = { good: five(p.good), plan: five(p.plan), hard: five(p.hard) }, v = verdict(q5, LAST.r.limit);
+    var n = judged(k, LIST, Date.now()).filter(function (x) { return x.kind === kind(LAST.r.miles); }), f = n.filter(function (x) { return x.fits; }).length;
+    $("ft-trysay").innerHTML = "In <b>" + hm(k.min) + "</b> you'd plan on <b>" + hm(q5.plan) + "</b> at " + esc(LAST.r.name) + ". " + SAY[v] + (n.length ? " " + f + " of " + n.length + " " + KIND[kind(LAST.r.miles)][3] + " would fit." : "");
+  }
+  function day(r) { return r.date ? (r.soon ? "expected " : "") + new Date(r.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "date not out yet"; }
+  function states() {
+    var k = Number($("ft-kind").value), was = $("ft-state").value, l = {}; LIST.forEach(function (r) { if (kind(r.miles) === k && r.state && r.ft != null && r.limit) l[r.state] = 1; });
+    $("ft-state").innerHTML = '<option value="">Every state</option>' + Object.keys(l).sort().map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + "</option>"; }).join(""); $("ft-state").value = l[was] ? was : "";
+  }
+  function fits() {
+    if (!LAST) return; var k = Number($("ft-kind").value), st = $("ft-state").value, all = judged(LAST.k, LIST, Date.now()); show("ft-fits", all.length > 0); if (!all.length) return;
+    var here = all.filter(function (x) { return x.kind === k && (!st || x.r.state === st); }), yes = here.filter(function (x) { return x.fits; }), N = 6, what = KIND[k][3] + (st ? " in " + st : "");
+    $("ft-fith").textContent = !here.length ? "No " + what + " in our list right now" : yes.length ? yes.length + " of " + here.length + " " + what + (yes.length === 1 ? " fits" : " fit") + " this result" : "None of the " + here.length + " " + what + " fits this result yet";
+    var low = -1; if (!yes.length) for (var i = k - 1; i >= 0; i--) if (all.some(function (x) { return x.kind === i && x.fits; })) { low = i; break; }
+    $("ft-fitp").textContent = yes.length ? "Your plan time is inside the limit. Soonest first. A spot can be gone or need a lottery: each guide says how to get in." : low >= 0 ? "Pick " + KIND[low][0] + " above to see races that do." : "A longer or faster result opens more of them.";
+    $("ft-list").innerHTML = yes.map(function (x, i) {
+      return '<li' + (i >= N && !OPEN ? " hidden" : "") + '><a href="/races/' + x.r.slug + '/"><span class="n">' + esc(x.r.name) + "</span><span>" + esc([x.r.state, day(x.r), x.r.ft.toLocaleString("en-US") + " ft of climbing"].filter(Boolean).join(", ")) + '</span><span class="p">Plan for ' + hm(x.p.plan) + ", limit " + hm(x.r.limit) + (x.v === "safe" ? ". Even a hard day fits." : ". A hard day would miss it.") + "</span></a></li>";
+    }).join("");
+    show("ft-more", !OPEN && yes.length > N);
+  }
+  $("ft-kind").addEventListener("change", function () { OPEN = false; states(); fits(); }); $("ft-state").addEventListener("change", function () { OPEN = false; fits(); });
+  $("ft-more").addEventListener("click", function () { OPEN = true; fits(); var a = $("ft-list").querySelectorAll("a")[6]; if (a) a.focus(); });
+  $("ft-try").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) faster(Number(b.dataset.pct)); });
+  // The other way round: the 50K that each 100-miler asks for (rolling trail, plan time 5 percent inside the limit, like the sentence above)
+  function table() {
+    var k = { miles: 31.1, ft: 60 * 31.1 }, rows = LIST.filter(function (r) { return kind(r.miles) === 3 && r.miles <= 110 && r.ft != null && r.limit; }).map(function (r) { return { r: r, t: Math.floor(needed(k, r, r.limit * 0.95) / 5) * 5 }; }).sort(function (a, b) { return a.t - b.t || (a.r.name < b.r.name ? -1 : 1); });
+    if (rows.length < 20) return; show("ft-ask", true);
+    $("ft-askrows").innerHTML = rows.map(function (x) { return '<tr><td><a href="/races/' + x.r.slug + '/">' + esc(x.r.name) + '</a></td><td class="num">' + hm(x.t) + '</td><td class="num">' + hm(x.r.limit) + '</td><td class="num">' + x.r.ft.toLocaleString("en-US") + "</td></tr>"; }).join("");
   }
   function fill() {
     var s = $("ft-race"), want = q.get("race") || "", h = '<option value="own">Another race</option>';
@@ -103,5 +154,5 @@
   }
   ["ft-dist", "ft-hill", "ft-race", "ft-thill"].forEach(function (id) { $(id).addEventListener("change", function () { sync(); if (!$("ft-out").hidden) run(true); }); });
   $("ft-form").addEventListener("submit", function (e) { e.preventDefault(); run(); });
-  fetch("/races/data/ultra-race-data-2027.csv").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { LIST = races(t); if (LIST.length < 20) throw 0; fill(); }).catch(function () { LIST = []; fill(); });
+  fetch("/races/data/ultra-race-data-2027.csv").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { LIST = races(t); if (LIST.length < 20) throw 0; fill(); table(); }).catch(function () { LIST = []; fill(); });
 })(this);

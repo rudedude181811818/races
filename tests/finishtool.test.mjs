@@ -13,7 +13,7 @@ before(async () => { site = await build(crowd()); assert.equal(site.code, 0, sit
 
 test("the data file still has every column the calculator reads, and gives it races", () => {
   const have = COLUMNS.map((c) => c[0]);
-  for (const c of ["race", "state", "distance_mi", "climb_ft", "time_limit_hours", "race_date", "finish_rate_pct", "finish_rate_year", "guide"]) assert.ok(have.includes(c), c);
+  for (const c of ["race", "state", "distance_mi", "climb_ft", "time_limit_hours", "race_date", "race_date_status", "finish_rate_pct", "finish_rate_year", "guide"]) assert.ok(have.includes(c), c);
   assert.match(read(site.out, "assets/tool-finish.js"), new RegExp(`"/races/${CSV}"`));
   assert.ok(list.length > 5); assert.ok(list.some((r) => r.limit)); for (const r of list) assert.ok(r.slug && r.name && r.miles <= 135, r.slug);
 });
