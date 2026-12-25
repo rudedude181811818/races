@@ -4,7 +4,7 @@ category: start
 description: How to choose a first 100-mile race you can finish: climbing, time limit, loops, aid station gaps, weather and how to get in.
 source: pick-first-100-draft.md
 published: 2026-12-18
-updated: 2026-12-23
+updated: 2026-12-25
 app_lead: Picked your race?
 ---
 The race you choose matters almost as much as the training you do for it. A first 100-miler is hard on any course, but some races give a first-timer far more room for mistakes than others. Pick for the finish, not for the photos. The famous mountain race will still be there in two years, and you will enjoy it more with a buckle already on the shelf.
@@ -28,7 +28,7 @@ Also look at the high point. If you live near sea level and the course runs abov
 
 ## 2. Read the time limit as a pace
 
-Most 100-milers give you somewhere between 24 and 36 hours. Turn the limit into a pace so you can judge it honestly. A 30-hour limit means averaging 18 minutes per mile, including every aid stop, shoe change and bathroom break. That sounds slow until you are walking in the dark at 3 a.m.
+Most 100-milers give you somewhere between 24 and 36 hours. Turn the limit into a pace so you can judge it honestly. A 30-hour limit means averaging 18 minutes per mile, including every aid stop, shoe change and bathroom break. That sounds slow until you are walking in the dark at 3 a.m. To see where you'd land, [type in a race you've run](/races/finish-time-calculator/) and compare your likely finish with the limit.
 
 A generous limit is the cheapest insurance you can buy. It lets you sit down, fix a blister or get through a bad stomach and still finish. Check the intermediate cutoffs too. Some races have a soft final limit but strict early cutoffs that catch runners who start conservatively.
 

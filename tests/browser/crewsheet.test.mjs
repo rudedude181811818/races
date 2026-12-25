@@ -53,4 +53,14 @@ test("the crew's link shows only the crew stops and where to be first, and print
   assert.ok((await names(c)).length < all); assert.equal(await c.isVisible("#form"), false); await noSpill(c); await c.close();
   await p.emulateMedia({ media: "print" }); const [bg, ink] = await p.evaluate(() => [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector("#rowsb td")).color]); assert.deepEqual([bg, ink], ["rgb(255, 255, 255)", "rgb(0, 0, 0)"]); await p.close();
 });
+test("the finish time calculator opens from a guide with its race, answers, and hands the time to the planner", async () => {
+  // The made-up site has fewer races than the calculator accepts as a whole file, so it gets the built file's own columns with 25 rows.
+  const [head] = read(site.out, "data/ultra-race-data-2027.csv").split("\r\n"), row = (slug, name) => head.split(",").map((c) => ({ race: name, distance_mi: 99.7, climb_ft: 15492, time_limit_hours: 30, guide: `https://100milesupply.com/races/${slug}/` })[c] ?? "").join(",");
+  await ctx.route("**/data/ultra-race-data-2027.csv", (r) => r.fulfill({ contentType: "text/csv", body: [head, row("leadville-100", "Leadville 100"), ...Array.from({ length: 24 }, (_, i) => row(`more-${i}`, `More ${i}`))].join("\r\n") }));
+  const p = await open("leadville-100/"); await p.click('a[href*="/finish-time-calculator/"]'); await p.waitForFunction(() => document.querySelector("#ft-race").value === "leadville-100");
+  await p.selectOption("#ft-dist", "50"); await p.selectOption("#ft-hill", "hilly"); await p.fill("#ft-time", "banana"); await p.click("#ft-go"); assert.ok(await p.isVisible("#ft-msg"), "a time it can't read gets a plain word");
+  await p.fill("#ft-time", "9:20"); await p.click("#ft-go"); await p.waitForSelector("#ft-res .on b");
+  const plan = await p.innerText("#ft-res .on b"); assert.equal(plan, "23:30"); assert.match(await p.innerText("#ft-res h2"), /Leadville/); await noSpill(p);
+  await p.click("#ft-next"); await p.waitForSelector("#pl-table tr"); const time = async () => `${await p.inputValue("#pl-h")}:${(await p.inputValue("#pl-m")).padStart(2, "0")}`; assert.equal(await time(), plan); await noSpill(p); await p.close();
+});
 test("no script error on any of them", () => assert.deepEqual(errors, []));

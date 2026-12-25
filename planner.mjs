@@ -3,6 +3,7 @@
 // the same file the calculator on each guide uses, so the two always agree.
 import "./assets/pace.js";
 import { DAY } from "./entrystatus.mjs";
+import { finishToolLine } from "./toolpages.mjs";
 const P = globalThis.RacePace;
 export const PLANNER_PATH = "/planner/";
 
@@ -86,6 +87,7 @@ export function plannerPage(races, h) {
 <h1>Finish and cutoff planner</h1>
 <p class="sub">Pick your race, your goal time and how much you expect to slow down. You see when you reach each aid station and how far ahead of each cutoff you are. Then print it for your crew.</p></section>
 <noscript><p>The planner needs JavaScript. Every <a href="${BASE}/">race guide</a> lists its aid stations and cutoffs without it.</p></noscript>
+<p class="note noprint" style="margin:0 0 14px">${finishToolLine().replace("to aim for?", "goal time to type?")}</p>
 <form class="pform noprint" id="pl-form" autocomplete="off">
 <label for="pl-race">Race<select id="pl-race"><option value="">Choose a race</option>${options}</select></label>
 <fieldset><legend>Goal finish time</legend><div class="hm"><label><input id="pl-h" type="text" inputmode="numeric" maxlength="3"> hours</label><label><input id="pl-m" type="text" inputmode="numeric" maxlength="2"> minutes</label></div></fieldset>
