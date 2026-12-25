@@ -585,7 +585,7 @@ ${f.finish_rate_pct && distGroup(r).slug === "100-mile" ? `<p class="note noprin
 ${has.entry ? `<h2 id="entry">How to get into ${esc(r.name)}</h2>` : ""}
 ${f.registration ? `<p class="note" id="entry-status" data-status="${es.key}" style="margin-top:12px"><b>Entry status:</b> ${esc(es.long)}${es.source ? ` <a href="${esc(es.source)}" rel="nofollow noopener" target="_blank">Race page</a>` : ""}</p>` : ""}
 ${f.entry ? `<p class="note"${f.registration ? "" : ` style="margin-top:12px"`}><b>${f.registration ? "How entry works" : "Entry"}:</b> ${esc(f.entry)}</p>` : ""}
-${oddsBlock(r)}
+${oddsBlock(r, (slug, name) => all.some((x) => x.slug === slug) ? `<a href="${BASE}/${slug}/">${esc(name)}</a>` : esc(name))}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a>${months.linkFor(r) ? ` · <a href="${months.linkFor(r).href}">${months.linkFor(r).text}</a>` : ""}</p>` : ""}
 ${calFuture(reg, buildTime) ? calLinks("guide", "<b>Follow the 2027 entry dates in your calendar.</b> It updates itself when we re-check a race:") : ""}
 ${backupLine(r, rankSimilar(r, all).map((x) => x.race), { BASE, esc, distGroup, shortName })}

@@ -11,7 +11,9 @@ const race = (slug, note, more = {}) => ({ slug, facts: { registration: { note, 
 
 test("a fix changes the old note only, and a second run changes nothing", () => {
   for (const f of FIXES) {
-    const said = [], r = race(f.slug, `Before. ${f.was} After.`), a = correct(r, (l) => said.push(l));
+    const said = [], r = race(f.slug, `Before. ${f.was} After.`);
+    for (const [part, key, was] of f.text || []) r[part] = { ...r[part], [key]: [...(r[part]?.[key] || []), was] };
+    const a = correct(r, (l) => said.push(l));
     assert.equal(a.facts.registration.note, `Before. ${f.now} After.`);
     assert.equal(a.facts.registration.checked, f.checked);
     assert.equal(a.facts.registration.source_url, f.source_url || "https://x.example/");
@@ -58,4 +60,14 @@ test("the registration page shows them, and drops the part when the days have pa
   const a = read(now.out, "registration-2027/index.html"), b = read(later.out, "registration-2027/index.html");
   assert.match(a, /<h2 id="more">/); assert.match(a, /href="#more"/); assert.match(words(a), /Hood Hundred 100 miles · Mt\. Hood, OR September 11, 2027 Opens December 31, 2026/);
   assert.doesNotMatch(b, /id="more"|#more/);
+});
+
+test("Leadville: the sold-out camp leaves the entry line and both questions, all or nothing", () => {
+  const x = FIXES.find((f) => f.slug === "leadville-100"), sent = x.text[0][2];
+  const r = (faq2) => ({ slug: "leadville-100", facts: { entry: `Free lottery. ${sent} Athletes must be 18.`, registration: { note: `Lottery closed. ${x.was}`, checked: "2026-12-22" } },
+    content: { intro: "Hi.", faq: [{ q: "How do I enter?", a: `Closed. ${sent}` }, { q: "Fee?", a: faq2 }] } });
+  const good = correct(r(`$495; ${x.text[2][2]}`)), said = [];
+  assert.match(good.facts.registration.note, /sold out, with a waitlist/); assert.equal(good.facts.registration.checked, "2026-12-25");
+  assert.match(good.facts.entry, /sold out/); assert.match(good.content.faq[0].a, /sold out/); assert.doesNotMatch(JSON.stringify(good), /camp packages|Run Camp \+ Entry packages/); assert.equal(good.content.intro, "Hi.");
+  const other = r("New words."); assert.equal(correct(other, (l) => said.push(l)), other); assert.equal(said.length, 1);
 });

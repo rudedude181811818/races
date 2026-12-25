@@ -36,7 +36,7 @@ A run with `allow_smaller` ticked does not wait itself; if it shows as cancelled
 
 ## Entry dates put right without the database
 
-`corrections.mjs` holds two short lists. `FIXES`: an entry note, old and new; used only while the database still has exactly the old note, so the database wins as soon as it changes,
+`corrections.mjs` holds two short lists. `FIXES`: an entry note, old and new (and, in `text`, the sentences elsewhere on the guide that say the same); used only while the database still has exactly the old note, so the database wins as soon as it changes,
 and the build log names the lines that can go. Calendar feed and emails read the database, not this file, so put the same fix there too. `MORE`: races without a guide that open soon,
 shown on `/races/registration-2027/#more`; each one leaves by itself after its opening day or lottery close.
 

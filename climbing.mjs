@@ -82,7 +82,7 @@ export const CLIMB_FIXES = [
   ] },
 ];
 
-const swap = (v, was, now) => {
+export const swap = (v, was, now) => {
   let n = 0;
   if (JSON.stringify(v ?? null).includes(JSON.stringify(now).slice(1, -1))) return null; // already right, also when the new text holds the old one
   const go = (x) => typeof x === "string" ? x.split(was).map((p, i) => (i && n++, p)).join(now) : Array.isArray(x) ? x.map(go) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, go(y)])) : x;
