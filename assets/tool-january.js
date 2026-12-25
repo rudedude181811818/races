@@ -121,7 +121,7 @@ function draw(){
   seg("dy",[[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"],[0,"Sun"]],function(v){return!!S.d[v]},function(v){var c=S.d.filter(Boolean).length;if(S.d[v]&&c===1)return;S.d[v]=S.d[v]?0:1;for(var n in S.o)if(dow(+n)===v)delete S.o[n]});
   $("verdict").textContent=verdict();$("st").textContent=st[0];$("su").textContent=st[1];$("hill").innerHTML=hill(Math.min(1,d/S.g));
   grid($("cal"),true);editor();grid($("pcal"),false);course();$("ptitle").textContent=S.g+" miles in January "+Y;
-  $("share").textContent=d>0?"Share my progress":"Share that I'm in";
+  $("share").textContent=d>0?"Share my progress":"Share that I'm in";calbox();
 }
 function editor(){
   var e=$("ed");e.hidden=sel==null;if(sel==null)return;var n=sel,pl=P.m[n],can=n<=TODAY;e.textContent="";
@@ -135,6 +135,22 @@ function editor(){
     var p=document.createElement("p");p.style.margin="0 0 6px";p.textContent=pl?mi(pl)+" planned. You can log it on the day.":"Rest day.";e.appendChild(p);
     var t=document.createElement("button");t.type="button";t.className="lk";t.textContent=pl?"Make it a rest day":"Make it a running day";t.onclick=function(){S.o[n]=pl?0:1;sel=null;save();draw();once("plan_jan_start","day")};e.appendChild(t)
   }}
+
+/* ---- the runs in the runner's own calendar: the page is closed again in a minute, January is a week or a month long (Dec 25 2026).
+   Until the first miles are logged this is the main button, afterwards sharing is. The file is made by races-cal ?route=jan from the link alone. ---- */
+var CAL="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal?route=jan",UA=navigator.userAgent,DROID=/Android/i.test(UA),INAPP=/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok/i.test(UA);
+function runDays(){var a=[],n;for(n=1;n<=31;n++)if(P.m[n])a.push(n);return a}
+function icsUrl(){return CAL+"&y="+Y+"&g="+S.g+"&d="+runDays().map(function(n){return n+"-"+Math.round(P.m[n]*10)/10}).join("_")+"&t="+pack()}
+function gcalUrl(){var f=runDays()[0],p=function(n){return Y+"01"+(n<10?"0":"")+n},end=f===31?Y+"0201":p(f+1),by=["SU","MO","TU","WE","TH","FR","SA"].filter(function(_,i){return S.d[i]||i===dow(f)}).join(",");
+  return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Run or walk ("+S.g+" miles in January)")+"&dates="+p(f)+"/"+end+"&recur="+encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY="+by+";UNTIL="+Y+"0131")+"&details="+encodeURIComponent("Today's miles and your log: "+location.origin+"/races/100-miles-in-january/?utm_source=calendar&utm_medium=google&utm_campaign=jan100#t="+pack())}
+function calbox(){
+  var a=runDays(),on=a.length>0,c=$("cal2"),s=$("share"),lead=on&&!done(),g=$("gcal");c.hidden=$("calnote").hidden=!on;g.hidden=!on||INAPP&&!DROID;s.className=lead?"btn alt":"btn";c.className=lead?"btn":"btn alt";if((c.nextElementSibling===s)!==lead)s.parentNode.insertBefore(c,lead?s:null);if(!on)return;
+  c.textContent=TODAY<1||!done()?"Put my runs in my calendar":"Put the days left in my calendar";
+  c.href=DROID?gcalUrl():icsUrl();c.target=DROID?"_blank":"";g.href=DROID?icsUrl():gcalUrl();g.target=DROID?"":"_blank";
+  g.textContent=DROID?"Or get the calendar file, with the miles for each day":"Use Google Calendar? Add a weekly reminder";
+  $("calnote").textContent=DROID?"A repeating entry on your running days, with a link to that day's miles. No email needed.":"Each run on its day, with its miles and a link to log it. One reminder, on January "+a[0]+" at 9 AM. No email needed."}
+function calTap(e){ev("plan_ics","jan:"+(this.id==="gcal"?"2nd":"main")+(DROID?":android":"")+(INAPP?":inapp":""));
+  if(INAPP&&!DROID){e.preventDefault();var n=$("calnote"),t=myLink(),f=function(){window.prompt("Copy this link and open it in Safari:",t)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){n.textContent="This app's browser often can't open a calendar file. The link to your plan is copied: paste it in Safari and tap the button there.";n.style.cssText+=";color:#a9cf4b;font-weight:600";n.scrollIntoView({block:"center",behavior:"smooth"})},f);else f()}}
 
 /* ---- share card, 1080 x 1350 ---- */
 function card(){
@@ -165,6 +181,7 @@ var had=load(),N=nextPlan(),L=function(d){return d.toLocaleDateString("en-US",{t
 $("p2a").textContent=L(N.s);$("p2b").textContent=L(N.r);$("p2l").href="/races/50k-training-plan/?race="+N.iso+"&base=20";
 $("share").onclick=share;function pr(b,l){return function(){document.body.classList.toggle("pb",b);ev("plan_jan_print",l||String(S.g));window.print()}}
 $("print").onclick=pr(false);$("pcalb").onclick=pr(false);$("pblank").onclick=pr(true,"blank");
+$("cal2").onclick=$("gcal").onclick=calTap;if(DROID){$("applink").hidden=true;$("appios").hidden=true;$("appdroid").hidden=false}
 $("mylink").onclick=function(){copy(myLink(),"Copied. Send it to yourself, and open it on any phone or computer.")};
 $("applink").href=APP;
 draw();if(had)$("back").hidden=false;
