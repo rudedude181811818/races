@@ -1,0 +1,36 @@
+// "Which races fit this result" under the finish time calculator (Dec 25 2026). Job 1270.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+const F = createRequire(import.meta.url)("../assets/tool-finish.js");
+const page = readFileSync(new URL("../tools/static/finish-time-calculator.html", import.meta.url), "utf8");
+const NOW = Date.parse("2026-12-25T18:00:00Z");
+const race = (name, miles, ft, hours, date, more = {}) => ({ slug: name.toLowerCase(), name, state: "CO", miles, ft, limit: hours * 60, date, ...more });
+const list = [race("Late", 100, 10000, 36, "2027-09-01"), race("Soon", 100, 10000, 36, "2027-03-01"), race("Hard", 100, 33000, 24, "2027-07-01"), race("NextWeek", 100, 5000, 36, "2027-01-02"),
+  race("NoClimb", 100, null, 30, "2027-05-01"), { ...race("NoLimit", 100, 5000, 1, "2027-05-01"), limit: null }, race("NoDate", 100, 5000, 40, ""), race("Fifty", 50, 5000, 14, "2027-04-01"), race("Badwater", 135, 14600, 45, "2027-07-05")];
+const known = { miles: 31.1, ft: 1866, min: 6 * 60 };
+
+test("only races still to come with climb and limit, soonest first, no date last", () => {
+  assert.deepEqual(F.judged(known, list, NOW).map((x) => x.r.name), ["Soon", "Fifty", "Hard", "Late", "NoDate"]);
+});
+test("fits means the plan time is inside the limit, and agrees with the sentence above the list", () => {
+  for (const x of F.judged(known, list, NOW)) { assert.equal(x.fits, x.p.plan <= x.r.limit, x.r.name); assert.equal(x.v, F.verdict(x.p, x.r.limit)); }
+  assert.equal(F.judged(known, list, NOW).find((x) => x.r.name === "Hard").fits, false);
+});
+test("a faster result never loses a race", () => {
+  let was = -1;
+  for (const pct of [0, 5, 10, 15, 20]) { const n = F.judged({ ...known, min: 540 * (1 - pct / 100) }, list, NOW).filter((x) => x.fits).length; assert.ok(n >= was); was = n; }
+});
+test("every distance the calculator takes has one group, 200-milers have none", () => {
+  assert.deepEqual([31, 40, 50, 61.7, 100, 135, 200].map(F.kind), [0, 0, 1, 2, 3, 3, -1]);
+});
+test("every id the script asks for is on the page, and no time stands in a button", () => {
+  const js = readFileSync(new URL("../assets/tool-finish.js", import.meta.url), "utf8");
+  for (const [, id] of js.matchAll(/(?:\$|show)\("(ft-[a-z]+)"/g)) assert.ok(page.includes(`id="${id}"`), id);
+  assert.ok(!/<button[^>]*>[^<]*\d:\d\d/.test(page));
+});
+test("Android is not sent to the iPhone store", () => {
+  const box = page.slice(page.indexOf('id="ft-android"'), page.indexOf('id="ft-fits"'));
+  assert.ok(!box.includes("apps.apple.com") && box.includes("/races/ultramarathon-training-apps/"));
+});
