@@ -54,6 +54,10 @@ export const MORE = [
     note: "Opens Monday, Feb 1, 2027 at 6:00 AM on UltraSignup. The page gives no time zone.", url: "https://ultrasignup.com/register.aspx?did=144144" },
 ];
 
+/** Tools that moved here from 100mile.ai-systems.cc and are still named by their old address in the FAQ of some guides (Dec 25 2026). Empty this list when the database names the new ones. */
+export const MOVED = [["100mile.ai-systems.cc/crew-sheet/", "100milesupply.com/races/crew-sheet/"], ["100mile.ai-systems.cc/2027-100-mile-race-lottery-dates", "100milesupply.com/races/registration-2027/"]];
+export const movedAddresses = (r) => ({ ...r, content: MOVED.reduce((c, [was, now]) => JSON.parse(JSON.stringify(c ?? null).replaceAll(was, now)), r.content) });
+
 const count = (s, part) => s.split(part).length - 1;
 
 /** The race with its entry note put right, or the race itself when there is no fix or the database has moved on. say() gets one line for a fix that can go. */

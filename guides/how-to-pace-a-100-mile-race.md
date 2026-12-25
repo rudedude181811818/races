@@ -4,7 +4,7 @@ category: race
 description: Almost everyone slows down in a 100-miler. The runners who finish well are the ones who slow down the least.
 source: pacing-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 Almost everyone slows down in a 100-miler. The runners who finish well are the ones who slow down the least. Pacing 100 miles is less about hitting a number and more about protecting the second half of your race from the first half. Here is what the data shows and how to turn it into a plan.
 
@@ -27,7 +27,7 @@ Almost everyone slows down in a 100-miler. The runners who finish well are the o
 
 **Men tend to go out harder.** In the Western States data, men started faster than women and slowed more later.
 
-Put together, the picture is simple. You will slow down. Your job is to keep the slowdown small by not spending too much early.
+Put together, the picture is simple. You will slow down. Your job is to keep the slowdown small by not spending too much early. If you don't have a goal time yet, [work out a likely finish from a race you've run](/races/finish-time-calculator/) first.
 
 ## Pace by effort, not by the watch
 

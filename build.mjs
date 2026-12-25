@@ -10,7 +10,7 @@ import { refusal, usableRaces, skippedRaces, offerKeys, lastCount, lastOffers } 
 import { raceDay, prices } from "./sitecheck.mjs";
 import { readJson, stop } from "./readdb.mjs";
 import { cleanRace, sourceNote } from "./racetext.mjs";
-import { correct } from "./corrections.mjs";
+import { correct, movedAddresses } from "./corrections.mjs";
 import { climb, climbWarnings, perMile } from "./climbing.mjs";
 import { oddsBlock } from "./lotteryodds.mjs";
 import { stretchBlock } from "./cutoffstretch.mjs";
@@ -48,8 +48,8 @@ import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides, stageGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
-import { raceDataPage, dataCsv, DATA_PATH, DATA_CSV } from "./racedata.mjs";
-import { toolPages, staticToolPages, janStub, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, CREW_PATH, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
+import { raceDataPage, dataCsv, dataRows, DATA_PATH, DATA_CSV } from "./racedata.mjs";
+import { toolPages, staticToolPages, janStub, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, CREW_PATH, FINISH_TOOL_PATH, FINISH_MAX_MI, finishToolLine, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.mjs";
@@ -110,7 +110,7 @@ async function loadExport() {
 }
 const data = await loadExport();
 const warn = (l) => console.log(`::warning::${l}`);
-const races = usableRaces(data).map((r) => cleanRace(agreeTexts(climb(correct(r, warn), warn), warn)));
+const races = usableRaces(data).map((r) => cleanRace(agreeTexts(climb(correct(movedAddresses(r), warn), warn), warn)));
 for (const l of climbWarnings(races)) warn(`Climbing. ${l}`);
 if (skippedRaces(data).length) console.log(`::warning::No page for ${skippedRaces(data).join(", ")}: the export has no title or no facts for it`);
 for (const l of guideWarnings(races, (r) => r.slug === "western-states-100" || isWsQualifier(r.slug))) console.log(`::warning::Guide check. ${l}`);
@@ -618,7 +618,8 @@ ${gear}
 <h2 id="pacing">Free ${esc(r.name)} pace calculator</h2>
 <p>${rows.length ? "Enter a goal finish time and how much you expect to slow down. You see when you'd reach each aid station and how much buffer you'd have on each cutoff." : "Enter a goal finish time and how much you expect to slow down. You see when you'd reach each part of the course."}</p>
 <div class="calc noprint"><label>Goal finish time <input id="goal" placeholder="e.g. 28:30" size="8"></label><label>Slowdown <select id="fade">${fadeOptions(0)}</select></label><button class="btn" id="calc" type="button">Calculate</button></div>
-<div id="calc-out"></div>
+${finishRaces.has(r.slug) ? `<p class="note noprint">${finishToolLine(r.slug)}</p>
+` : ""}<div id="calc-out"></div>
 ${sample ? sample : FIRST_WEEK.on ? `<div class="card noprint" id="first-week" style="margin:14px 0"><h3>Train for this goal: your first week, free</h3><p>Say what you run now and get seven dated training days for ${esc(r.name)}. No email. It also tells you if there is still time to train.</p><p style="margin-top:12px"><a class="btn" id="week-link" href="${esc(weekLink(BASE, r.slug, "guide_goal"))}">Get my first week</a></p></div>` : ""}
 <p class="noprint" style="margin:14px 0"><a class="btn ghost" id="crew-print" href="${BASE}${PLANNER_PATH}?race=${esc(r.slug)}">Print this plan as a crew sheet</a></p>
 ${(() => { const mi = Number(r.facts?.distance_mi || r.distance_mi || 0); return mi >= 95 && mi <= 110 ? `<p class="note noprint">Want more detail? The <a href="${PACE100_URL}">100-mile pace calculator</a> also shows section paces and how many hours you'll need a headlamp.</p>` : ""; })()}
@@ -689,6 +690,8 @@ ${appCta(r, !!sample && sample.includes('id="yp-form"'))}
 
 // Two how-to guides picked from this race's own weather, climb and distance (prepguides.mjs), plus its month page.
 const HOWTO = loadGuides();
+/** Races the finish time calculator can open by name: those in the open data file, up to its longest distance. */
+const finishRaces = new Set(dataRows(races, { BASE, ORIGIN, shortName }).filter((x) => x.mi <= FINISH_MAX_MI).map((x) => x.slug));
 const EPISODES = liveEpisodes();
 function prepGuidesBlock(r) {
   const picks = prepGuides(r, distGroup(r).slug, HOWTO, r.city), month = months.linkFor(r);
@@ -800,6 +803,7 @@ ${withStates ? [...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) 
 <a class="chip" href="${PLAN50K_URL}"><b>12-week 50K plan</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
 ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free first week of training</b></a>\n` : ""}<a class="chip" href="${PACE100_URL}"><b>100-mile pace calculator</b></a>
+<a class="chip" href="${BASE}${FINISH_TOOL_PATH}"><b>Finish time calculator</b></a>
 <a class="chip" href="${BASE}${START_TOOL_PATH}"><b>When to start training for a 100</b></a>
 <a class="chip" href="${FINISH_URL}"><b>How many finish a 100?</b></a>
 <a class="chip" href="${BASE}/100-mile-races-still-open-2027/"><b>100-mile races still open for 2027</b></a>

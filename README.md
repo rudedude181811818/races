@@ -61,10 +61,12 @@ The stations of all races are written into the page when it is built, so it need
 
 `/races/100-mile-pace-calculator/`, `/races/when-to-start-training-for-a-100-miler/` and `/races/100-mile-race-finish-rates/` (`toolpages.mjs`, `tools/*.html`). The start dates
 come from the race data at every build. The pace calculator's stations (`assets/tool-race-data.js`) and the finish rates are fixed lists, checked in December 2026.
-`/races/100-miles-in-january/`, `/races/50k-training-plan/`, `/races/how-far-can-i-run/` and `/races/shift-work-running-plan/` moved here from 100mile.ai-systems.cc on Dec 24 2026, `/races/crew-sheet/` on Dec 25 (`STATIC_TOOLS`).
-They are finished pages in `tools/static/` with their own copy of the header and footer: change the site's header or footer, and change these five too. `/races/jan` is a short link printed on charts and share cards: never remove it.
+`/races/100-miles-in-january/`, `/races/50k-training-plan/`, `/races/how-far-can-i-run/` and `/races/shift-work-running-plan/` moved here from 100mile.ai-systems.cc on Dec 24 2026, `/races/crew-sheet/` on Dec 25 (`STATIC_TOOLS`). `/races/finish-time-calculator/` was made for this site on Dec 25.
+They are finished pages in `tools/static/` with their own copy of the header and footer: change the site's header or footer, and change these six too. `/races/jan` is a short link printed on charts and share cards: never remove it.
 The crew sheet (`assets/tool-crew.js`) reads its race list from the planner page (script id `pl-data`) and does its cutoffs with `assets/pace.js`: rename either and it must follow. Eleven races with checked crew rules are typed into its `RACES`;
 each build compares those with the guides (`agree.mjs`). Every guide, crew card and the pace calculator open it with `?race=<guide address>` (`crewSheetUrl`), never with a typed list.
+The finish time calculator (`assets/tool-finish.js`) reads its races from `/races/data/ultra-race-data-2027.csv` in the visitor's browser: when that file gets a new name or year, the script must follow (`tests/finishtool.test.mjs` checks the columns).
+Its line stands under every goal time box (`finishToolLine`). It counts `plan_finish_done` with the race and whether the estimate fits the limit, never a time.
 The old copies stay up for emails and calendars that point there. The score is the only web score: it opens the race list (`hubStart` in `appline.mjs`, off with `HUB_APP`), and we build no second one.
 **Reading app taps:** the tracker stores a click as the link's words plus the host ("See 100 Mile Coach on the App Store -> apps.apple.com") with the page's path. From `aimax-track` v20 on, the link's name
 (`data-ax-app`, or its `ct=` campaign without one) stands next to it in `aimax_web_events.meta->>'app'`; clicks before that release have only words and path. `tests/appline.test.mjs` keeps the words on one page different.
