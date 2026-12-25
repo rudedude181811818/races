@@ -1,0 +1,15 @@
+// "Put my runs in my calendar" on the January page (Dec 25 2026). Job 1272.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const js = readFileSync(new URL("../assets/tool-january.js", import.meta.url), "utf8");
+const page = readFileSync(new URL("../tools/static/100-miles-in-january.html", import.meta.url), "utf8");
+test("every id the script asks for is on the page", () => {
+  for (const [, id] of js.matchAll(/\$\("([a-z0-9]+)"\)/gi)) if (id !== "mi") assert.ok(page.includes(`id="${id}"`), id);
+});
+test("the calendar button is a link to our calendar function, and the plan goes with it", () => {
+  assert.ok(js.includes("/functions/v1/races-cal?route=jan")); assert.match(js, /"&t="\+pack\(\)/); assert.match(page, /<a class="btn alt" id="cal2"/);
+});
+test("Android gets no iPhone store button in the app card", () => {
+  assert.match(js, /if\(DROID\)\{\$\("applink"\)\.hidden=true/); assert.match(page, /id="appdroid" hidden/);
+});
