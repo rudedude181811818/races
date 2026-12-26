@@ -40,3 +40,11 @@ test("couch to half marathon: a tick and a repeated week are there on the next v
   assert.match(await p.getAttribute("#cal2", "href"), /route=first&s=2027-01-04/);
   await p.locator("#wk .tk").first().click(); await p.click("#rep");
   const q = await f.tab(HALF); assert.equal(await q.locator("#wk .tk").first().getAttribute("aria-pressed"), "true"); assert.match(await q.innerText("#verdict"), /25 weeks/); await f.done(); });
+test("couch to half marathon: a first run for today while the plan waits for its Monday, and only then", async () => {
+  const HALF = `${HOST}/races/couch-to-half-marathon/`, NEW_YEAR = "2027-01-01T09:00:00-06:00";
+  const f = await phone(NEW_YEAR), p = await f.tab(HALF), line = () => p.innerText("#gotoday");
+  assert.equal(await line(), "Want to go today? Do the first run now: walk 5 minutes, then run 1 minute and walk 2, seven times, then walk 5 minutes. Rest the day after. Your plan still starts on Monday, January 4.");
+  await p.locator("#from button").nth(1).click(); assert.match(await line(), /run 3 minutes and walk 2, five times/); await p.locator("#from button").nth(2).click(); assert.match(await line(), /run 8 minutes and walk 2, three times/);
+  await p.locator("#from button").first().click(); await p.locator("#mode button").nth(1).click(); assert.equal(await p.isHidden("#gotoday"), true); await p.fill("#rdate", "2027-10-10"); assert.equal(await p.isHidden("#gotoday"), true); await p.fill("#rdate", "2027-06-19"); assert.match(await line(), /January 4\./); await f.done();
+  for (const day of ["2027-01-04", "2027-01-06"]) { const g = await phone(`${day}T09:00:00-06:00`), t = await g.tab(HALF); const shown = !(await t.isHidden("#gotoday")); assert.equal(shown, day === "2027-01-06", day); await g.done(); }
+  const h = await phone("2027-01-03T09:00:00-06:00"), s = await h.tab(HALF); assert.equal(await s.isHidden("#gotoday"), false); await s.locator("#days button").first().click(); await s.locator("#days button").nth(1).click(); assert.equal(await s.isHidden("#gotoday"), true); await h.done(); });
