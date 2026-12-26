@@ -49,7 +49,7 @@ import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides, stageGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { raceDataPage, dataCsv, dataRows, DATA_PATH, DATA_CSV } from "./racedata.mjs";
-import { toolPages, staticToolPages, janStub, yearStub, resultsStub, halfStub, timeStub, shiftStub, drawsLine, DRAWS_PATH, HALF_PATH, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, YEAR_PATH, CREW_PATH, FINISH_TOOL_PATH, FINISH_MAX_MI, finishToolLine, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
+import { toolPages, staticToolPages, janStub, yearStub, resultsStub, halfStub, timeStub, shiftStub, appsStub, crewStub, drawsLine, DRAWS_PATH, HALF_PATH, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, YEAR_PATH, CREW_PATH, FINISH_TOOL_PATH, FINISH_MAX_MI, finishToolLine, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.mjs";
@@ -911,6 +911,8 @@ write(`${BASE}/results/index.html`, resultsStub()); write(`${BASE}/results.html`
 write(`${BASE}/half/index.html`, halfStub()); write(`${BASE}/half.html`, halfStub());
 write(`${BASE}/time/index.html`, timeStub()); write(`${BASE}/time.html`, timeStub());
 write(`${BASE}/shift/index.html`, shiftStub()); write(`${BASE}/shift.html`, shiftStub());
+write(`${BASE}/apps/index.html`, appsStub()); write(`${BASE}/apps.html`, appsStub());
+write(`${BASE}/crew/index.html`, crewStub()); write(`${BASE}/crew.html`, crewStub());
 for (const [path, f] of TOOL_FILES) write(`${BASE}${path}`, toolFile(f));
 
 // Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.
