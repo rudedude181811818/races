@@ -49,7 +49,7 @@ import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides, stageGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { raceDataPage, dataCsv, dataRows, DATA_PATH, DATA_CSV } from "./racedata.mjs";
-import { toolPages, staticToolPages, janStub, yearStub, resultsStub, drawsLine, DRAWS_PATH, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, YEAR_PATH, CREW_PATH, FINISH_TOOL_PATH, FINISH_MAX_MI, finishToolLine, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
+import { toolPages, staticToolPages, janStub, yearStub, resultsStub, halfStub, drawsLine, DRAWS_PATH, HALF_PATH, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, YEAR_PATH, CREW_PATH, FINISH_TOOL_PATH, FINISH_MAX_MI, finishToolLine, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.mjs";
@@ -802,6 +802,7 @@ ${withStates ? [...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) 
 <a class="chip" href="${BASE}${JAN_PATH}"><b>100 miles in January</b></a>
 <a class="chip" href="${BASE}${YEAR_PATH}"><b>1,000 miles in 2027</b></a>
 <a class="chip" href="${BASE}${DRAWS_PATH}"><b>Lottery results 2027: every draw day</b></a>
+<a class="chip" href="${BASE}${HALF_PATH}"><b>Couch to half marathon: free walk/run plan</b></a>
 <a class="chip" href="${PLAN50K_URL}"><b>12-week 50K plan</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
 ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free first week of training</b></a>\n` : ""}<a class="chip" href="${PACE100_URL}"><b>100-mile pace calculator</b></a>
@@ -907,6 +908,7 @@ for (const t of [...toolPages(races, { BASE, ORIGIN, esc, page, planBox, shortNa
 write(`${BASE}/jan/index.html`, janStub()); write(`${BASE}/jan.html`, janStub());
 write(`${BASE}/1000/index.html`, yearStub()); write(`${BASE}/1000.html`, yearStub());
 write(`${BASE}/results/index.html`, resultsStub()); write(`${BASE}/results.html`, resultsStub());
+write(`${BASE}/half/index.html`, halfStub()); write(`${BASE}/half.html`, halfStub());
 for (const [path, f] of TOOL_FILES) write(`${BASE}${path}`, toolFile(f));
 
 // Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.
