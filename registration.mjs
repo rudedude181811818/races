@@ -2,6 +2,7 @@
 // Status and grouping come from entrystatus.mjs (stored word + the race's own dates). No dates are invented.
 import { regType, entrySummary, entryStatus, DAY } from "./entrystatus.mjs";
 import { moreOpenings } from "./corrections.mjs";
+import { drawsHubLine } from "./toolpages.mjs";
 
 const TYPES = {
   lottery: { label: "Lottery or application", order: 0, intro: "Enter a lottery or apply in a set window. Most windows for 2027 races run December to January, so check these first." },
@@ -70,7 +71,7 @@ ${more.map((m) => `<tr data-dist="more"><td><a href="${esc(m.url)}" rel="nofollo
 ${nextLine}
 <div class="capture noprint"><p><b>Don't miss a lottery window.</b> Get an email when we add races and when registration news changes for the races we cover.</p>${signupBox("", "Remind me", "hub:registration:top")}</div>
 ${calLinks("reg", "<b>Follow these dates in your calendar.</b> It updates itself when we re-check a race:")}</section>
-<p class="noprint"><b>Missed a lottery?</b> <a href="${BASE}/100-mile-races-still-open-2027/">See the 100-mile races still open for 2027</a>.</p>
+${drawsHubLine(buildTime.slice(0, 10))}<p class="noprint"><b>Missed a lottery?</b> <a href="${BASE}/100-mile-races-still-open-2027/">See the 100-mile races still open for 2027</a>.</p>
 <p class="meta">${Object.entries(CHIPS).filter(([k]) => counts[k]).map(([k, t]) => `<a class="chip" href="#${k}">${t} (${counts[k]})</a>`).join("")}${more.length ? `<a class="chip" href="#more">More opening soon (${more.length})</a>` : ""}</p>
 <p class="noprint"><label for="regdist">Distance: </label><select id="regdist"><option value="">All distances</option>${dists.map((g) => `<option value="${esc(g.slug)}">${esc(g.label)}</option>`).join("")}</select></p>
 ${sections}

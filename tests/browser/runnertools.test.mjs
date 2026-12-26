@@ -27,3 +27,10 @@ test("two open tabs do not wipe each other's miles, and coming back does not clo
   await a.locator("#cal button").nth(3).click(); await a.fill("#mi", "7.5"); await back(a); assert.equal(await a.inputValue("#mi"), "7.5"); await f.done(); });
 test("the finish names the day the goal was reached, also when the page is opened later", async () => {
   for (const day of ["2027-01-30", "2027-01-31", "2027-02-02"]) { const f = await phone(`${day}T18:00:00-06:00`), p = await f.tab(`${JAN}#t=100~20~1011101~2-50_3-40_9-10_12-3~~0`); assert.equal(await p.innerText("#su"), "103 miles in January. You got to 100 on Sat, January 9."); await f.done(); } });
+test("lottery results: ticks, my days in the calendar and what comes after the draw are there on the next visit", async () => {
+  const DRAWS = `${HOST}/races/ultra-lottery-results-2027/`, f = await phone("2027-01-10T09:00:00-06:00"), p = await f.tab(DRAWS);
+  for (const s of ["vermont-100", "moab-240"]) await p.check(`#list input[value=${s}]`);
+  assert.equal(await p.innerText("#next"), "Your next one: Vermont 100 today."); assert.equal(await p.innerText("#cal"), "Put my 2 days in my calendar");
+  assert.match(await p.getAttribute("#cal", "href"), /route=draws&d=20270110_vermont-100~20270112T1700_moab-240$/);
+  await p.click("#vermont-100 button[data-r=in]"); assert.match(await p.innerText("#vermont-100 .nx"), /Race day is 26 weeks away\. A 24-week plan starts Monday, January 25\./);
+  const q = await f.tab(DRAWS); assert.equal(await q.innerText("#next"), "Your next one: Moab 240 on Tuesday, January 12, in 2 days."); assert.match(await q.innerText("#vermont-100 .nx"), /26 weeks/); await f.done(); });

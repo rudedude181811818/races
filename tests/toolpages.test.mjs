@@ -1,7 +1,7 @@
 // The runner tools (toolpages.mjs): start dates follow the race data, and links to guides that are not built become text.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { planStart, SCORE_URL, startRaces, STATIC_TOOLS, TOOLS, TOOL_ASSETS, TOOL_FILES, toolFile } from "../toolpages.mjs";
+import { planStart, SCORE_URL, drawsLine, drawsHubLine, DRAW_RACES, DRAWS_PATH, startRaces, STATIC_TOOLS, TOOLS, TOOL_ASSETS, TOOL_FILES, toolFile } from "../toolpages.mjs";
 import { build, has, read } from "./helpers.mjs";
 import { fixture } from "./fixtures/export.mjs";
 
@@ -39,7 +39,7 @@ test("HURT 100 by year: the download, the table and the script on the page hold 
   assert.equal(rows.length, 25); assert.ok(page.includes(`${sum(2).toLocaleString("en-US")} of ${sum(1).toLocaleString("en-US")} starters`));
   for (const [y, s, f, p] of rows) { assert.equal(p, ((f / s) * 100).toFixed(1), y); assert.ok(page.includes(`<tr><td>${y}</td><td>${s}</td><td>${f}</td><td>${p}%</td></tr>`), y); assert.ok(page.includes(`[${y},${s},${f}]`), y); }
 });
-test("the finished tools are built, dated, linked and in the sitemap, and /jan and /1000 lead to their pages", () => {
+test("the finished tools are built, dated, linked and in the sitemap, and /jan, /1000 and /results lead to their pages", () => {
   const map = read(now.out, "sitemap.xml"), guides = read(now.out, "guides/index.html"), front = read(now.out, "index.html");
   for (const [p] of STATIC_TOOLS) {
     const s = read(now.out, `${p.slice(1)}index.html`);
@@ -49,13 +49,22 @@ test("the finished tools are built, dated, linked and in the sitemap, and /jan a
     for (const [, f] of s.matchAll(/\/races\/assets\/(tool-[\w-]+\.js)/g)) { assert.ok(TOOL_ASSETS.includes(f), f); assert.ok(has(now.out, `assets/${f}`), f); }
     assert.doesNotMatch(s, /\?v=2026-12-2[45]/, `${p}: the build's own day, not the day the file was made`);
   }
-  for (const p of ["100-miles-in-january", "1000-miles-in-a-year", "50k-training-plan"]) assert.ok(front.includes(`href="/races/${p}/"`), p);
+  for (const p of ["100-miles-in-january", "1000-miles-in-a-year", "ultra-lottery-results-2027", "50k-training-plan"]) assert.ok(front.includes(`href="/races/${p}/"`), p);
   for (const f of ["jan.html", "jan/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/100-miles-in-january\/"/); assert.match(s, /\+location\.hash/); }
   for (const f of ["1000.html", "1000/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/1000-miles-in-a-year\/"/); assert.match(s, /\+location\.hash/); }
+  for (const f of ["results.html", "results/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/ultra-lottery-results-2027\/"/); assert.match(s, /\+location\.hash/); }
+  assert.ok(!map.includes("/races/results</loc>") && !map.includes("/races/results/</loc>"));
   assert.ok(!map.includes("/races/1000</loc>") && !map.includes("/races/1000/</loc>"));
   assert.ok(!map.includes("/races/jan</loc>") && !map.includes("/races/jan/</loc>"));
 });
 test("plan links stay on this site, with the race day and its name, and no utm tags", () => {
   const s = read(now.out, "soon-50k/index.html") + read(now.out, "bear-100/index.html"), links = [...s.matchAll(/href="(\/races\/50k-training-plan\/[^"]*)"/g)].map((m) => m[1]);
   assert.ok(links.length); for (const l of links) assert.match(l, /^\/races\/50k-training-plan\/(\?race=\d{4}-\d\d-\d\d(&amp;for=[^&]+)?)?$/);
+});
+test("the lines to the results days open the right card, and go once the draws are over", () => {
+  const page = toolFile("static/ultra-lottery-results-2027.html"), hub = (b) => read(b.out, "registration-2027/index.html"), utmb = (b) => read(b.out, "missed-utmb-lottery-2027/index.html");
+  for (const s of DRAW_RACES) { assert.ok(page.includes(`id="${s}"`), s); assert.ok(drawsLine(s, "2026-12-26").includes(`href="/races${DRAWS_PATH}#${s}"`), s); assert.equal(drawsLine(s, "2027-03-01"), ""); }
+  assert.match(drawsLine("badwater-135", "2026-12-26"), />Applied\?/); assert.equal(drawsLine("bear-100", "2026-12-26"), ""); assert.equal(drawsHubLine("2027-03-01"), "");
+  assert.ok(hub(now).includes(`<b>Entered already?</b> <a href="/races${DRAWS_PATH}">`)); assert.ok(utmb(now).includes(`href="/races${DRAWS_PATH}#utmb">All results days</a>`));
+  assert.ok(!hub(later).includes("Entered already?")); assert.ok(!utmb(later).includes("All results days"));
 });
