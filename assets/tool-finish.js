@@ -50,7 +50,12 @@
       return { r: r, p: q, v: v, fits: v === "safe" || v === "likely", kind: kind(r.miles) };
     }).sort(function (a, b) { return (a.r.date || "9") < (b.r.date || "9") ? -1 : (a.r.date || "9") > (b.r.date || "9") ? 1 : a.r.name < b.r.name ? -1 : 1; });
   }
-  var API = { judged: judged, kind: kind, KIND: KIND, predict: predict, needed: needed, minutes: minutes, races: races, verdict: verdict, hm: hm, five: five, words: words, RISE: RISE, B: B, effort: effort };
+  // The slowest marathon (flat road) or 50K (rolling trail) that puts the plan time 5 percent inside each 100-miler's limit, hardest limit first
+  function asks(marathon, list) {
+    var k = marathon ? { miles: 26.2, ft: 0 } : { miles: 31.1, ft: RISE.rolling * 31.1 };
+    return list.filter(function (r) { return kind(r.miles) === 3 && r.miles <= 110 && r.ft != null && r.limit; }).map(function (r) { return { r: r, t: Math.floor(needed(k, r, r.limit * 0.95) / 5) * 5 }; }).sort(function (a, b) { return a.t - b.t || (a.r.name < b.r.name ? -1 : 1); });
+  }
+  var API = { asks: asks, judged: judged, kind: kind, KIND: KIND, predict: predict, needed: needed, minutes: minutes, races: races, verdict: verdict, hm: hm, five: five, words: words, RISE: RISE, B: B, effort: effort };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
   root.FinishTime = API;
 
@@ -140,10 +145,12 @@
   $("ft-kind").addEventListener("change", function () { OPEN = false; states(); fits(); }); $("ft-state").addEventListener("change", function () { OPEN = false; fits(); });
   $("ft-more").addEventListener("click", function () { OPEN = true; fits(); var a = $("ft-list").querySelectorAll("a")[6]; if (a) a.focus(); });
   $("ft-try").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) faster(Number(b.dataset.pct)); });
-  // The other way round: the 50K that each 100-miler asks for (rolling trail, plan time 5 percent inside the limit, like the sentence above)
+  // The other way round: what each 100-miler asks for (asks() above).
+  // ?from=marathon (the film "What's your MARATHON time?", Jan 7 2027) opens with a marathon picked in the form and in this table.
   function table() {
-    var k = { miles: 31.1, ft: 60 * 31.1 }, rows = LIST.filter(function (r) { return kind(r.miles) === 3 && r.miles <= 110 && r.ft != null && r.limit; }).map(function (r) { return { r: r, t: Math.floor(needed(k, r, r.limit * 0.95) / 5) * 5 }; }).sort(function (a, b) { return a.t - b.t || (a.r.name < b.r.name ? -1 : 1); });
+    var mar = $("ft-askk").value === "26.2", rows = asks(mar, LIST);
     if (rows.length < 20) return; show("ft-ask", true);
+    $("ft-askh").textContent = "What " + (mar ? "marathon" : "50K") + " time does a 100-miler ask for?"; $("ft-askn").textContent = (mar ? "The slowest marathon on a flat road" : "The slowest 50K on rolling trail") + " that still puts your plan time inside each race's limit, with 5 percent to spare. The hardest limits come first. It's our estimate, not a rule of the races." + (mar ? " A marathon says little about your stomach, your feet and a night without sleep, so a 50K or 50-mile result tells you more." : ""); $("ft-askc").textContent = mar ? "Marathon" : "50K";
     $("ft-askrows").innerHTML = rows.map(function (x) { return '<tr><td><a href="/races/' + x.r.slug + '/">' + esc(x.r.name) + '</a></td><td class="num">' + hm(x.t) + '</td><td class="num">' + hm(x.r.limit) + '</td><td class="num">' + x.r.ft.toLocaleString("en-US") + "</td></tr>"; }).join("");
   }
   function fill() {
@@ -152,6 +159,8 @@
     s.innerHTML = h; s.value = LIST.some(function (r) { return r.slug === want; }) ? want : LIST.some(function (r) { return r.slug === "leadville-100"; }) && !want ? "leadville-100" : "own";
     if (want && s.value === "own") $("ft-ownnote").textContent = ""; sync();
   }
+  if (q.get("from") === "marathon") { $("ft-dist").value = "26.2"; $("ft-hill").value = "road"; $("ft-time").placeholder = "4:10"; $("ft-askk").value = "26.2"; }
+  $("ft-askk").addEventListener("change", table);
   ["ft-dist", "ft-hill", "ft-race", "ft-thill"].forEach(function (id) { $(id).addEventListener("change", function () { sync(); if (!$("ft-out").hidden) run(true); }); });
   $("ft-form").addEventListener("submit", function (e) { e.preventDefault(); run(); });
   fetch("/races/data/ultra-race-data-2027.csv").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { LIST = races(t); if (LIST.length < 20) throw 0; fill(); table(); }).catch(function () { LIST = []; fill(); });

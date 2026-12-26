@@ -31,6 +31,9 @@ export const yearStub = () => toolFile("static/1000.html");
 export const resultsStub = () => toolFile("static/results.html");
 /** /races/half: the same for the beginner plan. */
 export const halfStub = () => toolFile("static/half.html");
+/** /races/time and /races/shift stand on the last card of two January 2027 films. time opens the finish time calculator with a marathon picked, shift the plan for shift workers. */
+export const timeStub = () => toolFile("static/time.html");
+export const shiftStub = () => toolFile("static/shift.html");
 /** Races with a card on the results page (its ids are their slugs), and the line that leads there from their guides and the entry list. After DRAWS_UNTIL every 2027 draw is old news and the lines go by themselves. */
 export const DRAW_RACES = ["crazy-mountain-100", "kettle-moraine-100", "leadville-100", "vermont-100", "moab-240", "cascade-crest-100", "waldo-100k", "superior-100", "wasatch-100", "badwater-135", "san-juan-solstice-50"], DRAWS_UNTIL = "2027-02-28";
 export const drawsLine = (slug, today) => DRAW_RACES.includes(slug) && today <= DRAWS_UNTIL ? `<p class="note noprint">${slug === "badwater-135" ? "Applied" : "Entered"}? <a href="/races${DRAWS_PATH}#${slug}">See every results day and what happens after the draw</a></p>` : "";
