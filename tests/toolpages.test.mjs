@@ -39,7 +39,7 @@ test("HURT 100 by year: the download, the table and the script on the page hold 
   assert.equal(rows.length, 25); assert.ok(page.includes(`${sum(2).toLocaleString("en-US")} of ${sum(1).toLocaleString("en-US")} starters`));
   for (const [y, s, f, p] of rows) { assert.equal(p, ((f / s) * 100).toFixed(1), y); assert.ok(page.includes(`<tr><td>${y}</td><td>${s}</td><td>${f}</td><td>${p}%</td></tr>`), y); assert.ok(page.includes(`[${y},${s},${f}]`), y); }
 });
-test("the finished tools are built, dated, linked and in the sitemap, and /jan, /1000, /results, /half, /time and /shift lead to their pages", () => {
+test("the finished tools are built, dated, linked and in the sitemap, and /jan, /1000, /results, /half, /time, /shift, /apps and /crew lead to their pages", () => {
   const map = read(now.out, "sitemap.xml"), guides = read(now.out, "guides/index.html"), front = read(now.out, "index.html");
   for (const [p] of STATIC_TOOLS) {
     const s = read(now.out, `${p.slice(1)}index.html`);
@@ -56,6 +56,8 @@ test("the finished tools are built, dated, linked and in the sitemap, and /jan, 
   for (const f of ["half.html", "half/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/couch-to-half-marathon\/"/); assert.match(s, /\+location\.hash/); }
   for (const f of ["time.html", "time/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/finish-time-calculator\/"/); assert.match(s, /\+location\.hash/); }
   for (const f of ["shift.html", "shift/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/shift-work-running-plan\/"/); assert.match(s, /\+location\.hash/); }
+  for (const f of ["apps.html", "apps/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/ultramarathon-training-apps\/"/); assert.match(s, /\+location\.hash/); }
+  for (const f of ["crew.html", "crew/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/crew-sheet\/"/); assert.match(s, /\+location\.hash/); }
   for (const p of ["time", "shift"]) assert.ok(!map.includes(`/races/${p}</loc>`) && !map.includes(`/races/${p}/</loc>`), p);
   assert.ok(!map.includes("/races/half</loc>") && !map.includes("/races/half/</loc>"));
   assert.ok(!map.includes("/races/results</loc>") && !map.includes("/races/results/</loc>"));
