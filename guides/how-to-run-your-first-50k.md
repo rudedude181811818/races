@@ -13,7 +13,7 @@ A 50K is 31 miles, about five miles longer than a marathon. That doesn't sound l
 
 ## Is a 50K right for you?
 
-If you can run a half marathon, or comfortably run 20 to 25 miles a week, you can train for a 50K. You don't need to have run a marathon first, though it helps. What matters most is patience and steady training.
+If you can run a half marathon, or comfortably run 20 to 25 miles a week, you can train for a 50K. Not there yet? [Start with our free walk/run plan to a first half marathon](/races/couch-to-half-marathon/). You don't need to have run a marathon first, though it helps. What matters most is patience and steady training.
 
 ## Pick the right race
 

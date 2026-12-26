@@ -9,15 +9,15 @@ export const PACE_TOOL_PATH = "/100-mile-pace-calculator/", START_TOOL_PATH = "/
 /** Address and link text, for the hub and the guides page. */
 export const TOOLS = [[PACE_TOOL_PATH, "100-mile pace calculator"], [START_TOOL_PATH, "When to start training for a 100"], [FINISH_RATES_PATH, "How many people finish a 100?"]];
 export const SCORE_URL = "/races/how-far-can-i-run/", SCORE_TEXT = "How far could you run today?";
-// Four more tools moved here on Dec 24 2026 (job 1238), the crew sheet on Dec 25 (job 1250); the finish time calculator was made for this site the same day (job 1261), and so were the comparison of training apps (job 1266) and the lottery results days (job 1276). They are finished pages (tools/static/<slug>.html, with their own header and footer) and go out as they are:
+// Four more tools moved here on Dec 24 2026 (job 1238), the crew sheet on Dec 25 (job 1250); the finish time calculator was made for this site the same day (job 1261), and so were the comparison of training apps (job 1266) the lottery results days (job 1276) and the beginner plan to a half marathon (job 1278). They are finished pages (tools/static/<slug>.html, with their own header and footer) and go out as they are:
 // only the date behind ?v= is new at each build, and a link to a page that is not in this build becomes plain text. The switches of appline.mjs work here too.
-export const PLAN50K_PATH = "/50k-training-plan/", JAN_PATH = "/100-miles-in-january/", YEAR_PATH = "/1000-miles-in-a-year/", SHIFT_PATH = "/shift-work-running-plan/", CREW_PATH = "/crew-sheet/", FINISH_TOOL_PATH = "/finish-time-calculator/", APPS_PATH = "/ultramarathon-training-apps/", DRAWS_PATH = "/ultra-lottery-results-2027/";
+export const PLAN50K_PATH = "/50k-training-plan/", JAN_PATH = "/100-miles-in-january/", YEAR_PATH = "/1000-miles-in-a-year/", SHIFT_PATH = "/shift-work-running-plan/", CREW_PATH = "/crew-sheet/", FINISH_TOOL_PATH = "/finish-time-calculator/", APPS_PATH = "/ultramarathon-training-apps/", DRAWS_PATH = "/ultra-lottery-results-2027/", HALF_PATH = "/couch-to-half-marathon/";
 /** A race's own crew sheet, or "" when the sheet can't list it: it takes races of 30 miles and up with a race day (catalogue() in assets/tool-crew.js). */
 export const crewSheetUrl = (r) => r.edition_date && Number(r.facts?.distance_mi || r.distance_mi) >= 30 ? `/races${CREW_PATH}?race=${r.slug}` : "";
 /** "What should I aim for?" next to a goal box. The calculator takes its races from the open data file (assets/tool-finish.js) and stops at 135 miles, so only a race in that file is named in the link. */
 export const FINISH_MAX_MI = 135, FINISH_TEXT = "Work it out from a race you've run";
 export const finishToolLine = (slug = "") => `Not sure what to aim for? <a href="/races${FINISH_TOOL_PATH}${slug ? `?race=${slug}` : ""}">${FINISH_TEXT}</a>`;
-export const STATIC_TOOLS = [[FINISH_TOOL_PATH, "Finish time calculator: what can you expect?"], [APPS_PATH, "Training apps compared: which go to 100 miles?"], [PLAN50K_PATH, "12-week 50K training plan"], [JAN_PATH, "100 miles in January: plan and printable tracker"], [YEAR_PATH, "1,000 miles in 2027: weekly plan and tracker"], [DRAWS_PATH, "Lottery results 2027: every draw day"], [SHIFT_PATH, "Running plan around your shifts"], [CREW_PATH, "Crew sheet maker"], [SCORE_URL.slice("/races".length), SCORE_TEXT]];
+export const STATIC_TOOLS = [[FINISH_TOOL_PATH, "Finish time calculator: what can you expect?"], [APPS_PATH, "Training apps compared: which go to 100 miles?"], [HALF_PATH, "Couch to half marathon: free walk/run plan"], [PLAN50K_PATH, "12-week 50K training plan"], [JAN_PATH, "100 miles in January: plan and printable tracker"], [YEAR_PATH, "1,000 miles in 2027: weekly plan and tracker"], [DRAWS_PATH, "Lottery results 2027: every draw day"], [SHIFT_PATH, "Running plan around your shifts"], [CREW_PATH, "Crew sheet maker"], [SCORE_URL.slice("/races".length), SCORE_TEXT]];
 export const staticToolPages = (h) => STATIC_TOOLS.map(([path]) => ({ path, html: toolFile(`static${path.slice(0, -1)}.html`)
   .replace(/(\/races\/assets\/[\w.-]+\?v=)[\d-]+/g, `$1${h.buildTime.slice(0, 10)}`)
   .replace(/<meta name="apple-itunes-app"[^>]*>\n?/, (m) => SMART_BAR.on ? m : "").replace(/<p class="appline[\s\S]*?<\/p>\n?/g, (m) => APP_LINE.on ? m : "")
@@ -28,11 +28,13 @@ export const janStub = () => toolFile("static/jan.html");
 export const yearStub = () => toolFile("static/1000.html");
 /** /races/results: the same for the lottery results page. */
 export const resultsStub = () => toolFile("static/results.html");
+/** /races/half: the same for the beginner plan. */
+export const halfStub = () => toolFile("static/half.html");
 /** Races with a card on the results page (its ids are their slugs), and the line that leads there from their guides and the entry list. After DRAWS_UNTIL every 2027 draw is old news and the lines go by themselves. */
 export const DRAW_RACES = ["crazy-mountain-100", "kettle-moraine-100", "leadville-100", "vermont-100", "moab-240", "cascade-crest-100", "waldo-100k", "superior-100", "wasatch-100", "badwater-135", "san-juan-solstice-50"], DRAWS_UNTIL = "2027-02-28";
 export const drawsLine = (slug, today) => DRAW_RACES.includes(slug) && today <= DRAWS_UNTIL ? `<p class="note noprint">${slug === "badwater-135" ? "Applied" : "Entered"}? <a href="/races${DRAWS_PATH}#${slug}">See every results day and what happens after the draw</a></p>` : "";
 export const drawsHubLine = (today) => today <= DRAWS_UNTIL ? `<p class="noprint"><b>Entered already?</b> <a href="/races${DRAWS_PATH}">See when each race tells you</a>.</p>` : "";
-export const TOOL_ASSETS = ["tool-pace.js", "tool-race-data.js", "tool-january.js", "tool-year.js", "tool-50k-plan.js", "tool-score.js", "tool-shift.js", "tool-crew.js", "tool-finish.js", "tool-apps.js", "tool-draws.js"];
+export const TOOL_ASSETS = ["tool-pace.js", "tool-race-data.js", "tool-january.js", "tool-year.js", "tool-50k-plan.js", "tool-score.js", "tool-shift.js", "tool-crew.js", "tool-finish.js", "tool-apps.js", "tool-draws.js", "tool-first.js"];
 export const TOOL_FILES = ["100-mile-finish-rates-2026.csv", "western-states-finish-rates.csv", "hurt-100-finish-rates.csv"].map((f) => [`${FINISH_RATES_PATH}${f}`, f]);
 export const toolFile = (f) => readFileSync(new URL(`./tools/${f}`, import.meta.url), "utf8");
 

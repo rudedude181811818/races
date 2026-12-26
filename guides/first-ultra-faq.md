@@ -16,7 +16,7 @@ Any race longer than a marathon (26.2 miles). The common distances are 50K (31 m
 
 ## 2. Do I need to run a marathon first?
 
-No. If you can run a half marathon, or comfortably run 20 to 25 miles a week, you can start a 50K plan. A marathon is useful practice for pacing and fueling, not a requirement.
+No. If you can run a half marathon, or comfortably run 20 to 25 miles a week, you can start a 50K plan. Not there yet? [Start with our free walk/run plan to a first half marathon](/races/couch-to-half-marathon/). A marathon is useful practice for pacing and fueling, not a requirement.
 
 ## 3. How long does it take to train for a 50K?
 

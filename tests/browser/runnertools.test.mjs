@@ -34,3 +34,9 @@ test("lottery results: ticks, my days in the calendar and what comes after the d
   assert.match(await p.getAttribute("#cal", "href"), /route=draws&d=20270110_vermont-100~20270112T1700_moab-240$/);
   await p.click("#vermont-100 button[data-r=in]"); assert.match(await p.innerText("#vermont-100 .nx"), /Race day is 26 weeks away\. A 24-week plan starts Monday, January 25\./);
   const q = await f.tab(DRAWS); assert.equal(await q.innerText("#next"), "Your next one: Moab 240 on Tuesday, January 12, in 2 days."); assert.match(await q.innerText("#vermont-100 .nx"), /26 weeks/); await f.done(); });
+test("couch to half marathon: a tick and a repeated week are there on the next visit, and the calendar knows them", async () => {
+  const HALF = `${HOST}/races/couch-to-half-marathon/`, f = await phone("2027-01-04T18:00:00-06:00"), p = await f.tab(HALF);
+  assert.match(await p.innerText("#verdict"), /24 weeks, from Monday, January 4 to Saturday, June 19\./); assert.match(await p.innerText("#wk"), /7 times: run 1 min, walk 2 min/);
+  assert.match(await p.getAttribute("#cal2", "href"), /route=first&s=2027-01-04/);
+  await p.locator("#wk .tk").first().click(); await p.click("#rep");
+  const q = await f.tab(HALF); assert.equal(await q.locator("#wk .tk").first().getAttribute("aria-pressed"), "true"); assert.match(await q.innerText("#verdict"), /25 weeks/); await f.done(); });
