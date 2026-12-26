@@ -57,6 +57,10 @@ A US race that runs through 2:00 AM on a daylight saving Sunday gets a `shift` (
 `tests/pace.realraces.test.mjs` checks 12 real races against sums made outside this code.
 The stations of all races are written into the page when it is built, so it needs no database. The year of a list comes from the source notes (`listYear`).
 
+## Course film on a guide
+
+`coursevideo.mjs` shows a YouTube film under the aid station table when `facts.course_video` is set, for example `{"youtube":"<video id>","length":"3:44"}`. Guides without it do not change.
+
 ## Runner tools
 
 `/races/100-mile-pace-calculator/`, `/races/when-to-start-training-for-a-100-miler/` and `/races/100-mile-race-finish-rates/` (`toolpages.mjs`, `tools/*.html`). The start dates

@@ -14,6 +14,7 @@ import { correct, movedAddresses } from "./corrections.mjs";
 import { climb, climbWarnings, perMile } from "./climbing.mjs";
 import { oddsBlock } from "./lotteryodds.mjs";
 import { stretchBlock } from "./cutoffstretch.mjs";
+import { courseVideo } from "./coursevideo.mjs";
 import { backupLine } from "./backup.mjs";
 import { fitTitle, fitDesc, guideTitle, guideDesc, realFaq, compareBlock, listDesc } from "./search.mjs";
 import { entryTablePage, hasEntryTable, entryEmbed, entryCsv, TABLE_PATH, EMBED_PATH, CSV_PATH } from "./entrytable.mjs";
@@ -609,7 +610,7 @@ ${f.aid_list_note ? `<p class="note">${esc(f.aid_list_note)}</p>` : gapChart(row
 ${rows.length ? `<div class="scroll"><table><thead><tr><th>Aid station</th><th class="n">Mile</th>${f.aid_list_note ? "" : '<th class="n">Gap</th>'}<th>Cutoff</th></tr></thead><tbody>
 ${rows.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.mile}</td>${f.aid_list_note ? "" : `<td class="n">${a.gap}</td>`}<td>${esc(a.cutoff || "—")}</td></tr>`).join("")}
 </tbody></table></div>` : ""}
-<p class="note">As published by the race. Cutoffs and mileages can change; confirm them in the official participant guide before race day.</p>` : ""}
+<p class="note">As published by the race. Cutoffs and mileages can change; confirm them in the official participant guide before race day.</p>` : ""}${((x) => (x ? `\n${x}` : ""))(courseVideo(r, { esc, name: shortName(r) }))}
 ${crewSheetNote(r, rows)}
 ${crewBlock(crew, { esc })}
 ${raceKitNote(r)}
