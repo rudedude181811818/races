@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-co-canal-100-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270101T150000Z
+DTEND:20270101T153000Z
+SUMMARY:C&O Canal 100: entry opens
+DESCRIPTION:Opens January 1\, 2027 at 10:00 AM ET on UltraSignup. Closes 
+ April 1\, 2027 at 11:59 PM ET\, or moves to a waitlist once 250 runners 
+ are in. $285 plus fees.\n\nSource: https://cocanal100.com/registration.p
+ hp (checked 2026-12-22)\nRace guide: https://100milesupply.com/races/co-
+ canal-100/\nDates can change. The race's own page always wins.
+URL:https://cocanal100.com/registration.php
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:C&O Canal 100: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:C&O Canal 100: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

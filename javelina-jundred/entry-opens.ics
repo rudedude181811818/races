@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-javelina-jundred-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Javelina Jundred 100 Mile: entry opens
+DESCRIPTION:Official page: "Registration opens January 1 each year"\; fir
+ st come\, first served\, waitlist if sold out.\n\nSource: https://aravai
+ parunning.com/javelina (checked 2026-12-22)\nRace guide: https://100mile
+ supply.com/races/javelina-jundred/\nDates can change. The race's own pag
+ e always wins.
+URL:https://aravaiparunning.com/javelina
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Javelina Jundred 100 Mile: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

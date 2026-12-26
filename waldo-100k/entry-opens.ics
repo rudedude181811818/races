@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-waldo-100k-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Waldo 100K: lottery opens
+DESCRIPTION:Free lottery entry Jan 1-21\, 2027 on UltraSignup\; drawing J
+ an 22.\n\nSource: https://waldo100k.org/ (checked 2026-12-22)\nRace guid
+ e: https://100milesupply.com/races/waldo-100k/\nDates can change. The ra
+ ce's own page always wins.
+URL:https://waldo100k.org/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Waldo 100K: lottery opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

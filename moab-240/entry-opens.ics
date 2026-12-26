@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-moab-240-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20261227T150000Z
+DTEND:20261227T153000Z
+SUMMARY:Moab 240 Endurance Run: lottery opens
+DESCRIPTION:Lottery opens Dec 27\, 2026 at 8:00 AM MST and closes Jan 10\
+ , 2027 at 11:59 PM MST\; drawing Jan 12\, 2027 at 10:00 AM MST. From Feb
+  1 anyone can join the waitlist.\n\nSource: https://www.destinationtrail
+ run.com/moab (checked 2026-12-23)\nRace guide: https://100milesupply.com
+ /races/moab-240/\nDates can change. The race's own page always wins.
+URL:https://www.destinationtrailrun.com/moab
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Moab 240 Endurance Run: lottery opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Moab 240 Endurance Run: lottery opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

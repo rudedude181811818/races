@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-finger-lakes-50-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Finger Lakes 50s: entry opens
+DESCRIPTION:Opens January 1\, 2027 at 10:00 AM on UltraSignup. The 2027 f
+ ee is not posted. In 2026 the 50-mile cost $105 plus the service charge 
+ until the end of April and up to $125 later\, and all distances shared 3
+ 00 places.\n\nSource: https://ultrasignup.com/register.aspx?did=147780 (
+ checked 2026-12-22)\nRace guide: https://100milesupply.com/races/finger-
+ lakes-50/\nDates can change. The race's own page always wins.
+URL:https://ultrasignup.com/register.aspx?did=147780
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Finger Lakes 50s: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

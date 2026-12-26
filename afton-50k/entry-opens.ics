@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-afton-50k-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270101T150000Z
+DTEND:20270101T153000Z
+SUMMARY:Afton 50K: entry opens
+DESCRIPTION:Tentatively opens Friday\, Jan 1\, 2027 at 9:00 AM CST on Ult
+ raSignup and closes Jun 24\, 2027 at 11:59 PM CST or when the 350-runner
+  50K field fills. $115 plus fee.\n\nSource: https://www.aftontrailrun.co
+ m/registration-info/ (checked 2026-12-22)\nRace guide: https://100milesu
+ pply.com/races/afton-50k/\nDates can change. The race's own page always 
+ wins.
+URL:https://www.aftontrailrun.com/registration-info/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Afton 50K: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Afton 50K: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

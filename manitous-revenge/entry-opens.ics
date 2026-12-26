@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-manitous-revenge-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Manitou's Revenge Ultra: entry opens
+DESCRIPTION:Feb 1-21\, 2027 is for past Manitou finishers only\; general 
+ registration (a waitlist\, then an invitation to complete entry) opens F
+ eb 22\, 2027. Needs a 50-mile+ finish in the last two years.\n\nSource: 
+ https://www.manitousrevengeultra.com/ (checked 2026-12-17)\nRace guide: 
+ https://100milesupply.com/races/manitous-revenge/\nDates can change. The
+  race's own page always wins.
+URL:https://www.manitousrevengeultra.com/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Manitou's Revenge Ultra: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-imtuf-100-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:IMTUF 100: entry opens
+DESCRIPTION:Opens on UltraSignup Sat Jan 2\, 2027 at 12:00 AM.\n\nSource:
+  https://www.imtuf.com/IMTUF100 (checked 2026-12-22)\nRace guide: https:
+ //100milesupply.com/races/imtuf-100/\nDates can change. The race's own p
+ age always wins.
+URL:https://www.imtuf.com/IMTUF100
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMTUF 100: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

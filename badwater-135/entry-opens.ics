@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-badwater-135-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270102T170000Z
+DTEND:20270102T173000Z
+SUMMARY:Badwater 135: entry opens
+DESCRIPTION:By invitation. The application opens Jan 2\, 2027 at 9:00 AM 
+ PT\, after a live video on the race's Substack\, and closes Jan 20 at 5:
+ 00 PM PT. You must meet a qualifying standard. The schedule has the fiel
+ d announced Feb 7 at 8:00 AM PT\; another part of the page says Feb 6.\n
+ \nSource: https://www.badwater.com/event/badwater-135/ (checked 2026-12-
+ 23)\nRace guide: https://100milesupply.com/races/badwater-135/\nDates ca
+ n change. The race's own page always wins.
+URL:https://www.badwater.com/event/badwater-135/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Badwater 135: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Badwater 135: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

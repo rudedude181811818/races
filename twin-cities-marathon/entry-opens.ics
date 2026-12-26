@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-twin-cities-marathon-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Twin Cities Marathon: entry opens
+DESCRIPTION:Registration reopens Mar 2\, 2027\, per the official event pa
+ ge.\n\nSource: https://www.tcmevents.org/alleventsandraces/medtronictwin
+ citiesmarathonweekend/medtronictwincitiesmarathon (checked 2026-12-17)\n
+ Race guide: https://100milesupply.com/races/twin-cities-marathon/\nDates
+  can change. The race's own page always wins.
+URL:https://www.tcmevents.org/alleventsandraces/medtronictwincitiesmarath
+ onweekend/medtronictwincitiesmarathon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Twin Cities Marathon: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

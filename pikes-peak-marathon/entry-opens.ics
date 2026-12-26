@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-pikes-peak-marathon-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270301T120000Z
+DTEND:20270301T123000Z
+SUMMARY:Pikes Peak Marathon: entry opens
+DESCRIPTION:Opens Mar 1\, 2027 at 5:00 AM MST on RunSignup and stays open
+  until it sells out. No qualifier.\n\nSource: https://www.pikespeakmarat
+ hon.org/ (checked 2026-12-22)\nRace guide: https://100milesupply.com/rac
+ es/pikes-peak-marathon/\nDates can change. The race's own page always wi
+ ns.
+URL:https://www.pikespeakmarathon.org/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pikes Peak Marathon: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pikes Peak Marathon: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

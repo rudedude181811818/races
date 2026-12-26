@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-vermont-50-ultra-run-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270525T230000Z
+DTEND:20270525T233000Z
+SUMMARY:Vermont 50 Ultra Run: entry opens
+DESCRIPTION:General registration opens May 25 at 7 PM ET\; loyalty-list r
+ unners are invited 2-3 weeks earlier. Closes Sept 5 at noon ET or when s
+ old out. No waitlist. The page gives no year and looks like the 2026 ver
+ sion\, so confirm for 2027.\n\nSource: https://vermont50.com/ (checked 2
+ 026-12-22)\nRace guide: https://100milesupply.com/races/vermont-50-ultra
+ -run/\nDates can change. The race's own page always wins.
+URL:https://vermont50.com/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Vermont 50 Ultra Run: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Vermont 50 Ultra Run: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

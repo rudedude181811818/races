@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-twisted-branch-100k-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Twisted Branch 100K: entry opens
+DESCRIPTION:Opens Sun Jan 3\, 2027 at 12:00 PM on UltraSignup. Field limi
+ t 250. No lottery or qualifier listed.\n\nSource: https://ultrasignup.co
+ m/register.aspx?did=146318 (checked 2026-12-23)\nRace guide: https://100
+ milesupply.com/races/twisted-branch-100k/\nDates can change. The race's 
+ own page always wins.
+URL:https://ultrasignup.com/register.aspx?did=146318
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Twisted Branch 100K: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

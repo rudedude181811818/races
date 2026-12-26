@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-pikes-peak-ascent-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270301T120000Z
+DTEND:20270301T123000Z
+SUMMARY:Pikes Peak Ascent: entry opens
+DESCRIPTION:Opens Mar 1\, 2027 at 5:00 AM MST and stays open until it sel
+ ls out. No qualifier.\n\nSource: https://www.pikespeakmarathon.org/ascen
+ t.html (checked 2026-12-17)\nRace guide: https://100milesupply.com/races
+ /pikes-peak-ascent/\nDates can change. The race's own page always wins.
+URL:https://www.pikespeakmarathon.org/ascent.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pikes Peak Ascent: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pikes Peak Ascent: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

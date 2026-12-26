@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-san-diego-100-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:San Diego 100: entry opens
+DESCRIPTION:Opens Jan 1\, 2027 at 12:01 AM on UltraSignup. First come\, f
+ irst served until 200 entrants or April 15\, 2027\, then an ordered wait
+ list. The race site says 300 entrants or April 1\, so do not wait past A
+ pril 1.\n\nSource: https://ultrasignup.com/register.aspx?did=139173 (che
+ cked 2026-12-23)\nRace guide: https://100milesupply.com/races/san-diego-
+ 100/\nDates can change. The race's own page always wins.
+URL:https://ultrasignup.com/register.aspx?did=139173
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:San Diego 100: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

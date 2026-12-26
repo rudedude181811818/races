@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-mammoth-trailfest-50k-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270119T150000Z
+DTEND:20270119T153000Z
+SUMMARY:Mammoth Trailfest 50K: entry opens
+DESCRIPTION:Opens Jan 19\, 2027 at 7am PST on UltraSignup. The 2026 50K s
+ old out.\n\nSource: https://ultrasignup.com/register.aspx?did=131026 (ch
+ ecked 2026-12-21)\nRace guide: https://100milesupply.com/races/mammoth-t
+ railfest-50k/\nDates can change. The race's own page always wins.
+URL:https://ultrasignup.com/register.aspx?did=131026
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mammoth Trailfest 50K: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mammoth Trailfest 50K: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

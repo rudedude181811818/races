@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-mines-of-spain-100-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Mines of Spain 100: entry opens
+DESCRIPTION:Opens Friday\, Jan 1\, 2027 at 12:00 AM on UltraSignup. When 
+ the field fills\, an UltraSignup waitlist opens and spots go out by emai
+ l in sign-up order.\n\nSource: https://ultrasignup.com/register.aspx?did
+ =145334 (checked 2026-12-22)\nRace guide: https://100milesupply.com/race
+ s/mines-of-spain-100/\nDates can change. The race's own page always wins
+ .
+URL:https://ultrasignup.com/register.aspx?did=145334
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mines of Spain 100: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

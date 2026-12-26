@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-yeti-100-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270102T010000Z
+DTEND:20270102T013000Z
+SUMMARY:The Yeti 100 Mile Endurance Run: entry opens
+DESCRIPTION:Opens Jan 1\, 2027 at 8:00 PM EST on UltraSignup. Qualifier r
+ equired\; UltraSignup says a 50K+ in the last 2 years\, the race site li
+ sts 50 miles in 12 months or 100 miles in 2 years.\n\nSource: https://ul
+ trasignup.com/register.aspx?did=145003 (checked 2026-12-25)\nRace guide:
+  https://100milesupply.com/races/yeti-100/\nDates can change. The race's
+  own page always wins.
+URL:https://ultrasignup.com/register.aspx?did=145003
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The Yeti 100 Mile Endurance Run: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The Yeti 100 Mile Endurance Run: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

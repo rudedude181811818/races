@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-mount-hood-50-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Mt. Hood 50: entry opens
+DESCRIPTION:Opens Jan 9\, 2027 at 7:00 AM on UltraSignup (the page gives 
+ no time zone)\, not a lottery. $165 Jan 9-22\, $180 to Mar 19\, then $19
+ 0.\n\nSource: https://gobeyondracing.com/races/mt-hood-50/ (checked 2026
+ -12-23)\nRace guide: https://100milesupply.com/races/mount-hood-50/\nDat
+ es can change. The race's own page always wins.
+URL:https://gobeyondracing.com/races/mt-hood-50/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mt. Hood 50: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

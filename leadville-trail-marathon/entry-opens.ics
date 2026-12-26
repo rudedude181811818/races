@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-leadville-trail-marathon-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270107T170000Z
+DTEND:20270107T173000Z
+SUMMARY:Leadville Trail Marathon: entry opens
+DESCRIPTION:Opens Jan 7\, 2027 at 10 AM MST\; 2026 sold out.\n\nSource: h
+ ttps://www.leadvilleraceseries.com/run/trailmarathonheavyhalf/ (checked 
+ 2026-12-22)\nRace guide: https://100milesupply.com/races/leadville-trail
+ -marathon/\nDates can change. The race's own page always wins.
+URL:https://www.leadvilleraceseries.com/run/trailmarathonheavyhalf/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leadville Trail Marathon: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leadville Trail Marathon: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

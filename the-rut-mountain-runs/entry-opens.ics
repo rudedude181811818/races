@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-the-rut-mountain-runs-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270112T150000Z
+DTEND:20270112T153000Z
+SUMMARY:The Rut 50K: entry opens
+DESCRIPTION:Opens Jan 12\, 2027 at 8:00 AM MT on RunSignUp. No lottery an
+ d no waitlist.\n\nSource: https://runtherut.com/ (checked 2026-12-22)\nR
+ ace guide: https://100milesupply.com/races/the-rut-mountain-runs/\nDates
+  can change. The race's own page always wins.
+URL:https://runtherut.com/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The Rut 50K: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The Rut 50K: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-san-juan-solstice-50-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:San Juan Solstice 50 Mile: lottery opens
+DESCRIPTION:Lottery entry Jan 15-31\, 2027 on UltraSignup\, closing 7 AM 
+ Mountain Time on Jan 31. $250\, charged only if drawn\; entrants not dra
+ wn go on the waitlist.\n\nSource: https://www.sjs50.com/ (checked 2026-1
+ 2-22)\nRace guide: https://100milesupply.com/races/san-juan-solstice-50/
+ \nDates can change. The race's own page always wins.
+URL:https://www.sjs50.com/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:San Juan Solstice 50 Mile: lottery opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

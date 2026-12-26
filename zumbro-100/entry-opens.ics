@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-zumbro-100-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270101T150000Z
+DTEND:20270101T153000Z
+SUMMARY:Zumbro Endurance Run 100 Mile: entry opens
+DESCRIPTION:Opens Friday\, Jan 1\, 2027 at 9:00 AM CST on UltraSignup and
+  closes Apr 1\, 2027 at 11:59 PM CST or when the 125-runner 100-mile fie
+ ld fills.\n\nSource: https://ultrasignup.com/register.aspx?did=147671 (c
+ hecked 2026-12-23)\nRace guide: https://100milesupply.com/races/zumbro-1
+ 00/\nDates can change. The race's own page always wins.
+URL:https://ultrasignup.com/register.aspx?did=147671
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Zumbro Endurance Run 100 Mile: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Zumbro Endurance Run 100 Mile: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-cuyamaca-100k-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270401T070000Z
+DTEND:20270401T073000Z
+SUMMARY:Cuyamaca 100K: entry opens
+DESCRIPTION:Opens April 1\, 2027 at 12:00 AM PT on UltraSignup. The 2027 
+ fee is not posted\; 2026 was $255 plus fees. A trail 50K or longer was r
+ equired in 2026.\n\nSource: https://ultrasignup.com/register.aspx?did=14
+ 5074 (checked 2026-12-22)\nRace guide: https://100milesupply.com/races/c
+ uyamaca-100k/\nDates can change. The race's own page always wins.
+URL:https://ultrasignup.com/register.aspx?did=145074
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cuyamaca 100K: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cuyamaca 100K: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

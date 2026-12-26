@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-pine-creek-challenge-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART:20270101T100000Z
+DTEND:20270101T103000Z
+SUMMARY:Pine Creek Challenge 100 Miler: entry opens
+DESCRIPTION:Opens Fri Jan 1\, 2027 at 5:00 AM ET on UltraSignup. No lotte
+ ry or qualifier.\n\nSource: https://ultrasignup.com/register.aspx?did=14
+ 4381 (checked 2026-12-22)\nRace guide: https://100milesupply.com/races/p
+ ine-creek-challenge/\nDates can change. The race's own page always wins.
+URL:https://ultrasignup.com/register.aspx?did=144381
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pine Creek Challenge 100 Miler: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pine Creek Challenge 100 Miler: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

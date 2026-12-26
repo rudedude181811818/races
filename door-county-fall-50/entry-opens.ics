@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-door-county-fall-50-2027@100milesupply.com
+DTSTAMP:20261226T124750Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Door County Fall 50: entry opens
+DESCRIPTION:Solo and team registration open Apr 1\, 2027\; team spots usu
+ ally sell out fast.\n\nSource: https://www.fall50.com (checked 2026-12-1
+ 7)\nRace guide: https://100milesupply.com/races/door-county-fall-50/\nDa
+ tes can change. The race's own page always wins.
+URL:https://www.fall50.com
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Door County Fall 50: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
