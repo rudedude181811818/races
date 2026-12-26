@@ -55,7 +55,9 @@
     var k = marathon ? { miles: 26.2, ft: 0 } : { miles: 31.1, ft: RISE.rolling * 31.1 };
     return list.filter(function (r) { return kind(r.miles) === 3 && r.miles <= 110 && r.ft != null && r.limit; }).map(function (r) { return { r: r, t: Math.floor(needed(k, r, r.limit * 0.95) / 5) * 5 }; }).sort(function (a, b) { return a.t - b.t || (a.r.name < b.r.name ? -1 : 1); });
   }
-  var API = { asks: asks, judged: judged, kind: kind, KIND: KIND, predict: predict, needed: needed, minutes: minutes, races: races, verdict: verdict, hm: hm, five: five, words: words, RISE: RISE, B: B, effort: effort };
+  // The ground we assume for a distance when the runner has said nothing: road up to the marathon, rolling trail beyond it
+  function groundFor(miles) { return Number(miles) <= 26.3 ? "road" : "rolling"; }
+  var API = { groundFor: groundFor, asks: asks, judged: judged, kind: kind, KIND: KIND, predict: predict, needed: needed, minutes: minutes, races: races, verdict: verdict, hm: hm, five: five, words: words, RISE: RISE, B: B, effort: effort };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
   root.FinishTime = API;
 
@@ -161,6 +163,11 @@
   }
   if (q.get("from") === "marathon") { $("ft-dist").value = "26.2"; $("ft-hill").value = "road"; $("ft-time").placeholder = "4:10"; $("ft-askk").value = "26.2"; }
   $("ft-askk").addEventListener("change", table);
+  // Most marathons and half marathons are run on roads. With "Rolling trail" left in place a 4:30 road marathon gave Leadville 28:25 instead of 32:30, and "you make the limit" (Dec 26 2026).
+  // So the distance picks the ground, until the runner picks one. This listener has to stand before the next one, which works out the answer again.
+  var HILLSET = false;
+  $("ft-hill").addEventListener("change", function () { HILLSET = true; });
+  $("ft-dist").addEventListener("change", function () { var d = this.value; if (!HILLSET && d !== "own") $("ft-hill").value = groundFor(d); });
   ["ft-dist", "ft-hill", "ft-race", "ft-thill"].forEach(function (id) { $(id).addEventListener("change", function () { sync(); if (!$("ft-out").hidden) run(true); }); });
   $("ft-form").addEventListener("submit", function (e) { e.preventDefault(); run(); });
   fetch("/races/data/ultra-race-data-2027.csv").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { LIST = races(t); if (LIST.length < 20) throw 0; fill(); table(); }).catch(function () { LIST = []; fill(); });

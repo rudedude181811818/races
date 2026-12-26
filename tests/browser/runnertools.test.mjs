@@ -62,3 +62,10 @@ test("/races/time opens the calculator with a marathon picked, with or without i
     const own = await f.tab(`${HOST}/races/${short}/`); await own.waitForURL(`${HOST}/races/${long}/?utm_source=short&utm_medium=social&utm_campaign=${short}`);
     const kept = await f.tab(`${HOST}/races/${short}/?utm_source=x#a`); await kept.waitForURL(`${HOST}/races/${long}/?utm_source=x#a`); }
   await f.done(); });
+test("picking a marathon sets the ground to flat road until the runner picks a ground", async () => {
+  const csv = "race,state,distance_mi,climb_ft,time_limit_hours,race_date,race_date_status,finish_rate_pct,finish_rate_year,guide\n" + ["Leadville 100,CO,99.7,15492,30,2027-08-21,confirmed,,,https://100milesupply.com/races/leadville-100/", ...Array.from({ length: 21 }, (_, i) => `Race ${i},CO,100,5000,40,2027-08-21,confirmed,,,https://100milesupply.com/races/race-${i}/`)].join("\n") + "\n";
+  const f = await phone("2026-12-29T18:00:00-06:00", { "data/ultra-race-data-2027.csv": csv }), p = await f.tab(`${HOST}/races/finish-time-calculator/`), ground = () => p.inputValue("#ft-hill");
+  await p.waitForSelector("#ft-askrows tr"); assert.equal(await ground(), "rolling"); await p.selectOption("#ft-dist", "26.2"); assert.equal(await ground(), "road");
+  await p.fill("#ft-time", "4:30"); await p.click("#ft-go"); let t = await p.innerText("#ft-res"); assert.match(t, /32:30/); assert.match(t, /Only a good day makes it/);
+  await p.selectOption("#ft-dist", "50"); assert.equal(await ground(), "rolling"); await p.selectOption("#ft-hill", "mountain"); await p.selectOption("#ft-dist", "26.2"); assert.equal(await ground(), "mountain");
+  await f.done(); });
