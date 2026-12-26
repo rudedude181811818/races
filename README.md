@@ -97,7 +97,7 @@ so it can't disagree with the guide. `kitTimes()` in `build.mjs` words the promi
 goes and points at common typing mistakes. If the shop sends `offers.kit.sample`, guides show that finished kit before anyone pays.
 `PlanView.kit()` (`assets/planview.js`) is the last look at a kit's lines, on the buyer's page and in the sample: it takes out amounts to drink the shop's `noAmount` leaves. `planCard()` in `planoffer.mjs` puts the kit
 near the top of a guide when the race is too near for any plan (`planSells()`), and names it under the plan card otherwise. `kitList()` in `build.mjs` is the one text of what a kit holds.
-**One rule:** training for one race with a date = the race plan, on any phone. Running all year with an iPhone = the app. An Android phone never gets an App Store button on a guide.
+**One rule:** training for one race with a date = the race plan, on any phone. Running all year with an iPhone = the app. No page sends an Android phone to the App Store: class `ios` is hidden there, class `droid` shows only there (`PHONES` in `appline.mjs`, in every header; `tests/browser/android.test.mjs` opens every page).
 What a visitor typed stays in the tab (`sessionStorage`, `yp:<slug>`); nothing is sent.
 **Help and refunds:** `/races/help/` (`assets/help.js`) posts to races-engine `route=contact`. The message is saved in `races_contact`, whose trigger makes a to-do and a phone alert. No system reads support@100milesupply.com, so refund lines lead to the form first.
 

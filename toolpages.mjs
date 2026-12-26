@@ -3,7 +3,7 @@
 // after "<!-- body -->" and its scripts after "<!-- scripts -->". Header, footer, plan box and counter come from build.mjs.
 // The race list and table of the start-date tool are filled in from the export ({{races}}, {{rows}}), so a moved race day moves here too.
 import { readFileSync } from "node:fs";
-import { APP_LINE, SMART_BAR } from "./appline.mjs";
+import { APP_LINE, navApp, PHONES, SMART_BAR } from "./appline.mjs";
 
 export const PACE_TOOL_PATH = "/100-mile-pace-calculator/", START_TOOL_PATH = "/when-to-start-training-for-a-100-miler/", FINISH_RATES_PATH = "/100-mile-race-finish-rates/";
 /** Address and link text, for the hub and the guides page. */
@@ -21,6 +21,7 @@ export const STATIC_TOOLS = [[FINISH_TOOL_PATH, "Finish time calculator: what ca
 export const staticToolPages = (h) => STATIC_TOOLS.map(([path]) => ({ path, html: toolFile(`static${path.slice(0, -1)}.html`)
   .replace(/(\/races\/assets\/[\w.-]+\?v=)[\d-]+/g, `$1${h.buildTime.slice(0, 10)}`)
   .replace(/<meta name="apple-itunes-app"[^>]*>\n?/, (m) => SMART_BAR.on ? m : "").replace(/<p class="appline[\s\S]*?<\/p>\n?/g, (m) => APP_LINE.on ? m : "")
+  .replace('<header class="top">', (m) => PHONES + m).replace(/<a href="([^"]*ct=races-nav[^"]*)">App<\/a>/, (_, url) => navApp(url))
   .replace(/<main[\s\S]*<\/main>/, (m) => liveLinks(m, h.has)) }));
 /** /races/jan, printed on the charts and share cards: a short way to the January page, kept out of Google. */
 export const janStub = () => toolFile("static/jan.html");

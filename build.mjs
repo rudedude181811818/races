@@ -56,7 +56,7 @@ import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.m
 import { pageDates } from "./pagedates.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
-import { appLine, hubStart, smartBar, janLine, raceLead, stateLead, HUB_APP, APP_LINE, APP_FACT } from "./appline.mjs";
+import { appLine, hubStart, smartBar, janLine, raceLead, stateLead, HUB_APP, APP_LINE, APP_FACT, navApp, PHONES } from "./appline.mjs";
 import { clashes, crewRaces, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
 
@@ -267,9 +267,9 @@ ${[noindex ? '<meta name="robots" content="noindex">' : "", smart ? smartBar({ a
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 ${extraHead}
 </head><body>
-<header class="top"><div class="wrap">
+${PHONES}<header class="top"><div class="wrap">
 <a class="brand" href="${STORE_URL}">100 MILE <span>SUPPLY</span></a>
-<nav class="links"><a href="${BASE}/">Races</a><a href="${BASE}${GUIDES_PATH}">Guides</a><a href="${STORE_URL}">Store</a><a href="${esc(appUrl("races-nav"))}">App</a></nav>
+<nav class="links"><a href="${BASE}/">Races</a><a href="${BASE}${GUIDES_PATH}">Guides</a><a href="${STORE_URL}">Store</a>${navApp(esc(appUrl("races-nav")))}</nav>
 </div></header>
 <main class="wrap">${body}${plan ? planBox(`footer:${path}`, plan === true ? {} : plan) : ""}</main>
 <footer><div class="wrap">
