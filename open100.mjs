@@ -2,6 +2,7 @@
 // Built only from races.facts.registration (same data as registration-2027) plus the first-100 scoring, so it updates itself:
 // open races drop off when they close or fill, lotteries drop off when their window ends. The only hand-written facts are the
 // 2027 lottery numbers below, each with its source.
+import { DRAWS_PATH, DRAWS_UNTIL } from "./toolpages.mjs";
 import { regType, entrySummary, DAY } from "./entrystatus.mjs";
 import { rankFirst100 } from "./first100.mjs";
 
@@ -104,7 +105,7 @@ ${isU ? `<h2>The UTMB 2027 lottery dates</h2>
 <div class="card"><h3>${esc(fmtDate(U.results))}</h3><p>Results announced at 11:00 CET. Running Stones add tickets to your draw.</p></div>
 <div class="card"><h3>${U.prereg2026}</h3><p>Runners who pre-registered for the 2026 UTMB, up 16% on 2025. Bib numbers are unchanged since 2006.</p></div>
 </div>
-<p class="note">Dates: ${uOff}. Entrant figure: ${uSrc}. We're independent and not affiliated with UTMB or any race.</p>
+<p class="note">Dates: ${uOff}. Entrant figure: ${uSrc}. ${buildTime.slice(0, 10) <= DRAWS_UNTIL ? `<a href="${BASE}${DRAWS_PATH}#utmb">All results days</a>. ` : ""}We're independent and not affiliated with UTMB or any race.</p>
 <p class="noprint">Training for a 100 either way? Start with the <a href="${esc(planUrl)}">free 100-mile training plan</a> and the <a href="${esc(crewUrl)}">free crew sheet</a>.</p>` : ""}
 
 <h2 id="open">Open now: no lottery, no qualifier (${openFree.length})</h2>

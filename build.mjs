@@ -49,7 +49,7 @@ import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides, stageGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { raceDataPage, dataCsv, dataRows, DATA_PATH, DATA_CSV } from "./racedata.mjs";
-import { toolPages, staticToolPages, janStub, yearStub, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, YEAR_PATH, CREW_PATH, FINISH_TOOL_PATH, FINISH_MAX_MI, finishToolLine, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
+import { toolPages, staticToolPages, janStub, yearStub, resultsStub, drawsLine, DRAWS_PATH, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, YEAR_PATH, CREW_PATH, FINISH_TOOL_PATH, FINISH_MAX_MI, finishToolLine, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.mjs";
@@ -585,7 +585,7 @@ ${f.finish_rate_pct && distGroup(r).slug === "100-mile" ? `<p class="note noprin
 ${has.entry ? `<h2 id="entry">How to get into ${esc(r.name)}</h2>` : ""}
 ${f.registration ? `<p class="note" id="entry-status" data-status="${es.key}" style="margin-top:12px"><b>Entry status:</b> ${esc(es.long)}${es.source ? ` <a href="${esc(es.source)}" rel="nofollow noopener" target="_blank">Race page</a>` : ""}</p>` : ""}
 ${f.entry ? `<p class="note"${f.registration ? "" : ` style="margin-top:12px"`}><b>${f.registration ? "How entry works" : "Entry"}:</b> ${esc(f.entry)}</p>` : ""}
-${oddsBlock(r, (slug, name) => all.some((x) => x.slug === slug) ? `<a href="${BASE}/${slug}/">${esc(name)}</a>` : esc(name))}
+${oddsBlock(r, (slug, name) => all.some((x) => x.slug === slug) ? `<a href="${BASE}/${slug}/">${esc(name)}</a>` : esc(name))}${drawsLine(r.slug, buildTime.slice(0, 10))}
 ${f.entry || f.registration ? `<p class="note noprint"><a href="${BASE}/registration-2027/">See every 2027 lottery and registration date</a>${months.linkFor(r) ? ` · <a href="${months.linkFor(r).href}">${months.linkFor(r).text}</a>` : ""}</p>` : ""}
 ${calFuture(reg, buildTime) ? calLinks("guide", "<b>Follow the 2027 entry dates in your calendar.</b> It updates itself when we re-check a race:") : ""}
 ${backupLine(r, rankSimilar(r, all).map((x) => x.race), { BASE, esc, distGroup, shortName })}
@@ -801,6 +801,7 @@ ${withStates ? [...states.entries()].filter(([, v]) => v.length >= 2).map(([s]) 
 <a class="chip" href="${esc(SCORE_URL)}"><b>${SCORE_TEXT}</b></a>
 <a class="chip" href="${BASE}${JAN_PATH}"><b>100 miles in January</b></a>
 <a class="chip" href="${BASE}${YEAR_PATH}"><b>1,000 miles in 2027</b></a>
+<a class="chip" href="${BASE}${DRAWS_PATH}"><b>Lottery results 2027: every draw day</b></a>
 <a class="chip" href="${PLAN50K_URL}"><b>12-week 50K plan</b></a>
 <a class="chip" href="${BASE}${PLANNER_PATH}"><b>Finish and cutoff planner</b></a>
 ${FIRST_WEEK.on ? `<a class="chip" href="${BASE}${FIRST_WEEK_PATH}"><b>Free first week of training</b></a>\n` : ""}<a class="chip" href="${PACE100_URL}"><b>100-mile pace calculator</b></a>
@@ -905,6 +906,7 @@ const inBuild = (p) => p === "/legal/" || p === "/help/" || urls.includes(`${ORI
 for (const t of [...toolPages(races, { BASE, ORIGIN, esc, page, planBox, shortName, buildTime, has: inBuild }), ...staticToolPages({ buildTime, has: inBuild })]) { writeDir(`${BASE}${t.path.slice(0, -1)}`, t.html); urls.push(`${ORIGIN}${BASE}${t.path}`); }
 write(`${BASE}/jan/index.html`, janStub()); write(`${BASE}/jan.html`, janStub());
 write(`${BASE}/1000/index.html`, yearStub()); write(`${BASE}/1000.html`, yearStub());
+write(`${BASE}/results/index.html`, resultsStub()); write(`${BASE}/results.html`, resultsStub());
 for (const [path, f] of TOOL_FILES) write(`${BASE}${path}`, toolFile(f));
 
 // Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.
