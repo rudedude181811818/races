@@ -32,6 +32,9 @@ test("a 9:20 fifty on hilly trail points at 23:30 for a 100 with 15,492 ft", () 
   assert.deepEqual([p.good, p.plan, p.hard].map((x) => F.hm(F.five(x))), ["21:25", "23:30", "25:40"]);
   assert.equal(F.verdict(p, 1800), "safe"); assert.equal(F.minutes("4:75"), null); assert.equal(F.minutes("11h20"), 680);
 });
+test("up to the marathon we assume a road, beyond it rolling trail", () => {
+  assert.deepEqual(["13.1", "26.2", "31.1", "50", "62.2", "100"].map(F.groundFor), ["road", "road", "rolling", "rolling", "rolling", "rolling"]);
+});
 test("texts that still name a moved tool by its old address show the new one", () => {
   const r = { slug: "x", content: { faq: [{ a: `Use our maker at ${MOVED[0][0]} and send it. See ${MOVED[1][0]}.` }] } }, now = movedAddresses(r);
   assert.equal(now.content.faq[0].a, `Use our maker at ${MOVED[0][1]} and send it. See ${MOVED[1][1]}.`); assert.match(r.content.faq[0].a, /ai-systems/, "the given race is left alone");
