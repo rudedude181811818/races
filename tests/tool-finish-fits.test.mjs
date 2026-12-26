@@ -34,3 +34,10 @@ test("Android is not sent to the iPhone store", () => {
   const box = page.slice(page.indexOf('id="ft-android"'), page.indexOf('id="ft-fits"'));
   assert.ok(!box.includes("apps.apple.com") && box.includes("/races/ultramarathon-training-apps/"));
 });
+// The film "What's your MARATHON time?" (Jan 7 2027) says these four times out loud. Miles, climb and limit as in the open data file of Dec 26 2026. Job 1288.
+test("the marathon and the 50K that four real 100-milers ask for", () => {
+  const real = [race("Tunnel Hill", 100, 1800, 30), race("Superior", 101, 17350, 38), race("Leadville", 99.7, 15492, 30), race("Hardrock", 101.8, 33441, 48), race("Fifty", 50, 5000, 14), race("Badwater", 135, 14600, 45), race("NoClimb", 100, null, 30)];
+  const say = (marathon) => F.asks(marathon, real).map((x) => `${x.r.name} ${F.hm(x.t)}`);
+  assert.deepEqual(say(true), ["Leadville 3:55", "Hardrock 4:35", "Superior 4:45", "Tunnel Hill 5:10"]);
+  assert.deepEqual(say(false), ["Leadville 5:30", "Hardrock 6:30", "Superior 6:45", "Tunnel Hill 7:20"]);
+});

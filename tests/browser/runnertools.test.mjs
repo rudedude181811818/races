@@ -2,9 +2,9 @@
 import { test, before, after } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { chromium } from "playwright-core";
 const root = new URL("../../", import.meta.url), HOST = "https://site.example", JAN = `${HOST}/races/100-miles-in-january/`, SHIFT = `${HOST}/races/shift-work-running-plan/`;
 let browser; before(async () => { browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ["--no-sandbox"] } : { channel: "chrome" }); }); after(() => browser?.close());
-async function phone(day) {
+async function phone(day, files = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: "America/Chicago" }), errors = [];
-  await ctx.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.origin !== HOST) return r.abort(); const p = u.pathname.replace(/^\/races\//, "");
+  await ctx.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.origin !== HOST) return r.abort(); const p = u.pathname.replace(/^\/races\//, ""); if (files[p]) return r.fulfill({ contentType: "text/plain", body: files[p] });
     try { return r.fulfill({ contentType: p.endsWith(".js") ? "text/javascript" : "text/html", body: readFileSync(new URL(p.startsWith("assets/") ? p : `tools/static/${p.replace(/\/$/, "")}.html`, root)) }); } catch { return r.fulfill({ status: 404, body: "" }); } });
   const tab = async (url) => { const p = await ctx.newPage(); p.setDefaultTimeout(5000); p.on("pageerror", (e) => errors.push(String(e))); await p.clock.install({ time: new Date(day) }); await p.goto(url); return p; };
   return { tab, done: async () => { assert.deepEqual(errors, []); await ctx.close(); } };
@@ -48,3 +48,13 @@ test("couch to half marathon: a first run for today while the plan waits for its
   await p.locator("#from button").first().click(); await p.locator("#mode button").nth(1).click(); assert.equal(await p.isHidden("#gotoday"), true); await p.fill("#rdate", "2027-10-10"); assert.equal(await p.isHidden("#gotoday"), true); await p.fill("#rdate", "2027-06-19"); assert.match(await line(), /January 4\./); await f.done();
   for (const day of ["2027-01-04", "2027-01-06"]) { const g = await phone(`${day}T09:00:00-06:00`), t = await g.tab(HALF); const shown = !(await t.isHidden("#gotoday")); assert.equal(shown, day === "2027-01-06", day); await g.done(); }
   const h = await phone("2027-01-03T09:00:00-06:00"), s = await h.tab(HALF); assert.equal(await s.isHidden("#gotoday"), false); await s.locator("#days button").first().click(); await s.locator("#days button").nth(1).click(); assert.equal(await s.isHidden("#gotoday"), true); await h.done(); });
+test("/races/time opens the calculator with a marathon picked, with or without its own query, and the table goes back to a 50K", async () => {
+  const rows = [["Leadville 100", "leadville-100", 99.7, 15492, 30], ["Hardrock 100", "hardrock-100", 101.8, 33441, 48], ...Array.from({ length: 20 }, (_, i) => [`Race ${i}`, `race-${i}`, 100, 5000, 40])];
+  const csv = `race,state,distance_mi,climb_ft,time_limit_hours,race_date,race_date_status,finish_rate_pct,finish_rate_year,guide\n${rows.map(([n, s, mi, ft, h]) => `${n},CO,${mi},${ft},${h},2027-08-21,confirmed,,,https://100milesupply.com/races/${s}/`).join("\n")}\n`;
+  const f = await phone("2027-01-07T18:00:00-06:00", { "data/ultra-race-data-2027.csv": csv }), leadville = (p) => p.locator("#ft-askrows tr", { hasText: "Leadville" }).locator("td").nth(1).innerText();
+  for (const [query, has] of [["", "utm_campaign=marathon-time"], ["?utm_source=x", "utm_source=x"], ["?from=marathon", "from=marathon"]]) {
+    const p = await f.tab(`${HOST}/races/time/${query}`); await p.waitForURL(/finish-time-calculator/); const u = new URL(p.url()); assert.deepEqual(u.searchParams.getAll("from"), ["marathon"]); assert.ok(u.search.includes(has), u.search);
+    await p.waitForSelector("#ft-askrows tr"); assert.equal(await p.inputValue("#ft-dist"), "26.2"); assert.equal(await p.inputValue("#ft-hill"), "road"); assert.equal(await p.innerText("#ft-askc"), "Marathon"); assert.equal(await leadville(p), "3:55");
+    await p.selectOption("#ft-askk", "31.1"); assert.equal(await p.innerText("#ft-askc"), "50K"); assert.equal(await leadville(p), "5:30"); }
+  const p = await f.tab(`${HOST}/races/finish-time-calculator/`); await p.waitForSelector("#ft-askrows tr"); assert.equal(await p.inputValue("#ft-askk"), "31.1"); assert.equal(await leadville(p), "5:30");
+  const s = await f.tab(`${HOST}/races/shift/`); await s.waitForURL(/shift-work-running-plan\/\?utm_source=short&utm_medium=social&utm_campaign=shift$/); await f.done(); });
