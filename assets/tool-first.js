@@ -66,6 +66,11 @@ function verdict(){
     return"From where you are, a "+G.n+" takes "+a(n)+", and your race is "+(wk>1?wk+" weeks":wk===1?"a week":"days")+" away. "+(o?"A "+GOAL[o].n+" fits: that takes "+a(need(S.v,o))+". ":"")+"For a "+G.n+", look for a race on or after "+full(e)+"."}
   if(S.r&&start()>monOf(TODAY)+7*DAY)return"Your "+a(n)+" start on "+full(start())+". Until then, "+(S.v===2?"keep running what you run now.":S.v===1?"jog and walk for 20 minutes, three times a week.":"walk 30 minutes three times a week, so week 1 feels easy.");
   return a(n)+", from "+full(start())+" to "+full(end)+(S.r?", your race day.":". That's when you cover the "+G.n+" distance.")}
+/* the plan waits for a Monday, the visitor may want to go today: the first run of the week they start with (job 1283) */
+var NUM={3:"three",5:"five",7:"seven"};
+function today(){var x=W[FROM[S.v]],t=start();
+  if(t<=TODAY||t>TODAY+14*DAY||sessions(0)[0].at<=TODAY+DAY||S.r&&t>monOf(TODAY)+7*DAY)return""; // week 1 has begun, is far away, the first run is tomorrow, or the line above already says what to do until then
+  return"Do the first run now: walk 5 minutes, then run "+x[0]+(x[0]===1?" minute":" minutes")+" and walk "+x[1]+", "+NUM[x[2]]+" times, then walk 5 minutes. Rest the day after. Your plan still starts on "+full(t)+"."}
 function gap(){var o=order(),i,c=0;for(i=0;i<o.length;i++)if((pos(o[(i+1)%o.length])-pos(o[i])+7)%7===1)c++;return o.length===3&&c>0}
 
 /* ---- drawing ---- */
@@ -82,7 +87,7 @@ function draw(){
   seg("mode",[[0,"Start on a day"],[1,"I have a race"]],function(v){return!!v===(S.r>0||mode)},function(v){if(v){mode=true;S.x=[]}else{mode=false;if((!S.s||S.r)&&!Object.keys(S.k).length)S.s=first();S.r=0}see=null});
   $("sd").hidden=S.r>0||mode;$("rd").hidden=!(S.r>0||mode);if(document.activeElement!==$("sdate"))$("sdate").value=S.s?iso(S.s):"";if(document.activeElement!==$("rdate"))$("rdate").value=S.r?iso(S.r):"";
   $("close").hidden=!gap();$("four").hidden=S.d.length!==4;
-  var wait=mode&&!S.r,ok=fits()&&!wait&&!(S.r&&S.r<TODAY&&!Object.keys(S.k).length);$("verdict").textContent=wait?"Pick your race day and the weeks count back from it.":verdict();$("plan").hidden=$("table").hidden=!ok;
+  var wait=mode&&!S.r,ok=fits()&&!wait&&!(S.r&&S.r<TODAY&&!Object.keys(S.k).length);$("verdict").textContent=wait?"Pick your race day and the weeks count back from it.":verdict();$("plan").hidden=$("table").hidden=!ok;var go=ok?today():"";$("gotoday").hidden=!go;$("gonow").textContent=go;
   if(ok&&S.r){okd[start()]=1;if(S.s!==start()){S.s=start();save()}}if(ok){week();rows();cal();paper()}}
 var mode=false;
 function week(){
