@@ -1,0 +1,17 @@
+{
+ "url": "https://www.patraildogs.com/hyner",
+ "tried": "2026-12-26",
+ "read": "2026-12-26",
+ "misses": 0,
+ "keys": [
+  "dates d:4-17 t:8:00a t:9:00a y:2027",
+  "dates d:4-17 y:2027",
+  "dates d:5-2 d:5-3 t:7:00p t:8:00p opens",
+  "dates d:5-2 t:8:00p y:2026 y:2027 opens",
+  "dates d:5-2 y:2026 y:2027 opens",
+  "dates d:5-3 t:7:00p y:2026 y:2027 opens",
+  "dates open",
+  "gear d:4-17 y:2027 dogs #874f9d9345",
+  "gear dogs #f816a408e8"
+ ]
+}
