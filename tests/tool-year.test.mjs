@@ -24,3 +24,12 @@ test("the monthly plan adds up to the goal and never grows by more than 35 perce
 test("the numbers in the text are right for 365 days", () => {
   assert.equal((1000 / 365 * 7).toFixed(1), "19.2"); assert.ok(page.includes("19.2 miles a week, or 2.74 miles a day")); assert.equal((2027 / 365 * 7).toFixed(1), "38.9"); assert.ok(page.includes("5.55 miles a day, every day, or 38.9 a week"));
 });
+test("the trail list shows only the places the goal reaches, in miles and in kilometers", () => {
+  const src = js.slice(js.indexOf("var PCT="), js.indexOf("function list(id,L)"));
+  const trail = (g, u) => { const out = {}, box = { hidden: false };
+    new Function("S", "$", "list", "big", "unit", `${src}marks()`)({ g, u }, (id) => (id === "pctbox" ? box : {}), (id, L) => { out[id] = L; }, String, () => u);
+    return { hidden: box.hidden, places: out.pct }; };
+  assert.equal(trail(1000, "mi").places.length, 5); assert.equal(trail(1000, "mi").hidden, false); assert.equal(trail(100, "mi").hidden, true);
+  assert.equal(trail(1000, "km").places.length, 2); assert.ok(Math.abs(trail(1000, "km").places[1][0] - 550.4) < .1); assert.equal(trail(2655, "mi").places.at(-1)[1], "Canada");
+  assert.match(page, /id="pctbox"/); assert.ok(page.includes("Pacific Crest Trail Association, CC BY 4.0"));
+});
