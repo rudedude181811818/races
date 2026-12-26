@@ -48,7 +48,7 @@ function draw(scroll){
   else if(gi===7)c.appendChild(link("btn","/races/when-to-start-training-for-a-100-miler/","Find your 100-mile start date"));
   else c.appendChild(link("btn","/races/first-50k-races/",gi<3?"See first 50K races for later":"See good first 50K races"));
   var sh=document.createElement("button");sh.type="button";sh.className="btn alt";sh.textContent="Send it to a running friend";sh.onclick=function(){share(sc,gi,b)};c.appendChild(sh);
-  $("fine").innerHTML=ios?"100 Mile Coach is free to start. The full plan is a paid upgrade: $49.99 a year or $7.99 a week (US price).":'On iPhone? <a href="'+APP.replace(/&/g,"&amp;")+'">100 Mile Coach</a> builds the week-by-week plan, 5K to 100 miles. Free to start; the full plan is a paid upgrade. There is no Android app yet.';
+  $("fine").innerHTML=ios?"100 Mile Coach is free to start. The full plan is a paid upgrade: $49.99 a year or $7.99 a week (US price).":/Android/i.test(navigator.userAgent)?'Our app, 100 Mile Coach, is for iPhone only so far. <a href="/races/ultramarathon-training-apps/">See which training apps run on Android</a>.':'On iPhone? <a href="'+APP.replace(/&/g,"&amp;")+'">100 Mile Coach</a> builds the week-by-week plan, 5K to 100 miles. Free to start; the full plan is a paid upgrade. There is no Android app yet.';
   once("plan_score_done",G[gi][0]+" "+sc+" can:"+(b<0?"none":G[b][0]));
   if(scroll){$("out").scrollIntoView({behavior:"smooth",block:"start"})}
 }

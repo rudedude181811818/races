@@ -9,6 +9,12 @@ export const APP_FACT = "builds a week-by-week plan from your current running to
 export const appLine = ({ esc, appUrl, ct, label, lead }) => !APP_LINE.on ? "" : `<script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script><style>.android .appline{display:none}.appline{margin:18px 0}.appline p{margin:0}.appline a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}</style>
 <div class="appline noprint"><p>${esc(lead)} Our iPhone app, 100 Mile Coach, ${APP_FACT}</p><a data-ax-app="${esc(label)}" href="${esc(appUrl(ct))}" rel="noopener">See 100 Mile Coach on the App Store</a></div>`;
 
+// The app is iPhone only, so no page sends an Android phone to the App Store (job 1279, Dec 26 2026). This stands in the header of every page, also of the finished tools: what has class "ios" is not there for
+// Android phones, what has class "droid" is there only for them. Their "App" in the menu is the comparison of training apps, which starts with Android chosen. tests/browser/android.test.mjs opens every page as an Android phone.
+export const APPS_URL = "/races/ultramarathon-training-apps/";
+export const navApp = (url) => `<a class="ios" href="${url}">App</a><a class="droid" href="${APPS_URL}">App</a>`;
+export const PHONES = `<script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script><style>html:not(.android) .droid,.android .ios,.android .appline{display:none}</style>`;
+
 // The race list and the planner (nd-1000-d, Dec 23 2026): on a phone the list's first screen only asked for an email, and the planner never named the app.
 // Read taps by page path and the link's words: the name in data-ax-app is only stored from aimax-track v20 on (see README). It goes off with APP_LINE too.
 // SWITCH IT OFF: set on to false (or build with HUB_APP=off).

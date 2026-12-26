@@ -43,5 +43,13 @@
       no.forEach(function (x) { var l = el("li"), w = x.j.why.join(", and "); l.appendChild(el("b", "", x.a.name)); l.appendChild(document.createTextNode(": " + w)); u.appendChild(l); }); out.appendChild(u);
     }
   }
+  // An Android phone: its choice is made, and the names in the table open Google Play. An app that is not there is a name without a link.
+  if (/Android/i.test(navigator.userAgent)) {
+    $("ap-phone").value = "Android";
+    [].forEach.call(document.querySelectorAll("table.apps tbody tr"), function (r) {
+      var a = r.querySelector("a"), id = r.dataset.play; if (!a) return;
+      if (id) a.href = "https://play.google.com/store/apps/details?id=" + id; else a.replaceWith(a.textContent);
+    });
+  }
   form.addEventListener("change", show); form.addEventListener("submit", function (e) { e.preventDefault(); show(); }); show();
 })(typeof window !== "undefined" ? window : this);
