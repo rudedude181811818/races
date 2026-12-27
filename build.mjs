@@ -57,6 +57,7 @@ import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.m
 import { pageDates } from "./pagedates.mjs";
 import { answersBlock, mustDo, mustDoBlock, splitCrew, crewBlock, ANSWERS_CSS } from "./answers.mjs";
 import { checkRaceNote } from "./checkrace.mjs";
+import { answerFirst } from "./answerfirst.mjs";
 import { appLine, hubStart, smartBar, janLine, raceLead, stateLead, HUB_APP, APP_LINE, APP_FACT, navApp, PHONES } from "./appline.mjs";
 import { clashes, crewRaces, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
@@ -120,7 +121,7 @@ const offers = data.offers || {};
 rmSync(OUT, { recursive: true, force: true });
 // The repo is published as a GitHub Pages project site at /races/, so files live at the branch root
 // while every URL keeps the /races prefix (same paths on github.io and on 100milesupply.com via proxy).
-const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(BASE.length) : p}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, f.endsWith(".html") ? s.replace(/\bthe The /g, "the ") : s); }; // race names that start with "The"
+const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(BASE.length) : p}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, f.endsWith(".html") ? answerFirst(s.replace(/\bthe The /g, "the ")) : s); }; // race names that start with "The"
 // GitHub Pages answers a folder URL without its trailing slash (/races/bear-100) with a 301 to rudedude181811818.github.io,
 // and the 100milesupply.com proxy passes that on, so visitors left the domain. A same-named .html file is served for the
 // no-slash URL instead; it sends the visitor to the real page on the same domain (keeping ?query and #hash).
@@ -207,7 +208,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;colo
 .capture p{margin:0 0 10px;font-size:15px;line-height:1.45}.capture .note{margin:8px 0 0;font-size:13px}.capture .note:empty{display:none}.hubstart a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}.hubstart .appline{margin:0;border-top:1px solid var(--line);padding-top:10px}
 .brand,nav.links a{white-space:nowrap;overflow-wrap:normal}@media (max-width:400px){header.top .wrap{gap:12px}nav.links{gap:12px;font-size:13px}}@media (max-width:350px){.brand{font-size:12px;letter-spacing:.04em}nav.links{gap:9px;font-size:12px}}
 .signup input{font-size:16px}.herolinks{margin:6px 0 0;font-size:15px}
-@media (max-width:560px){.hero{padding:22px 0 12px;display:flex;flex-direction:column}.hero>.kicker{order:-3}.hero>h1{order:-2}.hero>.capture{order:-1;margin:0 0 14px}.hero>.capture.later{order:0}h1{margin:8px 0 10px}.sub{font-size:16px;line-height:1.5}.meta{margin:12px 0 14px}.signup input,.signup .btn{flex:1 1 100%;min-width:0}}
+@media (max-width:560px){.hero{padding:22px 0 12px;display:flex;flex-direction:column}.hero>.kicker{order:-3}.hero>h1{order:-2}.hero>.capture{margin:0 0 14px}.hero>.capture.hubstart{order:-1}h1{margin:8px 0 10px}.sub{font-size:16px;line-height:1.5}.meta{margin:12px 0 14px}.signup input,.signup .btn{flex:1 1 100%;min-width:0}}
 .pill{display:inline-block;background:rgba(146,190,43,.12);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 /* Long source links and stat text wrap on phones instead of making the page scroll sideways (sitecheck Dec 16). */
 a,p,li,h1,h2,h3,summary,.chip,.stat,.card{overflow-wrap:anywhere}.stat,.card{min-width:0}

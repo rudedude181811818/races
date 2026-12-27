@@ -91,7 +91,7 @@ function cell(n){
   b.innerHTML="<small>"+n+"</small><b>"+(lg!=null?(lg>0?fmt(lg):"0"):pl?fmt(pl):past&&runs(n)?"?":"&ndash;")+"</b>";
   b.setAttribute("aria-label","January "+n+", "+DOW[dow(n)]+": "+(lg!=null?mi(lg)+" done":pl?mi(pl)+" planned":past&&runs(n)?"nothing logged":"rest day"));
   b.onclick=function(){sel=sel===n?null:n;draw();if(sel)$("ed").scrollIntoView({block:"nearest",behavior:"smooth"})};return b}
-function grid(el,interactive){el.textContent="";DOW.forEach(function(x){var h=document.createElement("span");h.className="h";h.textContent=x;el.appendChild(h)});for(var i=0;i<dow(1);i++)el.appendChild(document.createElement("i"));for(var n=1;n<=31;n++){if(interactive)el.appendChild(cell(n));else{var s=document.createElement("div");s.className="pd";s.innerHTML="<small>"+n+"</small><em>"+(S.l[n]!=null?fmt(S.l[n])+" done":P.m[n]?fmt(P.m[n]):"rest")+"</em>";el.appendChild(s)}}}
+function grid(el,interactive){el.textContent="";if(!interactive)DOW.forEach(function(x){var h=document.createElement("span");h.className="h";h.textContent=x;el.appendChild(h)});for(var i=0;i<dow(1);i++)el.appendChild(document.createElement("i"));for(var n=1;n<=31;n++){if(interactive)el.appendChild(cell(n));else{var s=document.createElement("div");s.className="pd";s.innerHTML="<small>"+n+"</small><em>"+(S.l[n]!=null?fmt(S.l[n])+" done":P.m[n]?fmt(P.m[n]):"rest")+"</em>";el.appendChild(s)}}}
 function seg(id,opts,get,set){var el=$(id);el.textContent="";opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o[1];b.setAttribute("aria-pressed",String(get(o[0])));b.onclick=function(){set(o[0]);sel=null;once("plan_jan_start",id+":"+o[1]);save();draw()};el.appendChild(b)})}
 function hill(f){ // the month as a climb: not a real course, just a line that fills up
   var W=Math.max(300,$("hill").clientWidth||640),H=120,p=[],i,x,y,top=function(t){return 96-(34*Math.sin(t*3.1)+15*Math.sin(t*9+1)+7*Math.sin(t*23)+8*t)};
@@ -109,16 +109,16 @@ function status(){
   var d=done(),any=Object.keys(S.l).length;
   if(d>=S.g){var day=0,sum=0;while(day<31&&Math.round(sum*10)/10<S.g)sum+=S.l[++day]||0;return["That's "+S.g+". You did it.",mi(d)+" in January. You got to "+S.g+" on "+DOW[dow(day)]+", January "+day+"."]}
   if(TODAY>31)return["January is over",any?"You covered "+mi(d)+" of "+S.g+". That still counts.":"Nothing was logged this time. The page starts again next year."];
-  if(TODAY<1)return[S.g+" miles, "+P.n+" running days",(TODAY===0?"It starts tomorrow. ":"It starts in "+(1-TODAY)+" days. ")+"Your first run is "+first()+"."];
+  if(TODAY<1)return[S.g+" miles, "+P.n+" running days",(TODAY===0?"Starts tomorrow. ":"Starts in "+(1-TODAY)+" days. ")+"First: "+first()+"."];
   if(!P.n)return[fmt(d)+" of "+S.g+" miles","No running days are left. Tap a rest day below to turn it into a running day."];
   var avg=P.left/P.n,due=S.g*(TODAY-(S.l[TODAY]==null?1:0))/31,x=d-due;
   return[fmt(d)+" of "+S.g+" miles",mi(P.left)+" to go over "+P.n+" running day"+(P.n>1?"s":"")+": about "+fmt(avg)+" each. "+(!any?"Tap a day to log it.":x>=2?"You're "+mi(x)+" ahead of an even pace.":x<=-2?"You're "+mi(-x)+" behind an even pace.":"You're right on pace.")+(avg>9&&(S.b||0)<30?" That's a lot per day. Walk some of it, or lower the goal. Nobody is checking.":"")]}
-function first(){for(var n=1;n<=31;n++)if(P.m[n])return DOW[dow(n)]+", January "+n+": "+mi(P.m[n]);return"up to you"}
+function first(){for(var n=1;n<=31;n++)if(P.m[n])return DOW[dow(n)]+", Jan "+n+" ("+fmt(P.m[n])+" mi)";return"up to you"}
 function draw(){
   P=plan();var st=status(),d=done();
-  seg("goal",[[50,"50 miles"],[62,"62 (100K)"],[100,"100 miles"],[150,"150 miles"]],function(v){return S.g===v},function(v){S.g=v});
+  seg("goal",[[50,"50 mi"],[62,"100K"],[100,"100 mi"],[150,"150 mi"]],function(v){return S.g===v},function(v){S.g=v});
   seg("wk",[[0,"0"],[5,"5"],[10,"10"],[15,"15"],[20,"20"],[25,"25"],[30,"30+"]],function(v){return S.b===v},function(v){S.b=v});
-  seg("dy",[[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"],[0,"Sun"]],function(v){return!!S.d[v]},function(v){var c=S.d.filter(Boolean).length;if(S.d[v]&&c===1)return;S.d[v]=S.d[v]?0:1;for(var n in S.o)if(dow(+n)===v)delete S.o[n]});
+  seg("dy",[[0,"Sun"],[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"]],function(v){return!!S.d[v]},function(v){var c=S.d.filter(Boolean).length;if(S.d[v]&&c===1)return;S.d[v]=S.d[v]?0:1;for(var n in S.o)if(dow(+n)===v)delete S.o[n]});
   $("verdict").textContent=verdict();$("st").textContent=st[0];$("su").textContent=st[1];$("hill").innerHTML=hill(Math.min(1,d/S.g));
   grid($("cal"),true);editor();grid($("pcal"),false);course();$("ptitle").textContent=S.g+" miles in January "+Y;
   $("share").textContent=d>0?"Share my progress":"Share that I'm in";calbox();

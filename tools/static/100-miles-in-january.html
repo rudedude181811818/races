@@ -33,23 +33,23 @@
 <main class="wrap"><p class="note noprint"><a href="/races/">Race guides</a> › Tools</p>
 <div class="tool">
 <section class="hero"><div class="wrap"><h1>Run 100 miles in January</h1>
-<p class="lead">That's 3.2 miles a day, or 4.5 if you go out five days a week. Pick your days and get the miles for each one. Walking counts. Free, no sign-up.</p>
+<p class="lead">3.2 miles a day, or 4.5 with two rest days a week. Walking counts.</p>
 <p style="margin:0"><a href="/races/assets/january-2027-100-mile-chart.pdf" style="display:inline-block;padding:11px 0">Just want a chart? Print it (PDF)</a></p></div></section>
-<section style="padding-top:12px"><div class="wrap"><div class="card">
-<fieldset><legend>Your goal</legend><div class="seg" id="goal"></div></fieldset>
-<fieldset><legend>Days you'll run or walk</legend><div class="seg" id="dy"></div></fieldset>
-<fieldset><legend>Miles in a normal week now</legend><p class="hint">Running only. Pick the closest.</p><div class="seg" id="wk"></div></fieldset>
-<p id="verdict" role="status"></p></div></div></section>
-<section><div class="wrap"><div class="month">
-<h2 id="st" tabindex="-1"></h2><p id="su" role="status"></p><div id="hill"></div>
-<div class="cal" id="cal"></div>
+<style>.tool #goal{flex-wrap:nowrap;margin:18px 0 0}.tool #goal button{flex:1 1 0;min-width:0;padding:8px 2px;white-space:nowrap;font-size:16px}.tool #dy{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:0 0 6px}.tool #dy button{min-width:0;min-height:44px;padding:0;font-size:14px}.tool .month .tip{margin:0 0 6px;font-size:14px;color:#b4bda1}.tool #hill{margin-top:18px}.tool #hill svg{margin-bottom:0}@media(max-width:640px){.tool h1{font-size:clamp(24px,7.4vw,32px);margin:14px 0 8px}.tool .hero .lead{margin:0 0 2px;line-height:1.45}.tool #st{font-size:clamp(18px,5.5vw,27px)}.tool #su{margin:0 0 8px}}@media(min-width:680px){.tool #dy{gap:8px}.tool #goal{max-width:520px}}</style>
+<section style="padding-top:4px"><div class="wrap"><div class="month">
+<h2 id="st" tabindex="-1"></h2><p id="su" role="status"></p>
+<p class="tip" id="dyt">Tap a weekday to rest or run on it.</p>
+<div class="seg" id="dy" role="group" aria-labelledby="dyt"></div><div class="cal" id="cal"></div>
 <div class="key"><span style="--k:#3f4830">Planned</span><span style="--k:#475d18">Longer day</span><span style="--k:#92be2b">Done</span><span style="--k:#22281a">Rest</span></div>
-<div class="ed" id="ed" hidden></div>
+<div class="ed" id="ed" hidden></div><div class="seg" id="goal" role="group" aria-label="Your goal in miles"></div><div id="hill"></div>
 <div class="btnrow"><button class="btn" type="button" id="share"></button><button class="btn alt" type="button" id="print">Print the chart</button><a class="btn alt" id="cal2" href="#cal" hidden>Put my runs in my calendar</a></div>
 <p id="calnote" hidden style="margin:12px 0 0;font-size:15px;line-height:1.45"></p><a class="lk" id="gcal" href="#cal" rel="noopener" hidden style="display:inline-flex;align-items:center">Use Google Calendar? Add a weekly reminder</a>
 <div id="picbox" hidden><img id="pic" alt=""><p style="margin:8px 0 0"><a id="pdl" download="100-miles-in-january.png">Save the picture</a></p></div>
 <p style="margin:16px 0 0;font-size:15px"><span id="back" hidden>Welcome back. </span>Your miles are saved in this browser only. Opened this inside Instagram, or want it on another phone?</p><button class="lk" type="button" id="mylink">Copy my own link, with my miles in it</button><p class="msg" id="lmsg" hidden role="status"></p>
 </div></div></section>
+<section><div class="wrap"><div class="card"><h2>Is that a lot for you?</h2>
+<fieldset><legend>Miles in a normal week now</legend><p class="hint">Running only. Pick the closest.</p><div class="seg" id="wk"></div></fieldset>
+<p id="verdict" role="status"></p></div></div></section>
 <section id="course"><div class="wrap"><div class="month" id="rc">
 <h2 id="rch"></h2><p id="rcp" role="status"></p>
 <div id="rct"></div><ul id="rcl"></ul>
@@ -89,7 +89,7 @@
 <p class="noprint">Run a race? <a href="https://100mile.ai-systems.cc/for-race-directors/?utm_source=races&amp;utm_medium=footer">Put our free pace calculator on your site</a>. Runners pick a goal time and see every aid station and cutoff.</p>
 <p class="taps"><a href="/races/">All race guides</a> · <a href="/races/share-your-race/">Share your race</a> · <a href="/races/legal/">Terms, refunds &amp; privacy</a> · <a href="/races/help/">Help and refunds</a> · <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>
 </div></footer>
-<script src="/races/assets/tool-january.js?v=2026-12-25c" defer></script>
+<script src="/races/assets/tool-january.js?v=2026-12-27a" defer></script>
 <script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script>
 <script src="/races/assets/planbox.js?v=2026-12-25" defer></script>
 <script>/* closed FAQ answers would print as bare questions, so open them for paper (not podcast transcripts) */
