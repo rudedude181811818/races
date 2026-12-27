@@ -50,7 +50,7 @@ import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
 import { prepGuides, stageGuides } from "./prepguides.mjs";
 import { crewCard, cardPlan, cardPath } from "./crewcard.mjs";
 import { raceDataPage, dataCsv, dataRows, DATA_PATH, DATA_CSV } from "./racedata.mjs";
-import { toolPages, staticToolPages, janStub, yearStub, resultsStub, halfStub, timeStub, shiftStub, appsStub, crewStub, drawsLine, DRAWS_PATH, HALF_PATH, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, YEAR_PATH, CREW_PATH, FINISH_TOOL_PATH, FINISH_MAX_MI, finishToolLine, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
+import { toolPages, staticToolPages, janStub, yearStub, resultsStub, halfStub, timeStub, shiftStub, appsStub, crewStub, drawsLine, DRAWS_PATH, HALF_PATH, STATIC_TOOLS, PLAN50K_PATH, JAN_PATH, YEAR_PATH, CREW_PATH, FINISH_TOOL_PATH, FINISH_MAX_MI, finishToolLine, crewSheetUrl, toolFile, SCORE_TEXT, SCORE_URL, TOOLS, TOOL_ASSETS, TOOL_FILES, CHART_FILES, PACE_TOOL_PATH, START_TOOL_PATH, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { plannerPage, planData, fadeOptions, PLANNER_PATH } from "./planner.mjs";
 import { planSection, planCard, offerOn, sellerNote, bonusLine } from "./planoffer.mjs";
 import { raceWeek, raceWeekBlock, agreeTexts, RACE_WEEK_CSS } from "./raceweek.mjs";
@@ -1005,6 +1005,7 @@ write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.
 for (const f of ["pace.js", "planner.js", "firstweek.js", "firstweek-page.js", "planmaker.js", "planview.js", "weekly.js", "planoffer.js", "help.js", "shop.js", ...TOOL_ASSETS]) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url), "utf8"));
 write(`${BASE}/assets/plan.js`, readFileSync(new URL("./assets/plan.js", import.meta.url), "utf8"));
 write(`${BASE}/assets/planbox.js`, readFileSync(new URL("./assets/planbox.js", import.meta.url), "utf8"));
+for (const f of CHART_FILES) write(`${BASE}/assets/${f}`, readFileSync(new URL(`./assets/${f}`, import.meta.url)));
 for (const f of ["favicon.ico", "apple-touch-icon.png"]) write(`${BASE}/${f}`, readFileSync(new URL(`./assets/icons/${f}`, import.meta.url)));
 // Google Search Console ownership file for the https://100milesupply.com/races/ property (keep it: removing it un-verifies the property).
 write(`${BASE}/google2b041eb891db77ca.html`, "google-site-verification: google2b041eb891db77ca.html");
