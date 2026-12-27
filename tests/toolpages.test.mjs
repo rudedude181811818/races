@@ -75,3 +75,8 @@ test("the lines to the results days open the right card, and go once the draws a
   assert.ok(hub(now).includes(`<b>Entered already?</b> <a href="/races${DRAWS_PATH}">`)); assert.ok(utmb(now).includes(`href="/races${DRAWS_PATH}#utmb">All results days</a>`));
   assert.ok(!hub(later).includes("Entered already?")); assert.ok(!utmb(later).includes("All results days"));
 });
+test("the pace calculator loads the planner's races after its own list and before its own script", () => {
+  const s = read(now.out, "100-mile-pace-calculator/index.html"), at = (t) => s.indexOf(t);
+  assert.ok(at("assets/tool-race-data.js") > 0 && at("assets/tool-race-data.js") < at("assets/tool-pace.js") && at("assets/tool-pace.js") < at("assets/tool-pace-more.js") && at("assets/tool-pace-more.js") < at('$("race").innerHTML'));
+  assert.ok(has(now.out, "assets/tool-pace-more.js")); assert.match(read(now.out, "planner/index.html"), /id="pl-data"/, "tool-pace-more.js reads the races there");
+});
