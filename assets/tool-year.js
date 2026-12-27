@@ -103,7 +103,18 @@ function draw(){
   $("wkl").textContent=(k?"Kilometers":"Miles")+" in a normal week now";$("verdict").textContent=verdict();$("st").textContent=st[0];$("su").textContent=st[1];$("bars").innerHTML=bars(M);
   $("bar").style.width=Math.min(100,d/S.g*100)+"%";$("barw").hidden=!d;$("mh").textContent=k?"Kilometers":"Miles";
   $("rows").innerHTML=M.map(function(x){return"<tr"+(x.now?' class="now"':"")+"><td>"+MON[x.m]+"</td><td>"+fmt(x.w)+"</td><td>"+big(x.mi)+"</td><td>"+big(x.to)+"</td></tr>"}).join("");
-  marks();logbox();$("share").textContent=d>0?"Share my progress":"Share that I'm in";calbox();sheets()}
+  top();marks();logbox();$("share").textContent=d>0?"Share my progress":"Share that I'm in";calbox();sheets()}
+/* the first screen follows the goal: headline, the number a week, and the ready chart (PDF files exist for the four buttons, in miles and km, 2027) */
+var FIRST=null;
+function top(){
+  var h=$("h1y"),l=$("ldy"),k=S.u==="km",u=k?"km":"miles",w=S.g/N*7,ready=Y===2027&&[500,1000,1500,2027].indexOf(S.g)>=0,f="/races/assets/2027-"+S.g+(k?"-km":"-mile")+"-chart",i=$("pdfi"),g=big(S.g)+(k?" km":"-mile");
+  if(!h||!l)return;if(!FIRST)FIRST=[$("pdf1").textContent,$("pdfs").textContent];
+  h.textContent="Run "+big(S.g)+" "+u+" in "+Y;l.textContent="That's "+fmt(w)+" "+u+" a week, or "+(Math.round(S.g/N*100)/100)+" a day.";
+  $("pdf1").textContent=S.g===1000&&!k?FIRST[0]:"Just a chart? Print "+big(S.g)+" "+u+(ready?" (PDF)":"");$("pdf1").href=ready?f+".pdf":"#printable";
+  $("pdft").textContent="Printable "+(ready?g:"1,000-mile")+" tracker";
+  if(!ready)f="/races/assets/2027-1000-mile-chart";$("pdf2").href=$("pdf3").href=f+".pdf";
+  var n=ready?S.g:1000,q=ready&&k?"km":"miles",per=n<=600?5:n<=1000?10:20,c=Math.ceil(n/per);$("pdfs").textContent=n===1000&&q==="miles"?FIRST[1]:"One page for the fridge: "+c+" boxes to color in, one for every "+per+" "+q+", and a line for each week of 2027.";
+  if(i&&i.getAttribute("src")!==f+".webp"){i.src=f+".webp";i.alt="Printable "+big(n)+" "+q+" in 2027 chart: "+c+" boxes to color in, one for every "+per+" "+q+", and a line to write down each week"}}
 var mode="add";
 function logbox(){
   var can=TODAY>=1&&TODAY<=N;$("log").hidden=!can;$("nolog").hidden=TODAY>=1;$("nolog").textContent="Logging opens on January 1. Until then, put the weeks in your calendar so you find the way back.";if(!can)return;

@@ -94,3 +94,63 @@
     el.appendChild(t); el.appendChild(b); el.appendChild(m); after.insertAdjacentElement("afterend", el);
   };
 })();
+
+/* ---- First tap, first answer (builder, Dec 27 2026) ----
+   On a phone the result of these tools starts 750 to 1,550 px down, so the first tap changed nothing on the screen.
+   After a visitor changes something, one line at the bottom says the result and a button goes to it.
+   It leaves by itself while the result is on the screen. The button's words are the count in aimax_web_events (click, "Show my result"). */
+(function () {
+  if (typeof document === "undefined" || !document.getElementById) return;
+  var m = /^\/races\/([^\/]+)\//.exec(location.pathname), $ = function (i) { return document.getElementById(i); };
+  var tx = function (i) { var e = $(i); return e ? (e.innerText || e.textContent || "").replace(/\s*\n\s*/g, "\n").trim() : ""; };
+  var one = function (s) { return s.split(/\.\s+(?=[A-Z])/)[0].replace(/\.$/, "") + "."; };
+  var T = { // page: [where the result starts, the line]
+    "1000-miles-in-a-year": ["st", function () { return one(tx("verdict")); }],
+    "couch-to-half-marathon": ["verdict", function () { return one(tx("verdict")); }],
+    "shift-work-running-plan": ["sum", function () { return one(tx("sum")); }],
+    "when-to-start-training-for-a-100-miler": ["ttl", function () { var s = tx("sum").split("\n"); return /week 1/i.test(s[1] || "") ? tx("ttl") + ". Week 1: " + s[0] + "." : tx("ttl"); }],
+    "100-mile-pace-calculator": ["ttl", function () { var s = tx("sum").split("\n"); return /per mile/.test(s[1] || "") ? tx("ttl") + ": " + s[0] + " a mile." : tx("ttl"); }],
+    "crew-sheet": ["who", function () { return tx("sub"); }]
+  }[m && m[1]];
+  if (!T || !$(T[0])) return;
+  var bar, txt, used = false, wait, at = 0, to = $(T[0]);
+  function make() {
+    var st = document.createElement("style");
+    st.textContent = "#ansbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1b210f;border-top:2px solid #92be2b;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;box-shadow:0 -8px 24px rgba(0,0,0,.5)}#ansbar[hidden]{display:none}#ansbar p{margin:0;flex:1;font-size:15px;line-height:1.35;font-weight:600;color:#f3f6ea}#ansbar button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:#92be2b;color:#10130a;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}@media(min-width:900px){#ansbar{justify-content:center}#ansbar p{flex:none;max-width:640px}}@media print{#ansbar{display:none!important}}";
+    document.head.appendChild(st);
+    bar = document.createElement("div"); bar.id = "ansbar"; bar.hidden = true;
+    bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Your result");
+    txt = document.createElement("p"); bar.appendChild(txt);
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "Show my result"; bar.appendChild(b);
+    b.onclick = function () {
+      if (!to.hasAttribute("tabindex")) to.setAttribute("tabindex", "-1");
+      var head = document.querySelector("header.top"), y = to.getBoundingClientRect().top + window.pageYOffset - (head ? head.offsetHeight : 0) - 14;
+      bar.hidden = true; window.scrollTo(0, y); to.focus({ preventScroll: true });
+    };
+    document.body.appendChild(bar);
+  }
+  function look() { // only while the result is still below the screen
+    if (!used) return;
+    var r = to.getBoundingClientRect(), s = r.height && r.top > window.innerHeight - 70 ? T[1]() : "";
+    if (!bar && s) make();
+    if (!bar) return;
+    if (s && s !== txt.textContent) txt.textContent = s;
+    var was = bar.hidden; bar.hidden = !(s && s.length > 3);
+    if (was && !bar.hidden && at) { // never cover what was just tapped
+      var d = at - window.pageYOffset - (window.innerHeight - bar.offsetHeight - 12);
+      if (d > 0 && d < 200) window.scrollBy({ top: d, behavior: "smooth" });
+    }
+    at = 0;
+  }
+  function soon(e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest("#ansbar") || !t.closest("main") || t.closest("form[data-planbox],details")) return;
+    if (e.type === "click" && !t.closest("button[aria-pressed]")) return;
+    if (/^(email|email2|em|company)$/.test(t.id || t.name || "")) return;
+    at = (t.closest("button,select,input,label") || t).getBoundingClientRect().bottom + window.pageYOffset;
+    used = true; clearTimeout(wait); wait = setTimeout(look, 120);
+  }
+  ["click", "change", "input"].forEach(function (n) { document.addEventListener(n, soon, true); }); // capture: the tools redraw their buttons on a tap
+  window.addEventListener("scroll", function () { if (used) look(); }, { passive: true });
+  window.addEventListener("resize", look);
+})();
