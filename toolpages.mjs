@@ -46,7 +46,7 @@ export const TOOL_FILES = ["100-mile-finish-rates-2026.csv", "western-states-fin
 export const toolFile = (f) => readFileSync(new URL(`./tools/${f}`, import.meta.url), "utf8");
 
 /** Printable charts of the January and the 1,000 miles page: the PDF, and its picture on the page. build.mjs publishes them from assets/. */
-export const CHART_FILES = ["january-2027-100-mile-chart", "2027-1000-mile-chart"].flatMap((f) => [`${f}.pdf`, `${f}.webp`]);
+export const CHART_FILES = ["january-2027-100-mile-chart", "2027-1000-mile-chart", "2027-500-mile-chart", "2027-1500-mile-chart", "2027-2027-mile-chart", "2027-500-km-chart", "2027-1000-km-chart", "2027-1500-km-chart", "2027-2027-km-chart"].flatMap((f) => [`${f}.pdf`, `${f}.webp`]);
 /** A link to a page that is not in this build becomes its text. */
 const liveLinks = (html, has) => html.replace(/<a href="\/races(\/[^"?#]*)"[^>]*>([\s\S]*?)<\/a>/g, (a, p, text) => p === "/" || /\.csv$/.test(p) || CHART_FILES.some((f) => p === `/assets/${f}`) || has(p) ? a : text);
 

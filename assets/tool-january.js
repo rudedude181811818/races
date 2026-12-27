@@ -141,7 +141,7 @@ function editor(){
 var CAL="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal?route=jan",UA=navigator.userAgent,DROID=/Android/i.test(UA),INAPP=/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok/i.test(UA);
 function runDays(){var a=[],n;for(n=1;n<=31;n++)if(P.m[n])a.push(n);return a}
 function icsUrl(){return CAL+"&y="+Y+"&g="+S.g+"&d="+runDays().map(function(n){return n+"-"+Math.round(P.m[n]*10)/10}).join("_")+"&t="+pack()}
-function gcalUrl(){var f=runDays()[0],p=function(n){return Y+"01"+(n<10?"0":"")+n},end=f===31?Y+"0201":p(f+1),by=["SU","MO","TU","WE","TH","FR","SA"].filter(function(_,i){return S.d[i]||i===dow(f)}).join(",");
+function gcalUrl(){var f=runDays().filter(function(n){return S.d[dow(n)]})[0]||runDays()[0],p=function(n){return Y+"01"+(n<10?"0":"")+n},end=f===31?Y+"0201":p(f+1),by=["SU","MO","TU","WE","TH","FR","SA"].filter(function(_,i){return S.d[i]||i===dow(f)}).join(",");
   return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Run or walk ("+S.g+" miles in January)")+"&dates="+p(f)+"/"+end+"&recur="+encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY="+by+";UNTIL="+Y+"0131")+"&details="+encodeURIComponent("Today's miles and your log: "+location.origin+"/races/100-miles-in-january/?utm_source=calendar&utm_medium=google&utm_campaign=jan100#t="+pack())}
 function calbox(){
   var a=runDays(),on=a.length>0,c=$("cal2"),s=$("share"),lead=on&&!done(),g=$("gcal");c.hidden=$("calnote").hidden=!on;g.hidden=!on||INAPP&&!DROID;s.className=lead?"btn alt":"btn";c.className=lead?"btn":"btn alt";if((c.nextElementSibling===s)!==lead)s.parentNode.insertBefore(c,lead?s:null);if(!on)return;
@@ -177,7 +177,9 @@ function copy(t,okmsg){var m=$("lmsg"),f=function(){window.prompt("Copy this lin
 /* ---- after January: the free 12-week plan starts on the first Monday that is still ahead ---- */
 function nextPlan(){var s=new Date(Date.UTC(Y,1,1)),t=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));if(t>s)s=t;s.setUTCDate(s.getUTCDate()+(8-(s.getUTCDay()||7))%7);var r=new Date(s.getTime()+82*864e5);return{s:s,r:r,iso:r.toISOString().slice(0,10)}}
 var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){$("hill").innerHTML=hill(Math.min(1,done()/S.g));course()},150)});
-var had=load(),N=nextPlan(),L=function(d){return d.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"})};
+var had=load();
+if(!had){var F=Math.max(1,TODAY);if(F<=31&&!runs(F))S.o[F]=1} // a fresh visitor starts today, or on January 1: never open on a rest day
+var N=nextPlan(),L=function(d){return d.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"})};
 $("p2a").textContent=L(N.s);$("p2b").textContent=L(N.r);$("p2l").href="/races/50k-training-plan/?race="+N.iso+"&base=20";
 $("share").onclick=share;function pr(b,l){return function(){document.body.classList.toggle("pb",b);ev("plan_jan_print",l||String(S.g));window.print()}}
 $("print").onclick=pr(false);$("pcalb").onclick=pr(false);$("pblank").onclick=pr(true,"blank");
