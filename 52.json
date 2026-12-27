@@ -4,11 +4,11 @@
  "ok": true,
  "length_s": 41.9,
  "lufs": -15.2,
- "peak_db": -1.4,
- "end_db": -177,
+ "peak_db": -1.3,
+ "end_db": -180,
  "last_word_s": 40.1,
  "speech_match": 0.929,
- "heard": "These five races are all 100 miles, and by January 5th, every one of them costs more.  Potawatomi in Illinois, $300 until December 31st. Indiana Trail, $225, also until December 31st.  Salt Flats in Utah, $260 now, $300 after January 2nd. Penhoti in Alabama, $350 until January 2nd.  And the Hennepin 100 in Illinois, $325 until January 4th.  Already know which one is yours, then check the date.",
- "bytes": 20056750,
+ "heard": "These five races are all 100 miles, and by January 5th, every one of them costs more.  Potawatomi in Illinois, $300 until December 31st. Indiana Trail, $225, also until December 31st.  Salt Flats in Utah, $260 now, $300 after January 2nd. Penhoti in Alabama, $350 until January  2nd, and the Hennepin 100 in Illinois, $325 until January 4th. Already know which one is yours,  then check the date.",
+ "bytes": 20057020,
  "problems": []
 }
