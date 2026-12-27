@@ -13,3 +13,7 @@ test("the calendar button is a link to our calendar function, and the plan goes 
 test("Android gets no iPhone store button in the app card", () => {
   assert.match(js, /if\(DROID\)\{\$\("applink"\)\.hidden=true/); assert.match(page, /id="appdroid" hidden/);
 });
+test("one app line stands right under the calendar, hidden on Android, with its own campaign", () => {
+  assert.equal(page.split('id="apptop"').length, 2); assert.match(page, /<div class="apptop ios" id="apptop">/); assert.match(page, /ct=jan100top&amp;mt=8">See my score in the app</);
+  assert.ok(page.indexOf('id="print"') < page.indexOf('id="apptop"') && page.indexOf('id="apptop"') < page.indexOf('id="applink"'));
+});
