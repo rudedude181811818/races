@@ -1,0 +1,17 @@
+{
+ "id": 50,
+ "name": "2026-12-29-price-rises-b-fly7",
+ "ok": false,
+ "length_s": 45.3,
+ "lufs": -15.1,
+ "peak_db": -1.2,
+ "end_db": -180,
+ "last_word_s": 43.5,
+ "speech_match": 0.713,
+ "heard": "These five races are all 100 miles, and by January 5th, every one of them costs more.  One goes up by $40.  Potawatomi in Illinois, $300 until December 31st.  Indiana Trail, $225, also until December 31st.  Salt Flats in Utah, it goes from $260 to $300 after January 2nd.  Pin Hotee in Alabama, $350 until January 2nd, and the Hennepin 100 in Illinois, $325 until January 4th.  Already know which one is yours, then check the date.",
+ "bytes": 21225712,
+ "problems": [
+  "length 45.3s",
+  "speech read-back only 71% like the script"
+ ]
+}
