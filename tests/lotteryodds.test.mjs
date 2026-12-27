@@ -64,8 +64,9 @@ test("entry dates page: the lotteries that close next, soonest first, none that 
   Object.assign(v("bear-100").facts.registration, { type: "lottery", status: "open", opens: "2026-12-01", closes: "2027-01-08" });
   Object.assign(v("lap-test-100").facts.registration, { type: "lottery", status: "open", opens: "2026-12-10", closes: "2026-12-30" });
   const a = await build(f); assert.equal(a.code, 0, a.log);
-  const line = words(read(a.out, "registration-2027/index.html").match(/<p class="sub" id="next-deadlines">.*?<\/p>/)[0]);
-  assert.match(line, /Closing next: Lap Test 100 on December 30, 2026 ?, Bear 100 on January 8, 2027/); assert.doesNotMatch(line, /Vermont/);
+  const html = read(a.out, "registration-2027/index.html"), day = (d) => words((html.match(new RegExp(`<li data-d="${d}"[\\s\\S]*?</li>`)) || [""])[0]); // nextdates.mjs turns the line into a box, day by day
+  assert.match(day("2026-12-30"), /Closes Lap Test 100 lottery/); assert.match(day("2027-01-08"), /Closes Bear 100 lottery/);
+  assert.ok(html.indexOf('data-d="2026-12-30"') < html.indexOf('data-d="2027-01-08"')); assert.doesNotMatch(html.match(/id="next-dates"[\s\S]*?<\/ol>/)[0], /Vermont/); assert.doesNotMatch(html, /next-deadlines/);
   const b = await build(fixture()); assert.doesNotMatch(read(b.out, "registration-2027/index.html"), /next-deadlines/);
 });
 test("the blister guide answers first and its three neighbours link to it", () => {
