@@ -1,0 +1,25 @@
+{
+ "url": "https://texasoutlawrunning.com/lakeliberty",
+ "tried": "2026-12-27",
+ "read": "2026-12-27",
+ "misses": 0,
+ "keys": [
+  "cutoff t:5:00p",
+  "dates d:10-9 y:2027",
+  "dates d:8-28",
+  "dates open",
+  "dates t:5:00p t:6:00p",
+  "dates t:6:00a t:7:00a",
+  "dates t:7:00a",
+  "dates t:7:10a",
+  "dates t:7:20a",
+  "dates t:7:30a",
+  "gear allowed vest #a6d7758092",
+  "gear drop-bag #6ea86d6e4c",
+  "gear drop-bags #e7556515f7",
+  "gear gear #33663c72ce",
+  "gear n:16o hydration #3faf6b51a9",
+  "gear required gear #b20059206d",
+  "gear required headlamp #afc9ee4346"
+ ]
+}

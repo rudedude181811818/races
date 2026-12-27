@@ -1,0 +1,29 @@
+{
+ "url": "https://ultrasignup.com/register.aspx?did=140144",
+ "tried": "2026-12-27",
+ "read": "2026-12-27",
+ "misses": 0,
+ "keys": [
+  "dates d:2-14 cannot must",
+  "dates d:3-3 t:11:59p closes",
+  "dates d:3-4 t:11:59p no closes",
+  "dates d:3-5 t:4:30p t:5:30p",
+  "dates d:3-6 t:5:00a t:6:15a",
+  "dates d:3-6 t:6:30 t:6:35a y:2027",
+  "dates d:3-6 t:6:30a",
+  "dates d:3-6 t:6:30a y:2027",
+  "dates d:3-6 y:2027",
+  "dates n:50mi t:6:20a t:6:30a t:6:35a t:6:40a t:6:59p",
+  "dates not",
+  "dates open",
+  "dates t:10:30p w:sat",
+  "fees $120",
+  "fees $140 $167.51 d:12-31",
+  "fees $144.08",
+  "fees $150",
+  "fees $175 $208.51 d:12-31",
+  "fees $179.22",
+  "fees n:1w",
+  "gear gps #e8f213c185"
+ ]
+}
