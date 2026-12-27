@@ -11,6 +11,7 @@ import { raceDay, prices } from "./sitecheck.mjs";
 import { readJson, stop } from "./readdb.mjs";
 import { cleanRace, sourceNote } from "./racetext.mjs";
 import { correct, movedAddresses } from "./corrections.mjs";
+import { priceStep } from "./pricesteps.mjs";
 import { climb, climbWarnings, perMile } from "./climbing.mjs";
 import { oddsBlock } from "./lotteryodds.mjs";
 import { stretchBlock } from "./cutoffstretch.mjs";
@@ -112,7 +113,7 @@ async function loadExport() {
 }
 const data = await loadExport();
 const warn = (l) => console.log(`::warning::${l}`);
-const races = usableRaces(data).map((r) => cleanRace(agreeTexts(climb(correct(movedAddresses(r), warn), warn), warn)));
+const races = usableRaces(data).map((r) => cleanRace(agreeTexts(climb(priceStep(correct(movedAddresses(r), warn), DAY), warn), warn)));
 for (const l of climbWarnings(races)) warn(`Climbing. ${l}`);
 if (skippedRaces(data).length) console.log(`::warning::No page for ${skippedRaces(data).join(", ")}: the export has no title or no facts for it`);
 for (const l of guideWarnings(races, (r) => r.slug === "western-states-100" || isWsQualifier(r.slug))) console.log(`::warning::Guide check. ${l}`);

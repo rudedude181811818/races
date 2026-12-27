@@ -19,7 +19,7 @@ Here is what some 2027 races of about 50K charge.
 |---|---|
 | [Afton Trail Run](https://www.aftontrailrun.com/registration-info/), Minnesota | $115 plus the signup fee, entry from January 1, 2027 [1] |
 | [Grand Ridge](https://www.evergreentrailruns.com/grand-ridge-2/), Washington | $127, then $132 after May 31, plus tax and fees [2] |
-| [Running with the Devil](/races/running-with-the-devil/) | $130 through December 31, 2026 (about $142 with fees), then $140 |
+| [Running with the Devil](/races/running-with-the-devil/) | $140 from January 1, 2027 (before that $130, about $142 with fees) |
 | [Chuckanut 50K](/races/chuckanut-50k/) | $165 plus fees |
 | [The Rut 50K](/races/the-rut-mountain-runs/) | $175 |
 | [Speedgoat 50K](/races/speedgoat-50k/) | $208.75 with fees included |
