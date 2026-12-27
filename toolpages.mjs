@@ -45,8 +45,10 @@ export const TOOL_ASSETS = ["tool-pace.js", "tool-race-data.js", "tool-january.j
 export const TOOL_FILES = ["100-mile-finish-rates-2026.csv", "western-states-finish-rates.csv", "hurt-100-finish-rates.csv"].map((f) => [`${FINISH_RATES_PATH}${f}`, f]);
 export const toolFile = (f) => readFileSync(new URL(`./tools/${f}`, import.meta.url), "utf8");
 
+/** Printable charts of the January and the 1,000 miles page: the PDF, and its picture on the page. build.mjs publishes them from assets/. */
+export const CHART_FILES = ["january-2027-100-mile-chart", "2027-1000-mile-chart"].flatMap((f) => [`${f}.pdf`, `${f}.webp`]);
 /** A link to a page that is not in this build becomes its text. */
-const liveLinks = (html, has) => html.replace(/<a href="\/races(\/[^"?#]*)"[^>]*>([\s\S]*?)<\/a>/g, (a, p, text) => p === "/" || /\.csv$/.test(p) || has(p) ? a : text);
+const liveLinks = (html, has) => html.replace(/<a href="\/races(\/[^"?#]*)"[^>]*>([\s\S]*?)<\/a>/g, (a, p, text) => p === "/" || /\.csv$/.test(p) || CHART_FILES.some((f) => p === `/assets/${f}`) || has(p) ? a : text);
 
 const CSS = `.tool{--card:#141414;--ink:#f5f5f5;--soft:#a3a3a3;--line:#262626;--brown:#d4d4d4;--sage:#92be2b;--orange:#92be2b;--orange-ink:#0a0a0a;--rest:#262626;--paper:#0a0a0a}
 .tool [hidden]{display:none!important}.tool .wrap{padding:0;max-width:none}.tool section{padding:10px 0 6px}.tool .hero{padding:4px 0 4px;display:block}.tool h2{margin:26px 0 12px}.tool .card h2,.tool .card h3{margin-top:0}.tool .card p{margin:0 0 12px}.tool .lead{font-size:18px;color:var(--soft);max-width:680px}
