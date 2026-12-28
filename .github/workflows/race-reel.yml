@@ -15,10 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         films:
-          - 2027-01-07-marathon-time-picks-100-fly15 2027-01-08-she-quit-at-mile-60-fly13
-          - 2027-01-10-spine-pump-milk-snow17 2027-01-13-spine-55-too-slow-snow17
-          - 2027-01-14-four-12-hour-shifts-fly15 2027-01-10-badwater-crew-alone-fly16
-          - 2026-12-27-barkley-99-seconds-fly11 2027-01-01-potato-farmer-544-fly13
+          - 2027-01-08-she-quit-at-mile-60-fly13
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

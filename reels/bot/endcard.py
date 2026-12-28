@@ -34,6 +34,18 @@ def draw(f, name):
     return np.asarray(im), (int(y0), int(e))
 
 
+SWAP = {"2027-01-08-she-quit-at-mile-60-fly13": (735, [((466, 516, 100, 1005), "California. Colorado. The Alps.", 49), ((952, 1006, 246, 920), "California", 51)])}  # a race that wants no use of its name
+
+
+def swap(f, box, text, size):
+    """New words in one box of a frame, in the colour of the old ones. Returns the change (new minus old)."""
+    a, e, x0, x1 = box; old = f[a:e, x0:x1].astype(np.float32); lum = old.mean(2); ink = np.median(old[lum > np.percentile(lum, 99) - 12], axis=0)
+    rows = np.median(old[:, -60:], axis=1, keepdims=True); new = np.repeat(rows, x1 - x0, 1)
+    im = Image.fromarray(new.clip(0, 255).astype(np.uint8)); w = np.where((lum > lum.max() * .6).any(0))[0][0]
+    ImageDraw.Draw(im).text((w - 1, (e - a) / 2), text, font=font("SemiBold" if size < 50 else "Bold", size), fill=tuple(int(v) for v in ink), anchor="lm")
+    return np.asarray(im).astype(np.float32) - old
+
+
 if __name__ == "__main__":
     import glob, os
     W = Image.new("RGB", (4 * 544, 2 * 560))

@@ -113,17 +113,33 @@ def film(n):
     S = on
     while S > on - 25 and A[S - 1] > .02 and A[S - 1] <= A[S] + .02: S -= 1
     rep = {"card_from": S, "full_from": on, "ramp": [round(float(x), 2) for x in A[S - 3:on + 3]], "steady": round(float(A[on:].min()), 3)}
+    fix = []
+    if n in endcard.SWAP:
+        ref, jobs = endcard.SWAP[n]; c = cv2.VideoCapture(p); fr = {}
+        for i in range(S):
+            ok, f = c.read()
+            if i >= ref - 160: fr[i] = f[:, :, ::-1]
+        for box, text, size in jobs:
+            a, e, x0, x1 = box; k = hp(fr[ref][a:e, x0:x1].astype(np.float32)); kk = float((k * k).sum())
+            B = {i: float((hp(f[a:e, x0:x1].astype(np.float32)) * k).sum()) / kk for i, f in fr.items()}
+            b = ref
+            while b - 1 in B and B[b - 1] > .05 and B[b - 1] < 1.1: b -= 1
+            fix.append((box, endcard.swap(fr[ref], box, text, size), {i: (1 if B[i] > .97 else B[i]) for i in range(b, S)}))
+            rep.setdefault("swap", []).append([b, [round(B[i], 2) for i in range(b - 2, b + 14)], round(min(B[i] for i in range(b + 14, S)), 2)])
+            want_more = [b, b + 4, ref]
     snd = p
     if n in SAY: snd, rep["sound"] = resay(p, n, on / 30, *TOOLS)
     o = f"{n}-app.mp4"
     e = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-i", snd, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
         *(["-c:a", "copy"] if snd == p else ["-c:a", "aac", "-b:a", "192k"]), "-movflags", "+faststart", str(OUT / o)], stdin=subprocess.PIPE)
-    c = cv2.VideoCapture(p); cells = []; want = [S - 1, (S + on) // 2, on, on + 3, N - 60, N - 1]
+    c = cv2.VideoCapture(p); cells = []; want = [S - 1, (S + on) // 2, on, on + 3, N - 60, N - 1] + (want_more if fix else [])
     for i in range(N):
         ok, f = c.read(); f = f[:, :, ::-1]
         if i >= S:
             f = f.copy(); f[y0:y1, 100:1005] = (f[y0:y1, 100:1005] + D * (1 if i >= on else min(1, A[i]))).clip(0, 255).astype(np.uint8)
         else: f = np.ascontiguousarray(f)
+        for (a, e2, x0, x1), d, B in fix:
+            if i in B: f = f.copy(); f[a:e2, x0:x1] = (f[a:e2, x0:x1] + d * B[i]).clip(0, 255).astype(np.uint8)
         if i in want: cells.append(cv2.resize(f, (540, 960), interpolation=cv2.INTER_AREA))
         e.stdin.write(f.tobytes())
     e.stdin.close(); assert e.wait() == 0
