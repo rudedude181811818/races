@@ -17,6 +17,11 @@ def fetch(n):
     return str(p)
 
 
+def sound(p):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
 def look():
     from faster_whisper import WhisperModel
     ear, rep = WhisperModel("small.en", compute_type="int8"), {}
@@ -38,7 +43,7 @@ def look():
         Image.fromarray(last[:, :, ::-1]).save(OUT / f"{n}-last.png")
         probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", p]))
         rep[n] = {"fps": fps, "frames": i, "fmt": probe["format"]["bit_rate"], "streams": [[s.get("codec_name"), s.get("width"), s.get("height"), s.get("pix_fmt"), s.get("profile"), s.get("color_space"), s.get("sample_rate")] for s in probe["streams"]],
-                  "move": move[::3], "heard": [[round(s.start, 1), round(s.end, 1), s.text] for s in ear.transcribe(p, word_timestamps=False)[0]]}
+                  "move": move[::3], "heard": [[round(s.start, 1), round(s.end, 1), s.text] for s in ear.transcribe(sound(p))[0]]}
     (OUT / "look.json").write_text(json.dumps(rep, indent=0))
 
 
