@@ -4,7 +4,7 @@ category: fuel
 description: How much sodium runners take in an ultramarathon, why thirst should decide how much you drink, and the warning signs that you have had too much water.
 source: hydration-sodium-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-23
+updated: 2026-12-27
 plan_before: Sources
 plan_line: Practice drinking to thirst on long training runs, well before a 100. This plan puts those long runs on real dates.
 ---
@@ -100,6 +100,8 @@ If you take one of these drugs for a medical condition, talk to your doctor befo
 3. Eat salty food through the day and night.
 4. Check in with yourself every few hours: am I thirsty, am I bloated, are my hands puffy?
 5. Tell your crew the warning signs and ask them to watch you after dark.
+
+We are working on our own gel, with about 300 mg of sodium planned. It is not for sale yet. [Help pick the first flavor](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=hydration-and-sodium-for-a-100).
 
 ## The bottom line
 
