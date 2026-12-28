@@ -120,6 +120,19 @@ def app_card(img,t,a,s):
         if n and (n<len(q) or int((t-ta)*2.2)%2==0): x=330+f.getlength(q[:n]); D.rectangle([x+4,y0+34,x+9,y0+92],fill=(120,170,20,255))
         al=S.im.getchannel('A').point(lambda c:int(c*v)); S.im.putalpha(al); im.alpha_composite(S.im)
     return np.array(im.convert('RGB'))
+ICON=None
+def open_card(img,L,t,a,s):
+    """open ending: the race stays on screen and the question stays up, only the App Store search is added under it"""
+    global ICON
+    if ICON is None: ICON=Image.open(HERE+'/app/icon.png').convert('RGBA').resize((124,124),Image.LANCZOS); ICON.putalpha(rrect(124,124,28))
+    y=head_lines(L,t,a,s['lines'],350,anim=False); v=out(seg(t,a,a+.35))
+    if v<=0: return
+    L.t(SIDE+4,y+104,s.get('over','See how ready you are'),fits(s.get('over','See how ready you are'),54,100,700),CREAM,v)
+    S=Text(); y0=y+150+int((1-v)*30); D=S.d; S.im.alpha_composite(ICON,(SIDE,y0)); D.rounded_rectangle([240,y0+4,984,y0+120],58,fill=(255,255,255,255)); D.ellipse([276,y0+38,312,y0+74],outline=(120,124,130,255),width=6); D.line([307,y0+69,323,y0+85],fill=(120,124,130,255),width=7)
+    ta=a+s.get('type_at',.35); q=s.get('search','100 Mile Coach'); n=int(len(q)*seg(t,ta,ta+.7)); f=font(60,92,750)
+    if n==0: S.t(346,y0+84,'Search the App Store',font(48,96,550),(142,146,152))
+    else: S.t(346,y0+85,q[:n],f,(16,18,20)); S.t(956,y0+80,'App Store',font(36,92,600),(120,124,130),seg(t,ta+.7,ta+.95),'rs')
+    S.im.putalpha(S.im.getchannel('A').point(lambda c:int(c*v))); return S.im
 def frame(t):
     n=F.n-1; L=Text(); big=lambda s:font(s,84,850); grain=GR[int(t*FPS)%8]; i=0
     while i<len(SC)-1 and t>=T[i][1]: i+=1
@@ -165,6 +178,10 @@ def frame(t):
         j=max(q for q in range(i+1) if SC[q]['type']=='finish'); b=T[j][0]; sh=SC[j]; kk=seg(t,b,END); u=mix(kk,ease(kk),.4); s0=F.at(n); y0,y1=sh.get('yaw',[90,108]); d0,d1=sh.get('dist',[6200,8400]); u0,u1=sh.get('up',[2700,3900]); pr=mix(n-900,n,ease(seg(t,b,b+2.4)))
         hr=mix(*sh.get('hour',[4.9,6.5]),kk); img=F.scene(orbit(*s0,mix(d0,d1,u),mix(y0,y1,u),mix(u0,u1,u),0),hr,pr,lamp=1.,fog=sh.get('fog',.045)); lights(img,hr); head(img,pr); img=finish(img,1.05,grain)
         if ty=='finish': head_lines(L,t,a,s['lines'],340); pin(L,*s0,seg(t,a+.3,a+.9),130,s['label'],'')
+        elif ty=='app' and s.get('open'):
+            bar=open_card(img,L,t,a,s); img=shadow_comp(img,L,dark)
+            if bar is not None: im=Image.fromarray(img).convert('RGBA'); im.alpha_composite(bar); img=np.array(im.convert('RGB'))
+            return img
         elif ty=='app': return app_card(img,t,a,s)
         else:
             y=head_lines(L,t,a,s['lines'],350); [rise(L,t,a+.45+.05*q,SIDE+4,y+104+62*q,x,fits(x,50,100,700)) for q,x in enumerate(s.get('small',[]))]
