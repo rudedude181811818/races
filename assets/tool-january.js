@@ -26,6 +26,9 @@ function fmt(n){return String(Math.round(n*10)/10)}
 function mi(n){return fmt(n)+(Math.round(n*10)/10===1?" mile":" miles")}
 function runs(n){return S.o[n]!=null?!!S.o[n]:!!S.d[dow(n)]}
 function done(){var t=0;for(var k in S.l)t+=S.l[k];return Math.round(t*10)/10}
+/* Starting after January 1 (Dec 27 2026): the month counts from the first logged day, or from today while nothing is logged. */
+function day1(){var a=Object.keys(S.l).map(Number);return a.length?Math.min.apply(null,a):Math.min(31,Math.max(1,TODAY))}
+function late(){return TODAY>1&&TODAY<=31&&!Object.keys(S.l).length}
 
 /* ---- the plan: what's left, spread over the running days left, a little more each week, with one longer day a week ---- */
 function longDow(){var c=S.d.filter(Boolean).length;if(c<3)return -1;if(S.d[6])return 6;if(S.d[0])return 0;return S.d.lastIndexOf(1)}
@@ -33,6 +36,7 @@ function plan(){
   var out={},from=Math.max(1,TODAY),left=S.g-done(),days=[],ld=longDow(),n;
   for(n=from;n<=31;n++)if(S.l[n]==null&&runs(n))days.push(n);
   if(left<=0||!days.length)return{m:out,left:Math.max(0,left),n:days.length};
+  if(left/(32-from)>(late()?6:10))return{m:out,left:left,n:days.length,much:true};
   var off=(dow(1)+6)%7,w=days.map(function(n){return(.9+.06*Math.floor((n-1+off)/7))*(dow(n)===ld?1.6:1)}),sum=w.reduce(function(a,b){return a+b},0);
   var u=left>=days.length*.5?.5:.1,tot=0;
   days.forEach(function(n,i){out[n]=Math.max(u,Math.round(left*w[i]/sum/u)*u);tot+=out[n]});
@@ -85,11 +89,11 @@ function course(){
 /* ---- drawing ---- */
 var sel=null,P;
 function cell(n){
-  var b=document.createElement("button"),lg=S.l[n],pl=P.m[n],past=n<TODAY,c="d";b.type="button";
-  if(lg!=null&&lg>0)c+=" did";else if(lg===0||(past&&!pl))c+=" miss";else if(!pl)c+=" rest";else if(dow(n)===longDow())c+=" long";
+  var b=document.createElement("button"),lg=S.l[n],pl=P.m[n],past=n<TODAY&&n>=day1(),before=n<TODAY&&!past,c="d";b.type="button";
+  if(lg!=null&&lg>0)c+=" did";else if(lg===0||before||(past&&!pl))c+=" miss";else if(!pl)c+=" rest";else if(dow(n)===longDow())c+=" long";
   if(n===TODAY)c+=" now";if(n===sel)c+=" sel";b.className=c;
   b.innerHTML="<small>"+n+"</small><b>"+(lg!=null?(lg>0?fmt(lg):"0"):pl?fmt(pl):past&&runs(n)?"?":"&ndash;")+"</b>";
-  b.setAttribute("aria-label","January "+n+", "+DOW[dow(n)]+": "+(lg!=null?mi(lg)+" done":pl?mi(pl)+" planned":past&&runs(n)?"nothing logged":"rest day"));
+  b.setAttribute("aria-label","January "+n+", "+DOW[dow(n)]+": "+(lg!=null?mi(lg)+" done":pl?mi(pl)+" planned":past&&runs(n)?"nothing logged":before?"before you started":"rest day"));
   b.onclick=function(){sel=sel===n?null:n;draw();if(sel)$("ed").scrollIntoView({block:"nearest",behavior:"smooth"})};return b}
 function grid(el,interactive){el.textContent="";if(!interactive)DOW.forEach(function(x){var h=document.createElement("span");h.className="h";h.textContent=x;el.appendChild(h)});for(var i=0;i<dow(1);i++)el.appendChild(document.createElement("i"));for(var n=1;n<=31;n++){if(interactive)el.appendChild(cell(n));else{var s=document.createElement("div");s.className="pd";s.innerHTML="<small>"+n+"</small><em>"+(S.l[n]!=null?fmt(S.l[n])+" done":P.m[n]?fmt(P.m[n]):"rest")+"</em>";el.appendChild(s)}}}
 function seg(id,opts,get,set){var el=$(id);el.textContent="";opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o[1];b.setAttribute("aria-pressed",String(get(o[0])));b.onclick=function(){set(o[0]);sel=null;once("plan_jan_start",id+":"+o[1]);save();draw()};el.appendChild(b)})}
@@ -99,19 +103,21 @@ function hill(f){ // the month as a climb: not a real course, just a line that f
   var X=f*W,Yy=top(f),marks=[[13.1,"13.1"],[26.2,"26.2"],[31.1,"50K"],[50,"50"],[62.1,"100K"],[100,"100"]].filter(function(m){return m[0]<S.g-4&&!(S.g>70&&m[0]===31.1)&&!(S.g>120&&W<500&&m[0]===13.1)});
   return'<svg viewBox="0 26 '+W+' '+(H-4)+'" role="img" aria-label="'+Math.round(f*100)+' percent of the way"><defs><clipPath id="cp"><rect x="0" y="-20" width="'+X+'" height="170"/></clipPath></defs><polygon points="0,'+H+" "+p.join(" ")+" "+W+","+H+'" fill="#333a26"/><polygon clip-path="url(#cp)" points="0,'+H+" "+p.join(" ")+" "+W+","+H+'" fill="#92be2b"/>'+marks.map(function(m){var x=m[0]/S.g*W;return'<line x1="'+x+'" x2="'+x+'" y1="'+top(m[0]/S.g)+'" y2="'+H+'" stroke="#12150c" stroke-width="2"/><text x="'+x+'" y="'+(H+17)+'" text-anchor="middle" font-size="14" font-weight="600" fill="#b4bda1">'+m[1]+"</text>"}).join("")+'<circle cx="'+Math.max(9,Math.min(W-9,X))+'" cy="'+Yy+'" r="9" fill="#fff"/></svg>'}
 function verdict(){
-  var need=S.g*7/31,b=S.b;if(b==null)return S.g+" miles in 31 days is about "+Math.round(need)+" miles a week. Pick your normal week above to see if that's a small step or a big jump.";
-  var t=S.g+" miles in January is about "+Math.round(need)+" a week. ",safe=b*1.2*31/7,walk=Math.ceil((S.g-safe)/5)*5;
+  var D=late()?32-TODAY:31,need=S.g*7/D,b=S.b;if(D<8)return S.g+" miles in "+D+(D>1?" days":" day")+" is a lot for almost anyone. Better: 31 days of your own, starting today.";if(b==null)return S.g+" miles in "+D+" days is about "+Math.round(need)+" miles a week. Pick your normal week above to see if that's a small step or a big jump.";
+  var t=S.g+(D<31?" miles by January 31":" miles in January")+" is about "+Math.round(need)+" a week. ",safe=b*1.2*D/7,walk=Math.ceil((S.g-safe)/5)*5;
   if(b>=need*.92)return t+"You already run about that much, so this is a month of not skipping. Keep most of it slow enough to talk.";
   if(walk<=0||need/b<=1.2)return t+"That's a small step up from your "+b+". Keep most of it slow enough to talk.";
-  if(b===0)return t+"If you don't run yet, walk it. All "+S.g+" miles count, and at 18 minutes a mile that's about "+Math.round(S.g*18/31/5)*5+" minutes a day."+(S.g>50?" Or start with 50.":"");
+  if(b===0)return t+"If you don't run yet, walk it. All "+S.g+" miles count, and at 18 minutes a mile that's about "+Math.round(S.g*18/D/5)*5+" minutes a day."+(S.g>50?" Or start with 50.":"");
   return t+"That's a big jump from "+b+" a week. Run about "+Math.max(5,S.g-walk)+" of the miles and walk the other "+Math.min(S.g-5,walk)+(S.g>50?", or go for 50 this time.":".")}
 function status(){
   var d=done(),any=Object.keys(S.l).length;
   if(d>=S.g){var day=0,sum=0;while(day<31&&Math.round(sum*10)/10<S.g)sum+=S.l[++day]||0;return["That's "+S.g+". You did it.",mi(d)+" in January. You got to "+S.g+" on "+DOW[dow(day)]+", January "+day+"."]}
-  if(TODAY>31)return["January is over",any?"You covered "+mi(d)+" of "+S.g+". That still counts.":"Nothing was logged this time. The page starts again next year."];
+  if(TODAY>31)return["January is over",any?"You covered "+mi(d)+" of "+S.g+". That still counts.":"You can still do 100 miles in the next 31 days. Print the 100 boxes further down and start today."];
   if(TODAY<1)return[S.g+" miles, "+P.n+" running days",(TODAY===0?"Starts tomorrow. ":"Starts in "+(1-TODAY)+" days. ")+"First: "+first()+"."];
   if(!P.n)return[fmt(d)+" of "+S.g+" miles","No running days are left. Tap a rest day below to turn it into a running day."];
-  var avg=P.left/P.n,due=S.g*(TODAY-(S.l[TODAY]==null?1:0))/31,x=d-due;
+  if(P.much)return[any?fmt(d)+" of "+S.g+" miles":"January ends in "+(32-TODAY)+(TODAY<31?" days":" day"),(any?mi(P.left)+" by January 31 is too much. "+(S.g>50?"Lower the goal below, or":"You can"):S.g>50&&TODAY<24?"That's too short for "+S.g+". Pick 50 below, or":"That's too short. Better:")+" print the 100 boxes further down and make the next 31 days yours."];
+  var avg=P.left/P.n,f1=day1(),due=S.g*(TODAY-f1+(S.l[TODAY]==null?0:1))/(32-f1),x=d-due;
+  if(late())return[S.g+" miles, starting today","About "+fmt(avg)+" on each of your "+P.n+" running days. Tap today to log it. Ran earlier this month? Tap those days too."+(avg>9&&(S.b||0)<30?" That's a lot per day: walk some of it.":"")];
   return[fmt(d)+" of "+S.g+" miles",mi(P.left)+" to go over "+P.n+" running day"+(P.n>1?"s":"")+": about "+fmt(avg)+" each. "+(!any?"Tap a day to log it.":x>=2?"You're "+mi(x)+" ahead of an even pace.":x<=-2?"You're "+mi(-x)+" behind an even pace.":"You're right on pace.")+(avg>9&&(S.b||0)<30?" That's a lot per day. Walk some of it, or lower the goal. Nobody is checking.":"")]}
 function first(){for(var n=1;n<=31;n++)if(P.m[n])return DOW[dow(n)]+", Jan "+n+" ("+fmt(P.m[n])+" mi)";return"up to you"}
 function draw(){
@@ -178,6 +184,8 @@ function copy(t,okmsg){var m=$("lmsg"),f=function(){window.prompt("Copy this lin
 function nextPlan(){var s=new Date(Date.UTC(Y,1,1)),t=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));if(t>s)s=t;s.setUTCDate(s.getUTCDate()+(8-(s.getUTCDay()||7))%7);var r=new Date(s.getTime()+82*864e5);return{s:s,r:r,iso:r.toISOString().slice(0,10)}}
 var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){$("hill").innerHTML=hill(Math.min(1,done()/S.g));course()},150)});
 var had=load();
+if(!had&&TODAY>13&&TODAY<=31)S.g=50; // 100 miles in under 18 days is 5.6 or more a day
+if(late()){var LD=document.querySelector(".tool .hero .lead"),D0=32-TODAY;if(LD)LD.textContent=TODAY>23?"100 miles in 31 days is 3.2 a day. Any 31 days will do, and walking counts.":"Starting January "+TODAY+"? "+S.g+" miles by January 31 is "+fmt(S.g/D0)+" a day"+(S.g===50?" (100 would be "+fmt(100/D0)+")":"")+". Walking counts."}
 if(!had){var F=Math.max(1,TODAY);if(F<=31&&!runs(F))S.o[F]=1} // a fresh visitor starts today, or on January 1: never open on a rest day
 var N=nextPlan(),L=function(d){return d.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"})};
 $("p2a").textContent=L(N.s);$("p2b").textContent=L(N.r);$("p2l").href="/races/50k-training-plan/?race="+N.iso+"&base=20";

@@ -69,3 +69,11 @@ test("picking a marathon sets the ground to flat road until the runner picks a g
   await p.fill("#ft-time", "4:30"); await p.click("#ft-go"); let t = await p.innerText("#ft-res"); assert.match(t, /32:30/); assert.match(t, /Only a good day makes it/);
   await p.selectOption("#ft-dist", "50"); assert.equal(await ground(), "rolling"); await p.selectOption("#ft-hill", "mountain"); await p.selectOption("#ft-dist", "26.2"); assert.equal(await ground(), "mountain");
   await f.done(); });
+test("someone who starts late in January gets a plan from today, not question marks and a debt", async () => {
+  const cal = (p) => p.evaluate(() => [...document.querySelectorAll("#cal .d b")].map((e) => e.textContent));
+  let f = await phone("2027-01-05T10:00:00-06:00"), p = await f.tab(JAN); assert.equal(await p.innerText("#st"), "100 miles, starting today"); assert.ok(!(await cal(p)).includes("?")); assert.match(await p.innerText(".tool .hero .lead"), /^Starting January 5\? 100 miles by January 31 is 3\.7 a day/);
+  await log(p, 5, "4"); assert.match(await p.innerText("#su"), /right on pace/); assert.ok(!(await cal(p)).includes("?")); await p.clock.setFixedTime(new Date("2027-01-08T10:00:00-06:00")); await p.goto(`${JAN}?again=1`); assert.deepEqual((await cal(p)).slice(3, 7), ["–", "4", "?", "?"]); await f.done();
+  f = await phone("2027-01-20T10:00:00-06:00"); p = await f.tab(JAN); assert.equal(await p.innerText("#st"), "50 miles, starting today"); await p.locator("#goal button", { hasText: "100 mi" }).click(); assert.match(await p.innerText("#su"), /too short for 100\. Pick 50 below/); await f.done();
+  f = await phone("2027-01-29T10:00:00-06:00"); p = await f.tab(JAN); assert.equal(await p.innerText("#st"), "January ends in 3 days"); assert.ok(!(await cal(p)).some((x) => +x > 0)); await f.done(); });
+test("a first run added on January 12 is on the 1,000 miles plan, not behind it", async () => {
+  const f = await phone("2027-01-12T10:00:00-06:00"), p = await f.tab(`${HOST}/races/1000-miles-in-a-year/`); await p.fill("#mi", "5"); await p.click("#logf button[type=submit]"); assert.match(await p.innerText("#su"), /on plan/); await p.reload(); assert.match(await p.innerText("#su"), /on plan/); await f.done(); });
