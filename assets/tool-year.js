@@ -111,6 +111,7 @@ function top(){
   if(!h||!l)return;if(!FIRST)FIRST=[$("pdf1").textContent,$("pdfs").textContent];
   h.textContent="Run "+big(S.g)+" "+u+" in "+Y;l.textContent="That's "+fmt(w)+" "+u+" a week, or "+(Math.round(S.g/N*100)/100)+" a day.";
   $("pdf1").textContent=S.g===1000&&!k?FIRST[0]:"Just a chart? Print "+big(S.g)+" "+u+(ready?" (PDF)":"");$("pdf1").href=ready?f+".pdf":"#printable";
+  ["wall1","wall2"].forEach(function(x,i){if(x=$(x))x.style.display=S.g===1000&&!k?i?"flex":"inline-block":"none"});
   $("pdft").textContent="Printable "+(ready?g:"1,000-mile")+" tracker";
   if(!ready)f="/races/assets/2027-1000-mile-chart";$("pdf2").href=$("pdf3").href=f+".pdf";
   var n=ready?S.g:1000,q=ready&&k?"km":"miles",per=n<=600?5:n<=1000?10:20,c=Math.ceil(n/per);$("pdfs").textContent=n===1000&&q==="miles"?FIRST[1]:"One page for the fridge: "+c+" boxes to color in, one for every "+per+" "+q+", and a line for each week of 2027.";

@@ -121,12 +121,18 @@ function status(){
   if(late())return[S.g+" miles, starting today","About "+fmt(avg)+" on each of your "+P.n+" running days. Tap today to log it. Ran earlier this month? Tap those days too."+(avg>9&&(S.b||0)<30?" That's a lot per day: walk some of it.":"")];
   return[fmt(d)+" of "+S.g+" miles",mi(P.left)+" to go over "+P.n+" running day"+(P.n>1?"s":"")+": about "+fmt(avg)+" each. "+(!any?"Tap a day to log it.":x>=2?"You're "+mi(x)+" ahead of an even pace.":x<=-2?"You're "+mi(-x)+" behind an even pace.":"You're right on pace.")+(avg>9&&(S.b||0)<30?" That's a lot per day. Walk some of it, or lower the goal. Nobody is checking.":"")]}
 function first(){for(var n=1;n<=31;n++)if(P.m[n])return DOW[dow(n)]+", Jan "+n+" ("+fmt(P.m[n])+" mi)";return"up to you"}
+/* The First 100 Tee: a line below the log; once 100 miles are logged it moves right under "You did it". A goal under 100 miles hides it. */
+function prize(d){var b=$("prize"),yes=d>=100;if(!b)return;b.style.display=yes||S.g>=100?"flex":"none";
+  $("prh").textContent=yes?"100 miles. Now you can wear them.":"At 100 miles there's a shirt";
+  $("prp").textContent=yes?"The First 100 Tee is open to you now. One mark on the back for every mile you just did, from $42.":"The First 100 Tee is only for runners with 100 miles behind them. One mark on the back for every mile, from $42.";
+  if(yes&&b.parentNode===$("prizew")){$("su").insertAdjacentElement("afterend",b);b.style.margin="14px 0"}
+  if(!yes&&b.parentNode!==$("prizew")){$("prizew").appendChild(b);b.style.margin="0"}}
 function draw(){
   P=plan();var st=status(),d=done();
   seg("goal",[[50,"50 mi"],[62,"100K"],[100,"100 mi"],[150,"150 mi"]],function(v){return S.g===v},function(v){S.g=v});
   seg("wk",[[0,"0"],[5,"5"],[10,"10"],[15,"15"],[20,"20"],[25,"25"],[30,"30+"]],function(v){return S.b===v},function(v){S.b=v});
   seg("dy",[[0,"Sun"],[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"]],function(v){return!!S.d[v]},function(v){var c=S.d.filter(Boolean).length;if(S.d[v]&&c===1)return;S.d[v]=S.d[v]?0:1;for(var n in S.o)if(dow(+n)===v)delete S.o[n]});
-  $("verdict").textContent=verdict();$("st").textContent=st[0];$("su").textContent=st[1];$("hill").innerHTML=hill(Math.min(1,d/S.g));
+  $("verdict").textContent=verdict();$("st").textContent=st[0];$("su").textContent=st[1];$("hill").innerHTML=hill(Math.min(1,d/S.g));prize(d);
   grid($("cal"),true);editor();grid($("pcal"),false);course();$("ptitle").textContent=S.g+" miles in January "+Y;
   $("share").textContent=d>0?"Share my progress":"Share that I'm in";calbox();
 }
