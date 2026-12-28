@@ -38,7 +38,7 @@ Fifteen slow minutes usually costs far less than hours of running on empty.
 
 **Vomiting.** Some runners feel better afterward. If it happens once and you feel clear-headed, rinse your mouth, walk for 10 minutes, then begin again with sips of water, followed by small sips of something with calories. Rebuild slowly over the next half hour. If it keeps happening, stop at the aid station and see medical staff.
 
-> What goes wrong with the gels you use now? We are working on our own, and it is not for sale yet. [Tell us what to get right](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=fix-nausea-and-stomach-problems-in-an-ultra).
+What goes wrong with the gels you use now? We are working on our own, and it is not for sale yet. [Tell us what to get right](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=fix-nausea-and-stomach-problems-in-an-ultra).
 
 ## Things that help
 

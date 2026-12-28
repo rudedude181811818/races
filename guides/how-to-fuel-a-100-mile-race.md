@@ -88,7 +88,7 @@ This is one way to hit about 60 g of carbohydrate, 250 kcal, and 400 mg of sodiu
 
 Check your own labels, because products vary a lot.
 
-> What could you still eat at mile 80? We are working on our own gel, thin, salty and not very sweet. It is not for sale yet, and runners are picking the first flavor. [Pick one or suggest your own](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=how-to-fuel-a-100-mile-race).
+What could you still eat at mile 80? We are working on our own gel, thin, salty and not very sweet. It is not for sale yet, and runners are picking the first flavor. [Pick one or suggest your own](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=how-to-fuel-a-100-mile-race).
 
 ## What not to do
 

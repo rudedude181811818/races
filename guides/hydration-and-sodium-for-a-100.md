@@ -101,7 +101,7 @@ If you take one of these drugs for a medical condition, talk to your doctor befo
 4. Check in with yourself every few hours: am I thirsty, am I bloated, are my hands puffy?
 5. Tell your crew the warning signs and ask them to watch you after dark.
 
-> We are working on our own gel, with about 300 mg of sodium planned. It is not for sale yet. [Help pick the first flavor](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=hydration-and-sodium-for-a-100).
+We are working on our own gel, with about 300 mg of sodium planned. It is not for sale yet. [Help pick the first flavor](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=hydration-and-sodium-for-a-100).
 
 ## The bottom line
 
