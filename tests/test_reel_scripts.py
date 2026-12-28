@@ -18,7 +18,7 @@ class Checker(unittest.TestCase):
 
     def test_every_script_in_the_repo_is_good(self):
         for f in script.SCRIPTS.glob("*.json"):
-            self.assertEqual(script.problems_in(script.load(f.stem), DAY), [], f.stem)
+            self.assertEqual(script.problems_in(script.load(f.stem), datetime.date.today()), [], f.stem)
 
     def test_facts(self):
         self.refuse(lambda s: s["facts"][0].update(source=""), "https source")
