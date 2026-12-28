@@ -106,5 +106,72 @@
   "q": "WOULD YOU TRY IT?",
   "sub": "2 hours 40 minutes left for every stop.",
   "hop": false
+ },
+ "gels": {
+  "sc": [
+   [
+    0,
+    "FOOD FOR 100 MILES:",
+    "$312?",
+    "One box is one energy gel.",
+    0
+   ],
+   [
+    2.7,
+    "EVERY HOUR:",
+    "2 GELS",
+    "Say you eat two an hour.",
+    2
+   ],
+   [
+    5.7,
+    "AFTER 10 HOURS:",
+    "20 GELS",
+    "A third of the way there.",
+    20
+   ],
+   [
+    8.6,
+    "AFTER 24 HOURS:",
+    "48 GELS",
+    "Breakfast, lunch, dinner, midnight.",
+    48
+   ],
+   [
+    11.2,
+    "30 HOURS:",
+    "60 GELS",
+    "",
+    60
+   ],
+   [
+    14.9,
+    "SAME 60 GELS:",
+    "$96 OR $312",
+    "",
+    60
+   ]
+  ],
+  "marks": [
+   2,
+   20,
+   48
+  ],
+  "cream": 0,
+  "n": 60,
+  "unit": "Gel ",
+  "pay": [
+   [
+    "$1.60 a gel",
+    1.6
+   ],
+   [
+    "$5.20 a gel",
+    5.2
+   ]
+  ],
+  "q": "WHAT CAN YOU EAT AT MILE 80?",
+  "sub": "A sum, not eating advice.",
+  "hop": false
  }
 }

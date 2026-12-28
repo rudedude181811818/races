@@ -1,6 +1,6 @@
-# python3 sound.py  -> a.wav. Our own soundtrack (footsteps, kick, plucks), made from nothing, so there is no licence to care about.
+# python3 sound.py [film]  -> a.wav. Our own soundtrack (footsteps, kick, plucks), made from nothing, so there is no licence to care about.
 # Timed to the fixed scene times in films.json: 0, 2.7, 5.7, 8.6, 11.2, 14.9, end 19.2.
-import subprocess, wave
+import json, subprocess, sys, wave
 import numpy as np
 SR, D = 44100, 19.2
 N = int(D * SR)
@@ -29,8 +29,9 @@ while t < 14.7:                                     # footsteps that grow
     c = [c for a, c in chords if a <= t][-1]
     if t > 2.7: add(t, pluck(hz(c[1 + [0, 2, 1, 3, 2, 1, 3, 2][i % 8] % 3] + 12)), .12 * g, .3 * np.sin(i))
     t += beat; i += 1
-for n in range(31, 100):                            # one tick per box in the last stretch
-    add(((n - 31) / 69) ** (1 / 1.7) * 2.7 + 11.45, pluck(hz([72, 74, 76, 79, 81][n % 5] + (12 if n > 65 else 0)), .25), .05, .4 * np.sin(n))
+sc = json.load(open('films.json'))[sys.argv[1] if len(sys.argv) > 1 else 'zero']['sc']; lo, hi = int(sc[3][4]), int(sc[4][4])
+for n in range(lo, hi):                            # one tick per box in the last stretch
+    add(((n - lo) / (hi - lo)) ** (1 / 1.7) * 2.7 + 11.45, pluck(hz([72, 74, 76, 79, 81][n % 5] + (12 if n - lo > (hi - lo) / 2 else 0)), .25), .05, .4 * np.sin(n))
 add(14.9, kick())
 for n in [48, 60, 64, 67, 72, 76]: add(14.9, pluck(hz(n), 3), .14)
 for a, n in [(16.1, 79), (16.5, 84)]: add(a, pluck(hz(n), 2), .08)
