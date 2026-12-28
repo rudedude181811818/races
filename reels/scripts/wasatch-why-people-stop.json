@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "course": "wasatch-100",
+ "format": "race story",
+ "use_by": "2027-09-01",
+ "facts": [
+  {
+   "claim": "Two 100-mile trail races in 2009: 500 of 701 entrants answered a questionnaire after the race. The main reason non-finishers gave for dropping out was nausea and/or vomiting, 23.0% (23 percent) of them. Hoffman and Fogard, Int J Sports Physiol Perform 2011. Wasatch was not one of the two races",
+   "source": "https://lida.sport-iat.de/ta/Record/4025226?lng=de",
+   "second": "https://www.outsideonline.com/health/running/racing/race-fuel/over-half-of-ultrarunners-get-nauseous-during-races-heres-why",
+   "read": "2026-12-28"
+  },
+  {
+   "claim": "18 endurance runners. The group that took 90 g of carbohydrate an hour on a 1-hour run every day for 2 weeks had fewer stomach and gut symptoms afterwards, the placebo group did not. Costa and others, 2017",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/28508559/",
+   "read": "2026-12-28"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "climb",
+   "say": "The top reason people drop out of a hundred mile race? It is not their legs.",
+   "from": "Brighton",
+   "to": "Point Supreme",
+   "yaw": [215, 180],
+   "hour": [6.0, 7.0],
+   "dist": [7800, 6000],
+   "lines": [["Why people QUIT", 124], ["a 100-mile race:", 118], ["NOT the legs", 140, 1]]
+  },
+  {
+   "type": "stat",
+   "say": "It is the stomach. In one study, twenty-three percent of those who stopped blamed nausea or vomiting.",
+   "number": 23,
+   "size": 300,
+   "from": "Desolation Lake",
+   "to": "Scotts",
+   "yaw": [300, 270],
+   "hour": [16.6, 17.6],
+   "lines": [["% of dropouts:", 100], ["nausea or vomiting", 90]]
+  },
+  {
+   "type": "peak",
+   "say": "In another, runners ate on a run every day for two weeks. It helped.",
+   "at": "Point Supreme",
+   "label": "The high ridge",
+   "yaw": [200, 250],
+   "hour": [17.4, 18.4],
+   "lines": [["2 weeks of eating", 108], ["on the run HELPED", 118, 1]]
+  },
+  {
+   "type": "finish",
+   "say": "So before your second try, train your stomach too.",
+   "label": "Soldier Hollow",
+   "yaw": [222, 246],
+   "hour": [6.2, 7.3],
+   "lines": [["Second try?", 130], ["Practice EATING", 134, 1]]
+  },
+  {
+   "type": "end",
+   "say": "What stopped you?",
+   "hold": 0.4,
+   "lines": [["What stopped", 130], ["YOU?", 170, 1]]
+  }
+ ],
+ "end_card": true,
+ "fine_print": "Not affiliated. Course: Wasatch. Study: 2 other 100s, 2009.",
+ "post": {
+  "hook": "Why people QUIT a 100-mile race: NOT the legs.",
+  "caption": "Why people QUIT a 100-mile race: NOT the legs. If you ever had to stop, what was it?\n\nThe top answer was the stomach\nRunners at two 100-mile trail races were asked in 2009. Of those who dropped out, 23% said nausea or vomiting, more than any other reason\nIn a 2017 study, runners who took carbs on a run every day for 2 weeks had less stomach trouble afterwards\n\nGoing back for a second try? Practice eating on your long runs, not only running.\n\nTraining for your own race? Search 100 Mile Coach on the App Store.\n\nThe course shown is the Wasatch Front 100 in Utah, which was not in the study. We're not affiliated with any race. Studies: Hoffman and Fogard 2011, Costa and others 2017. General information, not medical advice.\n\n#ultrarunning #trailrunning #running",
+  "first_comment": "If you ever had to stop, what was it?",
+  "cta": "app"
+ }
+}
