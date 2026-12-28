@@ -35,6 +35,17 @@ test("the five retitled pages (test 434) name what runners look for, only while 
   assert.match(t("wasatch-100", crew), /Race Guide/, "no lottery, no lottery title"); assert.match(t("wasatch-100", [], { type: "lottery" }), /Race Guide/, "no cutoffs, no cutoff title");
   for (const s of ["gorge-waterfalls-100k", "zion-100"]) assert.match(t(s, none), /Race Guide/, "'no crew' is not a crew point");
 });
+test("a race without aid stations never gets them in its title; the three titles of job 1403 follow the race's data", () => {
+  const rows = [{ name: "Creek (crew)", mile: 15, cutoff: "Sat 11:00 AM" }, { name: "Finish", mile: 100, cutoff: "36 h limit" }];
+  const t = (slug, facts = {}, o = {}, a = rows) => { const r = race(`${slug} Race Guide`, { slug, ...o }); Object.assign(r.facts, facts); return guideTitle(r, slug, a); };
+  const none = { aid_list_note: "KEYS100 has no aid stations, so these are timing points." };
+  assert.equal(t("keys-100", none), "Keys 100 2027: Crew Rules, Cutoffs, No Aid Stations");
+  assert.doesNotMatch(t("other-100", none), /Aid Stations/); assert.match(t("other-100", { aid_list_note: "The list is not complete yet." }), /Aid Stations/);
+  assert.equal(t("midstate-massive-ultra-trail-100-mile"), "Midstate Massive 100 2027: Cutoffs, Aid Stations, Crew");
+  assert.equal(t("georgia-death-race", { gear: { required: ["Headlamp"] } }), "Georgia Death Race 2027: Cutoffs, Crew Rules, Required Gear");
+  assert.match(t("georgia-death-race"), /Race Guide/, "no gear list, no gear title"); assert.match(t("keys-100"), /Race Guide/);
+  for (const s of ["keys-100", "midstate-massive-ultra-trail-100-mile", "georgia-death-race"]) assert.doesNotMatch(t(s, { ...none, gear: {} }, { edition_date: "2026-08-20" }), /20\d\d/, s);
+});
 test("long titles lose list items, long descriptions end on a real word", () => {
   assert.equal(fitTitle("Leadville 100 Crew Sheet: Crew Stops, Shuttles, Cutoffs and Pacer Rules"), "Leadville 100 Crew Sheet: Crew Stops, Shuttles, Cutoffs");
   assert.equal(fitTitle("Running Ultras in the Cold: How to Stay Warm, Fed, and Moving"), "Running Ultras in the Cold: How to Stay Warm, Fed", "no comma left behind");
