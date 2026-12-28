@@ -5,7 +5,7 @@
 var P = window.MSPrint, API = "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/ms-print", KEEP = "ms-course-print", MARK = "Made free at 100milesupply.com/print";
 var TEST = /utm_source=aimax_check|[?&]test=1/.test(location.search) || /AIMaxSiteCheck/.test(navigator.userAgent);
 var $ = function (id) { return document.getElementById(id); }, FIELDS = ["title", "place", "date", "dist", "time", "climb", "dark", "line"], d = P.sample(), mine = false, paid = false, token = (/[?&]o=([0-9a-f-]{36})/.exec(location.search) || [])[1];
-function ev(l) { try { if (window.axEv) window.axEv("tool", (TEST ? "test:" : "") + "print:" + l); } catch (_) {} }
+function ev(l) { try { if (window.axEv) window.axEv("plan_print_" + l, TEST ? "test" : d.s); } catch (_) {} }
 function say(id, text, bad) { var m = $(id); m.textContent = text || ""; m.hidden = !text; m.className = "msg" + (text ? bad ? " err" : " ok" : ""); }
 function keep() { if (mine && !paid) try { localStorage.setItem(KEEP, JSON.stringify(d)); } catch (_) {} }
 function show() {
@@ -19,11 +19,11 @@ function fill() { FIELDS.forEach(function (f) { $("f-" + f).value = d.t[f] || ""
 function start(x) { d = x; mine = true; fill(); show(); keep(); }
 
 function pick(files) {
-  if (!files || !files.length) return; files = [].slice.call(files); say("fmsg", "Reading your run\u2026"); ev("file");
+  if (!files || !files.length) return; files = [].slice.call(files); say("fmsg", "Reading your run\u2026"); 
   new Promise(function (ok) { setTimeout(ok, 30); }).then(function () { return Promise.all(files.map(P.open)); }).then(function (l) {
-    var x = P.design(P.join(l), d.u); if (mine) { ["title", "place", "line"].forEach(function (f) { if (d.t[f]) x.t[f] = d.t[f]; }); x.s = d.s; } start(x); ev("drawn");
+    var x = P.design(P.join(l), d.u); if (mine) { ["title", "place", "line"].forEach(function (f) { if (d.t[f]) x.t[f] = d.t[f]; }); x.s = d.s; } start(x); ev("start");
     say("fmsg", x.h.length ? x.n.length ? "Here it is. Check the words below." : "Here it is. You finished in daylight, so there is no night on it." : "Here it is. This file has no times in it, so there are no hours and no night. Type your finish time below."); $("pic").scrollIntoView({ block: "start", behavior: "smooth" });
-  }).catch(function (e) { ev("nofile"); say("fmsg", /[.]$/.test(e.message || "") ? e.message : "We couldn't read that file. Please try the GPX or FIT file of your run.", true); });
+  }).catch(function (e) { ev("fail"); say("fmsg", /[.]$/.test(e.message || "") ? e.message : "We couldn't read that file. Please try the GPX or FIT file of your run.", true); });
 }
 function name() { return (d.t.title || "my race").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "my-race"; }
 function save(blob, file, id) {
@@ -33,7 +33,7 @@ function save(blob, file, id) {
   link();
   function link() { var a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); say(id, "Saved as " + file + "."); }
 }
-function picture() { var c = document.createElement("canvas"); c.width = 1080; c.height = 1440; P.paint(c.getContext("2d"), P.draw(d, MARK), 1080 / P.W); ev("picture"); c.toBlob(function (b) { if (b) save(b, name() + ".png", paid ? "dmsg" : "bmsg"); else say(paid ? "dmsg" : "bmsg", "Your browser couldn't make the picture. A screenshot of the preview works too.", true); }, "image/png"); }
+function picture() { var c = document.createElement("canvas"); c.width = 1080; c.height = 1440; P.paint(c.getContext("2d"), P.draw(d, MARK), 1080 / P.W); ev("share"); c.toBlob(function (b) { if (b) save(b, name() + ".png", paid ? "dmsg" : "bmsg"); else say(paid ? "dmsg" : "bmsg", "Your browser couldn't make the picture. A screenshot of the preview works too.", true); }, "image/png"); }
 
 function buy() {
   if (P.missing(FIELDS.map(function (f) { return d.t[f]; }).join(" ")).length) return $("lmsg").scrollIntoView({ block: "center" });
@@ -46,7 +46,7 @@ function buy() {
 function order(n) {
   $("pickbox").hidden = true; if (!n) say("omsg", "Checking your payment\u2026");
   fetch(API + "?route=order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token: token }) }).then(function (r) { return r.json(); }).then(function (r) {
-    if (r.status === "paid") { paid = true; d = r.design; try { localStorage.removeItem(KEEP); } catch (_) {} say("omsg", ""); fill(); show(); if (/[?&]new=1/.test(location.search)) ev("paid"); return; }
+    if (r.status === "paid") { paid = true; d = r.design; try { localStorage.removeItem(KEEP); } catch (_) {} say("omsg", ""); fill(); show(); return; }
     if (r.status === "refunded") return say("omsg", "This order was refunded, so its print file is closed.", true);
     if (r.status === "missing") return say("omsg", "We can't find that order. Please use the link in your email, or write to us on the help page.", true);
     if (n < 15) return setTimeout(function () { order(n + 1); }, 4000);
@@ -60,7 +60,7 @@ FIELDS.forEach(function (f) { $("f-" + f).addEventListener("input", function () 
 $("f-units").addEventListener("change", function () { d.u = this.value; if (d.raw) { d.t.dist = P.lengthText(d.raw.m, d.u); if (d.p.length) d.t.climb = P.climbText(d.raw.up, d.u); fill(); } show(); keep(); });
 document.querySelectorAll("[data-style]").forEach(function (b) { b.addEventListener("click", function () { d.s = b.dataset.style; show(); keep(); }); });
 $("share").addEventListener("click", picture); $("share2").addEventListener("click", picture); $("buy").addEventListener("click", buy);
-$("get").addEventListener("click", function () { ev("pdf"); save(new Blob([P.pdf(P.draw(d))], { type: "application/pdf" }), name() + "-18x24.pdf", "dmsg"); });
+$("get").addEventListener("click", function () { ev("get"); save(new Blob([P.pdf(P.draw(d))], { type: "application/pdf" }), name() + "-18x24.pdf", "dmsg"); });
 var w = innerWidth; addEventListener("resize", function () { if (innerWidth !== w) { w = innerWidth; show(); } }); addEventListener("pageshow", function () { $("buy").disabled = false; });
 if (!token) try { var old = JSON.parse(localStorage.getItem(KEEP) || "null"); if (old && old.v === 1 && old.r.length > 3) start(old); } catch (_) {}
 show(); if (token) order(0);
