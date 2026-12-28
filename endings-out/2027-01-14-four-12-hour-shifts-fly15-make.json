@@ -1,0 +1,51 @@
+{
+"card_from": 856,
+"full_from": 862,
+"ramp": [
+0.01,
+0.01,
+0.01,
+0.14,
+0.28,
+0.43,
+0.57,
+0.71,
+0.86,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.999,
+"sound": {
+"cut": 28.6,
+"same_music": 0.997,
+"shift": 0,
+"gain": 0.84,
+"peak": 0.84,
+"line_ends": 33.09,
+"D": 36.05
+},
+"heard": [
+[
+22.7,
+25.0,
+" And shift four, another night."
+],
+[
+25.0,
+28.6,
+" The average finisher clocks out after about 40 hours."
+],
+[
+28.7,
+30.1,
+" Work shifts yourself."
+],
+[
+30.1,
+33.3,
+" Then you already know tired, so what shifts do you work?"
+]
+],
+"qc": "ok  endings-out/2027-01-14-four-12-hour-shifts-fly15-app.mp4 {\"lufs\": -15.6, \"peak_db\": -1.5, \"end_db\": -180, \"last_word_s\": null}\n"
+}

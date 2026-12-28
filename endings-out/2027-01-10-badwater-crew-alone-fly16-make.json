@@ -1,0 +1,70 @@
+{
+"card_from": 957,
+"full_from": 982,
+"ramp": [
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.04,
+0.14,
+0.28,
+0.43,
+0.57,
+0.72,
+0.86,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.997,
+"sound": {
+"cut": 32.68,
+"same_music": 0.997,
+"shift": 0,
+"gain": 0.84,
+"peak": 0.844,
+"line_ends": 35.46,
+"D": 38.85
+},
+"heard": [
+[
+26.9,
+28.9,
+" Oh, and you pack eight toilet bags."
+],
+[
+28.9,
+30.2,
+" It's in the rules."
+],
+[
+30.2,
+32.7,
+" And no dog poop bags don't count."
+],
+[
+32.7,
+35.4,
+" So who's in your crew and who gets to drive?"
+]
+],
+"qc": "ok  endings-out/2027-01-10-badwater-crew-alone-fly16-app.mp4 {\"lufs\": -15.4, \"peak_db\": -1.5, \"end_db\": -180, \"last_word_s\": null}\n"
+}
