@@ -119,7 +119,12 @@ $("rdate").onchange=function(){var t=Date.parse(this.value+"T00:00:00Z");if(!isF
 $("pr").onclick=function(){ev("plan_first_print","weeks");window.print()};$("cal2").onclick=$("gcal").onclick=calTap;
 if(DROID){$("appios").hidden=true;$("appdroid").hidden=false}
 $("mylink").onclick=function(){var t=myLink(),m=$("lmsg"),f=function(){window.prompt("Copy this link:",t)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){m.textContent="Copied. Send it to yourself, and open it on any phone or computer.";m.hidden=false},f);else f()};
-var had=load();draw();if(had)$("back").hidden=false;
+var had=load();draw();if(had)$("back").hidden=false;front();
+/* Somebody who comes back while the plan runs (or starts within 3 days) sees this week and its ticks first; the questions follow below. */
+function front(){
+  var me=$("plan"),set=$("from").closest("section"),h=document.querySelector(".tool .hero"),x;if(!had||!me||!set||me.hidden||start()>TODAY+3*DAY)return;
+  set.parentNode.insertBefore(me,set);me.style.paddingTop="12px";x=me.querySelector(".wnav");if(x){$("rep").parentNode.insertBefore(x,$("rep"));x.style.marginTop="14px"}if(h){h.style.paddingBottom="0";x=h.querySelector(".lead");if(x)x.style.display="none";x=h.querySelector("h1");if(x)x.textContent="Couch to half marathon"}
+  ev("plan_first_back",Object.keys(S.k).length?"ticks":"plan")}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&!q.get("today")&&new Date().toDateString()!==now.toDateString())location.reload()});
 window.FIRST={get S(){return S},set S(v){S=v},W:W,seq:seq,sessions:sessions,start:start,fits:fits,need:need,pack:pack,unpack:unpack,draw:draw,verdict:verdict,icsUrl:icsUrl,iso:iso,longOf:longOf};
 })();

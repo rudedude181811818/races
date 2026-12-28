@@ -115,6 +115,13 @@ function top(){
   if(!ready)f="/races/assets/2027-1000-mile-chart";$("pdf2").href=$("pdf3").href=f+".pdf";
   var n=ready?S.g:1000,q=ready&&k?"km":"miles",per=n<=600?5:n<=1000?10:20,c=Math.ceil(n/per);$("pdfs").textContent=n===1000&&q==="miles"?FIRST[1]:"One page for the fridge: "+c+" boxes to color in, one for every "+per+" "+q+", and a line for each week of 2027.";
   if(i&&i.getAttribute("src")!==f+".webp"){i.src=f+".webp";i.alt="Printable "+big(n)+" "+q+" in 2027 chart: "+c+" boxes to color in, one for every "+per+" "+q+", and a line to write down each week"}}
+/* Somebody who comes back, or scans the code on a printed chart, sees the total and the box to log first; the goal and the rest follow below. */
+function front(){
+  if(!(had||PAPER)||TODAY<1||TODAY>N)return;
+  var log=$("log"),me=log&&log.closest("section"),goal=$("goal").closest("section"),hero=$("h1y")&&$("h1y").closest("section"),x;if(!me||!goal||!hero)return;
+  goal.parentNode.insertBefore(me,goal);$("bars").parentNode.insertBefore(log,$("bars"));
+  me.style.paddingTop="12px";hero.style.paddingBottom="0";x=hero.querySelector(".lead");if(x)x.style.display="none";x=$("pdf1");if(x)x.parentNode.style.display="none";
+  ev("plan_year_back",PAPER?"paper":days().length?"logged":"plan")}
 var mode="add";
 function logbox(){
   var can=TODAY>=1&&TODAY<=N;$("log").hidden=!can;$("nolog").hidden=TODAY>=1;$("nolog").textContent="Logging opens on January 1. Until then, put the weeks in your calendar so you find the way back.";if(!can)return;
@@ -166,11 +173,13 @@ function share(){
   (document.fonts&&document.fonts.load?document.fonts.load('700 100px "Barlow Condensed"').catch(function(){}):Promise.resolve()).then(function(){card().toBlob(function(b){var f=null;try{f=new File([b],"my-year-in-miles.png",{type:"image/png"})}catch(_){}
     if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:t+" "+url}).catch(function(){});else{var i=$("pic");i.src=URL.createObjectURL(b);i.alt=t;$("picbox").hidden=false;$("pdl").href=i.src;$("picbox").scrollIntoView({behavior:"smooth",block:"nearest"})}},"image/png")})}
 
-var had=load(),rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){$("bars").innerHTML=bars(months())},150)});
+var had=load(),PAPER=q.get("utm_source")==="chart"&&q.get("utm_medium")==="qr",rz;
+if(PAPER&&!had){var pg=Math.round(+q.get("g"));if(pg>=50&&pg<=9999)S.g=pg;if(q.get("u")==="km")S.u="km"}
+window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){$("bars").innerHTML=bars(months())},150)});
 $("share").onclick=share;$("pw").onclick=pr(false);$("pb").onclick=pr(true);$("cal2").onclick=$("gcal").onclick=calTap;
 if(DROID){$("appios").hidden=true;$("appdroid").hidden=false}
 $("mylink").onclick=function(){var t=myLink(),m=$("lmsg"),f=function(){window.prompt("Copy this link:",t)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say(m,"Copied. Send it to yourself, and open it on any phone or computer.",true)},f);else f()};
-draw();if(had)$("back").hidden=false;
+if(PAPER&&!days().length)mode="set";draw();if(had)$("back").hidden=false;front();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)sync()});window.addEventListener("pageshow",function(e){if(e.persisted)sync()});window.addEventListener("storage",function(e){if(e.key===key(Y))sync()});
 window.YEAR={get S(){return S},set S(v){S=v},plan:plan,rates:rates,weeks:weeks,months:months,pack:pack,unpack:unpack,draw:draw,verdict:verdict,status:status,when:when,card:card,Y:Y,N:N,TODAY:TODAY};
 })();
