@@ -125,6 +125,7 @@ $("logf").onsubmit=function(e){e.preventDefault();var v=r1(parseFloat(String($("
   if(!(v>=0)||mode==="add"&&(v<=0||v>250)||v>20000){say(m,mode==="add"?"Type the distance of the run, like 4.5.":"Type your total for the year, like 212.",false);$("mi").focus();return}
   n=mode==="add"?r1(was+v):v;
   if(!days().length&&TODAY>14&&mode==="set")S.a=[TODAY,n]; // joined later in the year: the plan starts from here
+  if(!days().length&&TODAY>2&&mode==="add")S.a=[TODAY-1,0]; // a first run after January 2: nobody is behind on day one
   if(mode==="set")for(var k in S.h)if(S.h[k]>n)delete S.h[k]; // a corrected, lower total
   S.h[TODAY]=n;save();draw();ev("plan_year_log",mode);if(was<S.g&&n>=S.g)ev("plan_year_done",String(S.g));$("mi").value="";say(m,"Saved. "+dist(n)+" so far.",true);$("st").focus({preventScroll:true})};
 $("undo").onclick=function(){var k=days();delete S.h[k[k.length-1]];if(k.length===1)S.a=[0,0];save();draw();say($("lmsg2"),"The last entry is gone.",true)};
