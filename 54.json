@@ -1,0 +1,78 @@
+{
+ "id": 54,
+ "name": "yt-2027-01-19-badwater-everyone-finished-open",
+ "ok": true,
+ "length_s": 23.2,
+ "lufs": -15.2,
+ "peak_db": -1.5,
+ "end_db": -81,
+ "last_word_s": 21.46,
+ "speech_match": 0.96,
+ "heard": "One year everybody finished this race, everybody, and it runs 135 miles out of Death Valley, 1991,  14 started and 14 finished. Five years later, 23 started, nine of them did not finish.  So was it luck? See how ready you are? Search 100 Mile Coach on the App Store.",
+ "bytes": 14251773,
+ "music": "tip-4-tokyo-dreams",
+ "music_note": "README.md: ## Music beds (music/, 48 s, stereo AAC, -16 LUFS, mixed from Apple Loops, royalty-free) / - tip: tip-1-still-life, tip-2-moving-pictures, tip-3-dreamers, tip-4-tokyo-dreams (chillwave)",
+ "numbers": [
+  {
+   "number": "5",
+   "where": [
+    "scene 3 voice"
+   ],
+   "source": "https://www.badwater.com/?p=6"
+  },
+  {
+   "number": "9",
+   "where": [
+    "scene 3 voice",
+    "scene 3"
+   ],
+   "source": "https://www.badwater.com/?p=6"
+  },
+  {
+   "number": "14",
+   "where": [
+    "scene 2 voice",
+    "scene 2",
+    "scene 2 number",
+    "caption"
+   ],
+   "source": "https://www.badwater.com/?p=6"
+  },
+  {
+   "number": "23",
+   "where": [
+    "scene 3 voice",
+    "scene 3",
+    "caption"
+   ],
+   "source": "https://www.badwater.com/?p=6"
+  },
+  {
+   "number": "135",
+   "where": [
+    "scene 1 voice",
+    "scene 1",
+    "caption"
+   ],
+   "source": "https://www.badwater.com/event/badwater-135/"
+  },
+  {
+   "number": "1991",
+   "where": [
+    "scene 2 voice",
+    "scene 2",
+    "caption"
+   ],
+   "source": "https://www.badwater.com/?p=6"
+  },
+  {
+   "number": "1996",
+   "where": [
+    "scene 3",
+    "caption"
+   ],
+   "source": "https://www.badwater.com/?p=6"
+  }
+ ],
+ "problems": []
+}
