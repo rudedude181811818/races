@@ -1,0 +1,42 @@
+{
+"card_from": 813,
+"full_from": 819,
+"ramp": [
+-0.03,
+-0.03,
+-0.03,
+0.14,
+0.28,
+0.42,
+0.57,
+0.7,
+0.85,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.997,
+"heard": [
+[
+19.9,
+23.8,
+" In the woods with a map and a compass. Three minutes before the limit,"
+],
+[
+23.8,
+27.1,
+" people at the finish heard shouting. She was sprinting."
+],
+[
+27.1,
+31.4,
+" She touched the gate and collapsed. Only 20 people have ever finished."
+],
+[
+31.4,
+34.2,
+" Would you still have been running?"
+]
+],
+"qc": "ok  endings-out/2026-12-27-barkley-99-seconds-fly11-app.mp4 {\"lufs\": -15.1, \"peak_db\": -1.4, \"end_db\": -177, \"last_word_s\": null}\n"
+}

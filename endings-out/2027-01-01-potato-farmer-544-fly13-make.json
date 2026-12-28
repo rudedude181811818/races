@@ -1,0 +1,51 @@
+{
+"card_from": 924,
+"full_from": 930,
+"ramp": [
+-0.03,
+-0.03,
+-0.03,
+0.14,
+0.28,
+0.43,
+0.57,
+0.71,
+0.85,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.992,
+"sound": {
+"cut": 30.93,
+"same_music": 0.999,
+"shift": 0,
+"gain": 0.85,
+"peak": 0.842,
+"line_ends": 35.15,
+"D": 37.42
+},
+"heard": [
+[
+14.3,
+20.4,
+" mistake, hours too early, so he just started running in the dark. He took the lead and not"
+],
+[
+20.4,
+26.8,
+" with long strides, he shuffled, tiny little steps hour after hour. Five and a half days later,"
+],
+[
+26.8,
+32.2,
+" he got to Melbourne, almost 10 hours before anyone else. And you, you could start with"
+],
+[
+32.2,
+37.1,
+" one minute of running, just one. Would you try it?"
+]
+],
+"qc": "ok  endings-out/2027-01-01-potato-farmer-544-fly13-app.mp4 {\"lufs\": -15.3, \"peak_db\": -1.5, \"end_db\": -180, \"last_word_s\": null}\n"
+}
