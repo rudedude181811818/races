@@ -3,7 +3,7 @@
 // STEPS: from = the first day of the new price; races: slug -> lines [place, old, new]. Both prices were already in our text, from the race's own or
 // its sign-up page. Where the next price is not known, the new line says that the old one ended and where to look. Never put a price here that the race did not name.
 // Each line stands alone: it is used only while its old text is there exactly once, so the database wins as soon as somebody writes something newer.
-// The next round (February, April): add a block. A block can go once the database says the same (job 772 does that for January).
+// Blocks reach to Feb 1 (Dec 28 2026, job 1388); the next round is mid February to April: add a block. A block can go once the database says the same (job 772 does that for January).
 export const STEPS = [
   { from: "2027-01-01", races: {
     "bigfoot-200": [
@@ -69,6 +69,7 @@ export const STEPS = [
       ["content.faq", "The fee is $125 through December 31, 2026, then $135 from January 1, $145 from February 18", "The fee is $135 through February 17, 2027, $145 from February 18"],
       ["facts.entry", "The fee is $125 through Dec 31, 2026, then $135 (Jan 1 to Feb 17), $145", "The fee is $135 (through Feb 17), $145"],
       ["facts.registration.note", "$125 through Dec 31, 2026, $135 from Jan 1, $145 from Feb 18", "$135 through Feb 17, 2027, $145 from Feb 18"],
+      ["facts.date_note", "Fees rise on Jan 1, Feb 18, Apr 1 and May 20, 2027.", "Fees rise on Feb 18, Apr 1 and May 20, 2027."],
     ],
     "never-summer-100k": [
       ["content.faq", "The 100K is $235 plus fee through December 31, 2026, $245 from January 1 to March 31, 2027,", "The 100K is $245 plus fee through March 31, 2027,"],
@@ -105,6 +106,10 @@ export const STEPS = [
       ["facts.date_note", "The 50 mile fee is $170 + $11.20 fee from Dec 15 to Dec 31, $180 + $11.80 fee from Jan 1 to Mar 31,", "The 50 mile fee is $180 + $11.80 fee through Mar 31,"],
       ["facts.registration.note", "$170 plus fee through December 31, 2026, then $180, and $190 from April 1.", "$180 plus fee through March 31, 2027, and $190 from April 1."],
     ],
+    "run-rabbit-run-100": [
+      ["content.faq", "Fees before registration costs are $425 for Tortoises and $575 for Hares before Jan 1, 2027, then $475 and $625 before July 1, then $525 and $675.", "Fees before registration costs are $475 for Tortoises and $625 for Hares before July 1, 2027, then $525 and $675."],
+      ["facts.entry", "Fees before registration costs are $425 for Tortoises and $575 for Hares before Jan 1, 2027, then $475 and $625 before July 1, then $525 and $675.", "Fees before registration costs are $475 for Tortoises and $625 for Hares before July 1, 2027, then $525 and $675."],
+    ],
     "running-with-the-devil": [
       ["content.faq", "The 50K is $130 (about $142 with fees) through December 31, 2026, then $140 through April 14,", "The 50K is $140 plus fees through April 14,"],
       ["facts.entry", "The 50K is $130 (about $142 with fees) through December 31, 2026, then $140 through April 14,", "The 50K is $140 plus fees through April 14,"],
@@ -132,6 +137,130 @@ export const STEPS = [
     ],
     "worlds-end-100k": [
       ["content.faq", "Entrants get 100% back, less fees, through December 31, then 50% through April 2 and 25% through May 21.", "Entrants get 50% back, less fees, through April 2 and 25% through May 21."],
+    ],
+  } },
+  { from: "2027-01-02", races: {
+    "hellbender-100": [
+      ["content.faq", "You can get 75% back until January 1, 2027, then 50% until March 15, 2027.", "You can get 50% back until March 15, 2027."],
+    ],
+  } },
+  { from: "2027-01-03", races: {
+    "deadwood-mickelson-trail-marathon": [
+      ["content.faq", "the marathon is $109.54 until January 2, 2027, $125.65 from then until March 15, and $136.39", "the marathon is $125.65 until March 15, 2027, and $136.39"],
+      ["facts.entry", "the marathon is $109.54 until January 2, 2027, $125.65 until March 15 and $136.39", "the marathon is $125.65 until March 15, 2027, and $136.39"],
+      ["facts.registration.note", "$109.54 until Jan 2, 2027, $125.65 until Mar 15, then $136.39.", "$125.65 until Mar 15, 2027, then $136.39."],
+    ],
+    "pinhoti-100": [
+      ["content.faq", "The 2027 entry fee is $350 through January 2, 2027, and $380 after that, plus UltraSignup taxes and fees.", "The 2027 entry fee is $380 plus UltraSignup taxes and fees."],
+      ["facts.entry", "2027 entry is $350 through Jan 2, 2027, then $380 (plus UltraSignup taxes and fees).", "2027 entry is $380 (plus UltraSignup taxes and fees)."],
+      ["facts.registration.note", "$350 through Jan 2, 2027, then $380.", "$380 plus fees."],
+    ],
+    "salt-flats-100": [
+      ["content.faq", "The 100 miler is $260 plus fees ($298.81 total) until January 2, 2027, then $300.", "The 100 miler is $300 plus fees."],
+      ["content.intro", "The 100 miler is $260 plus fees until January 2, 2027, then $300, and registration", "The 100 miler is $300 plus fees, and registration"],
+      ["facts.entry", "100 miler: $260 base through Jan 2, 2027, then $300 (plus fees).", "100 miler: $300 (plus fees)."],
+      ["facts.registration.note", "The 100 miler is $260 plus fees until Jan 2, 2027, then $300.", "The 100 miler is $300 plus fees."],
+    ],
+  } },
+  { from: "2027-01-04", races: {
+    "american-river-50": [
+      ["content.faq", "is $339.01 from Oct 1 to Jan 3 and $349.71 from Jan 4 to Mar 29.", "is $349.71 through Mar 29, 2027."],
+      ["facts.entry", "is $339.01 from Oct 1 to Jan 3, then $349.71 from Jan 4 to Mar 29.", "is $349.71 through Mar 29, 2027."],
+      ["facts.registration.note", "With fees, $339.01 through Jan 3, then $349.71 from Jan 4, 2027.", "With fees, $349.71 through Mar 29, 2027."],
+    ],
+    "hennepin-hundred": [
+      ["content.faq", "The 2027 100-mile entry is $325 before Jan 4, 2027, then $355, plus UltraSignup taxes and fees.", "The 2027 100-mile entry is $355 plus UltraSignup taxes and fees."],
+      ["facts.entry", "2027 100 mile entry is $325 before Jan 4, 2027, then $355 (plus UltraSignup taxes and fees).", "2027 100 mile entry is $355 (plus UltraSignup taxes and fees)."],
+      ["facts.registration.note", "100M $325 plus fees before Jan 4, 2027, then $355.", "100M $355 plus fees."],
+    ],
+  } },
+  { from: "2027-01-06", races: {
+    "rocky-raccoon-100": [
+      ["content.faq", "Entry is $309 plus processing fees until January 5, 2027 at 11:59 PM CST, after which the price rises.", "The $309 entry price ended on January 5, 2027; the price now is on RunSignup."],
+      ["content.faq", "Entry is $309 plus processing fees on RunSignup until January 5, 2027 at 11:59 PM CST, after which the price rises.", "The $309 price ended on January 5, 2027. RunSignup shows the price now."],
+      ["facts.entry", "The listed price is $309 plus processing fees until January 5, 2027 at 11:59 PM CST, after which it rises.", "The $309 price ended on January 5, 2027; the price now is on RunSignup."],
+    ],
+  } },
+  // The race's own page ends the $260 before January 1, RunReg on January 6: from the 7th on both say $280. The note is the one of corrections.mjs.
+  { from: "2027-01-07", races: {
+    "mohican-100": [
+      ["content.faq", "The 100-mile fee is $260 until early January 2027, then $280, then $310 after May 10. The race site gives the $260 price until January 1, while RunReg lists the rise on January 6, so check the price on RunReg before you pay.", "The 100-mile fee is $280, then $310 after May 10."],
+      ["facts.entry", "$260 until early January 2027, then $280 (ombc.net says before Jan 1; RunReg lists the rise on Jan 6), then $310 after May 10.", "$280, then $310 after May 10."],
+      ["facts.registration.note", "The race page has the 100-mile at $260 before January 1, 2027, then $280, and $310 after May 10.", "The race page has the 100-mile at $280, and $310 after May 10."],
+    ],
+  } },
+  { from: "2027-01-10", races: {
+    "keys-100": [
+      ["content.faq", "The solo 100-mile entry is $355 plus an $18.75 sign-up fee through January 9, 2027, then $395 plus the fee.", "The solo 100-mile entry is $395 plus a sign-up fee."],
+      ["content.meta_description", "$355 until January 9, required crew", "$395 entry, required crew"],
+      ["facts.entry", "The 100-mile solo race is $355 plus an $18.75 sign-up fee until January 9, 2027 at 11:59 PM EST, then $395 plus the fee.", "The 100-mile solo race is $395 plus a sign-up fee."],
+      ["facts.registration.note", "$355 plus an $18.75 fee through January 9, 2027, then $395.", "$395 plus a fee."],
+    ],
+    "lean-horse-100": [
+      ["content.faq", "The 100 Mile is $375 until January 9, 2027, $400 from January 10 and $425 from July 1.", "The 100 Mile is $400 through June 30, 2027, and $425 from July 1."],
+      ["facts.entry", "The 100 Mile is $375 until January 9, 2027, $400 from January 10 and $425 from July 1.", "The 100 Mile is $400 through June 30, 2027, and $425 from July 1."],
+      ["facts.registration.note", "$375 through Jan 9, 2027, $400 from Jan 10 and $425 from July 1.", "$400 through June 30, 2027, and $425 from July 1."],
+    ],
+  } },
+  { from: "2027-01-11", races: {
+    "way-too-cool-50k": [
+      ["content.faq", "The 50K entry is $215.97 through January 10, 2027, and $226.67 from January 11 to March 1, 2027.", "The 50K entry is $226.67 through March 1, 2027."],
+      ["content.faq", "The 10 Miler is $98.28 through January 10 and $114.33 from January 11 to March 1.", "The 10 Miler is $114.33 through March 1."],
+      ["facts.entry", "50K entry is $215.97 through Jan 10, 2027, then $226.67 from Jan 11 to Mar 1 (10 Miler $98.28, then $114.33).", "50K entry is $226.67 through Mar 1, 2027 (10 Miler $114.33)."],
+      ["facts.registration.note", "50K $215.97 through Jan 10, 2027.", "50K $226.67."],
+    ],
+  } },
+  { from: "2027-01-15", races: {
+    "mogollon-monster-100": [
+      ["content.faq", "RaceGoat lists the 2027 early price as $395, rising to $425 on Jan 15, 2027.", "RaceGoat lists the 2027 price as $425 since the early price ended."],
+      ["facts.entry", "RaceGoat lists the 2027 early price as $395, rising to $425 on Jan 15, 2027.", "RaceGoat lists the 2027 price as $425 since the early price ended."],
+      ["facts.registration.note", "RaceGoat lists $395 plus fees, and $425 from Jan 15, 2027.", "RaceGoat lists $425 plus fees."],
+    ],
+  } },
+  { from: "2027-01-18", races: {
+    "loopy-looper-100-mile": [
+      ["content.faq", "at $225 through January 17, 2027, $250 through March 31,", "at $250 through March 31, 2027,"],
+      ["facts.entry", "at $225 through January 17, 2027, $250 through March 31,", "at $250 through March 31, 2027,"],
+      ["facts.registration.note", "at $225 through January 17, 2027, $250 through March 31,", "at $250 through March 31, 2027,"],
+    ],
+  } },
+  { from: "2027-01-23", races: {
+    "mount-hood-50": [
+      ["content.faq", "Fees are $165 (Jan 9 to 22), $180 (Jan 23 to Mar 19) and $190 (Mar 20 to Jul 3).", "Fees are $180 (through Mar 19) and $190 (Mar 20 to Jul 3)."],
+      ["facts.entry", "Fees for 2027 are $165 (Jan 9–22), $180 (Jan 23–Mar 19) and $190 (Mar 20–Jul 3).", "Fees for 2027 are $180 (through Mar 19) and $190 (Mar 20–Jul 3)."],
+      ["facts.registration.note", "$165 Jan 9-22, $180 to Mar 19, then $190.", "$180 to Mar 19, then $190."],
+    ],
+  } },
+  { from: "2027-02-01", races: {
+    "cruel-jewel-100": [
+      ["content.faq", "Registration is $405 on UltraSignup, or $434.82 with fees. The price rises to $425 after January 31, 2027.", "Registration is $425 plus fees on UltraSignup."],
+      ["facts.entry", "$405 ($434.82 with fees), rising to $425 after January 31, 2027, with", "$425 plus fees, with"],
+      ["facts.registration.note", "price rises after Jan 31, 2027.", "$425 plus fees."],
+    ],
+    "lake-sonoma-50": [
+      ["content.faq", "The 100K fee is $280 through January 31, 2027, and $300 from February 1 through April 9, 2027.", "The 100K fee is $300 through April 9, 2027."],
+      ["facts.entry", "100K fee is $280 through January 31, 2027 and $300 from February 1 through April 9, 2027,", "100K fee is $300 through April 9, 2027,"],
+      ["facts.registration.note", "100K price rises Feb 1, 2027.", "100K $300 plus fees through April 9, 2027."],
+    ],
+    "midstate-massive-ultra-trail-100-mile": [
+      ["content.faq", "The 100M costs $350 through January 31, 2027, then $385.", "The 100M costs $385."],
+      ["facts.entry", "The 100M is $350 (about $376 with fees) through January 31, 2027, then $385;", "The 100M is $385 plus fees;"],
+      ["facts.registration.note", "100M $350 through Jan 31, 2027, then $385.", "100M $385 plus fees."],
+    ],
+    "quad-rock-50": [
+      ["content.faq", "Withdraw by January 31 for 100% transfer credit, by March 31 for 75%, or by May 4 for 50%.", "Withdraw by March 31 for 75% transfer credit, or by May 4 for 50%."],
+    ],
+    "ute-100": [
+      ["content.faq", "$425 through January 31, 2027, or $484.86 with taxes and fees. From February 1 it is $450, or $513.18 in full.", "$450, or $513.18 with taxes and fees."],
+      ["content.intro", "Entry is open, and the price goes up after January 31.", "Entry is open."],
+      ["content.meta_description", "crew access and the January 31 price rise.", "crew access and the entry price."],
+      ["facts.entry", "The 100 Miler is $425 ($484.86 with taxes and fees) through January 31, 2027, then $450 ($513.18).", "The 100 Miler is $450 ($513.18 with taxes and fees)."],
+      ["facts.registration.note", "$425 plus fees through January 31, 2027, then $450.", "$450 plus fees."],
+    ],
+    "zion-100": [
+      ["content.faq", "Registration is $425 until January 31, 2027, $455 until April 5, and $485 race week,", "Registration is $455 until April 5, 2027, and $485 race week,"],
+      ["facts.entry", "100 Mile $425 until Jan 31, 2027, then $455 until Apr 5, and $485 race week", "100 Mile $455 until Apr 5, 2027, and $485 race week"],
+      ["facts.registration.note", "100 Mile $425 until Jan 31, 2027.", "100 Mile $455 until Apr 5, 2027."],
     ],
   } },
 ];

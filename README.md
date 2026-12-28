@@ -40,7 +40,7 @@ A run with `allow_smaller` ticked does not wait itself; if it shows as cancelled
 and the build log names the lines that can go. Calendar feed and emails read the database, not this file, so put the same fix there too. `MORE`: races without a guide that open soon,
 shown on `/races/registration-2027/#more`; each one leaves by itself after its opening day or lottery close.
 
-`pricesteps.mjs` holds the prices that go up on a day the race named itself: the old sentence, the new one and the first day of the new price. The build after midnight (US west coast) shows the new one. The database wins as soon as its text changes. Before the next common rise (February, April) add a block there.
+`pricesteps.mjs` holds the prices that go up on a day the race named itself: the old sentence, the new one and the first day of the new price. The build after midnight (US west coast) shows the new one. The database wins as soon as its text changes. Refund windows that end work the same way. Blocks reach to February 1; before the next common rise (mid February, April) add a block there.
 
 `raceweek.mjs` holds the race week lines of six guides (pickup, drop bags, parking, crew, last day for a refund or credit), each with its page and the day it was read. A line leaves after its own last day, the block two days after the start, and all of it if the race day in the database changes.
 
