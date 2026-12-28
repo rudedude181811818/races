@@ -12,11 +12,11 @@ def whoosh(d):
 def boom():
     t=np.arange(int(1.6*sr))/sr; return np.sin(2*np.pi*(44*t+18*(1-np.exp(-t*9))/9*3))*np.exp(-t*3.2)*np.minimum(1,t*300)
 for i in range(1,len(SC)):
-    if SC[i]['type']!='end': put(T[str(i)][0]-.42,whoosh(.9),.10)
+    if SC[i]['type']!='end' and not SC[i].get('open'): put(T[str(i)][0]-.42,whoosh(.9),.10)
     if SC[i]['type'] in('reveal','peak','field','finish'): put(T[str(i)][0],boom(),.34)
     if SC[i]['type']=='app':  # soft key taps while the search types in
         t=np.arange(int(.05*sr))/sr; q=len(SC[i].get('search','100 Mile Coach'))
-        for c in range(q): put(T[str(i)][0]+SC[i].get('type_at',1.5)+.9*(c+1)/q,(np.sin(2*np.pi*1900*t)+.6*r.normal(0,1,len(t)))*np.exp(-t*160),.05)
+        for c in range(q): put(T[str(i)][0]+SC[i].get('type_at',1.5)+(.7 if SC[i].get('open') else .9)*(c+1)/q,(np.sin(2*np.pi*1900*t)+.6*r.normal(0,1,len(t)))*np.exp(-t*160),.05)
     if SC[i]['type']=='field':
         for o in np.sort(np.random.default_rng(4).random(SC[i]['start']-SC[i]['finish'])):
             t=np.arange(int(.12*sr))/sr; put(T[str(i)][0]+SC[i].get('drop_at',3.35)+o*1.6,np.sin(2*np.pi*1150*t)*np.exp(-t*45),.045*min(1,(40/(SC[i]['start']-SC[i]['finish']))**.5))

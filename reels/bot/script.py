@@ -239,8 +239,19 @@ def expand(s):
     return {**course(s["course"]), "style": "3d", "length_s": LENGTH, "scenes": scenes}
 
 
+def open_ending(full):
+    """The race and the last question stay on screen while the app is named, instead of the full-screen phone."""
+    *rest, end, app = full["scenes"]
+    if app["type"] != "app":
+        return full
+    return {**full, "scenes": [*rest, end, {**app, "open": True, "lines": end["lines"], "type_at": 0.35}]}
+
+
 def from_job(cfg):
-    """A job may carry the script itself or only its name. Returns (script or None, full config, problems)."""
+    """A job may carry the script itself or only its name. Returns (script or None, full config, problems).
+    With "ending": "open" next to the name, the film ends without the full-screen phone (see open_ending)."""
+    if cfg.get("ending") not in (None, "open"):
+        return None, cfg, ['ending must be "open" or left out']
     if "script" in cfg:
         s = load(cfg["script"])
     elif "course" in cfg:
@@ -248,7 +259,10 @@ def from_job(cfg):
     else:
         return None, cfg, []
     bad = problems_in(s)
-    return s, cfg if bad else expand(s), bad
+    if bad:
+        return s, cfg, bad
+    full = expand(s)
+    return s, open_ending(full) if cfg.get("ending") else full, bad
 
 
 def rows(names):

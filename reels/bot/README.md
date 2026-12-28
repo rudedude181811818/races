@@ -16,6 +16,8 @@ The run's log has one HEARD line per video: what two speech models hear, length,
 
 ## Three ways to ask for a Reel
 - Small script (use this one): `config` = `{"style": "3d", "script": "<file name in reels/scripts>"}`. Stricter checks, 20 to 28 seconds. See ../README.md.
+  Add `"ending": "open"` to keep the race and the last question on screen while the app is named, instead of the
+  full-screen phone (test on YouTube since Dec 28, 2026: about 7 in 10 of the remaining viewers left during the phone).
 - 3D race film, for one race: `config` = a race.json with `"style": "3d"`. This is the default look. Format: ../kit3d/README.md
   (about 20 minutes to render). Save it with post `status` `hold`, look at the contact sheet and map, then set the post to `queued`.
 - Flyover, for lists of several races: the config below.

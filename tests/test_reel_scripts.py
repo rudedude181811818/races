@@ -91,6 +91,14 @@ class Checker(unittest.TestCase):
             with self.assertRaises(ValueError):
                 script.from_job({"script": name})
 
+    def test_open_ending(self):
+        job = {"style": "3d", "script": "hardrock-over-50"}
+        phone, opened = script.from_job(job)[1]["scenes"], script.from_job({**job, "ending": "open"})[1]["scenes"]
+        self.assertNotIn("open", phone[-1])
+        self.assertEqual((opened[-1]["open"], opened[-1]["lines"], opened[-1]["say"]), (True, opened[-2]["lines"], phone[-1]["say"]))
+        self.assertEqual(opened[:-1], phone[:-1])
+        self.assertTrue(script.from_job({**job, "ending": "loud"})[2])
+
     def test_a_bad_script_is_answered_not_rendered(self):
         with tempfile.TemporaryDirectory() as d:
             job = Path(d, "job.json")
