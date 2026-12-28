@@ -1,0 +1,51 @@
+{
+"card_from": 911,
+"full_from": 917,
+"ramp": [
+-0.0,
+-0.0,
+-0.0,
+0.14,
+0.28,
+0.43,
+0.57,
+0.72,
+0.86,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.999,
+"sound": {
+"cut": 30.39,
+"same_music": 0.999,
+"shift": 0,
+"gain": 0.81,
+"peak": 0.852,
+"line_ends": 32.67,
+"D": 35.99
+},
+"heard": [
+[
+5.8,
+14.9,
+" It's 268 miles in January, and you used to get one full week. Not anymore. Now it's 156 hours."
+],
+[
+14.9,
+20.5,
+" That's 1.7 miles an hour, and that includes sleep. And at a checkpoint where you eat and"
+],
+[
+20.5,
+27.1,
+" sleep and fix your feet, you get 6 hours at most. It was 8. Why? Last winter. The first and the"
+],
+[
+27.1,
+35.8,
+" last runner were about 170 miles apart. So is that fair, or is it too harsh?"
+]
+],
+"qc": "ok  endings-out/2027-01-13-spine-55-too-slow-snow17-app.mp4 {\"lufs\": -15.4, \"peak_db\": -1.4, \"end_db\": -84, \"last_word_s\": null}\n"
+}

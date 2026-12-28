@@ -1,0 +1,42 @@
+{
+"card_from": 944,
+"full_from": 950,
+"ramp": [
+-0.06,
+-0.06,
+-0.06,
+0.13,
+0.27,
+0.41,
+0.56,
+0.72,
+0.86,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.999,
+"heard": [
+[
+18.3,
+23.0,
+" By the last day, she'd slept maybe three hours, and she started seeing things."
+],
+[
+23.0,
+26.5,
+" A pig in the heather, trees doing their morning workout."
+],
+[
+26.5,
+31.4,
+" She took 12 hours off the record, and the next finisher, 15 hours later."
+],
+[
+31.4,
+35.9,
+" It starts again on January 10th. Would you start?"
+]
+],
+"qc": "ok  endings-out/2027-01-10-spine-pump-milk-snow17-app.mp4 {\"lufs\": -15.2, \"peak_db\": -1.3, \"end_db\": -180, \"last_word_s\": null}\n"
+}
