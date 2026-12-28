@@ -22,6 +22,8 @@ export function fitTitle(t, max = MAX_TITLE) {
 // Read about Jan 21 2027. Lost? Take the line out and the old title is back.
 const hasCutoffs = (rows) => rows.slice(0, -1).some((a) => a.cutoff && a.mile > 0);
 const hasCrew = (rows) => rows.some((a) => /\bcrew\b/i.test(String(a.name).replace(/no crew/gi, "")));
+/** The race itself says it has none (Keys 100): its rows are timing points, and no title may promise aid stations. */
+const noAid = (r) => /\bno aid stations\b/i.test(r.facts?.aid_list_note || "");
 const TITLES = {
   "high-lonesome-100": (y, r, rows) => isLottery(r) && hasCutoffs(rows) && `High Lonesome 100 ${y}: Lottery Tickets, Wait List, Cutoffs`,
   "wasatch-100": (y, r, rows) => isLottery(r) && hasCutoffs(rows) && `Wasatch 100 ${y}: Lottery Dates, Cutoffs, Aid Stations`,
@@ -29,6 +31,10 @@ const TITLES = {
   "zion-100": (y, r, rows) => hasCrew(rows) && `Zion Ultras 100 Mile ${y}: Aid Stations, Crew and Pacers`,
   // Job 1165, read Jan 21 2027: "brink 100 mile trail run" and "the brink 100" stood at 8 to 9 with nobody opening the page.
   "brink-100": (y, r, rows) => hasCutoffs(rows) && hasCrew(rows) && `Brink 100 Mile Trail Run ${y}: Cutoffs, Aid Stations, Crew`,
+  // Job 1403, read Jan 28 2027: shown on Google's first two pages, nobody opened them.
+  "keys-100": (y, r, rows) => noAid(r) && hasCutoffs(rows) && `Keys 100 ${y}: Crew Rules, Cutoffs, No Aid Stations`,
+  "midstate-massive-ultra-trail-100-mile": (y, r, rows) => hasCutoffs(rows) && hasCrew(rows) && `Midstate Massive 100 ${y}: Cutoffs, Aid Stations, Crew`,
+  "georgia-death-race": (y, r, rows) => hasCutoffs(rows) && hasCrew(rows) && r.facts?.gear && `Georgia Death Race ${y}: Cutoffs, Crew Rules, Required Gear`,
 };
 
 /**
@@ -44,7 +50,7 @@ export function guideTitle(r, name, rows, brand = " | 100 Mile Supply") {
   const rest = t.startsWith(name) ? t.slice(name.length) : null;
   if (rest != null && /^[\s(]*(?:20\d\d\)?\s*)?(?:(?:Race|Course|Training) Guide|Training Plan|Guide|\s|&|and\b)*(?:20\d\d)?$/.test(rest)) {
     const named = name;
-    const parts = [isLottery(r) ? "Lottery" : "", "Course", hasCutoffs(rows) ? "Cutoffs" : "", rows.length ? "Aid Stations" : "", "Training Plan"].filter(Boolean);
+    const parts = [isLottery(r) ? "Lottery" : "", "Course", hasCutoffs(rows) ? "Cutoffs" : "", rows.length && !noAid(r) ? "Aid Stations" : "", "Training Plan"].filter(Boolean);
     let best = "";
     for (const lead of [`${named}${year ? ` ${year}` : ""} Race Guide: `, `${named}${year ? ` ${year}` : ""}: `]) {
       if (best) break;
