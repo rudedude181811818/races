@@ -62,6 +62,8 @@ import { answerFirst } from "./answerfirst.mjs";
 import { calendarFirst } from "./calendarfirst.mjs";
 import { nextDates } from "./nextdates.mjs";
 import { tenFirst } from "./tenfirst.mjs";
+import { firstPick } from "./firstpick.mjs";
+import { stillOpen } from "./stillopen.mjs";
 import { appLine, hubStart, smartBar, janLine, raceLead, stateLead, HUB_APP, APP_LINE, APP_FACT, navApp, PHONES } from "./appline.mjs";
 import { clashes, crewRaces, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
@@ -125,11 +127,11 @@ const offers = data.offers || {};
 rmSync(OUT, { recursive: true, force: true });
 // The repo is published as a GitHub Pages project site at /races/, so files live at the branch root
 // while every URL keeps the /races prefix (same paths on github.io and on 100milesupply.com via proxy).
-// These three only put one page in a better order. When a list gets too short for that (the year goes on), the page goes out in its plain
+// These five only put one page in a better order. When a list gets too short for that (the year goes on), the page goes out in its plain
 // order with a warning in the log; the other races must not wait for it.
 const orAsItWas = (fn, html, p) => { if (!html.includes("<main")) return html; // the small forwarding files
   try { return fn(html); } catch (e) { console.log(`::warning::${p}: ${e.message}`); return html; } };
-const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(BASE.length) : p}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, f.endsWith(".html") ? [calendarFirst, nextDates, tenFirst].reduce((h, fn) => orAsItWas(fn, h, p), answerFirst(s.replace(/\bthe The /g, "the "))) : s); }; // race names that start with "The"
+const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(BASE.length) : p}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, f.endsWith(".html") ? [calendarFirst, nextDates, tenFirst, firstPick, stillOpen].reduce((h, fn) => orAsItWas(fn, h, p), answerFirst(s.replace(/\bthe The /g, "the "))) : s); }; // race names that start with "The"
 // GitHub Pages answers a folder URL without its trailing slash (/races/bear-100) with a 301 to rudedude181811818.github.io,
 // and the 100milesupply.com proxy passes that on, so visitors left the domain. A same-named .html file is served for the
 // no-slash URL instead; it sends the visitor to the real page on the same domain (keeping ?query and #hash).
