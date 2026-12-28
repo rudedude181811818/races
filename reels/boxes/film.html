@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:BC;src:url(bc.woff2)}@font-face{font-family:SS;src:url(ss.woff2)}body{margin:0;background:#14180d}</style><canvas id=c width=1080 height=1920></canvas><script>
+const X=c.getContext('2d'),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),out=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)};
+const O='#ff8a57',C='#f3e9d2',G='#b9dd6a',D='#2a311d',BG='#14180d',S='#d5dcc4';
+const S0=96,Y0=596,B=78,GAP=8,ST=B+GAP; // 10 x 10 boxes, one per mile
+// t0, big line 1, big line 2, small line, boxes at end of scene
+let F,SC;
+const END=19.2;
+function init(f){F=f;SC=f.sc}
+function filled(t){let v=0;for(let i=1;i<5;i++){const a=SC[i][0]+.25,d=[0,1.3,1.5,1.4,2.7][i];if(t>=a){const k=(t-a)/d;v=SC[i-1][4]+(SC[i][4]-SC[i-1][4])*(i==4?Math.pow(cl(k),1.7):io(k))}}return v}
+function txt(s,x,y,max,col,f='BC',w=850){let z=max;X.font=z+'px '+f;while(X.measureText(s).width>w&&z>30){z-=2;X.font=z+'px '+f}X.fillStyle=col;X.textAlign='left';X.textBaseline='alphabetic';X.fillText(s,x,y);return z}
+function render(t){X.setTransform(1,0,0,1,0,0);X.fillStyle=BG;X.fillRect(0,0,1080,1920);
+ let i=0;SC.forEach((s,k)=>{if(t>=s[0])i=k});const s=SC[i],e=i?out((t-s[0])/.3):1,f=filled(t),fin=i==5;
+ // camera: starts right on box 1, pulls back to all 100
+ const z=1+7.9*(t<4?io((t-.15)/2.5):1-io((t-5.5)/1.7)),gx=S0,gy=Y0;const push=fin?1:1+.012*Math.sin(t*1.3);
+ X.save();X.beginPath();X.rect(0,560,1080,900);X.clip();X.translate(gx,gy);X.scale(z*push,z*push);
+ for(let n=0;n<100;n++){const r=Math.floor(n/10),q=n%10,x=q*ST,y=r*ST;if(x*z>1100||y*z>1000)continue;
+  const a=cl(f-n);X.fillStyle=D;X.beginPath();X.roundRect(x,y,B,B,8);X.fill();
+  if(a>0){const pop=a<1&&z<2?1+.14*Math.sin(a*Math.PI):1;X.save();X.beginPath();X.roundRect(x,y,B,B,8);X.clip();X.fillStyle=(n==99)?G:(n<F.cream?C:O);if(fin||n==99&&a>=1)X.fillStyle=n==99?G:(n<F.cream?C:O);
+   if(z>2)X.fillRect(x,y+B*(1-a),B,B*a);else X.fillRect(x-B*(pop-1)/2,y-B*(pop-1)/2,B*pop,B*pop);X.restore()}
+  const lab=(n==0?'1':n==99?'100':F.marks.includes(n+1)?String(n+1):'');if(lab&&(n==0||f>=n+.98)){X.fillStyle=(n==0&&f<.6)?'#f3e9d2':BG;X.font=(lab.length>2?40:46)+'px BC';X.textAlign='center';X.textBaseline='middle';X.fillText(lab,x+B/2,y+B/2+3);if(n==0&&f>0&&f<.6){X.save();X.beginPath();X.rect(x,y+B*(1-a),B,B*a);X.clip();X.fillStyle=BG;X.fillText(lab,x+B/2,y+B/2+3);X.restore()}}}
+ if(fin&&t>15.6&&F.hop){const seq=[4,26,13,50,9,62,31,88],k=Math.floor((t-15.6)/.42)%8,n=seq[k]-1,u=((t-15.6)%.42)/.42,x=n%10*ST,y=Math.floor(n/10)*ST,g=8*(1-out(u*2));X.fillStyle='#fff';X.beginPath();X.roundRect(x-6-g,y-6-g,B+12+2*g,B+12+2*g,12);X.fill();X.fillStyle=BG;X.font='50px BC';X.textAlign='center';X.textBaseline='middle';X.fillText(String(n+1),x+B/2,y+B/2+3)}
+ if(fin&&!F.hop){const n=Math.floor((t-14.9)*26)%100;for(let k=0;k<7;k++){const m=(n-k+100)%100;X.globalAlpha=.8-.11*k;X.fillStyle='#fff';X.beginPath();X.roundRect(m%10*ST,Math.floor(m/10)*ST,B,B,8);X.fill()}X.globalAlpha=1}
+ X.restore();
+ if(z>1.02){X.globalAlpha=1}
+ X.globalAlpha=.1+.9*e;const dx=(1-e)*-30;
+ txt('100 MILE SUPPLY',S0+dx*0,250,50,G);
+ txt(s[1],S0+dx,385,140,'#fff');const zz=txt(s[2],S0+dx,540,170,O);
+ X.textBaseline='alphabetic';
+ if(s[3]){X.font='44px SS';X.fillStyle=S;X.fillText(s[3],S0+dx,1530)}
+ if(i==4){const m=Math.floor(filled(t)+.001);X.fillStyle=S;X.font='44px SS';X.fillText('Mile '+m,S0,1530)}
+ if(fin){txt(F.q,S0+dx,1545,96,'#fff','BC',800);X.font='42px SS';X.fillStyle=S;X.fillText(F.sub,S0+dx,1612)}
+ X.globalAlpha=1}
+</script>
