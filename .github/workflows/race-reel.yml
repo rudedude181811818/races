@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         films:
-          - 2027-01-10-badwater-crew-alone-fly16
+          - 2027-01-08-she-quit-at-mile-60-fly13
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

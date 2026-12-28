@@ -150,7 +150,7 @@ def film(n):
 def make():
     global TOOLS
     from faster_whisper import WhisperModel
-    TOOLS = tools(); ear, rep = WhisperModel("small.en", compute_type="int8"), {}
+    TOOLS = tools() if any(n in SAY for n in ONLY or FILMS) else (); ear, rep = WhisperModel("small.en", compute_type="int8"), {}
     for n in ONLY or FILMS:
         try:
             r = film(n); f = str(OUT / f"{n}-app.mp4")
