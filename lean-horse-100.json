@@ -1,0 +1,20 @@
+{
+ "url": "https://leanhorseultra.com/eventschedule/",
+ "tried": "2026-12-28",
+ "read": "2026-12-28",
+ "misses": 0,
+ "keys": [
+  "cutoff t:8:00p",
+  "dates d:7-30 d:7-31 y:2027",
+  "dates t:11:15a",
+  "dates t:12:00p",
+  "dates t:12:15p t:4:00p",
+  "dates t:3:00p t:6:00p",
+  "dates t:5:00a",
+  "dates t:6:00a",
+  "dates t:7:00a",
+  "dates t:8:00a",
+  "gear t:12:15p t:4:00p drop-bags #ee07ff2c4b",
+  "gear t:3:00p t:6:00p drop-bags #ee07ff2c4b"
+ ]
+}

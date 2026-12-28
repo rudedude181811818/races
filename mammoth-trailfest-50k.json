@@ -1,0 +1,33 @@
+{
+ "url": "https://ultrasignup.com/register.aspx?did=131026",
+ "tried": "2026-12-28",
+ "read": "2026-12-28",
+ "misses": 0,
+ "keys": [
+  "cutoff $3700 n:2.5h t:9:00a t:9:05a t:9:10a",
+  "cutoff n:3d",
+  "cutoff n:7h t:8:00a t:8:10a t:8:20a",
+  "dates d:1-19 d:9-23 d:9-26 t:7:00a y:2027 open",
+  "dates d:9-25 d:9-27 y:2026",
+  "dates d:9-27 y:2026",
+  "dates open",
+  "dates t:6:00p",
+  "dates waitlist",
+  "fees $10 t:9:30a",
+  "fees $150 d:3-1 t:8:00a",
+  "fees $15000",
+  "fees $15000 $3700 $9000",
+  "fees $199 d:3-1 t:7:30a",
+  "fees $400 d:3-1",
+  "fees $90 d:3-1 t:6:45p",
+  "fees $9000 n:12h t:7:30a t:7:40a t:7:50a",
+  "fees $95 d:3-1 t:9:00a",
+  "fees 25% 50% 75% n:14d n:30d n:90d no credit only",
+  "fees n:1w",
+  "fees n:3d no",
+  "fees not refunds",
+  "fees refunds",
+  "gear music #c43dc6e86c",
+  "gear n:2h t:6:45p t:6:50p required lights #673dd57018"
+ ]
+}

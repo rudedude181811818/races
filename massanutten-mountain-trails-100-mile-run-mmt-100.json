@@ -1,0 +1,33 @@
+{
+ "url": "https://new.vhtrc.org/races/mmt/entry",
+ "tried": "2026-12-28",
+ "read": "2026-12-28",
+ "misses": 0,
+ "keys": [
+  "dates closes",
+  "dates d:10-31 t:8:00a y:2026",
+  "dates d:3-1 t:9:00p y:2027 opens",
+  "dates d:4-16 t:9:00p y:2027",
+  "dates d:4-25 t:9:00p y:2027",
+  "dates d:4-25 t:9:00p y:2027 closes",
+  "dates d:4-26 closed waitlist",
+  "dates d:5-15 y:2027",
+  "dates n:100mi closes",
+  "dates open",
+  "dates opens",
+  "dates waitlist",
+  "fees $100",
+  "fees $100 d:3-2 d:4-16 refunds",
+  "fees $100 refunds",
+  "fees $25 d:3-1 refunds",
+  "fees $25 refunds",
+  "fees $250",
+  "fees $250 n:100mi",
+  "fees d:4-16 no refunds",
+  "fees no refunds",
+  "fees no waitlist refund",
+  "fees refund",
+  "fees refunds",
+  "gear drop-bags #70817e20c7"
+ ]
+}
