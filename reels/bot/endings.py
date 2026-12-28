@@ -111,7 +111,7 @@ def film(n):
     on = N - 1
     while A[on - 1] > .97: on -= 1
     S = on
-    while S > on - 25 and A[S - 1] > .02 and A[S - 1] <= A[S] + .02: S -= 1
+    while S > on - 25 and A[S - 1] > .08 and A[S - 1] <= A[S] + .02: S -= 1
     rep = {"card_from": S, "full_from": on, "ramp": [round(float(x), 2) for x in A[S - 3:on + 3]], "steady": round(float(A[on:].min()), 3)}
     fix = []
     if n in endcard.SWAP:
