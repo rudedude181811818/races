@@ -47,5 +47,103 @@ def look():
     (OUT / "look.json").write_text(json.dumps(rep, indent=0))
 
 
+SAY = {  # new last line: the old one sold a web page, or a date that has passed when the film goes out
+    "2027-01-07-marathon-time-picks-100-fly15": "So which one is yours? Tell us your marathon time.",
+    "2027-01-13-spine-55-too-slow-snow17": "So, is that fair? Or is it too harsh?",
+    "2027-01-14-four-12-hour-shifts-fly15": "Work shifts yourself? Then you already know tired. So, what shifts do you work?",
+    "2027-01-10-badwater-crew-alone-fly16": "So who's in your crew? And who gets to drive?",
+    "2027-01-01-potato-farmer-544-fly13": "And you? You could start with one minute of running. Just one. Would you try it?"}
+
+
+def pcm(p, *cut):
+    raw = subprocess.run(["ffmpeg", "-v", "error", *cut, "-i", str(p), "-vn", "-ac", "2", "-ar", "48000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+
+
+def tools():
+    """Same voice and music as reels/kit3d."""
+    import tarfile, run
+    for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+        Path(f).write_bytes(run.get(f"{run.VOICE}/{f}"))
+    Path("kit-v3.tgz").write_bytes(run.get(f"{run.LIB}/kit-v3.tgz"))
+    with tarfile.open("kit-v3.tgz") as z: z.extractall("kit", filter="data")
+    from kokoro_onnx import Kokoro
+    return Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin"), next(Path("kit").rglob("tip-4-tokyo-dreams.m4a"))
+
+
+def resay(p, n, start, voice, bed):
+    """Old sound up to the pause before the last line, then a new line over the same music. start = second when the end card comes."""
+    import soundfile as sf
+    old = pcm(p); D = len(old) / 48000; sr = 48000
+    lvl = lambda t: float((old[int(t * sr):int((t + .06) * sr)] ** 2).mean())
+    cut = min(np.arange(start - .45, start + .3, .01), key=lvl) + .03; c = int(cut * sr)
+    a, _ = voice.create(SAY[n], voice="am_michael", speed=1.13, lang="en-us"); nz = np.where(np.abs(a) > .01)[0]; a = a[max(0, nz[0] - 500):nz[-1] + 1500]
+    v = np.zeros(int(D * 24000) + 1, np.float32); i = int((cut + .1) * 24000); assert i + len(a) < len(v) - 12000, "line too long"; v[i:i + len(a)] = a
+    sf.write(n + "-v.wav", v, 24000)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", n + "-v.wav", "-stream_loop", "-1", "-i", str(bed), "-filter_complex",
+        f"[0]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:makeup=3,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[1]volume=-15dB,atrim=0:{D},afade=t=out:st={D-1.3}:d=1.3[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=350[m];[v][m]amix=inputs=2:duration=first:normalize=0",
+        "-ar", "48000", "-c:a", "pcm_f32le", n + "-t.wav"], check=True)
+    t = pcm(n + "-t.wav"); t = np.vstack([t, np.zeros((max(0, len(old) - len(t)), 2), np.float32)])[:len(old)]
+    # The last 1.6 to 0.7 seconds are music only in both: that gives the level and the shift in time.
+    lo, hi = len(old) - int(1.6 * sr), len(old) - int(.7 * sr); x = old[lo:hi, 0]; best = (0, 0, 0)
+    for s in range(-2400, 2401):
+        y = t[lo + s:hi + s, 0]; q = float((x * y).sum()) / (float((x * x).sum() * (y * y).sum()) ** .5 + 1e-9)
+        if q > best[0]: best = (q, s, float((x * y).sum() / (y * y).sum()))
+    q, s, g = best
+    t = np.roll(t, -s, 0) * g
+    f = int(.05 * sr); w = np.linspace(0, 1, f)[:, None]; out = old.copy(); out[c:] = t[c:]; out[c - f:c] = old[c - f:c] * (1 - w) + t[c - f:c] * w
+    sf.write(n + "-new.wav", out, sr, subtype="FLOAT")
+    return n + "-new.wav", {"cut": round(float(cut), 2), "same_music": round(q, 3), "shift": s, "gain": round(g, 2), "peak": round(float(np.abs(out).max()), 3), "line_ends": round(float(cut + .1 + len(a) / 24000), 2), "D": round(D, 2)}
+
+
+def film(n):
+    import endcard
+    p = fetch(n); c = cv2.VideoCapture(p); N = int(c.get(7)); keep = []
+    c.set(1, N - 300)
+    # First pass: how strongly the end card shows in every frame, measured on its letters.
+    old = np.asarray(Image.open(OUT / f"{n}-last.png").convert("RGB")); new, (y0, y1) = endcard.draw(old, n)
+    F, G = old[y0:y1, 100:1005].astype(np.float32), new[y0:y1, 100:1005].astype(np.float32); D = G - F
+    hp = lambda im: im - cv2.blur(im, (25, 25)); h = hp(F); hh = float((h * h).sum())
+    c = cv2.VideoCapture(p); A = np.zeros(N)
+    for i in range(N):
+        ok, f = c.read(); assert ok
+        if i > N - 290: A[i] = float((hp(f[y0:y1, 100:1005, ::-1].astype(np.float32)) * h).sum()) / hh
+    on = N - 1
+    while A[on - 1] > .97: on -= 1
+    S = on
+    while S > on - 25 and A[S - 1] > .02 and A[S - 1] <= A[S] + .02: S -= 1
+    rep = {"card_from": S, "full_from": on, "ramp": [round(float(x), 2) for x in A[S - 3:on + 3]], "steady": round(float(A[on:].min()), 3)}
+    snd = p
+    if n in SAY: snd, rep["sound"] = resay(p, n, on / 30, *TOOLS)
+    o = f"{n}-app.mp4"
+    e = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-i", snd, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+        *(["-c:a", "copy"] if snd == p else ["-c:a", "aac", "-b:a", "192k"]), "-movflags", "+faststart", str(OUT / o)], stdin=subprocess.PIPE)
+    c = cv2.VideoCapture(p); cells = []; want = [S - 1, (S + on) // 2, on, on + 3, N - 60, N - 1]
+    for i in range(N):
+        ok, f = c.read(); f = f[:, :, ::-1]
+        if i >= S:
+            f = f.copy(); f[y0:y1, 100:1005] = (f[y0:y1, 100:1005] + D * (1 if i >= on else min(1, A[i]))).clip(0, 255).astype(np.uint8)
+        else: f = np.ascontiguousarray(f)
+        if i in want: cells.append(cv2.resize(f, (540, 960), interpolation=cv2.INTER_AREA))
+        e.stdin.write(f.tobytes())
+    e.stdin.close(); assert e.wait() == 0
+    Image.fromarray(np.hstack(cells)).save(OUT / f"{n}-app.jpg", quality=85)
+    return rep
+
+
+def make():
+    global TOOLS
+    from faster_whisper import WhisperModel
+    TOOLS = tools(); ear, rep = WhisperModel("small.en", compute_type="int8"), {}
+    for n in ONLY or FILMS:
+        try:
+            r = film(n); f = str(OUT / f"{n}-app.mp4")
+            r["heard"] = [[round(s.start, 1), round(s.end, 1), s.text] for s in ear.transcribe(sound(f))[0]][-4:]
+            q = subprocess.run([sys.executable, "reels/bot/qc.py", f], capture_output=True, text=True); r["qc"] = q.stdout[-900:] + q.stderr[-300:]
+        except Exception as x: r = {"problem": f"{type(x).__name__}: {x}"[:300]}
+        rep[n] = r; print(n, json.dumps(r), flush=True); (OUT / f"{n}-make.json").write_text(json.dumps(r, indent=0))
+
+
+ONLY = sys.argv[2:]
 if __name__ == "__main__":
-    {"look": look}[sys.argv[1]]()
+    {"look": look, "make": make}[sys.argv[1]]()
