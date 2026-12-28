@@ -96,7 +96,7 @@ function thin(p, max) { // Douglas-Peucker with the coarseness that leaves at mo
 function clock(s) { var m = Math.round(s / 60); return Math.floor(m / 60) + ":" + ("0" + m % 60).slice(-2); }
 function comma(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ","); }
 function lengthText(m, u) { var v = u === "km" ? m / 1000 : m / 1609.344; return (Math.round(v * 10) / 10) + (u === "km" ? " km" : " mi"); }
-function climbText(m, u) { return u === "km" ? comma(m) + " m" : comma(m * 3.28084) + " ft"; }
+function climbText(m, u) { if (Math.round(u === "km" ? m : m * 3.28084) < 1) return ""; return u === "km" ? comma(m) + " m" : comma(m * 3.28084) + " ft"; }
 var MONTHS = "January February March April May June July August September October November December".split(" ");
 
 /* From the watch's points to the design. Throws a sentence for the runner when there is nothing to draw. */
@@ -163,6 +163,33 @@ function lines(s, size, track, max) { // one line, or two of about the same leng
   for (var i = 1; i < w.length; i++) { var a = w.slice(0, i).join(" "), b = w.slice(i).join(" "), m = Math.max(wide(a, "b", size, track), wide(b, "b", size, track)); if (!best || m < best.m) best = { m: m, l: [a, b] }; }
   return best && best.m <= max ? best.l : null;
 }
+/* The route as day lines and night lines. Laps and out-and-backs run the same ground by day and by night: there the two colors take turns, or the lap drawn last would hide the others.
+   The turns go by the place, not by the lap, so every lap has the same color at the same spot. */
+function colors(xs, ys, nights) {
+  var NEAR = 10, WIDE = 24, STEP = 4, BACK = 60, SHORT = 40, TURN = 52, BLUE = 18; // points on the paper; round line ends make a blue dash 8 longer
+  var pts = [], cells = {}, out = { day: [], night: [], both: false }, s = 0, i, j;
+  function around(x, y, r, fn) { var a = Math.floor(x / WIDE), b = Math.floor(y / WIDE); for (var u = a - 1; u <= a + 1; u++) for (var v = b - 1; v <= b + 1; v++) (cells[u + "," + v] || []).forEach(function (q) { var e = Math.sqrt((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y)); if (e <= r) fn(q, e); }); }
+  for (i = 1; i < xs.length; i++) { // short steps along the route; the last one of each stretch is the point of the route itself
+    var dx = xs[i] - xs[i - 1], dy = ys[i] - ys[i - 1], len = Math.sqrt(dx * dx + dy * dy), n = Math.max(1, Math.ceil(len / STEP)), dark = nights.some(function (q) { return q[0] < i && i <= q[1]; });
+    for (j = 1; j <= n; j++) pts.push({ x: xs[i - 1] + dx * j / n, y: ys[i - 1] + dy * j / n, s: s + len * (j - 0.5) / n, len: len / n, dark: dark, corner: j === n });
+    s += len;
+  }
+  if (nights.length) {
+    pts.forEach(function (p) { // the spot a step belongs to: one from an earlier pass, or a new one
+      var best = null, far = NEAR, side = null, off = WIDE;
+      around(p.x, p.y, WIDE, function (q, e) { if (p.s - q.s < BACK) return; if (e <= NEAR) { if (p.dark) q.night = true; else q.day = true; } if (e <= far) { far = e; best = q; } if (e <= off) { off = e; side = q; } });
+      if (!best) { best = { x: p.x, y: p.y, s: p.s, turn: side ? side.turn : p.s, day: !p.dark, night: p.dark }; var id = Math.floor(p.x / WIDE) + "," + Math.floor(p.y / WIDE); (cells[id] = cells[id] || []).push(best); }
+      p.spot = best;
+    });
+    for (i = 0; i < pts.length; i = j) { // where the route only crosses itself, nothing takes turns
+      var sum = 0, shared = pts[i].spot.day && pts[i].spot.night; for (j = i; j < pts.length && (pts[j].spot.day && pts[j].spot.night) === shared; j++) sum += pts[j].len;
+      if (shared && sum >= SHORT) { out.both = true; for (var k = i; k < j; k++) pts[k].dark = pts[k].spot.turn % TURN < BLUE; }
+    }
+  }
+  var d = ["M", xs[0], ys[0]]; pts.forEach(function (p, n) { var next = pts[n + 1], ends = !next || next.dark !== p.dark; if (p.corner || ends) d.push("L", p.x, p.y); if (ends) { out[p.dark ? "night" : "day"].push(d); d = ["M", p.x, p.y]; } });
+  return out;
+}
+var kept = {};
 function draw(o, mark) {
   var c = STYLES[o.s] || STYLES.night, L = [], M = 92, iw = W - 2 * M, t = o.t, i;
   L.push({ d: box(0, 0, W, H), f: c.bg });
@@ -174,7 +201,8 @@ function draw(o, mark) {
   var top = y + 62, prof = o.p.length > 10, bottom = prof ? 1236 : 1420, r = o.r, xs = [], ys = []; for (i = 0; i < r.length; i += 2) { xs.push(r[i]); ys.push(r[i + 1]); }
   var bw = Math.max.apply(null, xs) || 1, bh = Math.max.apply(null, ys) || 1, pad = 26, k = Math.min((iw - 2 * pad) / bw, (bottom - top - 2 * pad) / bh), ox = (W - bw * k) / 2, oy = top + (bottom - top - bh * k) / 2, X = function (v) { return ox + v * k; }, Y = function (v) { return oy + v * k; };
   function path(a, b) { var d = []; for (var j = a; j <= b; j++) d.push(j === a ? "M" : "L", X(xs[j]), Y(ys[j])); return d; }
-  L.push({ d: path(0, xs.length - 1), s: c.bg, w: 15 }); var at = 0; o.n.forEach(function (n) { if (n[0] > at) L.push({ d: path(at, n[0]), s: c.day, w: 8 }); at = n[1]; }); if (at < xs.length - 1) L.push({ d: path(at, xs.length - 1), s: c.day, w: 8 }); o.n.forEach(function (n) { if (n[1] > n[0]) L.push({ d: path(n[0], n[1]), s: c.dark, w: 8 }); });
+  L.push({ d: path(0, xs.length - 1), s: c.bg, w: 15 }); var id = [k, ox, oy].join(), way = kept.r === r && kept.id === id ? kept.way : colors(xs.map(X), ys.map(Y), o.n); kept = { r: r, id: id, way: way }; // the page draws again at every letter typed
+  [["day", c.day], ["night", c.dark]].forEach(function (q) { way[q[0]].forEach(function (d) { L.push({ d: d, s: q[1], w: 8 }); }); });
   // a dot for every hour, a number where there is room
   var hs = o.h, step = hs.length <= 12 ? 1 : hs.length <= 40 ? 2 : 6, taken = [], end = xs.length - 1;
   hs.forEach(function (h) { L.push({ d: dot(X(h[1]), Y(h[2]), 6.5), f: c.ink, s: c.bg, w: 3 }); taken.push([X(h[1]) - 8, Y(h[2]) - 8, 16, 16]); });
@@ -197,7 +225,7 @@ function draw(o, mark) {
   }
   // key
   var ky = prof ? 1486 : 1478, kx = M; if (hs.length) { L.push({ d: dot(kx + 7, ky - 5, 6), f: c.ink }); text(L, "every hour", kx + 22, ky, { w: "r", size: 17, fill: c.soft }); kx += 142; }
-  if (o.n.length) [["day", c.day], ["night", c.dark]].forEach(function (q) { L.push({ d: ["M", kx, ky - 5, "L", kx + 34, ky - 5], s: q[1], w: 6 }); text(L, q[0], kx + 44, ky, { w: "r", size: 17, fill: c.soft }); kx += 104; });
+  if (o.n.length) [["day", c.day], ["night", c.dark]].concat(way.both ? [["both", c.day]] : []).forEach(function (q) { L.push({ d: ["M", kx, ky - 5, "L", kx + 34, ky - 5], s: q[1], w: 6 }); if (q[0] === "both") L.push({ d: ["M", kx + 12, ky - 5, "L", kx + 22, ky - 5], s: c.dark, w: 6 }); text(L, q[0], kx + 44, ky, { w: "r", size: 17, fill: c.soft }); kx += 104; });
   // the numbers
   var st = [["Distance", t.dist], ["Time", t.time], ["Climb", t.climb], ["In the dark", o.n.length ? t.dark : ""]].filter(function (q) { return clean(q[1]); }), cw = st.length ? iw / st.length : 0, sy = 1588;
   L.push({ d: ["M", M, 1512, "L", W - M, 1512], s: c.rule, w: 2 }); var big = 46; st.forEach(function (q) { while (wide(clean(q[1]), "b", big) > cw - 20 && big > 12) big--; });
