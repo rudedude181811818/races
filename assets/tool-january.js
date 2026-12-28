@@ -52,16 +52,17 @@ function unpack(t){var p=String(t).split("~"),r={l:{},o:{},c:0};if(p.length<4||!
   r.g=[50,62,100,150].indexOf(+p[0])<0?100:+p[0];r.b=p[1]==="x"||isNaN(+p[1])?null:+p[1];r.d=p[2].split("").map(Number);
   (p[3]||"").split("_").forEach(function(x){var a=x.split("-"),n=+a[0],m=+a[1];if(n>=1&&n<=31&&m>=0&&m<=150)r.l[n]=m});
   (p[4]||"").split("_").forEach(function(x){var a=x.split("-"),n=+a[0];if(n>=1&&n<=31&&a[1])r.o[n]=+a[1]});r.c=RACE[+p[5]]?+p[5]:0;return r}
-function save(){try{localStorage.setItem(KEY,pack())}catch(_){}}
+function save(){try{localStorage.setItem(KEY,pack())}catch(_){}try{document.dispatchEvent(new CustomEvent("jan:save"))}catch(_){}} // tool-friends.js listens
 function load(){var a=null,b=null,m;try{a=unpack(localStorage.getItem(KEY)||"")}catch(_){}
-  m=/#t=([^&]+)/.exec(location.hash);if(m){b=unpack(decodeURIComponent(m[1]));try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
+  m=/#t=([^&]+)/.exec(location.hash);if(m){b=unpack(decodeURIComponent(m[1]));var kk=/&k=([A-Za-z0-9.]+)/.exec(location.hash);if(kk)window.JANK=kk[1].split(".").filter(function(x){return x.length===32}).slice(0,3);try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
   // a phone with no miles of its own takes the whole plan from the link; one that has miles keeps its plan and adds the days it lacks. Then keep it, or it is gone on the next visit.
   if(a&&b&&Object.keys(a.l).length){for(var k in b.l)if(a.l[k]==null)a.l[k]=b.l[k];S=a}else if(a||b)S=b||a;if(b)save();return!!(a||b)}
 /* A phone keeps this tab open for days: on a new day start again with that day, and take over miles logged in another tab. */
 function sync(){
   if(!q.get("today")&&new Date().toDateString()!==now.toDateString()){location.reload();return}
   var t=null;try{t=localStorage.getItem(KEY)}catch(_){}if(!t||t===pack())return;t=unpack(t);if(t){S=t;sel=null;draw()}}
-function myLink(){return location.origin+"/races/100-miles-in-january/#t="+pack()}
+function mySpot(){return window.JAN&&JAN.spot?JAN.spot():""} // my place in a crew (tool-friends.js)
+function myLink(){return location.origin+"/races/100-miles-in-january/#t="+pack()+mySpot()}
 
 /* ---- the same miles on a real 100-mile race course. Station miles from the races' own lists, read Dec 23 2026: re-check each December ---- */
 var RACE=[
@@ -192,10 +193,12 @@ $("p2a").textContent=L(N.s);$("p2b").textContent=L(N.r);$("p2l").href="/races/50
 $("share").onclick=share;function pr(b,l){return function(){document.body.classList.toggle("pb",b);ev("plan_jan_print",l||String(S.g));window.print()}}
 $("print").onclick=pr(false);$("pcalb").onclick=pr(false);$("pblank").onclick=pr(true,"blank");
 $("cal2").onclick=$("gcal").onclick=calTap;if(DROID){$("applink").hidden=true;$("appios").hidden=true;$("appdroid").hidden=false}
-$("mylink").onclick=function(){copy(myLink(),"Copied. Send it to yourself, and open it on any phone or computer.")};
+$("mylink").onclick=function(){copy(myLink(),"Copied. Send it to yourself, and open it on any phone or computer."+(mySpot()?" Don't send it to anyone else: it also opens your place in the crew.":""))};
 $("applink").href=APP;
 draw();if(had)$("back").hidden=false;
 document.addEventListener("visibilitychange",function(){if(!document.hidden)sync()});window.addEventListener("pageshow",function(e){if(e.persisted)sync()});window.addEventListener("storage",function(e){if(e.key===KEY)sync()});
 if(window.wire)wire($("signup"),"plan",function(){return{email:$("email").value.trim(),base:20,race:N.iso}},function(j,f){f.reset();say(f.querySelector(".msg"),j.queued?"You're on the list. The plan arrives soon.":"Sent. Check your inbox, and the spam folder if you don't see it.",true)});
-window.JAN={S:S,course:course,spot:spot,RACE:RACE,plan:plan,pack:pack,unpack:unpack,card:card,verdict:verdict,draw:draw};
+window.JAN={S:S,course:course,spot:spot,RACE:RACE,plan:plan,pack:pack,unpack:unpack,card:card,verdict:verdict,draw:draw,
+  Y:Y,open:function(){return TODAY<=24},logs:function(){var o={};for(var k in S.l)o[k]=S.l[k];return o},
+  add:function(l){var n=0;for(var k in l)if(S.l[k]==null&&+k>=1&&+k<=31&&l[k]>=0&&l[k]<=150){S.l[k]=l[k];n++}if(n){save();draw()}}};
 })();

@@ -176,3 +176,9 @@ headings out of order and controls without a name. It needs `npm install --no-sa
 `assets/shop.js` adds an arrival date, a size check against a shirt you own and a way to write to us on the shop's product pages. Those pages are on Netlify and in no repo;
 they load `planbox.js` from here, which loads this file when there is a buy form. Days and sizes are read from the page itself. `shopline.mjs` puts one line on a race guide
 when a shirt fits that race's weather and can arrive a week before it (`on: false` takes it away). Shirts never carry a race's name or logo.
+
+## Crews on the January page
+
+`assets/tool-friends.js` lets 2 to 12 friends share one mile board on `/races/100-miles-in-january/` (link `?crew=<code>`, noindex). It listens to `tool-january.js` (event `jan:save`, `window.JAN`) and
+changes nothing for somebody alone. Server: edge function `races-crew` in the private repo, tables `races_crews` and `races_crew_people`. **Switch:** `races_settings` key `crews` = `on`, `no_new` (running crews go on)
+or `off`. To take the button out, remove the `tool-friends.js` line from the page. Tests: `tests/browser/crews.test.mjs`.
