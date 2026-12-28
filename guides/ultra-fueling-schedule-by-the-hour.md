@@ -4,7 +4,7 @@ category: fuel
 description: What to eat and when in an ultra, hour by hour, with calorie and carb targets and what to switch to when sweet food stops working.
 source: race-day-fueling-schedule-draft.md
 published: 2026-12-18
-updated: 2026-12-23
+updated: 2026-12-27
 ---
 At hour two you will not feel like eating because you feel great. At hour twelve you will not feel like eating because you feel awful. A schedule gets you through both. Here is a simple hour-by-hour plan to test and adjust in training.
 
@@ -35,6 +35,8 @@ Eat a little every 20 to 30 minutes instead of a lot once an hour.
 **Hours 9 to 16:** Appetite usually drops. Keep the timer going even when you don't feel hungry. Salty and savory foods, broth, and soft foods are easier to get down. If your stomach is upset, slow down and eat smaller amounts more often.
 
 **Night and late race (16 hours and beyond):** Warm foods like soup, noodles, or broth help with cold and mood. If you planned for caffeine, this is often when it helps most. Some runners switch to liquid calories, like soda or sports drink, when chewing feels like too much.
+
+> Sick of sweet gels by hour eight? We are working on our own, thin and salty. It is not for sale yet. [Tell us what flavor you could still eat](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=ultra-fueling-schedule-by-the-hour).
 
 ## Tips that make it work
 

@@ -4,7 +4,7 @@ category: fuel
 description: How many carbs and calories to eat per hour in a 100-mile race, what sodium does and does not do, and why you should drink to thirst.
 source: ultra-nutrition-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-23
+updated: 2026-12-27
 ---
 A bad stomach ends more 100-mile races than most first-timers expect. In [a survey of two big 100s](https://pubmed.ncbi.nlm.nih.gov/21487147/), nausea or vomiting was the top reason people dropped out. In another study at the Western States Endurance Run, 57% of surveyed runners reported nausea or vomiting during the race [2]. A fueling plan will not make 100 miles easy, but it gives you numbers to aim for when your brain stops being useful around mile 60.
 
@@ -87,6 +87,8 @@ This is one way to hit about 60 g of carbohydrate, 250 kcal, and 400 mg of sodiu
 - A few salted potato pieces or a cup of broth at the aid station
 
 Check your own labels, because products vary a lot.
+
+> What could you still eat at mile 80? We are working on our own gel, thin, salty and not very sweet. It is not for sale yet, and runners are picking the first flavor. [Pick one or suggest your own](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=how-to-fuel-a-100-mile-race).
 
 ## What not to do
 

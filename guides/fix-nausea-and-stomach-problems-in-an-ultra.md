@@ -4,7 +4,7 @@ category: fuel
 description: Nausea and vomiting are a top reason runners drop from 100 milers. How to settle your stomach mid-race, and the signs that mean stop and get help.
 source: stomach-guide-draft.md
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 Nausea and vomiting were the top reason runners dropped out in [a survey of two big 100-milers](https://pubmed.ncbi.nlm.nih.gov/21487147/), Western States and Vermont. They were the main cause for 23 percent of those who did not finish. But 37 percent of the people who did finish had the same trouble, so a bad stomach does not have to end your race. The key is to catch it early and work the problem in order.
 
@@ -37,6 +37,8 @@ Fifteen slow minutes usually costs far less than hours of running on empty.
 **Dry mouth and cannot swallow food.** Move to liquid calories. Sports drink, broth, and flat cola all count.
 
 **Vomiting.** Some runners feel better afterward. If it happens once and you feel clear-headed, rinse your mouth, walk for 10 minutes, then begin again with sips of water, followed by small sips of something with calories. Rebuild slowly over the next half hour. If it keeps happening, stop at the aid station and see medical staff.
+
+> What goes wrong with the gels you use now? We are working on our own, and it is not for sale yet. [Tell us what to get right](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=fix-nausea-and-stomach-problems-in-an-ultra).
 
 ## Things that help
 
