@@ -43,6 +43,26 @@ test("a 200-mile race over three nights, a loop run 20 times, the far north and 
   const loops = Array.from({ length: 8000 }, (_, i) => ({ lat: 39 + 0.01 * Math.sin(i / 400 * 2 * Math.PI), lon: -106 + 0.01 * Math.cos(i / 400 * 2 * Math.PI), ele: 5, t: T0 + i * 10 })); P.draw(P.design(P.read(gpx(loops)), "mi"));
   assert.equal(P.design(P.read(gpx(run(3000, 20).map((p) => ({ ...p, lat: p.lat + 30 })))), "mi").n.length, 0, "midnight sun"); const line = P.design(P.read(gpx(run(3000, 20).map((p, i) => ({ ...p, lat: -17, lon: i < 1500 ? 179.85 + i * 1e-4 : -180 + (i - 1500) * 1e-4 })))), "km"); assert.ok(line.raw.m < 40000);
 });
+const lap = (n, laps, hours, start, jitter = 0) => Array.from({ length: n }, (_, i) => { const a = i / n * laps * 2 * Math.PI, j = (k) => jitter * Math.sin(i * k); return { lat: 39 + 0.004 * Math.cos(a) + j(1.7), lon: -106 + 0.005 * Math.sin(a) + j(2.3), ele: 1000, t: start + hours * 3600 * i / n }; });
+const len = (q) => { let s = 0; for (let i = 3; i < q.d.length; i += 3) s += Math.hypot(q.d[i + 1] - q.d[i - 2], q.d[i + 2] - q.d[i - 1]); return s; };
+const colored = (d) => { const L = P.draw(d), c = P.STYLES.night, sum = (s) => L.filter((q) => q.s === s && q.w === 8).reduce((a, q) => a + len(q), 0); return { day: sum(c.day), night: sum(c.dark), parts: L.filter((q) => q.w === 8).length, both: L.filter((q) => q.w === 6).length === 4, L }; };
+const DAWN = Date.UTC(2026, 5, 20, 10, 40) / 1000; // about an hour before sunrise there
+test("laps by day and by night: both colors show, and all laps agree on the color of a spot", () => {
+  for (const jitter of [0, 3e-5]) {
+    const d = P.design(P.read(gpx(lap(8000, 22, 20, DAWN, jitter))), "mi"), a = colored(d); assert.ok(d.n.length >= 1); assert.ok(a.both, "the key says both"); assert.ok(a.night > 0.2 * a.day && a.night < a.day, `${a.night} ${a.day}`);
+    // The middle of a day line is not under a night line. Before this, all of them were.
+    const c = P.STYLES.night, day = a.L.filter((q) => q.s === c.day && q.w === 8), night = a.L.filter((q) => q.s === c.dark && q.w === 8), off = (p, q) => { let far = 1e9; for (let i = 3; i < q.d.length; i += 3) { const [x, y, u, v] = [q.d[i - 2], q.d[i - 1], q.d[i + 1], q.d[i + 2]], l = (u - x) ** 2 + (v - y) ** 2, k = l ? Math.max(0, Math.min(1, ((p[0] - x) * (u - x) + (p[1] - y) * (v - y)) / l)) : 0; far = Math.min(far, Math.hypot(p[0] - x - k * (u - x), p[1] - y - k * (v - y))); } return far; };
+    const middle = (q) => { let left = len(q) / 2, i = 3; for (; i < q.d.length - 3; i += 3) { const l = Math.hypot(q.d[i + 1] - q.d[i - 2], q.d[i + 2] - q.d[i - 1]); if (l >= left) break; left -= l; } const l = Math.hypot(q.d[i + 1] - q.d[i - 2], q.d[i + 2] - q.d[i - 1]) || 1; return [q.d[i - 2] + (q.d[i + 1] - q.d[i - 2]) * left / l, q.d[i - 1] + (q.d[i + 2] - q.d[i - 1]) * left / l]; };
+    const hidden = day.filter((q) => { const m = middle(q); return night.some((n) => off(m, n) < 4); }).length; assert.ok(hidden < day.length * 0.1, `${hidden} of ${day.length} day lines are under a night line`);
+  }
+});
+test("out by day and back by night shares the ground; one big loop and a route that only crosses itself do not", () => {
+  const back = Array.from({ length: 3000 }, (_, i) => ({ lat: 39 + 0.2 * (1 - Math.abs(i / 1500 - 1)), lon: -106, ele: 1000, t: Date.UTC(2026, 5, 20, 16) / 1000 + i / 3000 * 20 * 3600 })); assert.ok(colored(P.design(P.read(gpx(back)), "mi")).both);
+  const one = P.design(P.read(gpx(lap(4000, 1, 24, T0))), "mi"), a = colored(one); assert.ok(!a.both); assert.equal(a.parts, 1 + 2 * one.n.length - (one.n.at(-1)[1] === one.r.length / 2 - 1 ? 1 : 0) - (one.n[0][0] === 0 ? 1 : 0));
+  const eight = lap(4000, 1, 24, T0).map((p, i) => ({ ...p, lat: 39 + 0.004 * Math.sin(i / 4000 * 4 * Math.PI) })); assert.ok(!colored(P.design(P.read(gpx(eight)), "mi")).both, "a figure eight");
+  assert.ok(!colored(P.design(P.read(gpx(lap(3000, 10, 6, Date.UTC(2026, 5, 20, 15) / 1000))), "mi")).both, "laps in daylight");
+});
+test("a flat race says nothing about climbing instead of 0 ft", () => { assert.equal(P.design(P.read(gpx(lap(3000, 10, 6, T0))), "mi").t.climb, ""); assert.equal(P.climbText(0.2, "km"), ""); assert.equal(P.climbText(100, "km"), "100 m"); assert.equal(P.climbText(100, "mi"), "328 ft"); });
 test("the print: every word fits, letters it doesn't have are named, the picture mark is not on the paid file", () => {
   const d = P.sample(); d.t = { title: "W".repeat(40), place: "W".repeat(50), date: "W".repeat(30), dist: "W".repeat(14), time: "W".repeat(14), climb: "W".repeat(14), dark: "W".repeat(14), line: "W".repeat(80) };
   for (const s of Object.keys(P.STYLES)) { d.s = s; for (const q of P.draw(d, "Made free at 100milesupply.com/print")) for (let i = 0, x = true; i < q.d.length; i++) if (typeof q.d[i] === "string") x = true; else { assert.ok(Number.isFinite(q.d[i]) && q.d[i] >= -1 && q.d[i] <= (x ? P.W : P.H) + 1, String(q.d[i])); x = !x; } }
