@@ -1,0 +1,51 @@
+{
+"card_from": 912,
+"full_from": 918,
+"ramp": [
+0.02,
+0.02,
+0.02,
+0.14,
+0.28,
+0.43,
+0.57,
+0.7,
+0.83,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.999,
+"sound": {
+"cut": 30.42,
+"same_music": 0.998,
+"shift": 0,
+"gain": 0.85,
+"peak": 0.843,
+"line_ends": 33.47,
+"D": 36.71
+},
+"heard": [
+[
+11.4,
+17.6,
+" For 45, the superior 100, a lot more hills but also a lot more time."
+],
+[
+17.6,
+24.2,
+" For 35, Hardrock, 33,000 feet of climbing, but they give you two whole days."
+],
+[
+24.3,
+30.4,
+" In Leadville, that one wants a 355. Mountains, thin air and only 30 hours."
+],
+[
+30.4,
+36.5,
+" So which one is yours? Tell us your marathon time."
+]
+],
+"qc": "ok  endings-out/2027-01-07-marathon-time-picks-100-fly15-app.mp4 {\"lufs\": -15.6, \"peak_db\": -1.5, \"end_db\": -180, \"last_word_s\": null}\n"
+}

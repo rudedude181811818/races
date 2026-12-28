@@ -1,0 +1,42 @@
+{
+"card_from": 810,
+"full_from": 816,
+"ramp": [
+-0.03,
+-0.03,
+-0.03,
+0.13,
+0.27,
+0.42,
+0.57,
+0.72,
+0.86,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"heard": [
+[
+21.1,
+25.3,
+" Then in one summer, she won three of the biggest races in the sport."
+],
+[
+25.3,
+27.0,
+" Nobody had ever done that."
+],
+[
+27.0,
+28.8,
+" That's Courtney Doe-Walter."
+],
+[
+28.8,
+32.4,
+" So, what did you quit a little too early?"
+]
+],
+"qc": "ok  endings-out/2027-01-08-she-quit-at-mile-60-fly13-app.mp4 {\"lufs\": -15.1, \"peak_db\": -1.5, \"end_db\": -81, \"last_word_s\": null}\n"
+}
