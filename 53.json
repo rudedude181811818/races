@@ -1,0 +1,75 @@
+{
+ "id": 53,
+ "name": "2027-01-29-second-try-stomach-s1",
+ "ok": true,
+ "length_s": 26.3,
+ "lufs": -15.0,
+ "peak_db": -1.5,
+ "end_db": -59,
+ "last_word_s": 24.62,
+ "speech_match": 0.93,
+ "heard": "The top reason people drop out of a hundred mile race. It is not their legs.  It is the stomach. In one study, 23% of those who stopped blamed Nausea or vomiting.  In another, runners ate on a run every day for two weeks. It helped.  So before your second try, train your stomach too. What stopped you? See how ready you are.  Search 100 mile coach on the App Store.",
+ "bytes": 12662291,
+ "music": "tip-4-tokyo-dreams",
+ "music_note": "README.md: ## Music beds (music/, 48 s, stereo AAC, -16 LUFS, mixed from Apple Loops, royalty-free) / - tip: tip-1-still-life, tip-2-moving-pictures, tip-3-dreamers, tip-4-tokyo-dreams (chillwave)",
+ "numbers": [
+  {
+   "number": "2",
+   "where": [
+    "scene 2 voice",
+    "scene 2",
+    "fine print",
+    "caption"
+   ],
+   "source": "https://lida.sport-iat.de/ta/Record/4025226?lng=de",
+   "second": "https://www.outsideonline.com/health/running/racing/race-fuel/over-half-of-ultrarunners-get-nauseous-during-races-heres-why"
+  },
+  {
+   "number": "23",
+   "where": [
+    "scene 1 voice",
+    "scene 1 number",
+    "caption"
+   ],
+   "source": "https://lida.sport-iat.de/ta/Record/4025226?lng=de",
+   "second": "https://www.outsideonline.com/health/running/racing/race-fuel/over-half-of-ultrarunners-get-nauseous-during-races-heres-why"
+  },
+  {
+   "number": "100",
+   "where": [
+    "scene 0 voice",
+    "scene 0",
+    "fine print",
+    "hook",
+    "caption"
+   ],
+   "source": "https://lida.sport-iat.de/ta/Record/4025226?lng=de",
+   "second": "https://www.outsideonline.com/health/running/racing/race-fuel/over-half-of-ultrarunners-get-nauseous-during-races-heres-why"
+  },
+  {
+   "number": "2009",
+   "where": [
+    "fine print",
+    "caption"
+   ],
+   "source": "https://lida.sport-iat.de/ta/Record/4025226?lng=de",
+   "second": "https://www.outsideonline.com/health/running/racing/race-fuel/over-half-of-ultrarunners-get-nauseous-during-races-heres-why"
+  },
+  {
+   "number": "2011",
+   "where": [
+    "caption"
+   ],
+   "source": "https://lida.sport-iat.de/ta/Record/4025226?lng=de",
+   "second": "https://www.outsideonline.com/health/running/racing/race-fuel/over-half-of-ultrarunners-get-nauseous-during-races-heres-why"
+  },
+  {
+   "number": "2017",
+   "where": [
+    "caption"
+   ],
+   "source": "https://pubmed.ncbi.nlm.nih.gov/28508559/"
+  }
+ ],
+ "problems": []
+}
