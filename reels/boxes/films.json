@@ -1,0 +1,110 @@
+{
+ "zero": {
+  "sc": [
+   [
+    0,
+    "NOBODY STARTS",
+    "AT 100 MILES",
+    "One box is one mile.",
+    0
+   ],
+   [
+    2.7,
+    "WEEK 1:",
+    "JOG 1 MINUTE",
+    "Then walk 2. Seven times. That counts.",
+    0.45
+   ],
+   [
+    5.7,
+    "WEEK 24:",
+    "13 MILES",
+    "Your first half marathon, walk breaks and all.",
+    13
+   ],
+   [
+    8.6,
+    "THEN",
+    "31 MILES",
+    "Your first ultra.",
+    31
+   ],
+   [
+    11.2,
+    "AND ONE DAY",
+    "ALL 100",
+    "",
+    100
+   ],
+   [
+    14.9,
+    "ZERO TO",
+    "100 MILES",
+    "",
+    100
+   ]
+  ],
+  "marks": [
+   13,
+   31
+  ],
+  "cream": 13,
+  "q": "WHAT MILE ARE YOU ON?",
+  "sub": "Your plan: the 100 Mile Coach app",
+  "hop": true
+ },
+ "walk": {
+  "sc": [
+   [
+    0,
+    "COULD YOU JUST",
+    "WALK 100 MILES?",
+    "One box is one mile.",
+    0
+   ],
+   [
+    2.7,
+    "ONE MILE:",
+    "20 MINUTES",
+    "A brisk walk, 3 miles an hour.",
+    1
+   ],
+   [
+    5.7,
+    "AFTER 10 HOURS:",
+    "30 MILES",
+    "Already longer than a marathon.",
+    30
+   ],
+   [
+    8.6,
+    "AFTER 24 HOURS:",
+    "72 MILES",
+    "All day and all night, without one stop.",
+    72
+   ],
+   [
+    11.2,
+    "ALL 100:",
+    "33 HOURS 20",
+    "",
+    100
+   ],
+   [
+    14.9,
+    "30 HOUR LIMIT: OUT",
+    "36 HOUR LIMIT: IN",
+    "",
+    100
+   ]
+  ],
+  "marks": [
+   30,
+   72
+  ],
+  "cream": 0,
+  "q": "WOULD YOU TRY IT?",
+  "sub": "2 hours 40 minutes left for every stop.",
+  "hop": false
+ }
+}
