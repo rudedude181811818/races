@@ -3,19 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: look or make
+        description: script name
         required: false
 permissions:
   contents: write
 jobs:
-  endings:
+  look:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        films:
-          - 2027-01-08-she-quit-at-mile-60-fly13
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,12 +18,10 @@ jobs:
           python-version: "3.12"
       - env:
           MODE: ${{ inputs.job }}
-          FILMS: ${{ matrix.films }}
         run: |
           sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
           pip install -q -r reels/bot/requirements.txt
-          python reels/bot/endings.py "$MODE" $FILMS
+          python "reels/bot/$MODE.py"
       - run: |
           git config user.name "race-guides-bot"; git config user.email "race-guides-bot@users.noreply.github.com"
-          git add endings-out && git commit -q -m "Endings result"
-          for t in 1 2 3 4 5 6; do git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && exit 0; sleep $((t*3)); done; exit 1
+          git add look1399 && git commit -q -m "Look result" && git push -q origin HEAD:${{ github.ref_name }}
