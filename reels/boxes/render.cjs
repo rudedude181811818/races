@@ -4,8 +4,8 @@ const { chromium } = require('playwright'), { spawn } = require('child_process')
   const [, , mode, name = 'zero'] = process.argv, film = JSON.parse(fs.readFileSync('films.json'))[name];
   if (!film) throw new Error('no film ' + name);
   const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto('file://' + process.cwd() + '/film.html');
-  await p.evaluate(async f => { init(f); await document.fonts.load('20px BC'); await document.fonts.load('20px SS'); }, film);
+  await p.goto('file://' + process.cwd() + `/${film.page || 'film'}.html`);
+  await p.evaluate(async f => { await init(f); await document.fonts.load('20px BC'); await document.fonts.load('20px SS'); }, film);
   const shot = t => p.evaluate(t => { render(t); return c.toDataURL('image/jpeg', .93); }, t).then(u => Buffer.from(u.split(',')[1], 'base64'));
   if (mode === 'still') { let i = 0; for (const t of [0, 1.5, 4.6, 7.4, 9.9, 12.6, 14.6, 18]) fs.writeFileSync(`${name}-s${i++}.jpg`, await shot(t)); }
   else {
