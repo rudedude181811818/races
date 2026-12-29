@@ -39,7 +39,7 @@ If you change `bounds` or `waypoints`, delete build/map.npz and start again at s
   Film scenes can then also use the waypoint name "Finish". `high_point_ft`: optional, checked against the drawn course.
   Laps on one loop: list one lap and leave out any scene that needs the full distance.
 - Coordinates: look each stop up (race course page, trailhead, town, pass or peak). Never guess: the route check catches big mistakes, not small ones.
-- `look`: treeline_ft, snow 0-1, fall 0-1 (keep under .5 or it fights the line), dry 0-1,
+- `look`: treeline_ft, snow 0-1, fall 0-1 (keep under .5 or it fights the line), dry 0-1, sand 0-1 (desert: orange ground, no trees), smooth (about 2 for sand dunes: rounds off noise in the elevation data),
   sun_declination (22 June/July, 10 late August, 5 mid September, -10 October), far_m (110000 for long courses).
 - `over`: the wide shot. yaw = compass direction the camera looks. Portrait video wants the LONG side of the course
   running away from the camera. dist/up in metres, about 1.0x and .75x the course length; shift_m [east, south] to centre it.
@@ -56,3 +56,4 @@ If you change `bounds` or `waypoints`, delete build/map.npz and start again at s
 - The course line is traced through checkpoints, not GPS. Keep the fine print that says so, and the note under `field`.
 - Hook first: the first line must work with the sound off. Keep the race part under 36 seconds; the app card adds about 5.5.
 - Flat courses look dull from above: raise `exaggeration` (and change the "1.2x" fine print), or use the older flyover kit.
+- When the line is not a real race course, say so in the fine print and give the `stat` scene its own `profile_label`, for example "Dune profile, approximate".

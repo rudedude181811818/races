@@ -153,7 +153,7 @@ def frame(t):
         if s.get('finish_label'): pin(L,*F.at(n*(.5 if OB else 1)),seg(t,z-1.3,z-.8),120,s['finish_label'],'')
     elif ty=='stat':         # travel along a stretch, one number, course profile
         i0=mix(wp(s['from']),wp(s['to']),k); q=smooth_at(i0,300); d0,d1=s.get('dist',[7200,6200]); u0,u1=s.get('up',[2300,1900]); pr=i0+s.get('lead',250); img=F.scene(orbit(*q,mix(d0,d1,k),mix(y0,y1,k),mix(u0,u1,k),100),hr,pr,fog=fog); head(img,pr); img=finish(img,1.,grain)
-        v=int(round(s['number']*out(seg(t,a,a+.9)))); f=font(s.get('size',330),84,850); L.num(SIDE-6,s.get('num_y',520),f'{max(1,v):,}',f,ORANGE); head_lines(L,t,a,s['lines'],s.get('num_y',520)+(104 if s['number']>999 else 80)); profile(L,t,a+.1,a+1.6,s.get('above_ft')); L.t(SIDE+4,1552,'Course profile, approximate',font(28,100,500),CREAM,.9)
+        v=int(round(s['number']*out(seg(t,a,a+.9)))); f=font(s.get('size',330),84,850); L.num(SIDE-6,s.get('num_y',520),f'{max(1,v):,}',f,ORANGE); head_lines(L,t,a,s['lines'],s.get('num_y',520)+(104 if s['number']>999 else 80)); profile(L,t,a+.1,a+1.6,s.get('above_ft')); L.t(SIDE+4,1552,s.get('profile_label','Course profile, approximate'),font(28,100,500),CREAM,.9)
     elif ty=='peak':         # circle a summit
         i1=wp(s['at']); h=F.at(i1); kk=mix(k,ease(k),.5); d0,d1=s.get('dist',[7000,5400]); u0,u1=s.get('up',[1700,1250]); img=F.scene(orbit(*h,mix(d0,d1,kk),mix(y0,y1,kk),mix(u0,u1,kk),250),hr,n,fog=fog); img=finish(img,1.05,grain); head_lines(L,t,a,s['lines'],360); pin(L,*h,seg(t,a+.35,a+.95),150,s['label'],''); dark=s.get('dark',.28)
     elif ty=='clock':        # the whole time limit, sun and moon included

@@ -5,7 +5,7 @@ from numba import njit, prange
 from scipy.ndimage import gaussian_filter as G, zoom, distance_transform_edt as edt
 import cv2
 from dem import MPP,X0,Y0,xy,Z as DZ,RACE,N as LN,S as LS
-LOOK=RACE.get('look',{}); TL=(LOOK.get('treeline_ft',11800)*.3048-3600); SNOW=LOOK.get('snow',1.); FALL=LOOK.get('fall',0.); DRY=LOOK.get('dry',0.); DECL=LOOK.get('sun_declination',22.); EX=RACE.get('exaggeration',1.2)
+LOOK=RACE.get('look',{}); TL=(LOOK.get('treeline_ft',11800)*.3048-3600); SNOW=LOOK.get('snow',1.); FALL=LOOK.get('fall',0.); DRY=LOOK.get('dry',0.); SAND=LOOK.get('sand',0.); DECL=LOOK.get('sun_declination',22.); EX=RACE.get('exaggeration',1.2)
 FM=dict(fastmath=True,cache=True)
 def noise(shape,cell,seed):
     r=np.random.default_rng(seed); return cv2.resize(r.random((shape[0]//cell+3,shape[1]//cell+3)).astype(np.float32),(shape[1],shape[0]),interpolation=cv2.INTER_CUBIC)
@@ -30,8 +30,9 @@ def materials(h,mpp,seed=1,fine=True):
     snow=sm(3650,3900,h+n*160)*sm(.42,.60,gy*.8+conv*.75+n*.38)*sm(1.35,.95,sl)
     if DRY: lowdry=sm(2500,1700,h+TL+n*200)*DRY*(1-fo*.6); c=c+(C(.185,.175,.095)-c)*W(lowdry*(1-rk))
     if FALL: fa=sm(.35,.75,n2+.3*(n1-.5))*fo*FALL; c=c+(C(.24,.135,.035)-c)*W(fa*.7)
+    if SAND: dune=C(.43,.255,.125)+(C(.47,.30,.16)-C(.43,.255,.125))*W(sm(-.3,.5,n)); c=c+(dune*W(.96+.08*n2)-c)*W(np.full(h.shape,SAND)*(1-rk*.75)); fo=fo*(1-SAND);   # desert: orange sand, no trees, steep rock stays rock
     c=c+(C(.80,.84,.90)-c)*W(np.clip(snow*SNOW,0,1))
-    flat=(G(sl,70/mpp)<.0009); c[flat]=np.array([.035,.075,.11],np.float32); fo=np.where(flat,0,fo)
+    flat=(G(sl,70/mpp)<.0009)&(SAND<.5); c[flat]=np.array([.035,.075,.11],np.float32); fo=np.where(flat,0,fo)
     f=np.clip(fo-rk,0,1)
     return np.clip(c,0,1),f.astype(np.float32),gx.astype(np.float32),gy.astype(np.float32)
 os.makedirs('build',exist_ok=True)
@@ -41,7 +42,7 @@ def build(ex=EX,remat=False):
         if remat:
             c,f,_,_=materials(o['h']/ex,MPP); o['c']=(np.sqrt(c)*255).astype(np.uint8);o['f']=(f*255).astype(np.uint8); fc,_,_,_=materials(o['F']/ex,MPP*8,9); o['fc']=(np.sqrt(fc)*255).astype(np.uint8); np.savez('build/map.npz',**o)
         return o
-    h=np.load('h.npy').astype(np.float32); hs=G(h,.8)
+    h=np.load('h.npy').astype(np.float32); h=G(h,LOOK['smooth']) if LOOK.get('smooth') else h; hs=G(h,.8)
     c,f,gx,gy=materials(hs,MPP); 
     lo=cv2.resize(hs,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA); ao=np.ones_like(lo)
     for r,k in ((60,.35),(220,.45),(800,.5)): ao*=np.clip(1-k*np.clip((G(lo,r/MPP/4)-lo)/(r*.42),0,1),.3,1)
