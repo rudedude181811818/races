@@ -37,3 +37,7 @@ test("the line after a chart is a calendar link of its own, stays closed once cl
   assert.ok(js.includes('id="kbgo"')); assert.ok(js.includes('this.id==="kbgo"?took?"bar":"first":"main"')); assert.match(js, /mem\(localStorage,"1"\)/); assert.match(js, /body:has\(#ansbar:not\(\[hidden\]\)\) #kb\{display:none\}/);
   for (const id of ["pdf1", "pdf2", "pdf3"]) assert.ok(page.includes(`id="${id}"`), id);
 });
+test("on January 1 a new visitor reads the first week first, and is asked about earlier miles only from January 2", () => {
+  const src = js.slice(js.indexOf("function status("), js.indexOf("/* ---- drawing")); assert.ok(src.length > 500);
+  assert.ok(!js.includes("Did you run already this year")); assert.match(src, /!any&&TODAY===1\?"Your first":"The next"/); assert.match(src, /any\|\|TODAY<2\?"":" Ran already this year\? Set your total below\."/);
+});

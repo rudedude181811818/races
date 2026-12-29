@@ -88,6 +88,8 @@ A treadmill is a perfect aid station. Everything is within reach, so practice wh
 - Get outside once a week when it is safe, and strengthen your legs for the downhills.
 - Rehearse your fueling and gear on every long run.
 
+Want a goal for the whole year? [Work out 1,000 miles in 2027, week by week](/races/1000-miles-in-a-year/).
+
 ## Sources
 
 1. Van Hooren B, et al. Is motorized treadmill running biomechanically comparable to overground running? A systematic review and meta-analysis of cross-over studies. 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7069922

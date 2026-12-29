@@ -96,6 +96,8 @@ Many runners finish their first 50K and start looking at 50-milers or even 100-m
 
 Wondering about the money side? See [what a first ultra really costs](/races/guides/what-a-first-ultra-costs/). Working nights or long shifts? See [ultra training for shift workers](/races/guides/ultra-training-for-shift-workers/).
 
+Want a goal for the whole year? [Work out 1,000 miles in 2027, week by week](/races/1000-miles-in-a-year/).
+
 ## Quick 50K checklist
 
 - Pick a race with generous cutoffs and moderate gain

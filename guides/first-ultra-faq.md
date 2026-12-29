@@ -51,3 +51,5 @@ It happens to experienced runners too. Know the cutoff times before the start, a
 Choose a race with generous cutoffs, frequent aid stations, moderate climbing and mild weather. A course close to home also helps, since you can train on similar terrain and travel stress stays low.
 
 Ready for the big one? Read the [first 100-miler FAQ](/races/guides/first-100-mile-race-faq/).
+
+Want a goal for the whole year? [Work out 1,000 miles in 2027, week by week](/races/1000-miles-in-a-year/).

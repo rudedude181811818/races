@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { build, read, files, words } from "./helpers.mjs";
 import { crowd } from "./fixtures/export.mjs";
 import { loadGuides } from "../guides.mjs";
-import { APP_FACT, HUB_LEAD, raceLead, stateLead } from "../appline.mjs";
+import { APP_FACT, HUB_LEAD, janLine, raceLead, stateLead } from "../appline.mjs";
 const LINE = /<div class="appline noprint">[\s\S]*?<\/div>/g;
 const site = await build(crowd()), get = (p) => read(site.out, p);
 
@@ -101,7 +101,10 @@ test("the California list names the app once, after its table", async () => {
   const s = await build(c); assert.equal(s.code, 0, s.log); const h = read(s.out, "state/ca/index.html"), at = h.indexOf('data-ax-app="line:state-ca"');
   assert.equal(h.match(LINE)?.length, 1); assert.ok(h.lastIndexOf("</table>") < at && at < h.indexOf("<h2>More lists and tools</h2>")); assert.ok(words(h).includes(stateLead("CA", "California"))); assert.match(h, /ct=races-hub&amp;mt=8/);
 });
-test("the January line is on every race guide until Jan 10 and gone the day after", async () => {
-  assert.match(get("bear-100/index.html"), /<a href="\/races\/100-miles-in-january\/">Free day-by-day plan/);
-  for (const [day, there] of [["2027-01-10", true], ["2027-01-11", false]]) { const b = await build(crowd(), { env: { BUILD_TIME: `${day}T15:00:00Z` } }); assert.equal(b.code, 0, b.log); assert.equal(read(b.out, "bear-100/index.html").includes("<b>New Year:</b> run 100 miles in January"), there, day); }
+test("the New Year line names both pages until Jan 10, then only the year page, and is gone after June", async () => {
+  assert.match(get("bear-100/index.html"), /<b>New Year:<\/b> <a href="\/races\/1000-miles-in-a-year\/">run 1,000 miles in 2027<\/a>[^\n]*<a href="\/races\/100-miles-in-january\/">100 miles in January/);
+  const on = (today) => janLine({ esc: (s) => s, today });
+  assert.match(on("2027-01-10"), /100-miles-in-january/); assert.doesNotMatch(on("2027-01-11"), /january|New Year/i); assert.match(on("2027-01-11"), /<b>This year:<\/b> <a href="\/races\/1000-miles-in-a-year\/">/);
+  assert.match(on("2027-06-30"), /This year/); assert.equal(on("2027-07-01"), "");
+  const b = await build(crowd(), { env: { BUILD_TIME: "2027-02-01T15:00:00Z" } }); assert.equal(b.code, 0, b.log); assert.ok(read(b.out, "bear-100/index.html").includes("<b>This year:</b>"));
 });
