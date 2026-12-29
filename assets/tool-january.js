@@ -134,7 +134,7 @@ function draw(){
   seg("dy",[[0,"Sun"],[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"]],function(v){return!!S.d[v]},function(v){var c=S.d.filter(Boolean).length;if(S.d[v]&&c===1)return;S.d[v]=S.d[v]?0:1;for(var n in S.o)if(dow(+n)===v)delete S.o[n]});
   $("verdict").textContent=verdict();$("st").textContent=st[0];$("su").textContent=st[1];$("hill").innerHTML=hill(Math.min(1,d/S.g));prize(d);
   grid($("cal"),true);editor();grid($("pcal"),false);course();$("ptitle").textContent=S.g+" miles in January "+Y;
-  $("share").textContent=d>0?"Share my progress":"Share that I'm in";calbox();
+  $("share").textContent=d>0?"Share my progress":"Share that I'm in";calbox();bar();
 }
 function editor(){
   var e=$("ed");e.hidden=sel==null;if(sel==null)return;var n=sel,pl=P.m[n],can=n<=TODAY;e.textContent="";
@@ -162,8 +162,27 @@ function calbox(){
   c.href=DROID?gcalUrl():icsUrl();c.target=DROID?"_blank":"";g.href=DROID?icsUrl():gcalUrl();g.target=DROID?"":"_blank";
   g.textContent=DROID?"Or get the calendar file, with the miles for each day":"Use Google Calendar? Add a weekly reminder";
   $("calnote").textContent=DROID?"A repeating entry on your running days, with a link to that day's miles. No email needed.":"Each run on its day, with its miles and a link to log it. One reminder, on January "+a[0]+" at 9 AM. No email needed."}
-function calTap(e){ev("plan_ics","jan:"+(this.id==="gcal"?"2nd":"main")+(DROID?":android":"")+(INAPP?":inapp":""));
+function calTap(e){ev("plan_ics","jan:"+(this.id==="gcal"?"2nd":this.id==="kbgo"?"bar":"main")+(DROID?":android":"")+(INAPP?":inapp":""));
   if(INAPP&&!DROID){e.preventDefault();var n=$("calnote"),t=myLink(),f=function(){window.prompt("Copy this link and open it in Safari:",t)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){n.textContent="This app's browser often can't open a calendar file. The link to your plan is copied: paste it in Safari and tap the button there.";n.style.cssText+=";color:#a9cf4b;font-weight:600";n.scrollIntoView({block:"center",behavior:"smooth"})},f);else f()}}
+
+/* ---- one line at the bottom of the screen (Dec 28 2026): the button that brings people back sat two phone screens down, and the first three who set a plan left without it.
+   It goes away while the real button is on the screen, while a day is open or a box is typed in, after a tap, and once miles are logged. ---- */
+var KB=KEY+"-bar",kb=null,seen=false,typing=false;
+function kbGone(){try{return localStorage.getItem(KB)==="1"}catch(_){return false}}
+function kbEnd(){try{localStorage.setItem(KB,"1")}catch(_){}kb.off=1;bar()}
+function bar(){
+  var a=runDays(),today=had&&TODAY>=1&&S.l[TODAY]==null&&runs(TODAY),on=a.length>0&&TODAY<=31&&!done()&&!Object.keys(S.l).length&&sel==null&&!seen&&!typing&&!P.much;
+  if(!kb){if(!on||kbGone())return;
+    var st=document.createElement("style");st.textContent="#kb{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1b2012;border-top:1px solid #475d18;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}#kb[hidden]{display:none}#kb .wrap{display:flex;align-items:center;gap:10px}#kb p{flex:1 1 auto;min-width:0;margin:0;color:#d5dcc4;font-size:14px;line-height:1.3}#kb b{display:block;color:#fff;font-size:16px}#kb .btn{flex:none;min-height:46px;padding:0 16px;margin:0;font-size:16px;display:inline-flex;align-items:center;white-space:nowrap}#kb .x{flex:none;width:44px;height:44px;margin:0 -12px 0 -6px;padding:0;border:0;background:none;color:#b4bda1;font-size:24px;line-height:1;cursor:pointer}@media(max-width:350px){#kb .wrap{gap:6px}#kb .btn{padding:0 10px;font-size:15px}#kb p{font-size:13px}#kb b{font-size:15px}}body.kbon{padding-bottom:74px}@media print{#kb{display:none!important}}";
+    document.head.appendChild(st);kb=document.createElement("div");kb.id="kb";kb.className="noprint";kb.setAttribute("role","region");kb.setAttribute("aria-label","Your January plan");
+    kb.innerHTML='<div class="wrap"><p><b></b><span></span></p><a class="btn" id="kbgo" href="#cal"></a><button class="x" type="button" aria-label="Close">&times;</button></div>';document.body.appendChild(kb);
+    kb.querySelector(".x").onclick=kbEnd;$("kbgo").onclick=function(e){if(this.getAttribute("href")==="#cal"){e.preventDefault();sel=TODAY;draw();$("ed").scrollIntoView({block:"center",behavior:"smooth"});return}calTap.call(this,e);setTimeout(kbEnd,400)}}
+  on=on&&!kb.off;kb.hidden=!on;document.body.classList.toggle("kbon",on);if(!on)return;
+  var n=a[0],go=$("kbgo"),t=kb.querySelector("b"),u=kb.querySelector("span");
+  if(today){t.textContent="Ran today?";u.textContent=mi(P.m[TODAY]||0)+" planned";go.textContent="Log my miles";go.href="#cal";go.removeAttribute("target")}
+  else{t.textContent=(n===TODAY?"Today":DOW[dow(n)]+", Jan "+n)+": "+fmt(P.m[n])+" mi";u.textContent=n===TODAY?a.length+" running days to go":TODAY<1?"Your first run":"Your next run";if(DROID){t.textContent="Your runs";u.textContent="Repeats weekly"}go.textContent=DROID||n===TODAY?"Add to calendar":"Remind me";go.href=DROID?gcalUrl():icsUrl();if(DROID)go.target="_blank";else go.removeAttribute("target")}}
+document.addEventListener("focusin",function(e){if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){typing=true;bar()}});document.addEventListener("focusout",function(){typing=false;setTimeout(bar,200)});
+if(window.IntersectionObserver)new IntersectionObserver(function(x){seen=x[x.length-1].isIntersecting;bar()},{rootMargin:"0px 0px -60px 0px"}).observe($("cal2"));
 
 /* ---- share card, 1080 x 1350 ---- */
 function card(){
