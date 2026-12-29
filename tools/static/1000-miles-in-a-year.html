@@ -34,16 +34,15 @@
 <main class="wrap"><p class="note noprint"><a href="/races/">Race guides</a> › Tools</p>
 <div class="tool">
 <section class="hero"><div class="wrap"><h1 id="h1y">Run 1,000 miles in 2027</h1>
-<p class="lead"><b id="ldy" style="color:#f3f6ea">That's 19.2 miles a week, or 2.74 a day.</b> Pick your goal and get the miles for each week, starting from what you run now. Walking counts. Free, no sign-up.</p>
-<p style="margin:0"><a id="pdf1" href="/races/assets/2027-1000-mile-chart.pdf" style="display:inline-block;padding:11px 0">Just want a chart? Print it (PDF)</a><span style="display:inline-block;width:18px"></span><a id="wall1" href="/products/1000-mile-poster/" style="display:inline-block;padding:11px 0">Or a big wall poster, $24</a></p></div></section>
-<section style="padding-top:12px"><div class="wrap"><div class="card">
-<fieldset><legend>Your goal for the year</legend><div class="seg" id="goal"></div><label for="own" style="margin-top:14px">Or your own number<input id="own" name="goal" type="number" inputmode="numeric" min="50" max="9999" step="1" placeholder="1200"></label><div class="seg" id="unit" style="margin-top:14px"></div></fieldset>
-<fieldset><legend id="wkl">Miles in a normal week now</legend><p class="hint">Running only. Pick the closest.</p><div class="seg" id="wk"></div></fieldset>
-<fieldset><legend>Runs or walks a week</legend><div class="seg" id="fr"></div></fieldset>
-<p id="verdict" role="status"></p></div></div></section>
-<section><div class="wrap"><div class="month">
+<p class="lead"><b id="ldy" style="color:#f3f6ea">That's 19.2 miles a week, or 2.74 a day.</b> Walking counts. Free, no sign-up.</p>
+<p style="margin:0"><a id="pdf1" href="/races/assets/2027-1000-mile-chart.pdf" style="display:inline-block;padding:11px 0">Just want a chart? Print it (PDF)</a><span style="display:inline-block;width:14px"></span><a id="wall1" href="/products/1000-mile-poster/" style="display:inline-block;padding:11px 0">Poster, $24</a></p></div></section>
+<style>.tool #pick{margin:0 0 18px}.tool #pick fieldset{border:0;margin:0;padding:0;min-width:0}.tool #pick legend{font-size:15px;font-weight:700;color:#fff;padding:0;margin:0 0 8px}.tool #pick .seg{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 14px}.tool #pick .seg button{flex:1 1 0;min-width:0;min-height:44px;padding:0 2px;white-space:nowrap}.tool #more{background:#1c1c1c;border-color:#3a422b;margin:16px 0 0}.tool #more label{margin:12px 0 0}.tool #more legend{font-size:15px;margin:14px 0 8px}.tool #more fieldset{border:0;margin:0;padding:0;min-width:0}.tool #more .seg{display:flex;flex-wrap:wrap;gap:8px}.tool .month:has(#pick:first-child){padding-top:16px}.tool .month:has(#pick:first-child) h2{font-size:clamp(20px,5.4vw,36px)}</style>
+<section style="padding-top:6px"><div class="wrap"><div class="month">
+<div id="pick"><fieldset><legend>Goal for the year</legend><div class="seg" id="goal"></div></fieldset><fieldset><legend id="wkl">Miles in a normal week now</legend><div class="seg" id="wk"></div></fieldset></div>
 <h2 id="st" tabindex="-1"></h2><p id="su" role="status"></p><div class="prog" id="barw" hidden><i id="bar"></i></div>
 <div id="bars"></div><div class="key"><span style="--k:#475d18">Planned</span><span style="--k:#92be2b">Done</span></div>
+<p id="verdict" role="status" style="margin:16px 0 0"></p>
+<details id="more"><summary>Your own number, kilometers, runs a week</summary><label for="own">Your own number<input id="own" name="goal" type="number" inputmode="numeric" min="50" max="9999" step="1" placeholder="1200"></label><div class="seg" id="unit" style="margin-top:14px"></div><fieldset><legend>Runs or walks a week</legend><div class="seg" id="fr"></div></fieldset></details>
 <p id="nolog" style="margin:14px 0 0"></p>
 <div id="log" hidden><div class="seg" id="mode" style="margin-top:0"></div><form id="logf"><label for="mi" id="mil">Miles today, run or walked</label><div class="qrow"><input id="mi" name="miles" type="text" inputmode="decimal" autocomplete="off"><button class="btn" type="submit">Save</button></div><p id="mih" hidden>Your watch or running app shows this number. One look a week is enough.</p></form><p class="msg" id="lmsg2" hidden role="status"></p><button class="lk" type="button" id="undo" hidden>Take back the last entry</button></div>
 <div class="btnrow"><a class="btn" id="cal2" href="#printable">Put my weeks in my calendar</a><button class="btn alt" type="button" id="share">Share that I'm in</button><button class="btn alt" type="button" id="pw">Print the weeks</button></div>
@@ -79,7 +78,7 @@
 <p class="noprint">Run a race? <a href="https://100mile.ai-systems.cc/for-race-directors/?utm_source=races&amp;utm_medium=footer">Put our free pace calculator on your site</a>. Runners pick a goal time and see every aid station and cutoff.</p>
 <p class="taps"><a href="/races/">All race guides</a> · <a href="/races/share-your-race/">Share your race</a> · <a href="/races/legal/">Terms, refunds &amp; privacy</a> · <a href="/races/help/">Help and refunds</a> · <a href="mailto:support@100milesupply.com">support@100milesupply.com</a></p>
 </div></footer>
-<script src="/races/assets/tool-year.js?v=2026-12-28d" defer></script>
+<script src="/races/assets/tool-year.js?v=2026-12-29e" defer></script>
 <script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script>
 <script src="/races/assets/planbox.js?v=2026-12-25" defer></script>
 <script>/* closed FAQ answers would print as bare questions, so open them for paper (not podcast transcripts) */

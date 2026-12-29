@@ -70,7 +70,7 @@ function verdict(){
   return t+"You run "+fmt(b)+" now. So you start at about "+fmt(R.w[0].w)+" and build to "+fmt(R.top)+(R.w[0].w<avg*.8?", instead of jumping to "+fmt(avg)+" on day one.":".")}
 function status(){
   var d=total(),any=days().length;
-  if(d>=S.g)return["That's "+big(S.g)+". You did it.",dist(d)+" in "+Y+(TODAY<=N?", with "+(N-TODAY)+" days to spare. Want more? Set a bigger number above.":".")];
+  if(d>=S.g)return["That's "+big(S.g)+". You did it.",dist(d)+" in "+Y+(TODAY<=N?", with "+(N-TODAY)+" days to spare. Want more? Pick a bigger number.":".")];
   if(TODAY>N)return[Y+" is over","You covered "+dist(d)+" of "+big(S.g)+". That still counts."];
   var w=P.R.w[0]?P.R.w[0].w:0,run=" For example "+S.f+(S.f>1?" runs":" run")+" of "+fmt(w/S.f)+".";
   if(TODAY<1)return[big(S.g)+" "+unit()+", from January 1","It starts "+(TODAY===0?"tomorrow":"in "+(1-TODAY)+" days")+". Your first weeks are about "+dist(w)+" each."+run];
@@ -120,7 +120,7 @@ function top(){
 function front(){
   if(!(had||PAPER)||TODAY<1||TODAY>N)return;
   var log=$("log"),me=log&&log.closest("section"),goal=$("goal").closest("section"),hero=$("h1y")&&$("h1y").closest("section"),x;if(!me||!goal||!hero)return;
-  goal.parentNode.insertBefore(me,goal);$("bars").parentNode.insertBefore(log,$("bars"));
+  goal.parentNode.insertBefore(me,goal);$("bars").parentNode.insertBefore(log,$("bars"));x=$("pick");if(x){$("verdict").parentNode.insertBefore(x,$("verdict"));x.style.marginTop="20px"}
   me.style.paddingTop="12px";hero.style.paddingBottom="0";x=hero.querySelector(".lead");if(x)x.style.display="none";x=$("pdf1");if(x)x.parentNode.style.display="none";
   ev("plan_year_back",PAPER?"paper":days().length?"logged":"plan")}
 var mode="add";
@@ -152,23 +152,28 @@ function calbox(){
   c.textContent=total()?"Put the weeks left in my calendar":"Put my weeks in my calendar";c.href=DROID?gcalUrl(w):icsUrl(w);c.target=DROID?"_blank":"";g.href=DROID?icsUrl(w):gcalUrl(w);g.target=DROID?"":"_blank";
   g.textContent=DROID?"Or get the calendar file, with the "+unit()+" for each week":"Use Google Calendar? Add a weekly reminder";
   $("calnote").textContent=DROID?"A repeating entry every Monday, with a link to your log. No email needed.":"One entry each Monday with that week's "+unit()+" and a link to log them. One reminder, on "+day(w[0][0])+". No email needed."}
-function calTap(e){ev("plan_ics","year:"+(this.id==="gcal"?"2nd":this.id==="kbgo"?"bar":"main")+(DROID?":android":"")+(INAPP?":inapp":""));
+function calTap(e){ev("plan_ics","year:"+(this.id==="gcal"?"2nd":this.id==="kbgo"?took?"bar":"first":"main")+(DROID?":android":"")+(INAPP?":inapp":""));
   if(INAPP&&!DROID){e.preventDefault();var n=$("calnote"),t=myLink(),f=function(){window.prompt("Copy this link and open it in Safari:",t)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){n.textContent="This app's browser often can't open a calendar file. The link to your plan is copied: paste it in Safari and tap the button there.";n.style.cssText+=";color:#a9cf4b;font-weight:600";n.scrollIntoView({block:"center",behavior:"smooth"})},f);else f()}}
 
 /* ---- one line at the bottom of the screen after somebody opens a chart (Dec 28 2026): of the first nine visitors from Google four took the chart, and nothing asked them to come back.
    It shows when they return from the PDF, and goes away while the calendar button is on the screen, while a box is typed in, after a tap, and once miles are logged. "Show my result" (planbox.js) goes first. ---- */
+/* Dec 29 2026: it now shows from the start, with the first weekend or week in it: 5 of the first 6 people from Google left without a way back. Not for somebody who comes back to log. */
 var KB=key(Y)+"-bar",kb=null,took=false,seen=false,typing=false;
 function mem(st,v){try{if(v)st.setItem(KB,v);else return st.getItem(KB)}catch(_){}return null}
 function kbEnd(){mem(localStorage,"1");took=false;bar()}
 function bar(){
-  var w=weeks(),on=took&&w.length>0&&!total()&&!seen&&!typing;
+  var w=weeks(),on=(took||!((had||PAPER)&&TODAY>=1)&&mem(localStorage)!=="1")&&w.length>0&&!total()&&!seen&&!typing;
   if(!kb){if(!on)return;
     var st=document.createElement("style");st.textContent="#kb{position:fixed;left:0;right:0;bottom:0;z-index:19;background:#1b2012;border-top:1px solid #475d18;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}#kb[hidden]{display:none}body:has(#ansbar:not([hidden])) #kb{display:none}#kb .wrap{display:flex;align-items:center;gap:10px}#kb p{flex:1 1 auto;min-width:0;margin:0;color:#d5dcc4;font-size:14px;line-height:1.3}#kb b{display:block;color:#fff;font-size:16px}#kb .btn{flex:none;min-height:46px;padding:0 14px;margin:0;font-size:16px;display:inline-flex;align-items:center;white-space:nowrap}#kb .x{flex:none;width:44px;height:44px;margin:0 -12px 0 -6px;padding:0;border:0;background:none;color:#b4bda1;font-size:24px;line-height:1;cursor:pointer}@media(max-width:350px){#kb .wrap{gap:6px}#kb .btn{padding:0 10px;font-size:15px}#kb p{font-size:13px}#kb b{font-size:15px}}body.kbon{padding-bottom:84px}@media print{#kb{display:none!important}}";
-    document.head.appendChild(st);kb=document.createElement("div");kb.id="kb";kb.className="noprint";kb.setAttribute("role","region");kb.setAttribute("aria-label","After the chart");
+    document.head.appendChild(st);kb=document.createElement("div");kb.id="kb";kb.className="noprint";kb.setAttribute("role","region");kb.setAttribute("aria-label","Your weeks");
     kb.innerHTML='<div class="wrap"><p><b>Got your chart?</b><span></span></p><a class="btn" id="kbgo" href="#printable">Add to calendar</a><button class="x" type="button" aria-label="Close">&times;</button></div>';document.body.appendChild(kb);
     kb.querySelector(".x").onclick=kbEnd;kb.querySelector("a").onclick=function(e){calTap.call(this,e);setTimeout(kbEnd,400)}}
   kb.hidden=!on;document.body.classList.toggle("kbon",on);if(!on)return;
-  var a=kb.querySelector("a");kb.querySelector("span").textContent=DROID?"Get a Monday note to log your "+unit()+".":"Get the "+unit()+" for each week, too.";
+  var a=kb.querySelector("a"),b=kb.querySelector("b"),u=kb.querySelector("span"),x=w[0],n=dist(x[2]);
+  if(took){b.textContent="Got your chart?";u.textContent=DROID?"Get a Monday note to log your "+unit()+".":"Get the "+unit()+" for each week, too."}
+  else if(DROID){b.textContent="Your weeks";u.textContent="A note every Monday"}
+  else{b.textContent=(TODAY<1?"Jan 1"+(x[1]>1?" to "+x[1]:""):x[0]===x[1]?"Today":"Until Sunday")+": "+n;u.textContent=TODAY<1?"Your first "+(x[1]-x[0]>3?"week":"days"):x[0]===x[1]?"Planned":"Your next days"}
+  a.textContent=took||DROID?"Add to calendar":"Remind me";
   a.href=DROID?gcalUrl(w):icsUrl(w);if(DROID)a.target="_blank"}
 function chartTap(){if(mem(localStorage)==="1"||!/\.pdf$/.test(this.href))return;took=true;mem(sessionStorage,"1");setTimeout(bar,300)}
 ["pdf1","pdf2","pdf3"].forEach(function(i){$(i).addEventListener("click",chartTap)});
