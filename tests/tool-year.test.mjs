@@ -33,3 +33,7 @@ test("the trail list shows only the places the goal reaches, in miles and in kil
   assert.equal(trail(1000, "km").places.length, 2); assert.ok(Math.abs(trail(1000, "km").places[1][0] - 550.4) < .1); assert.equal(trail(2655, "mi").places.at(-1)[1], "Canada");
   assert.match(page, /id="pctbox"/); assert.ok(page.includes("Pacific Crest Trail Association, CC BY 4.0"));
 });
+test("the line after a chart is a calendar link of its own, stays closed once closed, and gives way to the answer bar", () => {
+  assert.ok(js.includes('id="kbgo"')); assert.ok(js.includes('this.id==="kbgo"?"bar"')); assert.match(js, /mem\(localStorage,"1"\)/); assert.match(js, /body:has\(#ansbar:not\(\[hidden\]\)\) #kb\{display:none\}/);
+  for (const id of ["pdf1", "pdf2", "pdf3"]) assert.ok(page.includes(`id="${id}"`), id);
+});
