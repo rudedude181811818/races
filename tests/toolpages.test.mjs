@@ -58,6 +58,8 @@ test("the finished tools are built, dated, linked and in the sitemap, and /jan, 
   for (const f of ["shift.html", "shift/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/shift-work-running-plan\/"/); assert.match(s, /\+location\.hash/); }
   for (const f of ["apps.html", "apps/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/ultramarathon-training-apps\/"/); assert.match(s, /\+location\.hash/); }
   for (const f of ["crew.html", "crew/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /location\.replace\("\/races\/crew-sheet\/"/); assert.match(s, /\+location\.hash/); }
+  for (const f of ["coach.html", "coach/index.html"]) { const s = read(now.out, f); assert.match(s, /noindex/); assert.match(s, /Android\/i\.test\(navigator\.userAgent\)\)location\.replace\("https:\/\/apps\.apple\.com\/us\/app\/100-mile-coach\/id6773119878\?pt=128939698&ct=chart&mt=8"\)/); for (const [, p] of s.matchAll(/href="\/races\/([\w-]+)\/"/g)) assert.ok(has(now.out, `${p}/index.html`), p); }
+  assert.ok(!map.includes("/races/coach</loc>") && !map.includes("/races/coach/</loc>"));
   for (const p of ["time", "shift"]) assert.ok(!map.includes(`/races/${p}</loc>`) && !map.includes(`/races/${p}/</loc>`), p);
   assert.ok(!map.includes("/races/half</loc>") && !map.includes("/races/half/</loc>"));
   assert.ok(!map.includes("/races/results</loc>") && !map.includes("/races/results/</loc>"));
