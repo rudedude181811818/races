@@ -179,6 +179,11 @@ headings out of order and controls without a name. It needs `npm install --no-sa
 they load `planbox.js` from here, which loads this file when there is a buy form. Days and sizes are read from the page itself. `shopline.mjs` puts one line on a race guide
 when a shirt fits that race's weather and can arrive a week before it (`on: false` takes it away). Shirts never carry a race's name or logo.
 
+## Own miles on the January page
+
+On `/races/100-miles-in-january/` a runner can tap a day ahead and set its miles (`S.p` in `assets/tool-january.js`). The other running days share what is left, so the month still adds up to the goal.
+The link gets a 7th part only when a day is set. Counted as `plan_jan_start` with the label `own`.
+
 ## Crews on the January page
 
 `assets/tool-friends.js` lets 2 to 12 friends share one mile board on `/races/100-miles-in-january/` (link `?crew=<code>`, noindex). It listens to `tool-january.js` (event `jan:save`, `window.JAN`) and

@@ -18,7 +18,7 @@ var Y=now.getMonth()<2?now.getFullYear():now.getFullYear()+1; // February still 
 var TODAY=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(Y,0,1))/864e5)+1; // 1..31 in January, 0 or less before it
 var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],KEY="jan100-"+Y;
 var APP="https://apps.apple.com/us/app/100-mile-coach/id6773119878?pt=128939698&ct=jan100&mt=8";
-var S={g:100,b:null,d:[1,0,1,1,1,0,1],o:{},l:{},c:0}; // goal, normal week, running days Sun..Sat, day switched by hand, miles logged, race course to follow
+var S={g:100,b:null,d:[1,0,1,1,1,0,1],o:{},l:{},c:0,p:{}}; // p: miles set by hand for a day ahead (Dec 28 2026) | goal, normal week, running days Sun..Sat, day switched by hand, miles logged, race course to follow
 function ev(n,l){try{if(window.axEv)axEv(n,l)}catch(_){}}
 function once(n,l){if(!sent[n]){sent[n]=1;ev(n,l)}}
 function dow(n){return new Date(Y,0,n).getDay()}
@@ -35,23 +35,28 @@ function longDow(){var c=S.d.filter(Boolean).length;if(c<3)return -1;if(S.d[6])r
 function plan(){
   var out={},from=Math.max(1,TODAY),left=S.g-done(),days=[],ld=longDow(),n;
   for(n=from;n<=31;n++)if(S.l[n]==null&&runs(n))days.push(n);
-  if(left<=0||!days.length)return{m:out,left:Math.max(0,left),n:days.length};
-  if(left/(32-from)>(late()?6:10))return{m:out,left:left,n:days.length,much:true};
+  if(left<=0||!days.length)return{m:out,left:Math.max(0,left),n:days.length,f:{}};
+  if(left/(32-from)>(late()?6:10))return{m:out,left:left,n:days.length,much:true,f:{}};
+  /* Days set by hand stay as they are and the month still adds up to the goal: every other running day keeps half a mile or more and at most 30.
+     No longer possible (goal changed, more logged, days off)? Then the last ones set go back to the plan. */
+  var all=days.length,left0=left,f={},hand=days.filter(function(n){return S.p[n]!=null}),sum0=function(){return hand.reduce(function(a,n){return a+S.p[n]},0)},fits=function(){var F=all-hand.length,R=left0-sum0();return F>0&&R>=F*.5-.001&&R/F<=30};
+  while(hand.length&&!fits())hand.pop();
+  hand.forEach(function(n){f[n]=out[n]=S.p[n]});left=Math.round((left0-sum0())*10)/10;days=days.filter(function(n){return f[n]==null});
   var off=(dow(1)+6)%7,w=days.map(function(n){return(.9+.06*Math.floor((n-1+off)/7))*(dow(n)===ld?1.6:1)}),sum=w.reduce(function(a,b){return a+b},0);
   var u=left>=days.length*.5?.5:.1,tot=0;
   days.forEach(function(n,i){out[n]=Math.max(u,Math.round(left*w[i]/sum/u)*u);tot+=out[n]});
   // rounding: hand the difference out in small steps, the later days first
   var diff=Math.round((left-tot)*10)/10,i=days.length-1,guard=0;
   while(Math.abs(diff)>=.05&&guard++<400){var step=Math.min(u,Math.abs(diff))*(diff>0?1:-1),d=days[i];if(out[d]+step>0){out[d]=Math.round((out[d]+step)*10)/10;diff=Math.round((diff-step)*10)/10}i=i?i-1:days.length-1}
-  return{m:out,left:left,n:days.length}
+  return{m:out,left:left0,n:all,f:f}
 }
 
 /* ---- keep it: this browser, or the link the runner sends to themselves (Instagram's browser forgets) ---- */
-function pack(){var l=[],o=[],k;for(k in S.l)l.push(k+"-"+S.l[k]);for(k in S.o)o.push(k+"-"+(S.o[k]?1:0));return[S.g,S.b==null?"x":S.b,S.d.join(""),l.join("_"),o.join("_"),S.c||0].join("~")}
-function unpack(t){var p=String(t).split("~"),r={l:{},o:{},c:0};if(p.length<4||!/^[01]{7}$/.test(p[2]))return null;
+function pack(){var l=[],o=[],h=[],k;for(k in S.l)l.push(k+"-"+S.l[k]);for(k in S.o)o.push(k+"-"+(S.o[k]?1:0));for(k in S.p)if(+k>=TODAY&&S.l[k]==null)h.push(k+"-"+S.p[k]);return[S.g,S.b==null?"x":S.b,S.d.join(""),l.join("_"),o.join("_"),S.c||0].concat(h.length?[h.join("_")]:[]).join("~")}
+function unpack(t){var p=String(t).split("~"),r={l:{},o:{},c:0,p:{}};if(p.length<4||!/^[01]{7}$/.test(p[2]))return null;
   r.g=[50,62,100,150].indexOf(+p[0])<0?100:+p[0];r.b=p[1]==="x"||isNaN(+p[1])?null:+p[1];r.d=p[2].split("").map(Number);
   (p[3]||"").split("_").forEach(function(x){var a=x.split("-"),n=+a[0],m=+a[1];if(n>=1&&n<=31&&m>=0&&m<=150)r.l[n]=m});
-  (p[4]||"").split("_").forEach(function(x){var a=x.split("-"),n=+a[0];if(n>=1&&n<=31&&a[1])r.o[n]=+a[1]});r.c=RACE[+p[5]]?+p[5]:0;return r}
+  (p[4]||"").split("_").forEach(function(x){var a=x.split("-"),n=+a[0];if(n>=1&&n<=31&&a[1])r.o[n]=+a[1]});(p[6]||"").split("_").forEach(function(x){var a=x.split("-"),n=+a[0],m=Math.round(a[1]*10)/10;if(n>=1&&n<=31&&m>=.5&&m<=50)r.p[n]=m});r.c=RACE[+p[5]]?+p[5]:0;return r}
 function save(){try{localStorage.setItem(KEY,pack())}catch(_){}try{document.dispatchEvent(new CustomEvent("jan:save"))}catch(_){}} // tool-friends.js listens
 function load(){var a=null,b=null,m;try{a=unpack(localStorage.getItem(KEY)||"")}catch(_){}
   m=/#t=([^&]+)/.exec(location.hash);if(m){b=unpack(decodeURIComponent(m[1]));var kk=/&k=([A-Za-z0-9.]+)/.exec(location.hash);if(kk)window.JANK=kk[1].split(".").filter(function(x){return x.length===32}).slice(0,3);try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
@@ -92,9 +97,9 @@ var sel=null,P;
 function cell(n){
   var b=document.createElement("button"),lg=S.l[n],pl=P.m[n],past=n<TODAY&&n>=day1(),before=n<TODAY&&!past,c="d";b.type="button";
   if(lg!=null&&lg>0)c+=" did";else if(lg===0||before||(past&&!pl))c+=" miss";else if(!pl)c+=" rest";else if(dow(n)===longDow())c+=" long";
-  if(n===TODAY)c+=" now";if(n===sel)c+=" sel";b.className=c;
+  if(P.f[n]!=null)c+=" own";if(n===TODAY)c+=" now";if(n===sel)c+=" sel";b.className=c;
   b.innerHTML="<small>"+n+"</small><b>"+(lg!=null?(lg>0?fmt(lg):"0"):pl?fmt(pl):past&&runs(n)?"?":"&ndash;")+"</b>";
-  b.setAttribute("aria-label","January "+n+", "+DOW[dow(n)]+": "+(lg!=null?mi(lg)+" done":pl?mi(pl)+" planned":past&&runs(n)?"nothing logged":before?"before you started":"rest day"));
+  b.setAttribute("aria-label","January "+n+", "+DOW[dow(n)]+": "+(lg!=null?mi(lg)+" done":pl?mi(pl)+(P.f[n]!=null?" set by you":" planned"):past&&runs(n)?"nothing logged":before?"before you started":"rest day"));
   b.onclick=function(){sel=sel===n?null:n;draw();if(sel)$("ed").scrollIntoView({block:"nearest",behavior:"smooth"})};return b}
 function grid(el,interactive){el.textContent="";if(!interactive)DOW.forEach(function(x){var h=document.createElement("span");h.className="h";h.textContent=x;el.appendChild(h)});for(var i=0;i<dow(1);i++)el.appendChild(document.createElement("i"));for(var n=1;n<=31;n++){if(interactive)el.appendChild(cell(n));else{var s=document.createElement("div");s.className="pd";s.innerHTML="<small>"+n+"</small><em>"+(S.l[n]!=null?fmt(S.l[n])+" done":P.m[n]?fmt(P.m[n]):"rest")+"</em>";el.appendChild(s)}}}
 function seg(id,opts,get,set){var el=$(id);el.textContent="";opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o[1];b.setAttribute("aria-pressed",String(get(o[0])));b.onclick=function(){set(o[0]);sel=null;once("plan_jan_start",id+":"+o[1]);save();draw()};el.appendChild(b)})}
@@ -131,11 +136,24 @@ function draw(){
   P=plan();var st=status(),d=done();
   seg("goal",[[50,"50 mi"],[62,"100K"],[100,"100 mi"],[150,"150 mi"]],function(v){return S.g===v},function(v){S.g=v});
   seg("wk",[[0,"0"],[5,"5"],[10,"10"],[15,"15"],[20,"20"],[25,"25"],[30,"30+"]],function(v){return S.b===v},function(v){S.b=v});
-  seg("dy",[[0,"Sun"],[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"]],function(v){return!!S.d[v]},function(v){var c=S.d.filter(Boolean).length;if(S.d[v]&&c===1)return;S.d[v]=S.d[v]?0:1;for(var n in S.o)if(dow(+n)===v)delete S.o[n]});
+  seg("dy",[[0,"Sun"],[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"]],function(v){return!!S.d[v]},function(v){var c=S.d.filter(Boolean).length;if(S.d[v]&&c===1)return;S.d[v]=S.d[v]?0:1;for(var n in S.o)if(dow(+n)===v)delete S.o[n];for(n in S.p)if(dow(+n)===v)delete S.p[n]});
   $("verdict").textContent=verdict();$("st").textContent=st[0];$("su").textContent=st[1];$("hill").innerHTML=hill(Math.min(1,d/S.g));prize(d);
   grid($("cal"),true);editor();grid($("pcal"),false);course();$("ptitle").textContent=S.g+" miles in January "+Y;
   $("share").textContent=d>0?"Share my progress":"Share that I'm in";calbox();bar();
 }
+/* Set the miles of a day ahead (Dec 28 2026): the first runner who spent minutes on this page tapped the 5.5 on January 2 five times, and all it said was "you can log it on the day". */
+function own(n,v){
+  v=Math.round(v*10)/10;var old={},k,q;for(k in S.p)old[k]=S.p[k];for(k in S.p)if(P.f[k]==null)delete S.p[k];
+  if(!(v>=.5&&v<=50)){S.p=old;return v<.5?"Half a mile is the least. For a day off, tap the line below.":"50 miles is the most for one day."}
+  S.p[n]=v;q=plan();for(k in S.p)if(q.f[k]==null){S.p=old;return v>(P.m[n]||0)?"The other days can't give up any more miles. Raise your goal, or lower a day you set.":"The other days can't take those miles. Put a day you set back to the plan first."}
+  save();once("plan_jan_start","own");return""}
+function setter(e,n,pl){
+  var d=document.createElement("div"),i=document.createElement("input"),m=document.createElement("p"),b=function(t,l,s){var x=document.createElement("button");x.type="button";x.className="btn alt";x.textContent=t;x.setAttribute("aria-label",l);x.onclick=function(){go(Math.round((P.m[n]+s)*2)/2,s>0?1:0)};return x};
+  function go(v,at){var r=own(n,v);if(r){m.textContent=r;m.hidden=false;i.value=fmt(P.m[n]);return}draw();var y=$("ed").querySelectorAll(".setmi button,.setmi input");if(at!=null&&y.length)y[at?2:0].focus({preventScroll:true})}
+  d.className="setmi";i.type="number";i.inputMode="decimal";i.min=".5";i.max="50";i.step=".1";i.value=fmt(pl);i.setAttribute("aria-label","Miles on "+DOW[dow(n)]+", January "+n);i.onchange=function(){var v=parseFloat(i.value);if(isNaN(v)){i.value=fmt(P.m[n]);return}go(v)};
+  d.appendChild(b("\u2212 \u00bd","Half a mile less",-.5));d.appendChild(i);d.appendChild(b("+ \u00bd","Half a mile more",.5));e.appendChild(d);
+  m.setAttribute("role","status");m.hidden=true;m.style.cssText="margin:0 0 6px;color:#ffc9a8;font-size:15px;line-height:1.4";e.appendChild(m)}
+(function(){var s=document.createElement("style");s.textContent=".tool .d.own{position:relative}.tool .d.own:after{content:'';position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#b9dd6a}.setmi{display:flex;gap:10px;align-items:stretch;margin:2px 0 10px;max-width:340px}.setmi input{flex:1 1 0;min-width:0;margin:0;text-align:center;font-size:22px;font-weight:700}.setmi .btn{flex:1 1 0;min-width:0;min-height:50px;margin:0;padding:0;font-size:19px}";document.head.appendChild(s)})();
 function editor(){
   var e=$("ed");e.hidden=sel==null;if(sel==null)return;var n=sel,pl=P.m[n],can=n<=TODAY;e.textContent="";
   var h=document.createElement("p");h.className="eh";h.textContent=DOW[dow(n)]+", January "+n;e.appendChild(h);
@@ -145,8 +163,10 @@ function editor(){
     f.onsubmit=function(x){x.preventDefault();var v=Math.round(parseFloat(inp.value)*10)/10;if(!(v>=0&&v<=150)){inp.focus();return}var was=done();S.l[n]=v;sel=null;save();draw();ev("plan_jan_log",n+":"+v);if(was<S.g&&done()>=S.g)ev("plan_jan_done",String(S.g));$("st").focus({preventScroll:true})};
     if(S.l[n]!=null){var c=document.createElement("button");c.type="button";c.className="lk";c.textContent="Clear this day";c.onclick=function(){delete S.l[n];sel=null;save();draw()};e.appendChild(c)}
   }else{
-    var p=document.createElement("p");p.style.margin="0 0 6px";p.textContent=pl?mi(pl)+" planned. You can log it on the day.":"Rest day.";e.appendChild(p);
-    var t=document.createElement("button");t.type="button";t.className="lk";t.textContent=pl?"Make it a rest day":"Make it a running day";t.onclick=function(){S.o[n]=pl?0:1;sel=null;save();draw();once("plan_jan_start","day")};e.appendChild(t)
+    var p=document.createElement("p");p.style.margin="0 0 6px";p.textContent=pl?"Change the miles and the other days adjust, so it still adds up to "+S.g+". Log it on the day.":"Rest day.";
+    if(pl)setter(e,n,pl);e.appendChild(p);
+    if(pl&&P.f[n]!=null){var u=document.createElement("button");u.type="button";u.className="lk";u.style.marginRight="22px";u.textContent="Back to the plan";u.onclick=function(){delete S.p[n];save();draw()};e.appendChild(u)}
+    var t=document.createElement("button");t.type="button";t.className="lk";t.textContent=pl?"Make it a rest day":"Make it a running day";t.onclick=function(){S.o[n]=pl?0:1;delete S.p[n];sel=null;save();draw();once("plan_jan_start","day")};e.appendChild(t)
   }}
 
 /* ---- the runs in the runner's own calendar: the page is closed again in a minute, January is a week or a month long (Dec 25 2026).
