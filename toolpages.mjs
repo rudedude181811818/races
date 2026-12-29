@@ -39,6 +39,8 @@ export const appsStub = () => toolFile("static/apps.html");
 export const crewStub = () => toolFile("static/crew.html");
 /** /races/print stands on every free picture people share from the course print page. */
 export const printStub = () => toolFile("static/print.html");
+/** /races/coach stands on the nine printable charts: the App Store on an iPhone or a computer, a page with the free logs on Android. */
+export const coachStub = () => toolFile("static/coach.html");
 /** Races with a card on the results page (its ids are their slugs), and the line that leads there from their guides and the entry list. After DRAWS_UNTIL every 2027 draw is old news and the lines go by themselves. */
 export const DRAW_RACES = ["crazy-mountain-100", "kettle-moraine-100", "leadville-100", "vermont-100", "moab-240", "cascade-crest-100", "waldo-100k", "superior-100", "wasatch-100", "badwater-135", "san-juan-solstice-50"], DRAWS_UNTIL = "2027-02-28";
 export const drawsLine = (slug, today) => DRAW_RACES.includes(slug) && today <= DRAWS_UNTIL ? `<p class="note noprint">${slug === "badwater-135" ? "Applied" : "Entered"}? <a href="/races${DRAWS_PATH}#${slug}">See every results day and what happens after the draw</a></p>` : "";
