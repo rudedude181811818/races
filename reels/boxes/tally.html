@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:BC;src:url(bc.woff2)}@font-face{font-family:SS;src:url(ss.woff2)}body{margin:0;background:#14180d}</style><canvas id=c width=1080 height=1920></canvas><script>
+// One tally mark is one mile. tally.png = the real print of the First 100 Tee: red = number of the mark (101 = the line of words), green = number of a slash, which lies over the marks.
+const X=c.getContext('2d'),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),out=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)};
+const O='#ff8a57',C='#f0ede4',G='#b9dd6a',BG='#14180d',S='#d5dcc4',S0=96,Y0=690,W=888;
+let F,SC,M=[],K,tee;
+const pic=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function init(f){F=f;SC=f.sc;tee=await pic('tee.jpg');const im=await pic('tally.png');K=W/im.width;
+ const a=document.createElement('canvas');a.width=im.width;a.height=im.height;const x=a.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,a.width,a.height).data,box=[];
+ for(let p=0,n=a.width*a.height;p<n;p++)for(let q=0;q<2;q++){const v=d[p*4+q];if(!v)continue;const px=p%a.width,py=(p-px)/a.width,b=box[v]||(box[v]=[px,py,px,py]);b[0]=Math.min(b[0],px);b[1]=Math.min(b[1],py);b[2]=Math.max(b[2],px);b[3]=Math.max(b[3],py)}
+ for(let v=1;v<102;v++){const b=box[v],w=b[2]-b[0]+1,h=b[3]-b[1]+1,m=document.createElement('canvas');m.width=w;m.height=h;const y=m.getContext('2d'),g=v%5==0?1:0,q=y.createImageData(w,h),col=v==100?[185,221,106]:[240,237,228];
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[((b[1]+j)*a.width+b[0]+i)*4+g]==v){const k=(j*w+i)*4;q.data[k]=col[0];q.data[k+1]=col[1];q.data[k+2]=col[2];q.data[k+3]=255}
+  y.putImageData(q,0,0);M[v]={m,x:b[0],y:b[1],w,h}}}
+function filled(t){let v=cl(.45+t/.6)*SC[0][4];for(let i=1;i<5;i++){const a=SC[i][0]+.25,d=[0,2.4,2.4,2.2,2.7][i];if(t>=a){const k=(t-a)/d;v=SC[i-1][4]+(SC[i][4]-SC[i-1][4])*(i==4?Math.pow(cl(k),1.7):io(k))}}return v}
+function txt(s,x,y,max,col,w=850){let z=max;X.font=z+'px BC';while(X.measureText(s).width>w&&z>30){z-=2;X.font=z+'px BC'}X.fillStyle=col;X.textAlign='left';X.textBaseline='alphabetic';X.fillText(s,x,y)}
+function render(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.fillStyle=BG;X.fillRect(0,0,1080,1920);
+ let i=0;SC.forEach((s,k)=>{if(t>=s[0])i=k});const s=SC[i],e=i?out((t-s[0])/.3):1,f=filled(t),fin=i==5;
+ if(!fin){const z=1+(5.2+1.6*(1-cl(t/2.6)))*(1-io((t-2.6)/3.6)),k=K*z;X.save();X.beginPath();X.rect(0,570,1080,850);X.clip();X.translate(S0,Y0-60*(z-1)/5.2);X.scale(k*(1+.015*Math.sin(t*1.3)),k*(1+.015*Math.sin(t*1.3)));X.imageSmoothingQuality='high';
+  for(let v=1;v<101;v++){const a=cl(f-v+1),m=M[v];if(a<=0)break;const slash=v%5==0;X.save();X.beginPath();slash?X.rect(m.x,m.y,m.w*a,m.h):X.rect(m.x,m.y,m.w,m.h*a);X.clip();X.drawImage(m.m,m.x,m.y);X.restore()}
+  if(t>13.9){X.globalAlpha=out((t-13.9)/.4);X.drawImage(M[101].m,M[101].x,M[101].y)}
+  X.restore();X.globalAlpha=1;
+  X.textAlign='left';X.textBaseline='alphabetic';X.font='64px SS';X.fillStyle=S;X.globalAlpha=cl((1.6-z)*3);X.fillText('MILE',S0,1400);X.font='150px BC';X.fillStyle=f>=99.99?G:C;X.fillText(String(Math.floor(f+.001)),S0+170,1400);X.globalAlpha=1}
+ else{const u=out((t-14.9)/.5),h=850,sw=tee.width,g=1.04+.05*cl((t-14.9)/4.3);X.save();X.globalAlpha=u;X.beginPath();X.roundRect(S0,590+(1-u)*60,W,h,18);X.clip();X.fillStyle='#fff';X.fillRect(S0,590,W,h+60);X.drawImage(tee,S0+W/2-W*g/2,590+(1-u)*60+h*.5-W*g*.52,W*g,W*g*tee.height/sw);X.restore();X.globalAlpha=1}
+ X.globalAlpha=.1+.9*e;const dx=(1-e)*-30;
+ txt('100 MILE SUPPLY',S0,250,50,G);txt(s[1],S0+dx,385,140,'#fff');txt(s[2],S0+dx,540,170,O);
+ if(s[3]){X.font='44px SS';X.fillStyle=S;X.fillText(s[3],S0+dx,1490)}
+ if(fin){txt(F.q,S0+dx,1545,96,'#fff',800);X.font='42px SS';X.fillStyle=S;X.fillText(F.sub,S0+dx,1612)}
+ X.globalAlpha=1}
+</script>

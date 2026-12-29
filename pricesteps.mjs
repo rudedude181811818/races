@@ -3,7 +3,7 @@
 // STEPS: from = the first day of the new price; races: slug -> lines [place, old, new]. Both prices were already in our text, from the race's own or
 // its sign-up page. Where the next price is not known, the new line says that the old one ended and where to look. Never put a price here that the race did not name.
 // Each line stands alone: it is used only while its old text is there exactly once, so the database wins as soon as somebody writes something newer.
-// Blocks reach to Feb 1 (Dec 28 2026, job 1388); the next round is mid February to April: add a block. A block can go once the database says the same (job 772 does that for January).
+// Blocks reach to Apr 30 (Dec 29 2026, job 1390), refund and deferral dates too; the next round is May and later: add a block. A block can go once the database says the same (job 772 does that for January).
 export const STEPS = [
   { from: "2027-01-01", races: {
     "bigfoot-200": [
@@ -74,6 +74,7 @@ export const STEPS = [
     "never-summer-100k": [
       ["content.faq", "The 100K is $235 plus fee through December 31, 2026, $245 from January 1 to March 31, 2027,", "The 100K is $245 plus fee through March 31, 2027,"],
       ["facts.registration.note", "$235 + fee through Dec 31, $245 Jan 1 to Mar 31,", "$245 + fee through Mar 31,"],
+      ["content.race_day", "The 100K price goes up on January 1 and April 1,", "The 100K price goes up on April 1,"],
     ],
     "ouray-100": [
       ["content.faq", "Entry is $500 ($536 with taxes and fees) through December 31, 2026, then $525 ($562.62 with taxes and fees).", "Entry is $525 ($562.62 with taxes and fees)."],
@@ -247,6 +248,9 @@ export const STEPS = [
       ["facts.entry", "The 100M is $350 (about $376 with fees) through January 31, 2027, then $385;", "The 100M is $385 plus fees;"],
       ["facts.registration.note", "100M $350 through Jan 31, 2027, then $385.", "100M $385 plus fees."],
     ],
+    "miwok-100k-trail-race": [
+      ["content.faq", "Runners who drop before February 1, 2027 get a $124 (40%) refund.", "The 40% refund for dropping out ended on January 31, 2027."],
+    ],
     "quad-rock-50": [
       ["content.faq", "Withdraw by January 31 for 100% transfer credit, by March 31 for 75%, or by May 4 for 50%.", "Withdraw by March 31 for 75% transfer credit, or by May 4 for 50%."],
     ],
@@ -261,6 +265,227 @@ export const STEPS = [
       ["content.faq", "Registration is $425 until January 31, 2027, $455 until April 5, and $485 race week,", "Registration is $455 until April 5, 2027, and $485 race week,"],
       ["facts.entry", "100 Mile $425 until Jan 31, 2027, then $455 until Apr 5, and $485 race week", "100 Mile $455 until Apr 5, 2027, and $485 race week"],
       ["facts.registration.note", "100 Mile $425 until Jan 31, 2027.", "100 Mile $455 until Apr 5, 2027."],
+    ],
+  } },
+  { from: "2027-02-08", races: {
+    "quicksilver-100k": [
+      ["content.faq", "Cancel before February 8, 2027 and 50% of your fee rolls over to the next race. After that there are no refunds or credits.", "There are no refunds or credits any more: rolling over 50% of the fee ended on February 7, 2027."],
+    ],
+  } },
+  { from: "2027-02-15", races: {
+    "highball-to-thurmond-ultra-and-relay": [
+      ["content.faq", "The price increases after February 14, 2027 at 11:59 pm EST, and registration closes", "The price was due to go up after February 14, 2027, so check it there before you pay. Registration closes"],
+      ["facts.date_note", "Registration price increases after February 14, 2027 at 11:59 pm EST, and registration closes", "The price was due to go up after February 14, 2027. Registration closes"],
+      ["facts.entry", "Open registration on RunSignUp, with price increases after February 14, 2027 and registration closing", "Open registration on RunSignUp. The price was due to go up after February 14, 2027, so check it there. Registration closes"],
+      ["facts.registration.note", "price rises after Feb 14, 2027;", "the price was due to go up after Feb 14, 2027;"],
+    ],
+    "tillamook-burn-50": [
+      ["content.faq", "If you withdraw at least 90 days ahead (February 14), you get 75% credit for a future race by the same organizer. It is 50% at 45 days (March 31) and 25% at 21 days (April 24).", "If you withdraw at least 45 days ahead (March 31), you get 50% credit for a future race by the same organizer. It is 25% at 21 days (April 24)."],
+    ],
+  } },
+  { from: "2027-02-18", races: {
+    "missoula-marathon": [
+      ["content.faq", "The fee is $135 through February 17, 2027, $145 from February 18, $150", "The fee is $145 through March 31, 2027, $150"],
+      ["facts.date_note", "Fees rise on Feb 18, Apr 1 and May 20, 2027.", "Fees rise on Apr 1 and May 20, 2027."],
+      ["facts.entry", "The fee is $135 (through Feb 17), $145 (Feb 18 to Mar 31),", "The fee is $145 (through Mar 31),"],
+      ["facts.registration.note", "$135 through Feb 17, 2027, $145 from Feb 18, $150", "$145 through Mar 31, 2027, $150"],
+    ],
+  } },
+  { from: "2027-02-21", races: {
+    "chuckanut-50k": [
+      ["content.faq", "A $140 refund is available if you notify the race director by February 20, 2027.", "The $140 refund for telling the race director ended on February 20, 2027."],
+      ["facts.entry", "Refund of $140 if you notify the race director by Feb 20, 2027; no transfers", "The $140 refund ended on Feb 20, 2027; no transfers"],
+    ],
+  } },
+  { from: "2027-02-23", races: {
+    "ice-age-trail-50": [
+      ["content.faq", "Deferrals are possible until February 22, 2027.", "Deferrals ended on February 22, 2027."],
+      ["facts.entry", "with a deferral option until February 22, 2027.", "and the deferral option ended on February 22, 2027."],
+    ],
+  } },
+  { from: "2027-03-01", races: {
+    "bishop-high-sierra-100k": [
+      ["content.faq", "Before March 1, 2027 you get your fee back less $10. From March 1 to April 1 it is 75%, less UltraSignup's fees, if there is a waitlist and 50% if there is not.", "Until April 1, 2027 you get 75% back, less UltraSignup's fees, if there is a waitlist and 50% if there is not."],
+      ["facts.entry", "Before March 1, 2027 you can get a refund less $10. During March you get", "During March 2027 you get"],
+    ],
+  } },
+  { from: "2027-03-02", races: {
+    "massanutten-mountain-trails-100-mile-run-mmt-100": [
+      ["content.faq", "Withdraw by March 1, 2027 for a refund minus $25, or by April 16, 2027 for a refund minus $100 if there is a waitlist.", "Withdraw by April 16, 2027 for a refund minus $100 if there is a waitlist."],
+      ["facts.entry", "Refunds are minus $25 through Mar 1, 2027 and minus $100 through Apr 16, 2027 if a waitlist exists.", "Refunds are minus $100 through Apr 16, 2027 if a waitlist exists."],
+    ],
+  } },
+  { from: "2027-03-15", races: {
+    "cruel-jewel-100": [
+      ["content.faq", "Full refund (minus UltraSignup fees) 91 or more days out, 75% from February 13 to March 14, 2027, 50% until April 13, and nothing from April 14 on.", "50% until April 13, 2027, and nothing from April 14 on."],
+    ],
+    "san-diego-100": [
+      ["content.faq", "If you withdraw before March 15, 2027 you get 50% back.", "The 50% refund for withdrawing ended on March 14, 2027."],
+    ],
+  } },
+  { from: "2027-03-16", races: {
+    "deadwood-mickelson-trail-marathon": [
+      ["content.faq", "the marathon is $125.65 until March 15, 2027, and $136.39 until registration closes", "the marathon is $136.39 until registration closes"],
+      ["facts.entry", "the marathon is $125.65 until March 15, 2027, and $136.39 until it closes June 2.", "the marathon is $136.39 until it closes June 2."],
+      ["facts.registration.note", "$125.65 until Mar 15, 2027, then $136.39.", "the marathon is $136.39."],
+    ],
+    "hellbender-100": [
+      ["content.faq", "You can get 50% back until March 15, 2027.", "The last refund, 50%, ended on March 15, 2027."],
+    ],
+  } },
+  { from: "2027-03-20", races: {
+    "mount-hood-50": [
+      ["content.faq", "Fees are $180 (through Mar 19) and $190 (Mar 20 to Jul 3).", "The fee is $190 through Jul 3, 2027."],
+      ["facts.entry", "Fees for 2027 are $180 (through Mar 19) and $190 (Mar 20–Jul 3).", "The 2027 fee is $190 through Jul 3."],
+      ["facts.registration.note", "$180 to Mar 19, then $190.", "$190 through Jul 3."],
+    ],
+  } },
+  { from: "2027-03-21", races: {
+    "bull-run-run-50": [
+      ["content.faq", "Yes, if you withdraw by March 20, 2027. You get the entry fee less $15. You cannot", "Not any more. Refunds of the entry fee, less $15, ended on March 20, 2027. You cannot"],
+      ["facts.entry", "Withdraw by March 20, 2027 and you get it back less $15.", "Refunds ended on March 20, 2027."],
+    ],
+  } },
+  { from: "2027-03-25", races: {
+    "canyons-100": [
+      ["content.faq", "with no waitlist, and you can defer once to the next year until Mar 24, 2027.", "with no waitlist. Deferring to the next year ended on Mar 24, 2027."],
+      ["facts.entry", "non-transferable, with one deferral to the next year allowed until Mar 24, 2027.", "non-transferable, and deferring to the next year ended on Mar 24, 2027."],
+    ],
+  } },
+  { from: "2027-03-31", races: {
+    "brink-100": [
+      ["content.faq", "On UltraSignup, the Brink 100 entry is $420 plus fees, for a total of $450.80, through March 30, 2027, then $500.", "UltraSignup listed the Brink 100 at $420 plus fees up to March 30, 2027, and $500 from then on. The race's own page kept $420 up to June 1, so check the price before you pay."],
+      ["facts.date_note", "Price deadline differs: the official page says $420 before June 1, 2027, UltraSignup says through Mar 30, 2027; then $500.", "The two pages differ on the price: UltraSignup listed $500 from Mar 31, 2027, the official page $420 before June 1."],
+      ["facts.entry", "UltraSignup: $420 plus fees ($450.80 total) through Mar 30, 2027, then $500.", "UltraSignup listed $500 plus fees from Mar 31, 2027; the official page says $420 before June 1, so check the price before you pay."],
+      ["facts.registration.note", "$420 then $500 (deadline differs: official page June 1, UltraSignup Mar 30, 2027).", "$500 on UltraSignup from Mar 31, 2027 (the official page says $420 before June 1)."],
+    ],
+    "siskiyou-out-back-100k": [
+      ["content.faq", "$200 through March 30, 2027, or $216.50 with taxes and fees. After that it is $250, or $269.75 in full.", "$250, or $269.75 with taxes and fees."],
+      ["content.intro", "Entry is open for 200 runners, and the price goes up after March 30.", "Entry is open for 200 runners."],
+      ["content.meta_description", "drop bags and the March 30 price rise.", "drop bags and the entry price."],
+      ["facts.entry", "The 100K is $200 ($216.50 with taxes and fees) through March 30, 2027, then $250 ($269.75).", "The 100K is $250 ($269.75 with taxes and fees)."],
+      ["facts.registration.note", "$200 plus fees through March 30, 2027, then $250.", "$250 plus fees."],
+    ],
+  } },
+  { from: "2027-04-01", races: {
+    "angeles-crest-100-mile-endurance-run-ac100": [
+      ["content.faq", "The new 100K has open registration at $275 until March 31, then $325.", "The new 100K has open registration at $325."],
+      ["facts.entry", "The new 100K has open registration ($275 until Mar 31, then $325).", "The new 100K has open registration ($325)."],
+    ],
+    "loopy-looper-100-mile": [
+      ["content.faq", "at $250 through March 31, 2027, $275 through May 31 and", "at $275 through May 31, 2027, and"],
+      ["facts.entry", "at $250 through March 31, 2027, $275 through May 31 and", "at $275 through May 31, 2027, and"],
+      ["facts.registration.note", "at $250 through March 31, 2027, $275 through May 31 and", "at $275 through May 31, 2027, and"],
+    ],
+    "missoula-marathon": [
+      ["content.faq", "The fee is $145 through March 31, 2027, $150 from April 1 and $155", "The fee is $150 through May 19, 2027, and $155"],
+      ["facts.date_note", "Fees rise on Apr 1 and May 20, 2027.", "Fees rise on May 20, 2027."],
+      ["facts.entry", "The fee is $145 (through Mar 31), $150 (Apr 1 to May 19) and", "The fee is $150 (through May 19) and"],
+      ["facts.registration.note", "$145 through Mar 31, 2027, $150 from Apr 1 and $155", "$150 through May 19, 2027, and $155"],
+    ],
+    "never-summer-100k": [
+      ["content.faq", "The 100K is $245 plus fee through March 31, 2027, and $255 from April 1 to July 26, 2027.", "The 100K is $255 plus fee through July 26, 2027."],
+      ["content.race_day", "The 100K price goes up on April 1, and the 100K is capped", "The 100K is capped"],
+      ["facts.registration.note", "$245 + fee through Mar 31, $255 Apr 1 to Jul 26.", "$255 + fee through Jul 26."],
+    ],
+    "pikes-peak-ascent": [
+      ["content.faq", "The fee is $175 from March 1, $195 from April 1 and $225 from July 1.", "The fee is $195 through June 30, 2027, and $225 from July 1."],
+      ["facts.entry", "The fee is $175 from March 1, then $195 from April 1 and $225 from July 1.", "The fee is $195 through June 30, 2027, and $225 from July 1."],
+    ],
+    "pikes-peak-marathon": [
+      ["content.faq", "The 2027 marathon fee is $200 from March 1, $225 from April 1 and $250 from July 1.", "The 2027 marathon fee is $225 through June 30 and $250 from July 1."],
+      ["facts.entry", "the 2027 marathon fee is $200 from March 1, $225 from April 1 and $250 from July 1.", "the 2027 marathon fee is $225 through June 30 and $250 from July 1."],
+    ],
+    "quad-rock-50": [
+      ["content.faq", "The 50 mile fee is $180 + $11.80 fee through Mar 31, and $190 + $12.40 fee from Apr 1 to May 4.", "The 50 mile fee is $190 + $12.40 fee through May 4."],
+      ["content.faq", "Withdraw by March 31 for 75% transfer credit, or by May 4 for 50%.", "Withdraw by May 4 for 50% transfer credit."],
+      ["facts.date_note", "The 50 mile fee is $180 + $11.80 fee through Mar 31, and $190 + $12.40 fee from Apr 1 to May 4.", "The 50 mile fee is $190 + $12.40 fee through May 4."],
+      ["facts.registration.note", "$180 plus fee through March 31, 2027, and $190 from April 1.", "$190 plus fee."],
+    ],
+    "quicksilver-100k": [
+      ["content.faq", "The 100K is $250 plus fees ($269.75 total) through March 31, 2027, then $275 ($296.37 total). The 50K is $150, then $160.", "The 100K is $275 plus fees ($296.37 total). The 50K is $160."],
+      ["facts.entry", "100K: $250 plus fees through Mar 31, 2027, then $275.", "100K: $275 plus fees."],
+      ["facts.registration.note", "100K is $250 plus fees through Mar 31, 2027, then $275 (50K $150, then $160).", "100K is $275 plus fees (50K $160)."],
+    ],
+    "silverheels-100-mile": [
+      ["content.faq", "The 2027 100-mile entry is $390 plus a $20.50 signup fee until March 31, 2027, after which the price goes up.", "The $390 price ended on March 31, 2027; RunSignUp shows the price now."],
+      ["content.faq", "The 2027 100-mile entry is $390 plus a $20.50 signup fee on RunSignUp until March 31, 2027, when the price goes up.", "The $390 price ended on March 31, 2027. RunSignUp shows the price now."],
+      ["facts.entry", "The 2027 100-mile entry is $390 plus a $20.50 signup fee until March 31, 2027, when the price goes up.", "The $390 price ended on March 31, 2027; RunSignUp shows the price now."],
+      ["facts.registration.note", "$390 plus fee until Mar 31, 2027.", "The $390 price ended on Mar 31, 2027."],
+    ],
+    "smith-rock-classic-50": [
+      ["content.faq", "$170 through March 31 ($184.55 with taxes and fees), and $185 plus fees after that.", "$185 plus fees."],
+      ["content.intro", "Entry is open now, and the price rises after March 31.", "Entry is open now."],
+      ["facts.entry", "The 50 Mile is $170 ($184.55 with taxes and fees) through March 31, then $185 plus fees.", "The 50 Mile is $185 plus fees."],
+      ["facts.registration.note", "$170 plus fees through March 31, 2027, then $185.", "$185 plus fees."],
+    ],
+    "steamboat-marathon": [
+      ["facts.registration.note", "$145 through Mar 31, 2027, $155 from Apr 1, and $175 in race week", "$155, and $175 in race week"],
+    ],
+    "tillamook-burn-50": [
+      ["content.faq", "If you withdraw at least 45 days ahead (March 31), you get 50% credit for a future race by the same organizer. It is 25% at 21 days (April 24).", "If you withdraw at least 21 days ahead (April 24), you get 25% credit for a future race by the same organizer."],
+    ],
+  } },
+  { from: "2027-04-02", races: {
+    "angeles-crest-100-mile-endurance-run-ac100": [
+      ["content.faq", "Refunds are 50% through April 1, 2027, 25% through August 1, 2027, and none after that.", "Refunds are 25% through August 1, 2027, and none after that."],
+      ["facts.entry", "Refunds: 50% through Apr 1, 2027, 25% through Aug 1, 2027,", "Refunds: 25% through Aug 1, 2027,"],
+    ],
+    "bishop-high-sierra-100k": [
+      ["content.faq", "Until April 1, 2027 you get 75% back, less UltraSignup's fees, if there is a waitlist and 50% if there is not. After April 1 there is no refund, and you may not", "No. Refunds ended on April 1, 2027, and you may not"],
+      ["facts.entry", "During March 2027 you get 75% back if there is a waitlist and 50% if not. After April 1 there are no refunds, and entries", "Refunds ended on April 1, 2027, and entries"],
+    ],
+  } },
+  { from: "2027-04-03", races: {
+    "worlds-end-100k": [
+      ["content.faq", "Entrants get 50% back, less fees, through April 2 and 25% through May 21. Places can't be sold or deferred, so runners who drop out have a reason to do it before those dates.", "Entrants get 25% back, less fees, through May 21, 2027. Places can't be sold or deferred, so runners who drop out have a reason to do it before that date."],
+    ],
+  } },
+  { from: "2027-04-06", races: {
+    "zion-100": [
+      ["content.faq", "Registration is $455 until April 5, 2027, and $485 race week, plus UltraSignup fees.", "Registration on UltraSignup closed on April 5, 2027. Race week entry is $485 plus fees."],
+      ["facts.entry", "Open registration on UltraSignup: 100 Mile $455 until Apr 5, 2027, and $485 race week (plus UltraSignup fees); registration closes Apr 5, 2027.", "Registration on UltraSignup closed Apr 5, 2027; 100 Mile $485 race week (plus fees)."],
+      ["facts.registration.note", "100 Mile $455 until Apr 5, 2027.", "Closed Apr 5, 2027; 100 Mile $485 race week."],
+    ],
+  } },
+  { from: "2027-04-14", races: {
+    "cruel-jewel-100": [
+      ["content.faq", "50% until April 13, 2027, and nothing from April 14 on.", "There are no refunds any more: the last one, 50%, ended on April 13, 2027."],
+    ],
+  } },
+  { from: "2027-04-15", races: {
+    "quad-cities-marathon": [
+      ["content.faq", "the marathon is $98.28 through April 14, 2027, $103.63 to July 6,", "the marathon is $103.63 through July 6, 2027,"],
+      ["facts.entry", "The marathon costs $98.28 with fees through Apr 14, 2027, $103.63 from Apr 15, $108.98", "The marathon costs $103.63 with fees through Jul 6, 2027, $108.98"],
+      ["facts.registration.note", "Marathon $98.28 through Apr 14, 2027, $103.63 from Apr 15, $108.98", "Marathon $103.63 through Jul 6, 2027, $108.98"],
+    ],
+    "running-with-the-devil": [
+      ["content.faq", "The 50K is $140 plus fees through April 14, $150 through June 21 and", "The 50K is $150 plus fees through June 21, 2027, and"],
+      ["facts.entry", "The 50K is $140 plus fees through April 14, $150 through June 21 and", "The 50K is $150 plus fees through June 21, 2027, and"],
+      ["facts.registration.note", "50K $140 plus fees through April 14, 2027.", "50K $150 plus fees through June 21, 2027."],
+    ],
+  } },
+  { from: "2027-04-17", races: {
+    "massanutten-mountain-trails-100-mile-run-mmt-100": [
+      ["content.faq", "Withdraw by April 16, 2027 for a refund minus $100 if there is a waitlist.", "Refunds ended on April 16, 2027."],
+      ["facts.entry", "Refunds are minus $100 through Apr 16, 2027 if a waitlist exists.", "Refunds ended on Apr 16, 2027."],
+    ],
+  } },
+  { from: "2027-04-25", races: {
+    "tillamook-burn-50": [
+      ["content.faq", "There are no refunds or transfers. If you withdraw at least 21 days ahead (April 24), you get 25% credit for a future race by the same organizer.", "There are no refunds or transfers, and credit for a future race ended on April 24, 2027."],
+    ],
+  } },
+  { from: "2027-04-26", races: {
+    "berryman-50": [
+      ["content.faq", "The 50 Mile costs $95, or $114 with fees, before April 25, and $125 after April 25. The Marathon costs $80 before April 25 and $105 after April 25.", "The 50 Mile costs $125 plus fees. The Marathon costs $105 plus fees."],
+      ["facts.entry", "50 Mile $95 ($114 with fees), $125 after April 25; Marathon $80, $105 after April 25;", "50 Mile $125 plus fees; Marathon $105 plus fees;"],
+      ["facts.registration.note", "hard cap 200; price rises after Apr 25, 2027.", "hard cap 200; 50 Mile $125 plus fees."],
+    ],
+  } },
+  { from: "2027-04-29", races: {
+    "smith-rock-classic-50": [
+      ["content.faq", "If you cancel more than 30 days ahead, by April 28, 2027, you get a 50% credit for the next year's race.", "The 50% credit for the next year's race ended on April 28, 2027."],
     ],
   } },
 ];

@@ -15,7 +15,7 @@ function render(t){X.setTransform(1,0,0,1,0,0);X.fillStyle=BG;X.fillRect(0,0,108
  X.save();X.beginPath();X.rect(0,560,1080,900);X.clip();X.translate(gx,gy);X.scale(z*push,z*push);
  for(let n=0;n<N;n++){const r=Math.floor(n/10),q=n%10,x=q*ST,y=r*ST;if(x*z>1100||y*z>1000)continue;
   const a=cl(f-n);X.fillStyle=D;X.beginPath();X.roundRect(x,y,B,B,8);X.fill();
-  if(a>0){const pop=a<1&&z<2?1+.14*Math.sin(a*Math.PI):1;X.save();X.beginPath();X.roundRect(x,y,B,B,8);X.clip();X.fillStyle=(n==N-1)?G:(n<F.cream?C:O);if(fin||n==N-1&&a>=1)X.fillStyle=n==N-1?G:(n<F.cream?C:O);
+  if(a>0){const pop=a<1&&z<2?1+.14*Math.sin(a*Math.PI):1;X.save();X.beginPath();X.roundRect(x,y,B,B,8);X.clip();X.fillStyle=n>=N-(F.last||1)?G:n<F.cream?C:O;
    if(z>2)X.fillRect(x,y+B*(1-a),B,B*a);else X.fillRect(x-B*(pop-1)/2,y-B*(pop-1)/2,B*pop,B*pop);X.restore()}
   const lab=(n==0?'1':n==N-1?String(N):F.marks.includes(n+1)?String(n+1):'');if(F.pay&&a>0){X.fillStyle='rgba(20,24,13,.28)';X.fillRect(x+4,y+9,B-8,3);X.fillRect(x+4,y+14,B-8,3);X.fillStyle=BG;X.beginPath();X.moveTo(x+B,y+18);X.lineTo(x+B-6,y+22);X.lineTo(x+B,y+26);X.fill()}
   if(lab&&(n==0||f>=n+.98)){X.fillStyle=(n==0&&f<.6)?'#f3e9d2':BG;X.font=(lab.length>2?40:46)+'px BC';X.textAlign='center';X.textBaseline='middle';X.fillText(lab,x+B/2,y+B/2+3);if(n==0&&f>0&&f<.6){X.save();X.beginPath();X.rect(x,y+B*(1-a),B,B*a);X.clip();X.fillStyle=BG;X.fillText(lab,x+B/2,y+B/2+3);X.restore()}}}

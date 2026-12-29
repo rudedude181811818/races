@@ -229,5 +229,110 @@
   "q": "WHAT GOT YOU RUNNING?",
   "sub": "Heaviest person to finish an ultra.",
   "hop": false
+ },
+ "mile80": {
+  "sc": [
+   [
+    0,
+    "MILE 80. YOUR STOMACH",
+    "HATES YOU.",
+    "One box is one runner.",
+    0
+   ],
+   [
+    2.7,
+    "AT LEAST YOU ARE",
+    "NOT ALONE",
+    "One 100-mile race. 272 runners asked.",
+    1
+   ],
+   [
+    5.7,
+    "OUT OF EVERY 100,",
+    "60 FELT SICK",
+    "Nausea, at some point in the race.",
+    60
+   ],
+   [
+    8.6,
+    "AND 96 HAD",
+    "STOMACH TROUBLE",
+    "Of some kind. Almost everybody.",
+    96
+   ],
+   [
+    11.2,
+    "ONLY 4 HAD NONE.",
+    "ARE YOU ONE?",
+    "",
+    100
+   ],
+   [
+    14.9,
+    "MILE 80.",
+    "20 TO GO.",
+    "",
+    100
+   ]
+  ],
+  "marks": [
+   60,
+   96
+  ],
+  "cream": 60,
+  "last": 4,
+  "unit": "Runner ",
+  "q": "WHAT CAN YOU STILL EAT?",
+  "sub": "Tell us what stays down.",
+  "hop": false
+ },
+ "tally": {
+  "page": "tally",
+  "sc": [
+   [
+    0,
+    "MILE 1.",
+    "NOBODY SAW IT.",
+    "One mark is one mile.",
+    1
+   ],
+   [
+    2.7,
+    "MILE 12.",
+    "STILL DARK OUT.",
+    "Nobody saw that one either.",
+    12
+   ],
+   [
+    5.7,
+    "MILE 31.",
+    "YOU WALKED IT.",
+    "It counts.",
+    31
+   ],
+   [
+    8.6,
+    "MILE 64.",
+    "RAIN. AGAIN.",
+    "You went anyway.",
+    64
+   ],
+   [
+    11.2,
+    "MILE 100.",
+    "STILL NO CROWD.",
+    "",
+    100
+   ],
+   [
+    14.9,
+    "SO WE PUT THEM",
+    "ON A SHIRT.",
+    "",
+    100
+   ]
+  ],
+  "q": "WHEN DID YOU PASS 100?",
+  "sub": "The First 100 Tee. Printer's preview picture."
  }
 }
