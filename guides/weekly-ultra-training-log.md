@@ -177,4 +177,6 @@ Circle or mark anything that hurt, and rate it 0 to 10. A niggle you write down 
 4. **Be honest about effort.** An easy day logged as a 6 is a warning sign, and it only helps if you write it down.
 5. **Look for patterns every four weeks.** Check sleep against how your legs felt, and check which long runs went best and what you ate on them.
 
+Want a goal for the whole year? [Work out 1,000 miles in 2027, week by week](/races/1000-miles-in-a-year/).
+
 *This log is general training information, not medical advice. Talk to a doctor before starting a new training program, and stop if something feels wrong.*

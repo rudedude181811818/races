@@ -33,9 +33,13 @@ ${appLine({ esc, appUrl, ct: "races-hub", label: "hub:app", lead: HUB_LEAD })}</
 export const SMART_BAR = { on: APP_LINE.on && process.env.SMART_BAR !== "off", check: "2027-03-31" };
 export const smartBar = ({ appId, pt }) => !SMART_BAR.on ? "" : `<meta name="apple-itunes-app" content="app-id=${appId}, affiliate-data=pt=${pt}&amp;ct=smartbanner&amp;mt=8">`;
 
-// "100 miles in January" (test 436): one line on every race guide while there is still time to join in. Gone by itself after the last day.
+// The New Year line on every race guide (tests 436 and job 1455): both New Year pages while there is still time to join January, then only the year page until the middle of the year,
+// when 1,000 miles would ask for 38 a week and more. It changes and ends by itself with the build's date. For 2028: new dates and a new year in the words.
 export const JAN100 = { until: "2027-01-10", url: "/races/100-miles-in-january/" };
-export const janLine = ({ esc, today }) => today > JAN100.until ? "" : `<p class="note noprint" style="margin-top:12px"><b>New Year:</b> run 100 miles in January. <a href="${esc(JAN100.url)}">Free day-by-day plan and tracker</a>, no sign-up.</p>`;
+export const YEAR1000 = { until: "2027-06-30", url: "/races/1000-miles-in-a-year/" };
+export const janLine = ({ esc, today }) => today > YEAR1000.until ? "" : `<p class="note noprint" style="margin-top:12px">${today > JAN100.until
+  ? `<b>This year:</b> <a href="${esc(YEAR1000.url)}">run 1,000 miles in 2027</a>. Start any week, the free tracker spreads the miles over the weeks that are left. No sign-up.`
+  : `<b>New Year:</b> <a href="${esc(YEAR1000.url)}">run 1,000 miles in 2027</a> with a free tracker that sets the miles for each week, or <a href="${esc(JAN100.url)}">100 miles in January</a> with a plan for each day. No sign-up.`}</p>`;
 
 // The words before the app's name on the pages most people opened (Dec 9 to 23 2026, db-2500-b): they say what THAT page is about and where the app takes over.
 // They promise nothing about the app; only APP_FACT does. A race's words come from its own facts, and without the fact the guide keeps the general line. Read with job 1125.

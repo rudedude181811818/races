@@ -104,3 +104,5 @@ Read your race's rules for cutoffs, mandatory gear, and pacer and crew limits, a
 ## The bottom line
 
 A first 100-mile plan is simple in idea: build a steady base, add long runs and back-to-backs, rehearse everything during peak weeks, then rest before race day. Most finishes come from consistency, patience, and practice with food and gear, not heroic single workouts. Train for the whole day, and the miles will follow.
+
+Want a goal for the whole year? [Work out 1,000 miles in 2027, week by week](/races/1000-miles-in-a-year/).
