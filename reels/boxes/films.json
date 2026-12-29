@@ -173,5 +173,61 @@
   "q": "WHAT CAN YOU EAT AT MILE 80?",
   "sub": "A sum, not eating advice.",
   "hop": false
+ },
+ "record31": {
+  "sc": [
+   [
+    0,
+    "305 POUNDS.",
+    "31 MILES.",
+    "One box is one mile.",
+    0
+   ],
+   [
+    2.7,
+    "A FATHER.",
+    "ONE RACE.",
+    "Illinois, October 2025.",
+    1
+   ],
+   [
+    5.7,
+    "MILE 13:",
+    "A HALF MARATHON",
+    "18 more to go.",
+    13
+   ],
+   [
+    8.6,
+    "MILE 26:",
+    "A MARATHON",
+    "5 more to go.",
+    26
+   ],
+   [
+    11.2,
+    "ALL 31:",
+    "AN ULTRAMARATHON",
+    "",
+    31
+   ],
+   [
+    14.9,
+    "GUINNESS SAYS:",
+    "WORLD RECORD",
+    "",
+    31
+   ]
+  ],
+  "marks": [
+   13,
+   26
+  ],
+  "cream": 0,
+  "n": 31,
+  "count": true,
+  "q": "WHAT GOT YOU RUNNING?",
+  "sub": "Heaviest person to finish an ultra.",
+  "hop": false
  }
 }

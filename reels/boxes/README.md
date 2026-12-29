@@ -5,7 +5,8 @@ Same look as the weekly "Zero to 100" film, so the account feels like one brand.
 
 1. Add a film to `films.json`. `sc` = six scenes at fixed times: [start, white line, orange line, small line, boxes filled at the end of it]. Scene 5 needs an empty small line (it counts the miles), scene 6 is the end.
    `marks` = boxes that keep their number, `cream` = how many first boxes are cream, `q` = the question at the end, `sub` = the line under it, `hop` = a number that jumps around the boxes at the end.
-   Optional: `n` = fewer boxes than 100, `unit` = the word that counts them, `pay` = up to two prices of one box, added up live under the grid (film `gels`; needs `n` of 60 or less).
+   Optional: `n` = fewer boxes than 100, `unit` = the word that counts them, `pay` = up to two prices of one box, added up live under the grid (film `gels`; needs `n` of 60 or less),
+   `count` = the mile number, very big, under a short grid (film `record31`; needs `n` of 40 or less).
 2. `python3 sound.py <film>`, then `node render.cjs still <film>` and LOOK at the eight pictures, then `node render.cjs video <film>`.
 3. `python3 ../bot/qc.py <film>.mp4` must say ok.
 
