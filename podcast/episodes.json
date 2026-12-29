@@ -56,5 +56,19 @@
     "kind": "race",
     "db_id": 12,
     "hosts": "Jess and Mike (AI voices)"
+  },
+  {
+    "n": 5,
+    "title": "Badwater 135: getting in, the course, crews and the cutoffs",
+    "summary": "How to apply for the 2027 Badwater 135, what the road from Death Valley to Whitney Portal is like, and the cutoffs, gear rules and one workout to try this week. This episode is voiced by AI.",
+    "file": "005.mp3",
+    "transcript": "005.txt",
+    "pub": "2026-12-29T13:33:18Z",
+    "duration_s": 578,
+    "bytes": 4626224,
+    "race_slug": "badwater-135",
+    "kind": "race",
+    "db_id": 13,
+    "hosts": "Jess and Mike (AI voices)"
   }
 ]
