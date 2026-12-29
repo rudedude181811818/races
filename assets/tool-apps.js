@@ -31,9 +31,9 @@
     function card(x) {
       var ours = !!mine(x.a), h = el("div", ours ? "hit me" : "hit"), t = el("h3", "", x.a.name); t.appendChild(el("span", "", x.a.name === "Ultra Plan" ? "$99.99" : money(x.j.year))); h.appendChild(t);
       h.appendChild(el("p", "", x.a.one));
-      var play = want.phone === "Android", a = el("a", ours ? "btn" : "go", ours ? "Start free on the App Store" : play ? "Open it on Google Play" : "Open its App Store page");
+      var play = want.phone === "Android", a = el("a", ours ? "btn" : "go", ours ? "Start free on the App Store" : "Open " + x.a.name + (play ? " on Google Play" : " on the App Store"));
       a.href = play && x.a.play ? "https://play.google.com/store/apps/details?id=" + x.a.play : x.a.link; if (!ours) { a.rel = "nofollow noopener"; a.target = "_blank"; }
-      a.setAttribute("aria-label", a.textContent + ": " + x.a.name); h.appendChild(a); out.appendChild(h);
+      h.appendChild(a); out.appendChild(h);
     }
     out.textContent = "";
     out.appendChild(el("h2", "", yes.length + (yes.length === 1 ? " app plans" : " apps plan") + " for " + race + " and fit" + (yes.length === 1 ? "s" : "") + " you"));
