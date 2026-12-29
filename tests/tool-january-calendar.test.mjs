@@ -20,3 +20,7 @@ test("one app line stands right under the calendar, hidden on Android, with its 
 test("the reminder bar at the bottom of the screen uses the same calendar link, is counted apart and stays closed", () => {
   assert.ok(js.includes('id="kbgo"')); assert.ok(js.includes('this.id==="kbgo"?"bar"')); assert.match(js, /go\.href=DROID\?gcalUrl\(\):icsUrl\(\)/); assert.match(js, /localStorage\.setItem\(KB,"1"\)/);
 });
+test("a runner can set the miles of a day ahead: it is in the link only when used, and the script version is new", () => {
+  assert.match(js, /\.concat\(h\.length\?\[h\.join\("_"\)\]:\[\]\)/); assert.ok(js.includes('" set by you"')); assert.ok(page.includes("a day to set its miles"));
+  assert.ok(!page.includes("tool-january.js?v=2026-12-28c"), "phones would keep the old script");
+});
