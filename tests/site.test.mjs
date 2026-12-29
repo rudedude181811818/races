@@ -186,7 +186,7 @@ test("gear: 'I could not find a list' never becomes 'the race has no list'", asy
 });
 
 // ---------- links ----------
-const SHOP = new Set(["/returns/", "/products/tech-tee/", "/products/tech-long-sleeve/", "/products/first-100-tee/", "/products/1000-mile-poster/", "/img/first-100-tee-1.jpg", "/img/1000-mile-poster-2.jpg", "/john-muir-trail-challenge/", "/img/jmt/card.jpg"]); // shop pages and pictures outside this repo, read live on Dec 23 and 28 2026
+const SHOP = new Set(["/returns/", "/products/tech-tee/", "/products/tech-long-sleeve/", "/products/first-100-tee/", "/products/1000-mile-poster/", "/img/first-100-tee-1.jpg", "/img/1000-mile-poster-2.jpg"]); // shop pages and pictures outside this repo, read live on Dec 23 and 28 2026
 everySite("internal links, images and #anchors all lead somewhere", ({ all, pages, stubs }) => {
   const bad = [], ids = new Map([...pages].map(([f, s]) => [f, new Set([...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
   const pngs = new Set([...all].filter((f) => /^pins\/.*\.svg$/.test(f)).map((f) => f.replace(/svg$/, "png"))); // the workflow turns every pin SVG into a PNG
