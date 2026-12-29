@@ -24,12 +24,13 @@ function render(t){X.setTransform(1,0,0,1,0,0);X.fillStyle=BG;X.fillRect(0,0,108
  X.restore();
  if(F.pay&&t>1){ // running totals under a shorter grid: [name, price of one]
   X.globalAlpha=cl(2.2-z);const m=Math.floor(f+.001);F.pay.forEach((p,k)=>{const y=1235+k*145;X.textAlign='left';X.textBaseline='alphabetic';X.font='56px SS';X.fillStyle=S;X.fillText(p[0],S0,y);X.font='130px BC';X.fillStyle=k?O:C;X.textAlign='right';X.fillText('$'+Math.round(m*p[1]),880,y+16)});X.globalAlpha=1}
+ if(F.count&&t>1){X.globalAlpha=cl(2.2-z);X.textAlign='left';X.textBaseline='alphabetic';X.font='64px SS';X.fillStyle=S;X.fillText('MILE',S0,1120);X.font='330px BC';X.fillStyle=C;X.fillText(String(Math.floor(f+.001)),S0,1395);X.globalAlpha=1}
  X.globalAlpha=.1+.9*e;const dx=(1-e)*-30;
  txt('100 MILE SUPPLY',S0+dx*0,250,50,G);
  txt(s[1],S0+dx,385,140,'#fff');const zz=txt(s[2],S0+dx,540,170,O);
  X.textBaseline='alphabetic';
  if(s[3]){X.font='44px SS';X.fillStyle=S;X.fillText(s[3],S0+dx,1530)}
- if(i==4){const m=Math.floor(filled(t)+.001);X.fillStyle=S;X.font='44px SS';X.fillText((F.unit||'Mile ')+m,S0,1530)}
+ if(i==4&&!F.count){const m=Math.floor(filled(t)+.001);X.fillStyle=S;X.font='44px SS';X.fillText((F.unit||'Mile ')+m,S0,1530)}
  if(fin){txt(F.q,S0+dx,1545,96,'#fff','BC',800);X.font='42px SS';X.fillStyle=S;X.fillText(F.sub,S0+dx,1612)}
  X.globalAlpha=1}
 </script>
