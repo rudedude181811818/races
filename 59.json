@@ -1,0 +1,16 @@
+{
+ "id": 59,
+ "name": "2027-01-14-dog-gobi-desert-s1",
+ "ok": true,
+ "length_s": 31.8,
+ "lufs": -15.0,
+ "peak_db": -1.5,
+ "end_db": -86,
+ "last_word_s": 30.06,
+ "speech_match": 0.912,
+ "heard": "A stray dog followed a runner into the desert for 77 miles. It was a race of 155 miles in China's  go-by desert in 2016. At a deep river she couldn't get across, so he turned back and carried her.  After the race she got lost in a city of 3 million people. He flew back to China and  searched the streets until somebody found her. Would you have gone back?  See how ready you are? Search 100 mile coach on the App Store.",
+ "bytes": 17060467,
+ "music": "tip-4-tokyo-dreams",
+ "music_note": "README.md: ## Music beds (music/, 48 s, stereo AAC, -16 LUFS, mixed from Apple Loops, royalty-free) / - tip: tip-1-still-life, tip-2-moving-pictures, tip-3-dreamers, tip-4-tokyo-dreams (chillwave)",
+ "problems": []
+}
