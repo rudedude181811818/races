@@ -39,3 +39,9 @@ test("texts that still name a moved tool by its old address show the new one", (
   const r = { slug: "x", content: { faq: [{ a: `Use our maker at ${MOVED[0][0]} and send it. See ${MOVED[1][0]}.` }] } }, now = movedAddresses(r);
   assert.equal(now.content.faq[0].a, `Use our maker at ${MOVED[0][1]} and send it. See ${MOVED[1][1]}.`); assert.match(r.content.faq[0].a, /ai-systems/, "the given race is left alone");
 });
+// Dec 29 2026: a phone's number pad has no colon, and "430" was refused while "4.30" was read as 4:18.
+test("a time is read the way people type it on a phone", () => {
+  const want = { "4:30": ["430","4.30","4 30","4:30","4:30:00","4;30","4,30","4h30","4h 30m","4 h 30 min","4hr30","4hrs 30mins","4 hours 30 minutes","0430","4.5","4,5","4-30","4'30","04:30","4：30","4:30 ","4.30.00","4:30h","4h30m00s","43000","4 : 30","4.5h","4.5 hours"],
+  "11:20": ["1120","11.20","11h20","11:20:15","11 20"], "4:05": ["4:05","4:5","405","4:05:30"], "3:45": ["345","3:45:12","34512","3.45","3.75"], "27:45": ["2745","27:45","27h45"], "30:00": ["30","30h","30 hours","30:00"], "4:00": ["4","4h","400"], null: ["","abc","475","4:75","4:30:99","-","4::x"] };
+  for (const [w, list] of Object.entries(want)) for (const t of list) { const m = F.minutes(t); assert.equal(m ? F.hm(Math.floor(m)) : "null", w, JSON.stringify(t)); }
+});

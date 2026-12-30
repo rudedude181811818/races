@@ -16,12 +16,14 @@
   }
   // The time in the known race that would put the plan time at `want` minutes in the target race
   function needed(known, race, want) { return want / Math.pow(effort(race.miles, race.ft) / effort(known.miles, known.ft), B.plan); }
-  // "4:05", "4:05:30", "11h20", "4.5" -> minutes, or null
+  // What people type on a phone for four and a half hours: "4:30", "430", "4.30", "4 30", "4;30", "4h 30m", "4 hours 30 minutes", "4:30:00", "4.5" -> minutes, or null.
+  // Until Dec 29 2026 "430" was refused and "4.30" was read as 4:18. Two digits up to 59 after a dot or comma are minutes, one digit is a part of an hour (4.5).
   function minutes(s) {
-    s = String(s || "").trim().toLowerCase().replace(/\s+/g, "");
-    var m = /^(\d{1,3})(?::|h|\.(?=\d{2}:))(\d{1,2})?(?::(\d{1,2}))?m?$/.exec(s);
-    if (m) { if (Number(m[2] || 0) > 59 || Number(m[3] || 0) > 59) return null; return Number(m[1]) * 60 + Number(m[2] || 0) + Number(m[3] || 0) / 60 || null; }
-    m = /^(\d{1,3})([.,]\d+)?(?:h|hrs?|hours?)?$/.exec(s); return m ? Number((m[1] + (m[2] || "")).replace(",", ".")) * 60 || null : null;
+    s = String(s || "").trim().toLowerCase().replace(/\uff1a/g, ":").replace(/(\d)\s*(?:hours?|hrs?|h)\.?/g, "$1:").replace(/(\d)\s*(?:minutes?|mins?|m|seconds?|secs?|s)\.?/g, "$1:").replace(/\s*[:;'\u2019\u2032"\u201d\u2033_\/-]+\s*/g, ":").replace(/:+$/, "").replace(/:+/g, ":").trim();
+    var m = /^(\d{1,3})[.,](\d)$/.exec(s) || /^(\d{1,3})[.,]([6-9]\d|\d{3,})$/.exec(s); if (m) return Number(m[1] + "." + m[2]) * 60 || null;
+    if (/^\d{3,6}$/.test(s)) s = s.length < 5 ? s.replace(/(\d\d)$/, ":$1") : s.replace(/(\d\d)(\d\d)$/, ":$1:$2"); // the number pad has no colon
+    m = /^(\d{1,3})(?:[:., ]+(\d{1,2}))?(?:[:., ]+(\d{1,2}))?$/.exec(s);
+    return !m || Number(m[2] || 0) > 59 || Number(m[3] || 0) > 59 ? null : Number(m[1]) * 60 + Number(m[2] || 0) + Number(m[3] || 0) / 60 || null;
   }
   function csv(t) { // our own file: quotes only around fields with a comma
     var rows = [], row = [], f = "", q = false;
@@ -75,12 +77,17 @@
     $("ft-ownnote").textContent = HERE && HERE.ft == null ? "The race gives no climbing figure that we could check. Type one if you know it, or pick the closest." : "";
     show("ft-tftbox", $("ft-thill").value === "own");
   }
-  function fail(id, t) { $("ft-msg").textContent = t; $("ft-msg").hidden = false; show("ft-out", false); if (id) $(id).focus(); }
+  // The reason stands right above the box it is about. At the end of the form it was below the edge of a phone screen: a tap seemed to do nothing (Dec 29 2026, one visitor pressed five times).
+  function fail(id, t) {
+    var m = $("ft-msg"), f = id && $(id); m.textContent = t; m.hidden = false; show("ft-out", false); if (!f) return;
+    f.parentNode.insertBefore(m, f); m.style.margin = "6px 0 10px"; f.focus({ preventScroll: true }); m.scrollIntoView({ block: "center" });
+  }
+  function like() { return Number($("ft-dist").value) <= 26.3 ? "4:30 or just 430" : "11:20 or just 1120"; }
   function read() {
     var miles = $("ft-dist").value === "own" ? num("ft-miles") : Number($("ft-dist").value), min = minutes($("ft-time").value), hill = $("ft-hill").value;
     if (!miles || miles < 13 || miles > 135) return fail("ft-miles", "Type the distance of the race you ran, from 13 to 135 miles.");
-    if (!min) return fail("ft-time", "Type your finish time as hours:minutes, for example 11:20.");
-    if (min / miles < 4.5 || min / miles > 45) return fail("ft-time", "That time doesn't fit " + miles + " miles. Type it as hours:minutes, for example 11:20.");
+    if (!min) return fail("ft-time", "Type your time in hours and minutes, like " + like() + ".");
+    if (min / miles < 4.5 || min / miles > 45) return fail("ft-time", "We read that as " + hm(min) + " (hours:minutes), which doesn't fit " + miles + " miles. Type it like " + like() + ".");
     var ft = hill === "own" ? num("ft-ft") : RISE[hill] * miles; if (ft == null || ft > miles * 700) return fail("ft-ft", "Type the climbing in feet, for example 5400.");
     var race = HERE ? { miles: HERE.miles, ft: HERE.ft, limit: HERE.limit, name: HERE.name, slug: HERE.slug, date: HERE.date, rate: HERE.rate, year: HERE.year } : { miles: num("ft-tmiles"), ft: null, limit: num("ft-tlimit") ? num("ft-tlimit") * 60 : null, name: "your race", slug: "" };
     if (!race.miles || race.miles < 13 || race.miles > 135) return fail("ft-tmiles", "Type the distance of the race you're planning, from 13 to 135 miles.");
@@ -107,7 +114,7 @@
     if (r.guess) notes.push("We used " + Math.round(r.ft).toLocaleString("en-US") + " ft of climbing for this race.");
     var over = r.limit && p.plan > r.limit, goal = over ? five(r.limit * 0.97) : p.plan, link = r.slug ? "/races/planner/?race=" + r.slug + "&goal=" + hm(goal) + "&fade=20" : "/races/100-mile-pace-calculator/", weeks = r.date ? Math.floor((new Date(r.date + "T12:00:00") - new Date()) / 6048e5) : null;
     LAST = { k: k, r: r, v: v }; var all = judged(k, LIST, Date.now()), some = all.some(function (x) { return x.fits; });
-    $("ft-res").innerHTML = "<h2>" + (r.slug ? "Your likely finish at " + name : "Your likely finish") + '</h2><p class="note">' + r.miles + " miles, " + Math.round(r.ft).toLocaleString("en-US") + " ft of climbing" + (r.limit ? ", " + hm(r.limit) + " limit" : "") + ". From your " + hm(k.min) + " " + label(k) + '.</p><div class="ft-t"><div><b>' + hm(p.good) + '</b>Good day</div><div class="on"><b>' + hm(p.plan) + "</b>Plan for this</div><div><b>" + hm(p.hard) + "</b>Hard day</div></div>" + bar(p, r.limit) + (say ? "<p>" + say + "</p>" : "") + (more ? "<p>" + more + "</p>" : "") + notes.map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("") +
+    $("ft-res").innerHTML = "<h2>" + (r.slug ? "Your likely finish at " + name : "Your likely finish") + '</h2><p class="note">' + r.miles + " miles, " + Math.round(r.ft).toLocaleString("en-US") + " ft of climbing" + (r.limit ? ", " + hm(r.limit) + " limit" : "") + ". From your " + hm(k.min) + " " + label(k) + '.</p><div class="ft-t"><div><b>' + hm(p.good) + '</b>Good day</div><div class="on"><b>' + hm(p.plan) + "</b>Plan for this</div><div><b>" + hm(p.hard) + "</b>Hard day</div></div>" + bar(p, r.limit) + (say ? "<p>" + say + "</p>" : "") + (more ? "<p>" + more + "</p>" : "") + appline(r, weeks) + notes.map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("") +
       '<div class="btnrow">' + (over && some ? '<a class="btn" href="#ft-fits">See the races that do fit</a>' : "") + '<a class="btn' + (over && some ? " alt" : "") + '" id="ft-next" href="' + link + '">' + (r.slug ? (over ? "See what a finish inside the limit takes" : "See the plan time at every aid station") : "Open the pace calculator") + "</a>" + (r.slug ? '<a class="btn alt" href="/races/' + r.slug + '/">Read the race guide</a>' : "") + "</div>";
     var phone = !/Android/i.test(navigator.userAgent);
     $("ft-train").textContent = v === "safe" || !v ? "The estimate counts on you being trained for the distance." : "Training is what moves that number.";
@@ -116,6 +123,11 @@
     faster(0); $("ft-kind").value = String(Math.max(0, kind(r.miles))); states(); OPEN = false; fits();
     show("ft-out", true); $("ft-go").textContent = "Work it out again";
     if (!quiet) { ev("plan_finish_done", (r.slug || "own") + ":" + (v || "nolimit")); $("ft-out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); $("ft-res").focus({ preventScroll: true }); }
+  }
+  // The app inside the answer, on iPhone and iPad only: the card further down stands two phone screens below it and nobody got there (Dec 29 2026: 0 of 9 people).
+  function appline(r, weeks) {
+    if (!/iPhone|iPad/i.test(navigator.userAgent)) return "";
+    return '<div class="noprint" style="margin:16px 0;padding:14px 0;border:1px solid #3f4830;border-width:1px 0"><p style="margin:0 0 10px">' + (r.slug && weeks != null && weeks > 3 && weeks < 80 ? "<b>" + esc(r.name) + " is " + weeks + " weeks away.</b> " : "<b>Want to train for it?</b> ") + 'Our iPhone app gives you a Readiness Score for your race and shows your first week of training. Both are free.</p><a class="btn alt" style="min-height:44px" href="https://apps.apple.com/us/app/100-mile-coach/id6773119878?pt=128939698&amp;ct=finish-top&amp;mt=8">See my score in the app</a></div>';
   }
   // "What if I ran that faster?" One sentence per button, the answer above stays as it is.
   var SAY = { safe: "Even a hard day fits.", likely: "You make the limit on a normal day.", "only-good": "Only a good day makes the limit.", out: "Still outside the limit." };
@@ -161,6 +173,7 @@
     s.innerHTML = h; s.value = LIST.some(function (r) { return r.slug === want; }) ? want : LIST.some(function (r) { return r.slug === "leadville-100"; }) && !want ? "leadville-100" : "own";
     if (want && s.value === "own") $("ft-ownnote").textContent = ""; sync();
   }
+  if (q.get("from") === "half") { $("ft-dist").value = "13.1"; $("ft-hill").value = "road"; $("ft-time").placeholder = "2:10"; } // the film about half marathon times, January 2027
   if (q.get("from") === "marathon") { $("ft-dist").value = "26.2"; $("ft-hill").value = "road"; $("ft-time").placeholder = "4:10"; $("ft-askk").value = "26.2"; }
   $("ft-askk").addEventListener("change", table);
   // Most marathons and half marathons are run on roads. With "Rolling trail" left in place a 4:30 road marathon gave Leadville 28:25 instead of 32:30, and "you make the limit" (Dec 26 2026).
