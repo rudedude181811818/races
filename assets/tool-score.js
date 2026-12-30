@@ -28,7 +28,10 @@ function step(w,l,d,g){var p=parts(w,l,d,g);
   if(d<3)return "Your first fix is one more running day. Add an easy 2 or 3 miles and leave the other runs alone.";
   if(p[1]<=p[0])return "Your long run is what's holding you back. Add 1 mile to it this week, slow enough to talk, and nothing else.";
   return "Your weekly miles are what's holding you back. Add about "+Math.max(1,Math.round(w*.1))+" easy mile"+(Math.max(1,Math.round(w*.1))>1?"s":"")+" next week, spread over your normal days."}
-function draw(scroll){
+// After the first answer the result stands below the phone screen, so a changed answer looked like a dead button. One line under the row that was pressed says the new result.
+function near(k,t){var n=$("near");if(!n){n=document.createElement("button");n.type="button";n.id="near";n.style.cssText="display:block;scroll-margin:14px;width:100%;min-height:44px;margin:12px 0 0;padding:10px 14px;border:1px solid #a9cf4b;border-radius:10px;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer";n.onclick=function(){once("plan_score_near","open");$("out").scrollIntoView({behavior:"smooth",block:"start"})}}
+  n.textContent=t+" See it \u2193";$(k).parentNode.appendChild(n);n.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function draw(scroll,k){
   var need=["goal","wk","lg","dy"].filter(function(k){return S[k]==null}).length;
   $("left").textContent=need?(need===4?"":need+" more to go"):"Change any answer and your score updates.";
   if(need)return;
@@ -51,6 +54,7 @@ function draw(scroll){
   $("fine").innerHTML=ios?"100 Mile Coach is free to start. The full plan is a paid upgrade: $49.99 a year or $7.99 a week (US price).":/Android/i.test(navigator.userAgent)?'Our app, 100 Mile Coach, is for iPhone only so far. <a href="/races/ultramarathon-training-apps/">See which training apps run on Android</a>.':'On iPhone? <a href="'+APP.replace(/&/g,"&amp;")+'">100 Mile Coach</a> builds the week-by-week plan, 5K to 100 miles. Free to start; the full plan is a paid upgrade. There is no Android app yet.';
   once("plan_score_done",G[gi][0]+" "+sc+" can:"+(b<0?"none":G[b][0]));
   if(scroll){$("out").scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(k){var r=$("out").getBoundingClientRect();if(r.top>innerHeight-160||r.bottom<80)near(k,g[0]+": "+sc+" out of 100, "+(b>=gi?"you could race it from about "+raceWeek(n):"earliest race week "+raceWeek(n))+".");else if($("near"))$("near").remove()}
 }
 function share(sc,gi,b){
   var url=location.origin+"/races/how-far-can-i-run/?utm_source=share&f="+sc+"&g="+gi,t=(b<0?"I'm working on my first 5K.":"I could likely finish "+G[b][1]+" today.")+" My "+G[gi][0]+" score is "+sc+" out of 100. What's yours?";
@@ -62,7 +66,7 @@ function share(sc,gi,b){
 var full=false;
 Object.keys(OPT).forEach(function(k){OPT[k].forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o[1];b.setAttribute("aria-pressed","false");b.onclick=function(){
   [].forEach.call($(k).children,function(x){x.setAttribute("aria-pressed",String(x===b))});S[k]=o[0];once("plan_score_start",k);
-  var now=Object.keys(OPT).every(function(z){return S[z]!=null});draw(now&&!full);if(now)full=true};$(k).appendChild(b)})});
+  var now=Object.keys(OPT).every(function(z){return S[z]!=null});draw(now&&!full,k);if(now)full=true};$(k).appendChild(b)})});
 $("tb").innerHTML=G.map(function(g,i){return"<tr><td>"+LONGN[i]+"</td><td>"+g[2]+"</td><td>"+g[3]+" miles</td></tr>"}).join("");
 var f=parseInt(q.get("f"),10),fg=parseInt(q.get("g"),10);
 if(f>=0&&f<=100&&G[fg]){$("friend").hidden=false;$("ftext").textContent="A friend scored "+f+" out of 100 for "+G[fg][1]+". Your turn."}
