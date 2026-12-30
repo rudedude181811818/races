@@ -33,6 +33,8 @@ export const resultsStub = () => toolFile("static/results.html");
 export const halfStub = () => toolFile("static/half.html");
 /** /races/time and /races/shift stand on the last card of two January 2027 films. time opens the finish time calculator with a marathon picked, shift the plan for shift workers. */
 export const timeStub = () => toolFile("static/time.html");
+/** /races/score is said in the YouTube and TikTok copies of the film "How many MILES did you run in 2026?" and opens the score. */
+export const scoreStub = () => toolFile("static/score.html");
 export const shiftStub = () => toolFile("static/shift.html");
 /** /races/apps stands on the last card of a film posted January 6, 2027 and opens the comparison of training apps. /races/crew opens the crew sheet: people shorten that address by themselves. */
 export const appsStub = () => toolFile("static/apps.html");

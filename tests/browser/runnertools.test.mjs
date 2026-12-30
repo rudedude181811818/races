@@ -58,6 +58,7 @@ test("/races/time opens the calculator with a marathon picked, with or without i
     await p.selectOption("#ft-askk", "31.1"); assert.equal(await p.innerText("#ft-askc"), "50K"); assert.equal(await leadville(p), "5:30"); }
   const p = await f.tab(`${HOST}/races/finish-time-calculator/`); await p.waitForSelector("#ft-askrows tr"); assert.equal(await p.inputValue("#ft-askk"), "31.1"); assert.equal(await leadville(p), "5:30");
   const s = await f.tab(`${HOST}/races/shift/`); await s.waitForURL(/shift-work-running-plan\/\?utm_source=short&utm_medium=social&utm_campaign=shift$/);
+  const y = await f.tab(`${HOST}/races/score/`); await y.waitForURL(`${HOST}/races/how-far-can-i-run/?utm_source=short&utm_medium=social&utm_campaign=year-miles`);
   for (const [short, long] of [["apps", "ultramarathon-training-apps"], ["crew", "crew-sheet"]]) {
     const own = await f.tab(`${HOST}/races/${short}/`); await own.waitForURL(`${HOST}/races/${long}/?utm_source=short&utm_medium=social&utm_campaign=${short}`);
     const kept = await f.tab(`${HOST}/races/${short}/?utm_source=x#a`); await kept.waitForURL(`${HOST}/races/${long}/?utm_source=x#a`); }
