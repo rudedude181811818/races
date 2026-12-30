@@ -49,6 +49,7 @@ function draw(scroll,k){
   else if(gi>=4&&(b>=gi||b>=4))c.appendChild(link("btn","/races/","Pick a race: free guides"));
   else if(gi>=3&&w>=20)c.appendChild(link("btn","/races/50k-training-plan/?base="+Math.min(35,Math.round(w/5)*5),"Get your free 12-week 50K plan"));
   else if(gi===7)c.appendChild(link("btn","/races/when-to-start-training-for-a-100-miler/","Find your 100-mile start date"));
+  else if(gi<=3&&b<2)c.appendChild(link("btn","/races/couch-to-half-marathon/","Get the free plan to a first half marathon"));
   else c.appendChild(link("btn","/races/first-50k-races/",gi<3?"See first 50K races for later":"See good first 50K races"));
   var sh=document.createElement("button");sh.type="button";sh.className="btn alt";sh.textContent="Send it to a running friend";sh.onclick=function(){share(sc,gi,b)};c.appendChild(sh);
   $("fine").innerHTML=ios?"100 Mile Coach is free to start. The full plan is a paid upgrade: $49.99 a year or $7.99 a week (US price).":/Android/i.test(navigator.userAgent)?'Our app, 100 Mile Coach, is for iPhone only so far. <a href="/races/ultramarathon-training-apps/">See which training apps run on Android</a>.':'On iPhone? <a href="'+APP.replace(/&/g,"&amp;")+'">100 Mile Coach</a> builds the week-by-week plan, 5K to 100 miles. Free to start; the full plan is a paid upgrade. There is no Android app yet.';
