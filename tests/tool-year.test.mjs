@@ -41,3 +41,7 @@ test("on January 1 a new visitor reads the first week first, and is asked about 
   const src = js.slice(js.indexOf("function status("), js.indexOf("/* ---- drawing")); assert.ok(src.length > 500);
   assert.ok(!js.includes("Did you run already this year")); assert.match(src, /!any&&TODAY===1\?"Your first":"The next"/); assert.match(src, /any\|\|TODAY<2\?"":" Ran already this year\? Set your total below\."/);
 });
+test("one app line stands right under the calendar buttons, hidden on Android, with its own campaign", () => {
+  assert.equal(page.split('id="apptop"').length, 2); assert.match(page, /<div class="apptop ios" id="apptop">/); assert.match(page, /ct=year1000top&amp;mt=8">See my score in the app</);
+  assert.ok(page.indexOf('id="cal2"') < page.indexOf('id="apptop"') && page.indexOf('id="apptop"') < page.indexOf('id="picbox"') && page.indexOf('id="picbox"') < page.indexOf('id="applink"'));
+});
