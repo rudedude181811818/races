@@ -45,3 +45,14 @@ test("a time is read the way people type it on a phone", () => {
   "11:20": ["1120","11.20","11h20","11:20:15","11 20"], "4:05": ["4:05","4:5","405","4:05:30"], "3:45": ["345","3:45:12","34512","3.45","3.75"], "27:45": ["2745","27:45","27h45"], "30:00": ["30","30h","30 hours","30:00"], "4:00": ["4","4h","400"], null: ["","abc","475","4:75","4:30:99","-","4::x"] };
   for (const [w, list] of Object.entries(want)) for (const t of list) { const m = F.minutes(t); assert.equal(m ? F.hm(Math.floor(m)) : "null", w, JSON.stringify(t)); }
 });
+// Dec 30 2026: a film asks for the viewer's 5K time. Under a half marathon the time is minutes and seconds, and the road formula carries it to the half first.
+test("a 5K or 10K time is read as minutes and seconds, longer races stay hours and minutes", () => {
+  for (const [t, miles, want] of [["30", 3.1, 30], ["3000", 3.1, 30], ["30:00", 3.1, 30], ["29:30", 3.1, 29.5], ["29.30", 3.1, 29.5], ["0:30:15", 3.1, 30.25], ["5830", 6.2, 58.5], ["1:02:30", 6.2, 62.5], ["1:05", 6.2, 65], ["2:10", 13.1, 130], ["430", 26.2, 270], ["6:45", 31.1, 405], ["abc", 3.1, null], ["", 6.2, null]]) assert.equal(F.timeFor(t, miles), want, `${t} over ${miles}`);
+  assert.deepEqual([F.clock(3.1, 29.5), F.clock(6.2, 62.5), F.clock(26.2, 270)], ["29:30", "1:02:30", "4:30"]);
+});
+test("a 30:00 5K gives the finish the film of January 2 shows, and a marathon answers as before", () => {
+  const k = { miles: 3.1, ft: 0, min: 30 }, plan = (known, race) => F.hm(F.five(F.predict(known, race).plan));
+  assert.equal(F.hm(F.base(k).min), "2:20"); assert.equal(plan(k, { miles: 100, ft: 1800 }), plan(F.base(k), { miles: 100, ft: 1800 }));
+  assert.equal(plan(k, { miles: 99.7, ft: 15492 }), "39:50"); assert.equal(plan({ miles: 26.2, ft: 0, min: 270 }, { miles: 99.7, ft: 15492 }), "32:30");
+  const r = { miles: 100, ft: 1800 }, need = F.needed(k, r, 1710); assert.ok(Math.abs(F.predict({ ...k, min: need }, r).plan - 1710) < 0.01);
+});
