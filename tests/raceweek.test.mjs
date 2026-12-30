@@ -15,7 +15,7 @@ test("every line has a label, a page and a day it was read; what is missing is s
     assert.ok(isDay(w.day) && isDay(w.look) && w.look < w.day && w.open.length, slug);
     assert.equal(new Set(w.rows.map((x) => x.label)).size, w.rows.length, slug);
     for (const x of w.rows) {
-      assert.ok(x.label && /[.!]$/.test(x.text) && /^https:\/\//.test(x.url) && isDay(x.read) && x.read <= "2026-12-24", `${slug} ${x.label}`);
+      assert.ok(x.label && /[.!]$/.test(x.text) && /^https:\/\//.test(x.url) && isDay(x.read) && x.read <= new Date().toISOString().slice(0, 10), `${slug} ${x.label}`);
       assert.ok(!x.until || x.until < w.day, slug);
       assert.doesNotMatch(x.text, /\b(?:oz|ounces?|ml|lit(?:er|re)s?)\b/i, "no drink amounts");
     }

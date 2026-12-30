@@ -204,6 +204,12 @@ export const STEPS = [
     ],
   } },
   { from: "2027-01-11", races: {
+    "sean-obrien-100k": [
+      ["content.intro", "Every distance is sold out on UltraSignup, with a free waitlist, and registration closes January 10, 2027.", "Every distance sold out on UltraSignup, and registration closed on January 10, 2027."],
+      ["facts.entry", "Every distance is sold out with a free waitlist, and registration closes January 10, 2027.", "Every distance sold out, and registration closed on January 10, 2027."],
+      ["facts.date_note", "Registration is sold out with a free waitlist and is listed as closing January 10, 2027.", "Every distance sold out, and registration closed on January 10, 2027."],
+      ["facts.registration.note", "Every distance is sold out with a free waitlist; registration closes Jan 10, 2027.", "Every distance sold out; registration closed on January 10, 2027."],
+    ],
     "way-too-cool-50k": [
       ["content.faq", "The 50K entry is $215.97 through January 10, 2027, and $226.67 from January 11 to March 1, 2027.", "The 50K entry is $226.67 through March 1, 2027."],
       ["content.faq", "The 10 Miler is $98.28 through January 10 and $114.33 from January 11 to March 1.", "The 10 Miler is $114.33 through March 1."],

@@ -9,7 +9,7 @@ const ROCKY = "https://www.tejastrails.com/rocky100", TEJAS = "https://www.tejas
 const OUTLAW = "https://ultrasignup.com/register.aspx?dtid=66014";
 const BLACK = "https://www.aravaiparunning.com/blackcanyon/", BLACK_ENTRY = "https://ultrasignup.com/register.aspx?did=137436";
 const LOVIT_ENTRY = "https://ultrasignup.com/register.aspx?dtid=65744", LOVIT = (p) => `https://www.runlovit.com/${p}`;
-const D24 = "2026-12-24", D23 = "2026-12-23", D21 = "2026-12-21", D8 = "2026-12-08";
+const D30 = "2026-12-30", D24 = "2026-12-24", D23 = "2026-12-23", D8 = "2026-12-08";
 const row = (label, text, url, read = D24, until = null) => ({ label, text, url, read, until });
 
 export const WEEK = {
@@ -29,7 +29,7 @@ export const WEEK = {
     row("Drop bags", "In by 5:00 AM for the 100K, with your bib number on the outside.", SOB_GUIDE),
     row("Crew and pacers", "Only at the Bulldog turnaround (mile 47.5). They pay to park and hike a quarter mile. Spectators only at the start and finish.", SOB_GUIDE),
     row("Two kinds of cutoff", "At Bonsall #1, Zuma Edison #2 and Kanan Road #2 you are first moved to the 50 Miler (11:15 AM, 3:00 PM, 3:45 PM), then pulled (12:00 PM, 3:45 PM, 4:30 PM).", SOB_GUIDE),
-    row("Entry", "Every distance is sold out. The free waitlist is on UltraSignup, where registration closes January 3 at 6:00 PM.", SOB_ENTRY, D21, "2027-01-03"),
+    row("Entry", "Every distance is sold out. The free waitlist is on UltraSignup, where registration closes January 10 at 6:00 PM.", SOB_ENTRY, D30, "2027-01-10"),
   ], open: ["Live tracking, refunds, and when drop bags come back. The 2027 athlete guide and the race page say nothing about them, so ask the race."] },
   "rocky-raccoon-100": { day: "2027-02-06", look: "2027-01-29", rows: [
     row("Packet pickup", "Friday, 3:00 to 7:00 PM, or Saturday from 5:00 AM, at Raven Lodge in Huntsville State Park. You get your timing chip on race morning only.", ROCKY),
