@@ -334,5 +334,117 @@
   ],
   "q": "WHEN DID YOU PASS 100?",
   "sub": "The First 100 Tee. Printer's preview picture."
+ },
+"crew": {
+  "sc": [
+   [
+    0,
+    "YOUR RUNNER NEEDS YOU",
+    "FOR 30 MINUTES.",
+    "One box is 30 minutes.",
+    0
+   ],
+   [
+    2.7,
+    "THEY RUN.",
+    "YOU DRIVE.",
+    "To a dirt parking lot. With a chair.",
+    2
+   ],
+   [
+    5.7,
+    "HOUR 10:",
+    "YOU WAIT.",
+    "The chair is not for you.",
+    20
+   ],
+   [
+    8.6,
+    "3 AM, HOUR 22:",
+    "YOU WAIT.",
+    "The soup is ready. Nobody is here.",
+    44
+   ],
+   [
+    11.2,
+    "30 HOURS.",
+    "STILL THERE.",
+    "",
+    60
+   ],
+   [
+    14.9,
+    "YOU SAW THEM FOR",
+    "ONE BOX.",
+    "",
+    60
+   ]
+  ],
+  "marks": [
+   20,
+   44
+  ],
+  "cream": 0,
+  "n": 60,
+  "unit": "Half hour ",
+  "q": "WHO WOULD WAIT FOR YOU?",
+  "sub": "Say 6 stops of 5 minutes each.",
+  "hop": false
+ },
+ "say80": {
+  "sc": [
+   [
+    0,
+    "MILE 80. NEVER SAY:",
+    "\"ALMOST THERE\"",
+    "One box is one mile.",
+    0
+   ],
+   [
+    2.7,
+    "STILL TO WALK:",
+    "6 HOURS 40",
+    "20 miles, at 3 miles an hour.",
+    80
+   ],
+   [
+    5.7,
+    "NEVER SAY:",
+    "\"YOU LOOK ROUGH\"",
+    "They know.",
+    80
+   ],
+   [
+    8.6,
+    "SAY:",
+    "\"WANT SOME BROTH?\"",
+    "Then hand it over.",
+    90
+   ],
+   [
+    11.2,
+    "AND THEN:",
+    "\"SEE YOU IN 5 MILES\"",
+    "",
+    100
+   ],
+   [
+    14.9,
+    "\"ALMOST THERE\" IS",
+    "FOR MILE 99.",
+    "",
+    100
+   ]
+  ],
+  "marks": [
+   80,
+   99
+  ],
+  "cream": 0,
+  "last": 20,
+  "zoom": 0.5,
+  "q": "WHAT WOULD YOU SAY?",
+  "sub": "Send them off with facts, not guesses.",
+  "hop": false
  }
 }
