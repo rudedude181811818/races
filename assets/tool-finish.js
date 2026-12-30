@@ -79,6 +79,7 @@
   // ---- the page ----
   var $ = function (id) { return document.getElementById(id); }, LIST = [], LAST = null, OPEN = false, q = new URLSearchParams(location.search), HERE = null, counted = {};
   if (!$("ft-go")) return;
+  document.head.appendChild(document.createElement("style")).textContent = "@media screen{.ft-nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}";
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function ev(n, l) { if (counted[n]) return; counted[n] = 1; try { if (root.axEv) root.axEv(n, l); } catch (e) { /* not loaded */ } }
   function num(id) { var s = $(id).value.trim().replace(/,(?=\d{3}\b)/g, "").replace(",", "."); return /^\d+(\.\d+)?$/.test(s) ? Number(s) : null; }
@@ -117,7 +118,19 @@
     return '<div class="ft-bar" aria-hidden="true"><i style="left:' + at(p.good) + "%;width:" + (at(p.hard) - at(p.good)).toFixed(1) + '%"></i><b style="left:' + at(p.plan) + '%"></b>' + (limit ? '<u style="left:' + at(limit) + '%"><span' + (at(limit) > 60 ? ' class="l"' : "") + ">Limit " + hm(limit) + "</span></u>" : "") + "</div>";
   }
   function label(k) { return k.miles === 3.1 ? "5K" : k.miles === 6.2 ? "10K" : k.miles === 26.2 ? "marathon" : k.miles === 13.1 ? "half marathon" : k.miles === 31.1 ? "50K" : k.miles === 62.2 ? "100K" : k.miles + "-mile race"; }
-  function run(quiet) {
+  // The race can be changed inside the answer. On December 29, 2026 one visitor pressed "Work it out again" six times and another eight times: the race box stood
+  // above the edge of the phone screen, and a press with nothing changed looked dead.
+  var KEY = "", WAS = null;
+  function picker(slug) {
+    if (LIST.length < 20) return ""; var own = $("ft-race").querySelector('option[value="own"]'), h = $("ft-race").innerHTML; if (own && slug) h = h.replace(own.outerHTML, "");
+    return '<select id="ft-pick" class="noprint" aria-label="Race. Pick another one to compare" style="margin:0 0 12px">' + h + "</select>";
+  }
+  function flash() {
+    var t = $("ft-res").querySelector(".ft-t"); if (!t || !t.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    t.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
+  }
+  function told(kind, r, v, k) { if (counted[kind]) return; counted[kind] = 1; try { if (root.axEv) root.axEv("plan_finish_done", (r.slug || "own") + ":" + (v || "nolimit") + ":" + kind + (short(k) ? ":" + label(k) : "")); } catch (e) { /* not loaded */ } }
+  function run(quiet, picked) {
     var d = read(); if (!d) return; var k = d.known, r = d.race, raw = predict(k, r), p = { good: five(raw.good), plan: five(raw.plan), hard: five(raw.hard) }, v = verdict(p, r.limit), name = r.slug ? esc(r.name) : "your race", say = "", more = "";
     $("ft-msg").hidden = true;
     if (v === "safe") say = r.limit - p.hard < 15 ? "<b>A hard day only just fits.</b> It comes out right at the " + hm(r.limit) + " limit." : "<b>Even a hard day fits.</b> At " + hm(p.hard) + " you would still be " + words(r.limit - p.hard) + " inside the " + hm(r.limit) + " limit.";
@@ -132,15 +145,23 @@
     if (raw.ratio < 0.8) notes.push("Your race was harder than this one, so expect to be limited by leg speed, not by staying power.");
     if (r.guess) notes.push("We used " + Math.round(r.ft).toLocaleString("en-US") + " ft of climbing for this race.");
     var over = r.limit && p.plan > r.limit, goal = over ? five(r.limit * 0.97) : p.plan, link = r.slug ? "/races/planner/?race=" + r.slug + "&goal=" + hm(goal) + "&fade=20" : "/races/100-mile-pace-calculator/", weeks = r.date ? Math.floor((new Date(r.date + "T12:00:00") - new Date()) / 6048e5) : null;
-    LAST = { k: k, r: r, v: v }; var all = judged(k, LIST, Date.now()), some = all.some(function (x) { return x.fits; });
-    $("ft-res").innerHTML = "<h2>" + (r.slug ? "Your likely finish at " + name : "Your likely finish") + '</h2><p class="note">' + r.miles + " miles, " + Math.round(r.ft).toLocaleString("en-US") + " ft of climbing" + (r.limit ? ", " + hm(r.limit) + " limit" : "") + ". From your " + clock(k.miles, k.min) + " " + label(k) + '.</p><div class="ft-t"><div><b>' + hm(p.good) + '</b>Good day</div><div class="on"><b>' + hm(p.plan) + "</b>Plan for this</div><div><b>" + hm(p.hard) + "</b>Hard day</div></div>" + bar(p, r.limit) + (say ? "<p>" + say + "</p>" : "") + (more ? "<p>" + more + "</p>" : "") + appline(r, weeks) + notes.map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("") +
+    var key = [k.miles, k.ft, k.min, r.slug, r.miles, r.ft, r.limit].join("|"), same = key === KEY && !quiet && !$("ft-out").hidden, me = [k.miles, k.ft, k.min].join("|"), pick = picker(r.slug), note = "";
+    if (key !== KEY) WAS = LAST && KEY ? { me: LAST.me, name: esc(LAST.r.name), slug: LAST.r.slug, plan: LAST.plan } : null; KEY = key;
+    if (same) note = pick ? "<b>Same race and same time, so the answer stays the same.</b> Pick another race right above to compare, or change your time in the form." : "<b>Nothing changed, so the answer stays the same.</b> Change your time or the race in the form above.";
+    else if (WAS && WAS.me === me && WAS.name !== name && WAS.slug && r.slug) note = "For comparison: " + WAS.name + ", plan for " + hm(WAS.plan) + ".";
+    LAST = { k: k, r: r, v: v, me: me, plan: p.plan }; var all = judged(k, LIST, Date.now()), some = all.some(function (x) { return x.fits; });
+    $("ft-res").innerHTML = "<h2" + (pick && r.slug ? ' style="margin-bottom:10px"' : "") + ">" + (r.slug ? "Your likely finish at " + (pick ? '<span class="ft-nm">' + name + "</span>" : name) : "Your likely finish") + "</h2>" + pick + '<p class="note">' + r.miles + " miles, " + Math.round(r.ft).toLocaleString("en-US") + " ft of climbing" + (r.limit ? ", " + hm(r.limit) + " limit" : "") + ". From your " + clock(k.miles, k.min) + " " + label(k) + '.</p><div class="ft-t"><div><b>' + hm(p.good) + '</b>Good day</div><div class="on"><b>' + hm(p.plan) + "</b>Plan for this</div><div><b>" + hm(p.hard) + "</b>Hard day</div></div>" + (note ? '<p id="ft-same" class="note noprint" style="margin:-6px 0 14px">' + note + "</p>" : "") + bar(p, r.limit) + (say ? "<p>" + say + "</p>" : "") + (more ? "<p>" + more + "</p>" : "") + appline(r, weeks) + notes.map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("") +
       '<div class="btnrow">' + (over && some ? '<a class="btn" href="#ft-fits">See the races that do fit</a>' : "") + '<a class="btn' + (over && some ? " alt" : "") + '" id="ft-next" href="' + link + '">' + (r.slug ? (over ? "See what a finish inside the limit takes" : "See the plan time at every aid station") : "Open the pace calculator") + "</a>" + (r.slug ? '<a class="btn alt" href="/races/' + r.slug + '/">Read the race guide</a>' : "") + "</div>";
     var phone = !/Android/i.test(navigator.userAgent);
     $("ft-train").textContent = v === "safe" || !v ? "The estimate counts on you being trained for the distance." : "Training is what moves that number.";
     $("ft-weeks").textContent = weeks != null && weeks > 3 && weeks < 80 ? r.name + " is " + weeks + " weeks away. " : "";
     show("ft-ios", phone); show("ft-android", !phone);
+    var s = $("ft-pick"); if (s) { s.value = r.slug || "own"; s.addEventListener("change", function () { $("ft-race").value = this.value; sync(); run(true, true); }); }
     faster(0); $("ft-kind").value = String(Math.max(0, kind(r.miles))); states(); OPEN = false; fits();
     show("ft-out", true); $("ft-go").textContent = "Work it out again";
+    if (!$("ft-out").hidden && (picked || !quiet)) flash();
+    if (picked) { told("pick", r, v, k); if ($("ft-pick")) $("ft-pick").focus({ preventScroll: true }); }
+    if (same) told("same", r, v, k);
     if (!quiet) { ev("plan_finish_done", (r.slug || "own") + ":" + (v || "nolimit") + (short(k) ? ":" + label(k) : "")); $("ft-out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); $("ft-res").focus({ preventScroll: true }); }
   }
   // The app inside the answer, on iPhone and iPad only: the card further down stands two phone screens below it and nobody got there (Dec 29 2026: 0 of 9 people).

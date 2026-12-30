@@ -25,9 +25,9 @@ test("a faster result never loses a race", () => {
 test("every distance the calculator takes has one group, 200-milers have none", () => {
   assert.deepEqual([31, 40, 50, 61.7, 100, 135, 200].map(F.kind), [0, 0, 1, 2, 3, 3, -1]);
 });
-test("every id the script asks for is on the page, and no time stands in a button", () => {
+test("every id the script asks for is on the page or drawn by the script, and no time stands in a button", () => {
   const js = readFileSync(new URL("../assets/tool-finish.js", import.meta.url), "utf8");
-  for (const [, id] of js.matchAll(/(?:\$|show)\("(ft-[a-z]+)"/g)) assert.ok(page.includes(`id="${id}"`), id);
+  for (const [, id] of js.matchAll(/(?:\$|show)\("(ft-[a-z]+)"/g)) assert.ok(page.includes(`id="${id}"`) || js.includes(`id="${id}"`), id);
   assert.ok(!/<button[^>]*>[^<]*\d:\d\d/.test(page));
 });
 test("Android is not sent to the iPhone store", () => {
