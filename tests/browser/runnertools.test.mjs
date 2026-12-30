@@ -68,6 +68,8 @@ test("picking a marathon sets the ground to flat road until the runner picks a g
   const f = await phone("2026-12-29T18:00:00-06:00", { "data/ultra-race-data-2027.csv": csv }), p = await f.tab(`${HOST}/races/finish-time-calculator/`), ground = () => p.inputValue("#ft-hill");
   await p.waitForSelector("#ft-askrows tr"); assert.equal(await ground(), "rolling"); await p.selectOption("#ft-dist", "26.2"); assert.equal(await ground(), "road");
   await p.fill("#ft-time", "4:30"); await p.click("#ft-go"); let t = await p.innerText("#ft-res"); assert.match(t, /32:30/); assert.match(t, /Only a good day makes it/);
+  assert.match(t, /This result does fit 21 of the 22 100-mile races on our list\. See them\./); await p.selectOption("#ft-kind", "0"); await p.click("#ft-good"); assert.match(await p.innerText("#ft-fith"), /21 of 22 100-mile races fit/); assert.match(p.url(), /#ft-fits$/); // job 1510
+  await p.selectOption("#ft-race", "race-1"); assert.equal(await p.locator("#ft-good").count(), 0); await p.selectOption("#ft-race", "leadville-100");
   await p.selectOption("#ft-dist", "50"); assert.equal(await ground(), "rolling"); await p.selectOption("#ft-hill", "mountain"); await p.selectOption("#ft-dist", "26.2"); assert.equal(await ground(), "mountain");
   await f.done(); });
 test("someone who starts late in January gets a plan from today, not question marks and a debt", async () => {

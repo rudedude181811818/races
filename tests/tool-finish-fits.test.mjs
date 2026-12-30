@@ -22,6 +22,11 @@ test("a faster result never loses a race", () => {
   let was = -1;
   for (const pct of [0, 5, 10, 15, 20]) { const n = F.judged({ ...known, min: 540 * (1 - pct / 100) }, list, NOW).filter((x) => x.fits).length; assert.ok(n >= was); was = n; }
 });
+test("the line under a missed limit counts the same races as the list, and is silent when none fits (job 1510)", () => {
+  const all = F.judged(known, list, NOW), here = all.filter((x) => x.kind === 3), n = here.filter((x) => x.fits).length;
+  assert.equal(F.goodNews(all, 3), `This result does fit ${n} of the ${here.length} 100-mile races on our list.`);
+  assert.equal(F.goodNews(F.judged({ ...known, min: 24 * 60 }, list, NOW), 3), ""); assert.equal(F.goodNews([], 3), "");
+});
 test("every distance the calculator takes has one group, 200-milers have none", () => {
   assert.deepEqual([31, 40, 50, 61.7, 100, 135, 200].map(F.kind), [0, 0, 1, 2, 3, 3, -1]);
 });

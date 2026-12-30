@@ -65,6 +65,12 @@
       return { r: r, p: q, v: v, fits: v === "safe" || v === "likely", kind: kind(r.miles) };
     }).sort(function (a, b) { return (a.r.date || "9") < (b.r.date || "9") ? -1 : (a.r.date || "9") > (b.r.date || "9") ? 1 : a.r.name < b.r.name ? -1 : 1; });
   }
+  // When the chosen race is over its limit: how many races of the same length this result does fit. The same count as the list further down; nothing to say = "".
+  // Dec 30 2026: "Only a good day makes it" (Leadville) was all that people from Instagram read. The 35 races that fit stood two phone screens lower.
+  function goodNews(all, k) {
+    var here = all.filter(function (x) { return x.kind === k; }), n = here.filter(function (x) { return x.fits; }).length; if (!n) return "";
+    return "This result does fit " + n + " of the " + here.length + " " + KIND[k][3] + " on our list.";
+  }
   // The slowest marathon (flat road) or 50K (rolling trail) that puts the plan time 5 percent inside each 100-miler's limit, hardest limit first
   function asks(marathon, list) {
     var k = marathon ? { miles: 26.2, ft: 0 } : { miles: 31.1, ft: RISE.rolling * 31.1 };
@@ -72,7 +78,7 @@
   }
   // The ground we assume for a distance when the runner has said nothing: road up to the marathon, rolling trail beyond it
   function groundFor(miles) { return Number(miles) <= 26.3 ? "road" : "rolling"; }
-  var API = { groundFor: groundFor, asks: asks, judged: judged, kind: kind, KIND: KIND, predict: predict, needed: needed, minutes: minutes, timeFor: timeFor, clock: clock, base: base, races: races, verdict: verdict, hm: hm, five: five, words: words, RISE: RISE, B: B, effort: effort };
+  var API = { groundFor: groundFor, asks: asks, judged: judged, goodNews: goodNews, kind: kind, KIND: KIND, predict: predict, needed: needed, minutes: minutes, timeFor: timeFor, clock: clock, base: base, races: races, verdict: verdict, hm: hm, five: five, words: words, RISE: RISE, B: B, effort: effort };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
   root.FinishTime = API;
 
@@ -149,14 +155,15 @@
     if (key !== KEY) WAS = LAST && KEY ? { me: LAST.me, name: esc(LAST.r.name), slug: LAST.r.slug, plan: LAST.plan } : null; KEY = key;
     if (same) note = pick ? "<b>Same race and same time, so the answer stays the same.</b> Pick another race right above to compare, or change your time in the form." : "<b>Nothing changed, so the answer stays the same.</b> Change your time or the race in the form above.";
     else if (WAS && WAS.me === me && WAS.name !== name && WAS.slug && r.slug) note = "For comparison: " + WAS.name + ", plan for " + hm(WAS.plan) + ".";
-    LAST = { k: k, r: r, v: v, me: me, plan: p.plan }; var all = judged(k, LIST, Date.now()), some = all.some(function (x) { return x.fits; });
-    $("ft-res").innerHTML = "<h2" + (pick && r.slug ? ' style="margin-bottom:10px"' : "") + ">" + (r.slug ? "Your likely finish at " + (pick ? '<span class="ft-nm">' + name + "</span>" : name) : "Your likely finish") + "</h2>" + pick + '<p class="note">' + r.miles + " miles, " + Math.round(r.ft).toLocaleString("en-US") + " ft of climbing" + (r.limit ? ", " + hm(r.limit) + " limit" : "") + ". From your " + clock(k.miles, k.min) + " " + label(k) + '.</p><div class="ft-t"><div><b>' + hm(p.good) + '</b>Good day</div><div class="on"><b>' + hm(p.plan) + "</b>Plan for this</div><div><b>" + hm(p.hard) + "</b>Hard day</div></div>" + (note ? '<p id="ft-same" class="note noprint" style="margin:-6px 0 14px">' + note + "</p>" : "") + bar(p, r.limit) + (say ? "<p>" + say + "</p>" : "") + (more ? "<p>" + more + "</p>" : "") + appline(r, weeks) + notes.map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("") +
+    LAST = { k: k, r: r, v: v, me: me, plan: p.plan }; var all = judged(k, LIST, Date.now()), some = all.some(function (x) { return x.fits; }), good = over ? goodNews(all, kind(r.miles)) : "";
+    $("ft-res").innerHTML = "<h2" + (pick && r.slug ? ' style="margin-bottom:10px"' : "") + ">" + (r.slug ? "Your likely finish at " + (pick ? '<span class="ft-nm">' + name + "</span>" : name) : "Your likely finish") + "</h2>" + pick + '<p class="note">' + r.miles + " miles, " + Math.round(r.ft).toLocaleString("en-US") + " ft of climbing" + (r.limit ? ", " + hm(r.limit) + " limit" : "") + ". From your " + clock(k.miles, k.min) + " " + label(k) + '.</p><div class="ft-t"><div><b>' + hm(p.good) + '</b>Good day</div><div class="on"><b>' + hm(p.plan) + "</b>Plan for this</div><div><b>" + hm(p.hard) + "</b>Hard day</div></div>" + (note ? '<p id="ft-same" class="note noprint" style="margin:-6px 0 14px">' + note + "</p>" : "") + bar(p, r.limit) + (say ? "<p>" + say + "</p>" : "") + (good ? '<p><a id="ft-good" href="#ft-fits"><b>' + good + "</b> See them.</a></p>" : "") + (more ? "<p>" + more + "</p>" : "") + appline(r, weeks) + notes.map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("") +
       '<div class="btnrow">' + (over && some ? '<a class="btn" href="#ft-fits">See the races that do fit</a>' : "") + '<a class="btn' + (over && some ? " alt" : "") + '" id="ft-next" href="' + link + '">' + (r.slug ? (over ? "See what a finish inside the limit takes" : "See the plan time at every aid station") : "Open the pace calculator") + "</a>" + (r.slug ? '<a class="btn alt" href="/races/' + r.slug + '/">Read the race guide</a>' : "") + "</div>";
     var phone = !/Android/i.test(navigator.userAgent);
     $("ft-train").textContent = v === "safe" || !v ? "The estimate counts on you being trained for the distance." : "Training is what moves that number.";
     $("ft-weeks").textContent = weeks != null && weeks > 3 && weeks < 80 ? r.name + " is " + weeks + " weeks away. " : "";
     show("ft-ios", phone); show("ft-android", !phone);
     var s = $("ft-pick"); if (s) { s.value = r.slug || "own"; s.addEventListener("change", function () { $("ft-race").value = this.value; sync(); run(true, true); }); }
+    var g = $("ft-good"); if (g) g.addEventListener("click", function () { $("ft-kind").value = String(kind(r.miles)); $("ft-state").value = ""; states(); fits(); });
     faster(0); $("ft-kind").value = String(Math.max(0, kind(r.miles))); states(); OPEN = false; fits();
     show("ft-out", true); $("ft-go").textContent = "Work it out again";
     if (!$("ft-out").hidden && (picked || !quiet)) flash();
