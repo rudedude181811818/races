@@ -1,0 +1,27 @@
+{
+ "url": "https://ultrasignup.com/register.aspx?did=145485",
+ "tried": "2026-12-30",
+ "read": "2026-12-30",
+ "misses": 0,
+ "keys": [
+  "cutoff n:17h",
+  "cutoff t:4:00p",
+  "dates d:5-1 t:11:59p closes",
+  "dates d:5-8 y:2027",
+  "dates open",
+  "dates t:30:00a",
+  "dates t:4:30a",
+  "dates t:7:00a",
+  "fees $150",
+  "fees $160 $173.9 d:3-31",
+  "fees $163.25",
+  "fees $250",
+  "fees $269.75",
+  "fees $275 $296.37 d:3-31",
+  "fees 50% d:2-8 y:2027",
+  "fees d:2-8 y:2027 no refund credit",
+  "fees n:1w",
+  "fees waitlist credit only",
+  "fees waitlist refund"
+ ]
+}

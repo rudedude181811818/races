@@ -1,0 +1,32 @@
+{
+ "url": "https://www.pikespeakmarathon.org/marathon.html",
+ "tried": "2026-12-30",
+ "read": "2026-12-30",
+ "misses": 0,
+ "keys": [
+  "cutoff n:4y t:10:00 t:6:30 y:2023",
+  "dates closed waitlist",
+  "dates d:1-1 n:10mi y:2026 must",
+  "dates d:3-1 opens",
+  "dates d:3-1 t:5:00a y:2027 opens",
+  "dates d:8-1",
+  "dates d:9-18 d:9-19 y:2026 y:2027",
+  "dates d:9-19 t:7:00a y:2027",
+  "dates n:16y must",
+  "dates not required",
+  "fees $200",
+  "fees $200 d:3-1",
+  "fees $225",
+  "fees $250",
+  "fees d:1-15 y:2026 y:2027 open only",
+  "fees d:2-28 must",
+  "fees d:2-28 y:2026 y:2027 cannot",
+  "fees d:3-1",
+  "fees d:4-1",
+  "fees d:7-1",
+  "fees d:7-31 y:2027 optional deferral",
+  "fees d:8-1",
+  "fees y:2027",
+  "gear must gps #b6ded1ee4a"
+ ]
+}

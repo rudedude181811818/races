@@ -1,0 +1,33 @@
+{
+ "url": "https://ultrasignup.com/register.aspx?did=142538",
+ "tried": "2026-12-30",
+ "read": "2026-12-30",
+ "misses": 0,
+ "keys": [
+  "cutoff d:7-18 y:2027",
+  "cutoff n:100mi n:52h t:8:00a",
+  "cutoff t:12:00p",
+  "cutoff t:12:30p",
+  "dates d:7-1 d:8-1 y:2025 y:2026 cancelled",
+  "dates d:7-10 d:8-1 y:2026 y:2027 required",
+  "dates d:7-10 t:11:59p closes",
+  "dates d:7-15 y:2027",
+  "dates d:7-16 n:100mi y:2027",
+  "dates d:7-16 t:8:00a y:2027",
+  "dates d:7-16 y:2027",
+  "dates not",
+  "dates not qualifier",
+  "dates open",
+  "dates t:4:00p t:7:00p",
+  "dates t:7:00a t:7:45a",
+  "fees $100",
+  "fees $1000 n:100mi",
+  "fees $1250 n:100mi",
+  "fees $500",
+  "fees $525 $562.62 d:12-31",
+  "fees $536",
+  "fees d:7-10 not permitted",
+  "fees n:1w",
+  "fees t:30:46"
+ ]
+}
