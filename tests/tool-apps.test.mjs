@@ -12,3 +12,7 @@ test("ours: iPhone only, up to 100 miles, runs are typed in", () => {
 });
 test("an app that names no limit is a maybe above 50 miles", () => assert.ok(judge(get("TrainAsONE"), { miles: 100, phone: "iPhone", sync: true }).ask));
 test("watch sync costs Premium in MOTTIV", () => assert.equal(judge(get("MOTTIV"), { miles: 62, phone: "iPhone", sync: true }).year, 179.99));
+test("MOTTIV above 100K: we say its website has 100-mile plans", () => {
+  const past = html.match(/data-name="MOTTIV"[^>]* data-past="([^"]+)"/)[1];
+  assert.deepEqual(judge({ ...get("MOTTIV"), past }, { miles: 100, phone: "iPhone", sync: false }).why, [past]); assert.match(past, /100-mile plans/);
+});
