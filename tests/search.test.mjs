@@ -46,6 +46,18 @@ test("a race without aid stations never gets them in its title; the three titles
   assert.match(t("georgia-death-race"), /Race Guide/, "no gear list, no gear title"); assert.match(t("keys-100"), /Race Guide/);
   for (const s of ["keys-100", "midstate-massive-ultra-trail-100-mile", "georgia-death-race"]) assert.doesNotMatch(t(s, { ...none, gear: {} }, { edition_date: "2026-08-20" }), /20\d\d/, s);
 });
+test("the three races of job 1496 name the race day first, and fall back once the race is run or the facts change", () => {
+  const rows = [{ name: "Creek (crew)", mile: 15, cutoff: "Sat 11:00 AM" }, { name: "Finish", mile: 100, cutoff: "32 h limit" }];
+  const r = (slug, o = {}, status = "full") => { const x = race(`${slug} Race Guide`, { slug, desc: "Old words.", ...o }); Object.assign(x.facts, { elevation_gain_ft: 5219, time_limit_hours: 20, registration: { type: "first-come", status, source_url: "https://x.example/" } }); return x; };
+  const all = { "sean-obrien-100k": "Sean O'Brien 100K 2027: Cutoffs, Aid Stations, Crew", "rocky-raccoon-100": "Rocky Raccoon 100 2027: Cutoffs, Aid Stations, Waitlist", "black-canyon-100k": "Black Canyon 100K 2027: Cutoffs, Aid Stations, Crew" };
+  for (const [s, title] of Object.entries(all)) {
+    assert.equal(guideTitle(r(s), s, rows), title); assert.ok(title.length <= 60, s);
+    const d = guideDesc(r(s)); assert.match(d, / is August 20, 2027\. /); assert.match(d, /20-hour limit/); assert.ok(d.length <= 160, `${s}: ${d.length}`);
+    const past = r(s, { edition_date: "2026-08-20" }); assert.match(guideTitle(past, s, rows), /Race Guide/); assert.equal(guideDesc(past), "Old words.");
+    assert.match(guideDesc(r(s, { date_estimated: true })), /^Old words\./, "no expected date sold as a fact");
+  }
+  assert.doesNotMatch(guideTitle(r("rocky-raccoon-100", {}, "open"), "Rocky Raccoon 100", rows) + guideDesc(r("rocky-raccoon-100", {}, "open")), /waitlist/i, "no waitlist, no waitlist title");
+});
 test("long titles lose list items, long descriptions end on a real word", () => {
   assert.equal(fitTitle("Leadville 100 Crew Sheet: Crew Stops, Shuttles, Cutoffs and Pacer Rules"), "Leadville 100 Crew Sheet: Crew Stops, Shuttles, Cutoffs");
   assert.equal(fitTitle("Running Ultras in the Cold: How to Stay Warm, Fed, and Moving"), "Running Ultras in the Cold: How to Stay Warm, Fed", "no comma left behind");
