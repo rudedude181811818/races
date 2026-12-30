@@ -107,12 +107,26 @@
     var m = $("ft-msg"), f = id && $(id); m.textContent = t; m.hidden = false; show("ft-out", false); if (!f) return;
     f.parentNode.insertBefore(m, f); m.style.margin = "6px 0 10px"; f.focus({ preventScroll: true }); m.scrollIntoView({ block: "center" });
   }
+  // "30:00" with Marathon picked is a 5K time: the link in our Instagram profile opens this page with Marathon picked, and the film of January 2, 2027 asks for a 5K time.
+  // So say which race the time does fit and let one tap set it. Paces from 5 to 20 minutes a mile, the two closest to 10.
+  function other(miles) {
+    var v = $("ft-time").value, fits = [3.1, 6.2, 13.1, 26.2, 31.1].filter(function (m) { return m !== miles; }).map(function (m) { return { m: m, pace: (timeFor(v, m) || 0) / m }; })
+      .filter(function (x) { return x.pace >= 5 && x.pace <= 20; }).sort(function (a, b) { return Math.abs(a.pace - 10) - Math.abs(b.pace - 10); }).slice(0, 2);
+    if (!fits.length) return false;
+    fail("ft-time", "That time doesn't fit " + miles + " miles. Which race was it?"); var m = $("ft-msg"), row = document.createElement("span"); row.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px";
+    fits.forEach(function (x) {
+      var b = document.createElement("button"), t = label({ miles: x.m }); b.type = "button"; b.className = "btn"; b.textContent = "It was a " + t;
+      b.onclick = function () { ev("plan_finish_other", t); var s = $("ft-dist"); s.value = String(x.m); s.dispatchEvent(new Event("change", { bubbles: true })); $("ft-time").blur(); $("ft-go").click(); };
+      row.appendChild(b);
+    });
+    m.appendChild(row); m.appendChild(document.createTextNode("Or type it like " + like() + ".")); m.scrollIntoView({ block: "center" }); return true;
+  }
   function like() { var d = Number($("ft-dist").value) || num("ft-miles") || 50; return d < 5 ? "29:30 or just 2930" : d < 13 ? "58:30 or just 5830" : d <= 26.3 ? "4:30 or just 430" : "11:20 or just 1120"; }
   function read() {
     var miles = $("ft-dist").value === "own" ? num("ft-miles") : Number($("ft-dist").value), min = timeFor($("ft-time").value, miles || 50), hill = $("ft-hill").value;
     if (!miles || miles < 3 || miles > 135) return fail("ft-miles", "Type the distance of the race you ran, from 3 to 135 miles.");
     if (!min) return fail("ft-time", "Type your time in " + (miles < 13 ? "minutes and seconds" : "hours and minutes") + ", like " + like() + ".");
-    if (min / miles < (miles < 13 ? 3.5 : 4.5) || min / miles > (miles < 13 ? 25 : 45)) return fail("ft-time", "We read that as " + clock(miles, min) + (miles < 13 ? "" : " (hours:minutes)") + ", which doesn't fit " + miles + " miles. Type it like " + like() + ".");
+    if (min / miles < (miles < 13 ? 3.5 : 4.5) || min / miles > (miles < 13 ? 25 : 45)) return void (other(miles) || fail("ft-time", "We read that as " + clock(miles, min) + (miles < 13 ? "" : " (hours:minutes)") + ", which doesn't fit " + miles + " miles. Type it like " + like() + "."));
     var ft = hill === "own" ? num("ft-ft") : RISE[hill] * miles; if (ft == null || ft > miles * 700) return fail("ft-ft", "Type the climbing in feet, for example 5400.");
     var race = HERE ? { miles: HERE.miles, ft: HERE.ft, limit: HERE.limit, name: HERE.name, slug: HERE.slug, date: HERE.date, rate: HERE.rate, year: HERE.year } : { miles: num("ft-tmiles"), ft: null, limit: num("ft-tlimit") ? num("ft-tlimit") * 60 : null, name: "your race", slug: "" };
     if (!race.miles || race.miles < 13 || race.miles > 135) return fail("ft-tmiles", "Type the distance of the race you're planning, from 13 to 135 miles.");
