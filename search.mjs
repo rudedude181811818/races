@@ -35,6 +35,18 @@ const TITLES = {
   "keys-100": (y, r, rows) => noAid(r) && hasCutoffs(rows) && `Keys 100 ${y}: Crew Rules, Cutoffs, No Aid Stations`,
   "midstate-massive-ultra-trail-100-mile": (y, r, rows) => hasCutoffs(rows) && hasCrew(rows) && `Midstate Massive 100 ${y}: Cutoffs, Aid Stations, Crew`,
   "georgia-death-race": (y, r, rows) => hasCutoffs(rows) && hasCrew(rows) && r.facts?.gear && `Georgia Death Race ${y}: Cutoffs, Crew Rules, Required Gear`,
+  // Job 1496, read Jan 13 2027: races in the next six weeks that Google shows (95 times Dec 18 to 28, 1 click) under a title that says "Race Guide".
+  "sean-obrien-100k": (y, r, rows) => hasCutoffs(rows) && hasCrew(rows) && `Sean O'Brien 100K ${y}: Cutoffs, Aid Stations, Crew`,
+  "rocky-raccoon-100": (y, r, rows) => hasCutoffs(rows) && isFull(r) && `Rocky Raccoon 100 ${y}: Cutoffs, Aid Stations, Waitlist`,
+  "black-canyon-100k": (y, r, rows) => hasCutoffs(rows) && hasCrew(rows) && `Black Canyon 100K ${y}: Cutoffs, Aid Stations, Crew`,
+};
+const isFull = (r) => r.facts?.registration?.status === "full";
+const n0 = (n) => Number(n).toLocaleString("en-US");
+/** Descriptions of the same three pages: the race day first ("when is black canyon 100k"), numbers from the race's facts. */
+const DESCS = {
+  "sean-obrien-100k": (day, f) => f.elevation_gain_ft && f.time_limit_hours && `Sean O'Brien 100K is ${day}. Every cutoff by mile, drop bags, the one crew stop, ${n0(f.elevation_gain_ft)} ft of climb and the ${f.time_limit_hours}-hour limit.`,
+  "rocky-raccoon-100": (day, f, r) => isFull(r) && f.time_limit_hours && `Rocky Raccoon 100 is ${day}. Five 20-mile laps: aid stations by mile, last-lap cutoffs, drop bags, the waitlist and the ${f.time_limit_hours}-hour limit.`,
+  "black-canyon-100k": (day, f) => f.elevation_gain_ft && f.time_limit_hours && `Black Canyon 100K is ${day}. Wave 1 cutoffs by mile, aid stations, crew stops, ${n0(f.elevation_gain_ft)} ft of climb and the ${f.time_limit_hours}-hour limit.`,
 };
 
 /**
@@ -74,6 +86,8 @@ export function fitDesc(d, max = MAX_DESC) {
 }
 /** The stored description, with the race date added when it has no year and there is room. */
 export function guideDesc(r) {
+  const own = guideYear(r) && !r.date_estimated && DESCS[r.slug]?.(longDate(r.edition_date), r.facts || {}, r);
+  if (own) return own;
   const d = String(searchDesc(r) || r.content?.meta_description || r.content?.intro || "").replace(/\s+/g, " ").trim(), year = guideYear(r);
   if (!year || r.date_estimated || d.includes(year) || !d) return d;
   const x = `${d.replace(/([^.!?])$/, "$1.")} Race day: ${longDate(r.edition_date)}.`;
@@ -90,7 +104,6 @@ const limitH = (r) => Number(r.facts?.time_limit_hours) || 0;
 /** Minutes a mile the time limit asks for. */
 const need = (r) => (miles(r) && limitH(r) ? (limitH(r) * 60) / miles(r) : 0);
 const paceText = (m) => { const s = Math.floor(m * 60 + 1e-6); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}/mi`; };
-const n0 = (n) => Number(n).toLocaleString("en-US");
 export const joinNames = (l) => l.join(", ").replace(/, ([^,]*)$/, " and $1");
 
 /** "6 races in Texas: A, B and 4 more. Dates, climb ...": as many names as fit in a search result. */
