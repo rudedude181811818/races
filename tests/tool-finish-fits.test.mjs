@@ -27,6 +27,15 @@ test("the line under a missed limit counts the same races as the list, and is si
   assert.equal(F.goodNews(all, 3), `This result does fit ${n} of the ${here.length} 100-mile races on our list.`);
   assert.equal(F.goodNews(F.judged({ ...known, min: 24 * 60 }, list, NOW), 3), ""); assert.equal(F.goodNews([], 3), "");
 });
+test("races that take entries are counted on the reader's own day, and an opening nobody has looked at since is not counted", () => {
+  const e = (entry, how, opens, closes) => ({ entry, how, opens, closes }), many = [race("Open", 100, 5000, 36, "2027-06-01", e("open", "first-come")), race("Full", 100, 5000, 36, "2027-03-01", e("full", "first-come")),
+    race("Jan1", 100, 5000, 36, "2027-07-01", e("not_open", "first-come", "2027-01-01")), race("Draw", 100, 5000, 36, "2027-08-01", e("not_open", "lottery", "2027-01-01", "2027-01-08")), race("Old", 100, 5000, 36, "2027-09-01")];
+  const on = (d) => F.judged(known, many, new Date(`${d}T09:00:00`).getTime()), say = (d) => Object.fromEntries(on(d).map((x) => [x.r.name, x.e.say]));
+  assert.deepEqual(say("2026-12-31"), { Full: "Full when we last looked", Open: "Entry open", Jan1: "Entry opens Jan 1", Draw: "Lottery opens Jan 1", Old: "" });
+  assert.deepEqual([say("2027-01-01").Jan1, say("2027-01-02").Jan1, say("2027-01-02").Draw, say("2027-01-09").Draw], ["Entry opens today", "Entry opened Jan 1", "Lottery opened Jan 1, until Jan 8", "The lottery is over"]);
+  const n = (d) => Number(/, and (\d+) of them still take entries\.$/.exec(F.goodNews(on(d), 3))?.[1] || 0);
+  assert.deepEqual([n("2026-12-31"), n("2027-01-01"), n("2027-01-02"), n("2027-01-09")], [0, 3, 2, 0]); // one race alone gets no count
+});
 test("every distance the calculator takes has one group, 200-milers have none", () => {
   assert.deepEqual([31, 40, 50, 61.7, 100, 135, 200].map(F.kind), [0, 0, 1, 2, 3, 3, -1]);
 });

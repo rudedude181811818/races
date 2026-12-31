@@ -1,7 +1,7 @@
 // The open race data page (Dec 23 2026, test 433): /races/data/ and one CSV with every ultra we cover: race day, place, distance, climb, time limit and,
 // where a result list was counted, the finish rate. Race day, climb, limit and rate have the page they came from next to them. One without a page stays empty: nothing is guessed.
 // Read Apr 1 2027: 100 Google views or one outside link = won; under 20 views and no link = no more work on it. The CSV's address never changes, others may point at it.
-import { DAY } from "./entrystatus.mjs";
+import { DAY, normStatus, isDay } from "./entrystatus.mjs";
 import { CLIMB } from "./climbing.mjs";
 import { toolFile, FINISH_RATES_PATH } from "./toolpages.mjs";
 import { TABLE_PATH } from "./entrytable.mjs";
@@ -56,6 +56,16 @@ export function finishRates(csv = toolFile("100-mile-finish-rates-2026.csv")) {
   return new Map(rows.map((c) => { const x = Object.fromEntries(head.map((k, i) => [k, c[i]])); return [RATE_SLUGS[x.race], { year: x.year, starters: Number(x.starters), finishers: Number(x.finishers), pct: Number(x.finish_rate_pct), climb: Number(x.climb_ft), url: x.source }]; }));
 }
 
+// ---------- entry ----------
+/** How you get in, as stored: the reader's browser compares the dates with its own day (assets/tool-finish.js), so no status is worked out here. "open" or "full" without a page = empty. */
+function entryOf(r) {
+  const g = r.facts?.registration;
+  if (!g || typeof g !== "object" || !g.status) return null;
+  const status = normStatus(g), day = (d) => (isDay(d) ? d : null);
+  if ((status === "open" || status === "full") && !g.source_url) return null;
+  return { status: status === "open" && day(g.opens) && g.opens > DAY ? "not_open" : status, type: g.type || null, opens: day(g.opens), closes: day(g.closes) };
+}
+
 // ---------- rows ----------
 const num = (v) => (Number(v) > 0 ? Number(v) : null);
 /** The measured miles of the course (facts, "102.3"), as the guide uses for feet per mile; the race's own column is often the name's round number. */
@@ -73,7 +83,7 @@ export function dataRows(races, { ORIGIN, BASE, shortName }) {
       date: date ? r.edition_date : null, dateStatus: r.date_estimated ? "expected" : "confirmed", dateSrc: date,
       climb: climb ? ft : null, perMile: climb ? Math.round(ft / mi) : null, climbSrc: climb,
       limit: limit ? hours : null, pace: limit ? Math.floor((hours * 60) / mi * 10) / 10 : null, limitSrc: limit,
-      rate, note: climb && rate && rate.climb !== ft ? `The ${rate.year} finish rate is from a course with ${rate.climb.toLocaleString("en-US")} ft of climbing.` : "" };
+      rate, entry: entryOf(r), note: climb && rate && rate.climb !== ft ? `The ${rate.year} finish rate is from a course with ${rate.climb.toLocaleString("en-US")} ft of climbing.` : "" };
   }).sort((a, b) => String(a.date || "9999").localeCompare(String(b.date || "9999")) || a.name.localeCompare(b.name));
 }
 
@@ -102,6 +112,10 @@ export const COLUMNS = [
   ["finish_rate_source", (x) => x.rate?.url, "Result list or report"],
   ["note", (x) => x.note, "Anything you need to know to read the row right"],
   ["guide", (x) => x.guide, "Our page about the race"],
+  ["entry_status", (x) => x.entry?.status, "When we last looked: open, not_open, not_announced, full or closed. Compare it with the two dates; a race can fill up any day"],
+  ["entry_type", (x) => x.entry?.type, "first-come, lottery or qualifier (you need an earlier finish to enter)"],
+  ["entry_opens", (x) => x.entry?.opens, "Day entry or the lottery opens (year-month-day)"],
+  ["entry_closes", (x) => x.entry?.closes, "Last day to enter (year-month-day)"],
 ];
 // A cell that starts with = + - @ would run as a formula in a spreadsheet.
 const cell = (v) => { const s = String(v ?? "").replace(/\s+/g, " ").trim(), t = /^[=+\-@]/.test(s) ? `'${s}` : s; return /[",]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };

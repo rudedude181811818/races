@@ -34,6 +34,13 @@ test("a value without a page is empty, and a climb marked unproven is never publ
   }
   assert.deepEqual(dataRows([race([], {}, { distance_mi: 26.2 })], H), [], "ultras only");
 });
+test("entry is given as stored, never open or full without a page, and the four columns stand last", () => {
+  const e = (registration) => dataRows([race([], { registration })], H)[0].entry, page = { source_url: "https://x50.com/enter" };
+  assert.deepEqual(e({ status: "sold_out", type: "first-come", ...page }), { status: "full", type: "first-come", opens: null, closes: null });
+  assert.deepEqual(e({ status: "not_open", type: "lottery", opens: "2027-01-01", closes: "2027-01-08", ...page }), { status: "not_open", type: "lottery", opens: "2027-01-01", closes: "2027-01-08" });
+  assert.equal(e({ status: "open", type: "first-come" }), null); assert.equal(e(undefined), null); assert.equal(e({ status: "open", opens: "soon", ...page }).opens, null);
+  assert.deepEqual(COLUMNS.slice(-4).map((c) => c[0]), ["entry_status", "entry_type", "entry_opens", "entry_closes"]);
+});
 test("the miles are the measured course, not the round number in the name", () => {
   const [x] = dataRows([race([src("https://x50.com/", "14-hour limit")], { distance_mi: 52.5, time_limit_hours: 14 })], H);
   assert.deepEqual([x.mi, x.pace], [52.5, 16]);
