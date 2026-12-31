@@ -1020,7 +1020,7 @@ const dated = pageDates(urls.map((url) => {
     floor: week ? week.rows.map((x) => x.read).sort().at(-1) : url.includes(`${BASE}/guides/`) ? newest.get(url) : "" };
 }), { liveDir: process.env.LAST_SITE, read: (f) => readFileSync(`${OUT}/${f}`, "utf8"), today: buildTime.slice(0, 10) });
 // A chart is named only if its page still shows it.
-const charts = Object.entries(CHART_PICS).filter(([slug, src]) => existsSync(`${OUT}/${slug}/index.html`) && readFileSync(`${OUT}/${slug}/index.html`, "utf8").includes(`src="${src}"`));
+const charts = Object.entries(CHART_PICS).flatMap(([slug, pics]) => pics.map((src) => [slug, src])).filter(([slug, src]) => existsSync(`${OUT}/${slug}/index.html`) && readFileSync(`${OUT}/${slug}/index.html`, "utf8").includes(`src="${src}"`));
 write(`${BASE}/sitemap.xml`, withSitemapPictures(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${dated.days.get(u)}</lastmod></url>`).join("\n")}\n</urlset>\n`, [...withPicture, ...charts]));
 console.log(`${withPicture.size ? "" : "::warning::"}Pictures of the aid station table: ${withPicture.size} of ${Object.keys(AID_PICS).length}`);
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
