@@ -56,6 +56,7 @@ test("finish rates: every race of the counted list has a guide name, and the rat
 const made = fixture(), pick = (slug) => made.races.find((r) => r.slug === slug);
 Object.assign(pick("bear-100").facts, { elevation_gain_ft: CLIMB["bear-100"].ft, time_limit_hours: 36, sources: [src("https://bear-100.example/info", "2027 date, 36-hour limit")] });
 pick("soon-50k").content.title = '=HYPERLINK("https://evil.example","x")';
+pick("vermont-100").content.title = "Vermont 100 Lottery 2027: Dates, Draw, Qualifier";
 const site = await build(made);
 const csv = (s) => s.trim().split("\r\n").map((l) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].slice(0, -1).map((m) => m[1].replace(/^"|"$/g, "").replace(/""/g, '"')));
 test("the page, the CSV and the search data hold the same races", () => {
@@ -78,4 +79,9 @@ test("it can be found: in the sitemap, on the race list and from the finish rate
   assert.ok(read(site.out, "sitemap.xml").includes("<loc>https://100milesupply.com/races/data/</loc>"));
   assert.match(read(site.out, "index.html"), /href="\/races\/data\/"/);
   assert.match(read(site.out, "100-mile-race-finish-rates/index.html"), /<a href="\/races\/data\/">our open race data<\/a>/);
+});
+test("a guide title written for the lottery search does not rename the race", () => {
+  const raw = read(site.out, "data/ultra-race-data-2027.csv"), guide = read(site.out, "vermont-100/index.html");
+  assert.match(raw, /^Vermont 100,/m); assert.doesNotMatch(raw, /Lottery,West Hill|Vermont 100 Lottery/);
+  assert.match(guide, /<title>[^<]*Vermont 100 Lottery 2027/, "the title itself stays"); assert.doesNotMatch(read(site.out, "planner/index.html"), /Vermont 100 Lottery/);
 });
