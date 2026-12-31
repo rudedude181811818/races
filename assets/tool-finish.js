@@ -32,8 +32,12 @@
     return !m || Number(m[2] || 0) > 59 || Number(m[3] || 0) > 59 ? null : Number(m[1]) * 60 + Number(m[2] || 0) + Number(m[3] || 0) / 60 || null;
   }
   // After a 5K or 10K "29:30", "2930" and "30" are minutes and seconds, "1:02:30" and "1:05" have an hour in front. The pace decides which one it is (3.5 to 25 minutes a mile).
+  // "105 min" and "105 minutes" are 105 minutes at every distance (until Dec 30 2026 they were read as 1:05), and a bare "90" after a half marathon or "270" after a marathon,
+  // which make no sense as hours, are minutes too. "210" stays 2:10, as the line over the box says.
   function timeFor(s, miles) {
-    var v = minutes(s); if (!v || miles >= 13) return v; var ok = function (x) { return x / miles >= 3.5 && x / miles <= 25; };
+    var t = String(s || "").trim().toLowerCase(), u = /^(\d{2,3})\s*(?:minutes?|mins?|m)\.?$/.exec(t); if (u) return Number(u[1]) || null;
+    var v = minutes(s), n = /^\d{2,3}$/.test(t) ? Number(t) : 0; if (n && miles >= 13 && (!v || v / miles > 45) && n / miles >= 4.5 && n / miles <= 25) return n;
+    if (!v || miles >= 13) return v; var ok = function (x) { return x / miles >= 3.5 && x / miles <= 25; };
     return ok(v / 60) ? v / 60 : ok(v) ? v : v / 60;
   }
   function ms(min) { var t = Math.round(min * 60), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = ("0" + t % 60).slice(-2); return h ? h + ":" + ("0" + m).slice(-2) + ":" + x : m + ":" + x; }
