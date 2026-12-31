@@ -51,7 +51,7 @@
     var h = rows.shift(); return rows.filter(function (r) { return r.length === h.length; }).map(function (r) { var o = {}; h.forEach(function (k, j) { o[k] = r[j]; }); return o; });
   }
   function races(t) {
-    return csv(t).map(function (o) { return { slug: (/\/races\/([a-z0-9-]+)\//.exec(o.guide) || [])[1], name: o.race, state: o.state, miles: Number(o.distance_mi), ft: o.climb_ft ? Number(o.climb_ft) : null, limit: o.time_limit_hours ? Number(o.time_limit_hours) * 60 : null, date: o.race_date, soon: o.race_date_status === "expected", rate: o.finish_rate_pct ? Math.round(Number(o.finish_rate_pct)) : null, year: o.finish_rate_year }; })
+    return csv(t).map(function (o) { return { slug: (/\/races\/([a-z0-9-]+)\//.exec(o.guide) || [])[1], name: o.race, state: o.state, miles: Number(o.distance_mi), ft: o.climb_ft ? Number(o.climb_ft) : null, limit: o.time_limit_hours ? Number(o.time_limit_hours) * 60 : null, date: o.race_date, soon: o.race_date_status === "expected", entry: o.entry_status || "", how: o.entry_type || "", opens: o.entry_opens || "", closes: o.entry_closes || "", rate: o.finish_rate_pct ? Math.round(Number(o.finish_rate_pct)) : null, year: o.finish_rate_year }; })
       .filter(function (r) { return r.slug && r.miles > 20 && r.miles <= 135; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
   }
   function hm(min) { min = Math.round(min); return Math.floor(min / 60) + ":" + ("0" + min % 60).slice(-2); }
@@ -66,14 +66,30 @@
     var from = new Date(now + 12096e5).toISOString().slice(0, 10); // two weeks from now: nobody picks a race for next Saturday
     return list.filter(function (r) { return r.miles <= 110 && r.ft != null && r.limit && (!r.date || r.date >= from); }).map(function (r) {
       var p = predict(known, r), q = { good: five(p.good), plan: five(p.plan), hard: five(p.hard) }, v = verdict(q, r.limit);
-      return { r: r, p: q, v: v, fits: v === "safe" || v === "likely", kind: kind(r.miles) };
+      return { r: r, p: q, v: v, fits: v === "safe" || v === "likely", kind: kind(r.miles), e: entry(r, now) };
     }).sort(function (a, b) { return (a.r.date || "9") < (b.r.date || "9") ? -1 : (a.r.date || "9") > (b.r.date || "9") ? 1 : a.r.name < b.r.name ? -1 : 1; });
+  }
+  // Can you still get in? From the entry columns of our data file (Dec 31 2026: 2 of the first 3 races shown to a 4:30 marathoner were full). Dates are compared with the reader's own day,
+  // so a race that opens January 1 changes by itself. sure: false = its opening day has passed but nobody has looked since (first come, first served can fill in hours), so it is not counted as "still takes entries". g: 0 = you can enter or apply, 1 = opens later, 2 = we don't know, 3 = full or over. No columns in the file = the list as before.
+  function entry(r, now) {
+    if (!r.entry) return { g: 2, say: "" };
+    var n = new Date(now), pad = function (x) { return ("0" + x).slice(-2); }, today = n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate());
+    var d = function (x) { return new Date(x + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }); }, lot = r.how === "lottery", q = r.how === "qualifier" ? ", with a qualifying race" : "";
+    if (r.entry === "full") return { g: 3, say: "Full when we last looked" };
+    if (r.entry === "closed" || (r.closes && r.closes < today)) return { g: 3, say: lot ? "The lottery is over" : "Entry is closed" };
+    if (r.entry === "open") return { g: 0, sure: true, say: lot ? "Lottery open" + (r.closes ? " until " + d(r.closes) : "") : "Entry open" + q };
+    if (r.entry === "not_open" && r.opens) {
+      if (r.opens > today) return { g: 1, say: (lot ? "Lottery opens " : "Entry opens ") + d(r.opens) + q };
+      if (new Date(today) - new Date(r.opens) < 2592e6) return { g: 0, sure: lot || r.opens === today, say: (lot ? "Lottery" : "Entry") + (r.opens === today ? " opens today" : " opened " + d(r.opens)) + (lot && r.closes ? ", until " + d(r.closes) : "") + q };
+    }
+    return { g: 2, say: r.entry === "not_announced" ? "Entry date not out yet" : "" };
   }
   // When the chosen race is over its limit: how many races of the same length this result does fit. The same count as the list further down; nothing to say = "".
   // Dec 30 2026: "Only a good day makes it" (Leadville) was all that people from Instagram read. The 35 races that fit stood two phone screens lower.
   function goodNews(all, k) {
     var here = all.filter(function (x) { return x.kind === k; }), n = here.filter(function (x) { return x.fits; }).length; if (!n) return "";
-    return "This result does fit " + n + " of the " + here.length + " " + KIND[k][3] + " on our list.";
+    var get = here.filter(function (x) { return x.fits && x.e.sure; }).length;
+    return "This result does fit " + n + " of the " + here.length + " " + KIND[k][3] + " on our list" + (get > 1 ? ", and " + get + " of them still take entries." : ".");
   }
   // The slowest marathon (flat road) or 50K (rolling trail) that puts the plan time 5 percent inside each 100-miler's limit, hardest limit first
   function asks(marathon, list) {
@@ -219,12 +235,12 @@
   }
   function fits() {
     if (!LAST) return; var k = Number($("ft-kind").value), st = $("ft-state").value, all = judged(LAST.k, LIST, Date.now()); show("ft-fits", all.length > 0); if (!all.length) return;
-    var here = all.filter(function (x) { return x.kind === k && (!st || x.r.state === st); }), yes = here.filter(function (x) { return x.fits; }), N = 6, what = KIND[k][3] + (st ? " in " + st : "");
+    var here = all.filter(function (x) { return x.kind === k && (!st || x.r.state === st); }), yes = here.filter(function (x) { return x.fits; }).map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) { return a.x.e.g - b.x.e.g || a.i - b.i; }).map(function (o) { return o.x; }), get = yes.filter(function (x) { return x.e.g === 0; }).length, N = 6, what = KIND[k][3] + (st ? " in " + st : "");
     $("ft-fith").textContent = !here.length ? "No " + what + " in our list right now" : yes.length ? yes.length + " of " + here.length + " " + what + (yes.length === 1 ? " fits" : " fit") + " this result" : "None of the " + here.length + " " + what + " fits this result yet";
     var low = -1; if (!yes.length) for (var i = k - 1; i >= 0; i--) if (all.some(function (x) { return x.kind === i && x.fits; })) { low = i; break; }
-    $("ft-fitp").textContent = yes.length ? "Your plan time is inside the limit. Soonest first. A spot can be gone or need a lottery: each guide says how to get in." : low >= 0 ? "Pick " + KIND[low][0] + " above to see races that do." : "A longer or faster result opens more of them.";
+    $("ft-fitp").textContent = yes.length ? "Your plan time is inside the limit. " + (get ? "The ones that still take entries come first, soonest race on top. A spot can go any day: each guide says how to get in." : "Soonest first. A spot can be gone or need a lottery: each guide says how to get in.") : low >= 0 ? "Pick " + KIND[low][0] + " above to see races that do." : "A longer or faster result opens more of them.";
     $("ft-list").innerHTML = yes.map(function (x, i) {
-      return '<li' + (i >= N && !OPEN ? " hidden" : "") + '><a href="/races/' + x.r.slug + '/"><span class="n">' + esc(x.r.name) + "</span><span>" + esc([x.r.state, day(x.r), x.r.ft.toLocaleString("en-US") + " ft of climbing"].filter(Boolean).join(", ")) + '</span><span class="p">Plan for ' + hm(x.p.plan) + ", limit " + hm(x.r.limit) + (x.v === "safe" ? ". Even a hard day fits." : ". A hard day would miss it.") + "</span></a></li>";
+      return '<li' + (i >= N && !OPEN ? " hidden" : "") + '><a href="/races/' + x.r.slug + '/"><span class="n">' + esc(x.r.name) + "</span><span>" + esc([x.r.state, day(x.r), x.r.ft.toLocaleString("en-US") + " ft of climbing"].filter(Boolean).join(", ")) + "</span>" + (x.e.say ? '<span style="color:' + (x.e.g === 0 ? "#b5dd4a" : x.e.g === 3 ? "#f0b45a" : "inherit") + '">' + esc(x.e.say) + "</span>" : "") + '<span class="p">Plan for ' + hm(x.p.plan) + ", limit " + hm(x.r.limit) + (x.v === "safe" ? ". Even a hard day fits." : ". A hard day would miss it.") + "</span></a></li>";
     }).join("");
     show("ft-more", !OPEN && yes.length > N);
   }
