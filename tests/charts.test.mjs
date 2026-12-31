@@ -13,7 +13,10 @@ test("every chart a page links to or shows is published, byte for byte", async (
       const f = `assets/${name}.${x}`, live = readFileSync(join(s.out, f)); assert.ok(html.includes(`"/races/${f}"`), f);
       assert.equal(live.subarray(0, start.length).toString("latin1"), start, f); assert.ok(live.equals(readFileSync(new URL(`../${f}`, import.meta.url))), f);
     }
-    assert.match(html, new RegExp(`<p class="lead">(?:[^<]|</?b\\b[^>]*>)*</p>\\s*<p[^>]*><a(?: id="pdf1")? href="/races/assets/${name}\\.pdf"`), `${page}: the chart link stands right under the first lines`);
+    const lead = html.indexOf('<p class="lead">'), under = html.slice(html.indexOf("</p>", lead) + 4).trimStart();
+    // The year page opens its line with the trail to color in (Dec 31), the box chart stands in the same line.
+    if (page === "1000-miles-in-a-year") { assert.ok(under.startsWith('<div id="chr"')); assert.match(under.slice(0, under.indexOf("</div></div>")), new RegExp(`id="tr1" href="/img/charts/1000-mile-tracker-2027-mountain-trail\\.pdf"[^]*id="pdf1" href="/races/assets/${name}\\.pdf"`)); }
+    else assert.match(under, new RegExp(`^<p[^>]*><a href="/races/assets/${name}\\.pdf"`), `${page}: the chart link stands right under the first lines`);
   }
 });
 

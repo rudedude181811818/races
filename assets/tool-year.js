@@ -111,6 +111,9 @@ function top(){
   if(!h||!l)return;if(!FIRST)FIRST=[$("pdf1").textContent,$("pdfs").textContent];
   h.textContent="Run "+big(S.g)+" "+u+" in "+Y;l.textContent="That's "+fmt(w)+" "+u+" a week, or "+(Math.round(S.g/N*100)/100)+" a day.";
   $("pdf1").textContent=S.g===1000&&!k?FIRST[0]:"Just a chart? Print "+big(S.g)+" "+u+(ready?" (PDF)":"");$("pdf1").href=ready?f+".pdf":"#printable";
+  /* Dec 31 2026: the mountain trail chart is for 1,000 miles and 1,000 km only */
+  ["tr0","tr1","tr2","tr3","tr4"].forEach(function(x){if(!(x=$(x)))return;x.style.display=S.g===1000?x.id==="tr4"?"inline-block":"block":"none";if(x.href)x.href="/img/charts/1000-"+(k?"km":"mile")+"-tracker-2027-mountain-trail.pdf"});
+  if($("tri3")){var z="/img/charts/1000-"+(k?"km":"mile")+"-tracker-2027-mountain-trail";if($("tri3").getAttribute("src")!==z+".webp"){$("tri3").src=z+".webp";$("tri0").src=z+"-small.webp"}$("tru").textContent="10 "+u;$("tr2").querySelector("h2").textContent="Printable 1,000-"+(k?"km":"mile")+" trail to color in"}
   ["wall1","wall2"].forEach(function(x,i){if(x=$(x))x.style.display=S.g===1000&&!k?i?"flex":"inline-block":"none"});
   $("pdft").textContent="Printable "+(ready?g:"1,000-mile")+" tracker";
   if(!ready)f="/races/assets/2027-1000-mile-chart";$("pdf2").href=$("pdf3").href=f+".pdf";
@@ -121,7 +124,7 @@ function front(){
   if(!(had||PAPER)||TODAY<1||TODAY>N)return;
   var log=$("log"),me=log&&log.closest("section"),goal=$("goal").closest("section"),hero=$("h1y")&&$("h1y").closest("section"),x;if(!me||!goal||!hero)return;
   goal.parentNode.insertBefore(me,goal);$("bars").parentNode.insertBefore(log,$("bars"));x=$("pick");if(x){$("verdict").parentNode.insertBefore(x,$("verdict"));x.style.marginTop="20px"}
-  me.style.paddingTop="12px";hero.style.paddingBottom="0";x=hero.querySelector(".lead");if(x)x.style.display="none";x=$("pdf1");if(x)x.parentNode.style.display="none";
+  me.style.paddingTop="12px";hero.style.paddingBottom="0";x=hero.querySelector(".lead");if(x)x.style.display="none";x=$("chr");if(x)x.style.display="none";
   ev("plan_year_back",PAPER?"paper":days().length?"logged":"plan")}
 var mode="add";
 function logbox(){
@@ -180,7 +183,7 @@ function bar(){
   a.textContent=took||DROID?"Add to calendar":"Remind me";
   a.href=DROID?gcalUrl(w):icsUrl(w);if(DROID)a.target="_blank"}
 function chartTap(){if(mem(localStorage)==="1"||!/\.pdf$/.test(this.href))return;took=true;mem(sessionStorage,"1");setTimeout(bar,300)}
-["pdf1","pdf2","pdf3"].forEach(function(i){$(i).addEventListener("click",chartTap)});
+["pdf1","pdf2","pdf3","tr0","tr1","tr3","tr4"].forEach(function(i){$(i).addEventListener("click",chartTap)});
 document.addEventListener("focusin",function(e){if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){typing=true;bar()}});document.addEventListener("focusout",function(){typing=false;setTimeout(bar,200)});
 if(window.IntersectionObserver)new IntersectionObserver(function(x){seen=x[x.length-1].isIntersecting;bar()},{rootMargin:"0px 0px -60px 0px"}).observe($("cal2"));
 

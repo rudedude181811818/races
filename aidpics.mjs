@@ -21,8 +21,11 @@ export function withAidPicture(page, slug, manifest) {
   const fig = `\n<figure class="noprint" style="display:flex;gap:16px;align-items:center;margin:18px 0"><a href="${src}" target="_blank" rel="noopener" style="flex:0 0 132px"><img src="${src}" width="${m.w}" height="${m.h}" loading="lazy" alt="${esc(m.alt)}" style="display:block;width:132px;height:176px;object-fit:cover;object-position:top;border-radius:8px"></a><figcaption><b>No signal out there?</b><br><a href="${src}" target="_blank" rel="noopener">Open this chart as a picture</a> and save it on your phone, or send it to your crew.</figcaption></figure>`;
   return page.slice(0, note + 4) + fig + page.slice(note + 4);
 }
-/** Printable charts that stand on their page as a picture already: page -> picture. */
-export const CHART_PICS = { "1000-miles-in-a-year": "/races/assets/2027-1000-mile-chart.webp", "100-miles-in-january": "/races/assets/january-2027-100-mile-chart.webp" };
+/** Printable charts that stand on their page as a picture already: page -> pictures. The trails lie with the shop's files, not in this repo. */
+export const CHART_PICS = {
+  "1000-miles-in-a-year": ["/races/assets/2027-1000-mile-chart.webp", "/img/charts/1000-mile-tracker-2027-mountain-trail.webp"],
+  "100-miles-in-january": ["/races/assets/january-2027-100-mile-chart.webp", "/img/charts/100-mile-tracker-mountain-trail.webp"],
+};
 /** Google picture search: adds the pictures to the page's own line in the sitemap. pics = [slug, path of the picture], only for pages that really show it. */
 export function withSitemapPictures(xml, pics, base = "https://100milesupply.com") {
   let n = xml.includes("xmlns:image=") ? xml : xml.replace("<urlset ", '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ');

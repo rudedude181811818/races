@@ -188,7 +188,8 @@ test("gear: 'I could not find a list' never becomes 'the race has no list'", asy
 });
 
 // ---------- links ----------
-const SHOP = new Set(["/returns/", "/products/tech-tee/", "/products/tech-long-sleeve/", "/products/first-100-tee/", "/products/1000-mile-poster/", "/img/first-100-tee-1.jpg", "/img/1000-mile-poster-2.jpg"]); // shop pages and pictures outside this repo, read live on Dec 23 and 28 2026
+const SHOP = new Set(["/returns/", "/products/tech-tee/", "/products/tech-long-sleeve/", "/products/first-100-tee/", "/products/1000-mile-poster/", "/img/first-100-tee-1.jpg", "/img/1000-mile-poster-2.jpg",
+  ...["1000-mile-tracker-2027-mountain-trail.pdf", "1000-mile-tracker-2027-mountain-trail.webp", "1000-mile-tracker-2027-mountain-trail-small.webp", "100-mile-tracker-mountain-trail.pdf", "100-mile-tracker-mountain-trail.webp"].map((f) => `/img/charts/${f}`)]); // shop pages and pictures outside this repo, read live on Dec 23, 28 and 31 2026
 everySite("internal links, images and #anchors all lead somewhere", ({ all, pages, stubs }) => {
   const bad = [], ids = new Map([...pages].map(([f, s]) => [f, new Set([...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
   const pngs = new Set([...all].filter((f) => /^pins\/.*\.svg$/.test(f)).map((f) => f.replace(/svg$/, "png"))); // the workflow turns every pin SVG into a PNG
@@ -247,9 +248,9 @@ everySite("the sitemap lists every page search engines may show, once, and nothi
   assert.deepEqual(JSON.parse(read(out, "manifest.json")).urls, locs);
   assert.match(read(out, "robots.txt"), new RegExp(`Sitemap: ${SITE}/sitemap.xml`));
 });
-everySite("the sitemap names the two printable charts, and a guide's aid station picture only when the guide shows it", ({ out, pages }) => {
+everySite("the sitemap names the printable charts of two pages, and a guide's aid station picture only when the guide shows it", ({ out, pages }) => {
   const xml = read(out, "sitemap.xml"), line = (slug) => xml.split("\n").find((l) => l.includes(`<loc>${SITE}/${slug}/</loc>`)) || "";
-  for (const [slug, src] of Object.entries(CHART_PICS)) if (pages.has(`${slug}/index.html`)) assert.ok(line(slug).includes(`<image:loc>https://100milesupply.com${src}</image:loc>`), slug);
+  for (const [slug, pics] of Object.entries(CHART_PICS)) for (const src of pics) if (pages.has(`${slug}/index.html`)) assert.ok(line(slug).includes(`<image:loc>https://100milesupply.com${src}</image:loc>`), slug);
   for (const [f, s] of pages) assert.equal(s.includes('src="/img/aid/'), line(f.replace("/index.html", "")).includes("/img/aid/"), f);
 });
 everySite("five pages have a picture of their own, all others the race's or the site's, and Google may show it large", ({ pages }) => {
