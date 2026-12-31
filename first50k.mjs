@@ -9,7 +9,7 @@ const FORMAT = {
   "out-and-back": { pts: 1, label: "Out and back", why: "Out-and-back: the way home is ground you have already seen" },
 };
 const NOT_FOR_FIRST = /^invitational|must first have a finish in one of/i;
-const QUALIFIER = /qualifier is required|you need a|entrants need|must have finished|must show proof|must first have|qualifying requirement|qualifying race finish|must qualify|must complete a qualifying|requires a completed/i;
+const QUALIFIER = /qualifier is required|you need an?\b(?! \w+ account)|entrants need|must have finished|must show proof|must first have|qualifying requirement|qualifying race finish|must qualify|must complete a qualifying|requires a completed/i;
 // Surface from the published terrain text: only call it a road race when the race says the course is paved.
 const ROAD = /^(the course is )?(entirely|all|fully) paved|paved road course|road race on pavement/i;
 

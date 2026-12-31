@@ -4,7 +4,7 @@
   var n0 = new Date(), today = new Date(Date.UTC(n0.getFullYear(), n0.getMonth(), n0.getDate())).toISOString().slice(0, 10), BASE = 15, MIN = { 15: "15", 20: "20", 30: "30", 40: "40" };
   var all = [].map.call(document.querySelectorAll(".f100t tbody tr"), function (tr) {
     var c = tr.cells, a = c[1] && c[1].querySelector("a"), w = c[1] && /(~?)([A-Z][a-z]+ \d+, \d{4}) · ([A-Z]{2})/.exec(c[1].textContent); if (!a || !w) return null;
-    return { url: a.getAttribute("href"), name: a.textContent, est: !!w[1], day: w[2], date: new Date(w[2] + " 12:00 UTC").toISOString().slice(0, 10), st: w[3], distance: 100, limit: c[2].textContent.trim(), climb: c[3].textContent.trim(), format: c[4].textContent.trim(), gap: c[5].textContent.trim(), entry: c[7].textContent.trim() };
+    return { url: a.getAttribute("href"), name: a.textContent, est: !!w[1], day: w[2], date: new Date(w[2] + " 12:00 UTC").toISOString().slice(0, 10), st: w[3], distance: 100, limit: c[2].textContent.trim(), climb: c[3].textContent.trim(), format: c[4].textContent.trim(), gap: c[5].textContent.trim(), entry: c[7].textContent.trim(), note: c[7].getAttribute("data-n") || "" };
   }).filter(function (r) { return r && r.date >= today && !/^full|closed|sold out|cancel/i.test(r.entry) });
   var sel = $("fp-st"), btn = box.querySelectorAll("[data-mi]"), out = $("fp-out"), ten = $("fp-ten"), say = $("fp-n"), mi = null, st = "", show = 6;
   function add(p, tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; p.appendChild(e); return e }
@@ -19,7 +19,7 @@
     link(add(d, "h3"), r.name, r.url); add(d, "small", (r.est ? "Expected " : "") + r.day + " · " + r.st, "note");
     if (mi != null) { p = add(d, "p"); add(p, "b", x.s === "tight" ? "Short, but it can work. " : "You have time. "); p.appendChild(document.createTextNode(w + " weeks to go. From " + MIN[mi] + " miles a week, plan on about " + need + ".")) }
     add(d, "p", [r.limit.replace(/ h$/, "-hour limit"), /\d/.test(r.climb) ? r.climb + " of climbing a mile" : "", r.format === "—" ? "" : r.format.toLowerCase(), /\d/.test(r.gap) ? "longest gap between aid " + r.gap : ""].filter(Boolean).join(" · "), "note");
-    add(d, "p", "Entry: " + r.entry.replace(/ · qualifier/, "") + (/qualifier/.test(r.entry) ? ". You need a qualifying finish first." : ""), /qualifier/.test(r.entry) ? "note fp-w" : "note");
+    add(d, "p", "Entry: " + (r.note ? r.note.replace(/\.$/, "") : r.entry.replace(/ · qualifier/, "")) + (/qualifier/.test(r.entry) && !/needs|qualif|require/i.test(r.note) ? ". You need a qualifying finish first." : r.note ? "." : ""), /qualifier/.test(r.entry) ? "note fp-w" : "note");
     link(d, mi != null ? "Your first two weeks, free" : "Course, cutoffs and pace chart", r.url + (mi != null ? "?miles=" + mi + "#yp-out" : ""), "btn");
   }
   function draw(tapped) {
@@ -32,7 +32,7 @@
       return url(tapped);
     }
     var ok = mi == null ? all.map(function (r) { return { r: r } }) : fit(today, mi), list = ok.filter(function (x) { return here(x.r) }), line = add(say, "div");
-    add(line, "b", (list.length ? races(list.length) : "No race") + (where() ? " in " + where() : "") + (list.length ? ". " : " ")); line.appendChild(document.createTextNode(mi == null ? "Friendliest first. Tap your miles to see which ones you have time for." : list.length ? "Still open to enter, with enough time from " + MIN[mi] + " miles a week. Friendliest first." : "with enough time left from " + MIN[mi] + " miles a week."));
+    add(line, "b", (list.length ? races(list.length) : "No race") + (where() ? " in " + where() : "") + (list.length ? ". " : " ")); line.appendChild(document.createTextNode(mi == null ? "Friendliest first. Tap your miles to see which ones you have time for." : list.length ? "Not full, with enough time from " + MIN[mi] + " miles a week. Friendliest first." : "with enough time left from " + MIN[mi] + " miles a week."));
     if (!list.length && st) press(add(say, "div"), "Show " + races(ok.length) + " in other states", function () { st = ""; show = 6; draw(1) });
     if (mi != null) { var q = add(say, "div"); q.appendChild(document.createTextNode("Never run an ultra? ")); link(q, "Run a 50K first", "/races/first-50k-races/") }
     list.slice(0, show).forEach(card);

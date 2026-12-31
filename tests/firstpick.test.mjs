@@ -1,4 +1,4 @@
-import test from "node:test"; import assert from "node:assert/strict"; import { firstPick, rows } from "../firstpick.mjs";
+import test from "node:test"; import assert from "node:assert/strict"; import { firstPick, rows } from "../firstpick.mjs"; import { entryNote, rankFirst100 } from "../first100.mjs";
 const row = (i, e = "Open", d = "October 22, 2027") => `<tr><td class="n">${i}</td><td><a href="/races/r${i}/"><b>Race ${i}</b></a><br><small>${d} · TX</small></td>\n<td class="n">32 h</td><td class="n">63 ft</td><td>Loops</td><td class="n">5.9 mi</td><td class="n">—</td><td>${e}</td><td class="n"><b>${i < 5 ? 6 : 4}</b></td></tr>`;
 const card = (i, full) => `<div class="card f100"><div class="pill">#${i} · Great first 100</div>\n<h3 style="margin-top:8px"><a href="/races/r${i}/">Race ${i}</a></h3>\n<ul><li class="ok-li">x</li>${full ? '<li class="warn-li">2027 is full (waitlist)</li>' : ""}</ul>\n<a href="/races/r${i}/">Course, cutoffs and pace chart →</a></div>`;
 const page = (n = 40, over = {}) => '<head><link rel="canonical" href="https://100milesupply.com/races/first-100-mile-races/"></head><main class="wrap"><section class="hero"><h1>Best first 100-mile races in the US for 2027</h1>\n<p class="sub">We scored all 70 US 100-mile races in our guides by how kind they are. Updated December 28, 2026.</p></section>\n<h2>The top 10 for a first 100</h2>\n<div class="cards">' + Array.from({ length: 10 }, (_, i) => card(i + 1, i === 0)).join("") + '</div>\n\n<div class="capture noprint">mail</div>\n<table class="f100t"><tbody>' + Array.from({ length: n }, (_, i) => row(i + 1, over[i + 1] || (i ? "Open" : "Full (waitlist)"))).join("\n") + '</tbody></table><script src="/races/assets/race.js?v=1" defer></script></main>';
@@ -7,3 +7,18 @@ test("lottery closed counts as full, a coming lottery does not", () => { const o
 test("every other page stays byte for byte", () => { const a = page().replace("first-100-mile-races/\">", "x/\">"); assert.equal(firstPick(a), a) });
 test("a changed page goes out as it was", () => { for (const a of [page(5), page().replace("The top 10", "Our top 10"), page().replace("Updated", "Checked"), page().replace("race.js", "r.js")]) assert.equal(firstPick(a, "2026-12-28"), a); const late = page(); assert.equal(firstPick(late, "2027-12-01"), late) });
 test("table rows are read whole", () => { const r = rows(page())[1]; assert.deepEqual([r.slug, r.st, r.limit, r.climb, r.entry, r.score], ["r2", "TX", "32 h", "63 ft", "Open", 6]) });
+test("a card shows price and entry, a race with no opening day is named below the ten", () => {
+  const noted = page(40, { 3: "Not open yet" }).replace('<td class="n">—</td><td>Open</td>', '<td class="n">—</td><td data-n="Open on UltraSignup. $325 plus fees, then $355 &amp; up.">Open</td>'); // race 2
+  const o = firstPick(noted, "2026-12-28"), ten = o.slice(o.indexOf('id="fp-ten"'), o.indexOf("Full for 2027"));
+  assert.equal(ten.split("card f100").length - 1, 10); assert.ok(!ten.includes("/races/r3/")); assert.ok(ten.includes("/races/r12/"));
+  assert.ok(ten.includes('<b>Entry:</b> Open on UltraSignup. $325 plus fees, then $355 &amp; up.</p>'));
+  assert.match(o, /no day named:<\/b> <a href="\/races\/r3\/">Race 3</);
+});
+test("entry note: whole sentences, nothing for a full race, the day after the opening it says so; a sign-up account is no qualifier", () => {
+  const r = (reg, entry = "") => ({ slug: "x", edition_date: "2099-10-30", facts: { distance_mi: 100, entry, registration: { source_url: "https://x.example", type: "first-come", ...reg } } });
+  assert.equal(entryNote(r({ status: "open", note: "Open on UltraSignup. $325 plus fees. " + "Long ".repeat(40) + "end." })), "Open on UltraSignup. $325 plus fees.");
+  assert.equal(entryNote(r({ status: "full", note: "Full." })), "");
+  assert.match(entryNote(r({ status: "not_open", opens: "2020-01-01", note: "Opens Jan 1." })), /^Entry opened on Jan 1, 2020/);
+  const q = (t) => rankFirst100([r({ status: "open" }, t)], () => []).scored[0].qualifier;
+  assert.equal(q("Entry is on RaceGoat. You need a RaceGoat account."), false); assert.equal(q("You need a 50-mile finish."), true);
+});
