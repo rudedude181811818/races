@@ -94,6 +94,14 @@ function course(){
 
 /* ---- drawing ---- */
 var sel=null,P;
+/* The week table further down: the same miles as the calendar, so the two can't disagree (job 1517, Dec 30 2026). The rows written in the page are the plan a new visitor gets before January 1: tests/browser/runnertools.test.mjs compares both. */
+function weeks(){
+  var b=$("weeks"),n=1,i,f,t,tr,td=function(x,h){var c=document.createElement("td");if(h)c.style.whiteSpace="nowrap";c.textContent=x;tr.appendChild(c);return c};if(!b)return;b.textContent="";
+  while(n<=31){
+    tr=document.createElement("tr");f=n;t=0;var e=Math.min(31,n+6-dow(n));td("Jan "+f+(e>f?" to "+e:""),1);
+    for(i=0;i<7;i++){if(n>31||i<dow(f)&&n===f){td("");continue}
+      var m=S.l[n]!=null?S.l[n]:P.m[n];t+=m||0;td(m!=null?fmt(m):n>=TODAY&&!runs(n)?"rest":"\u2013");n++}
+    var w=document.createElement("b");w.textContent=fmt(t);td("").appendChild(w);b.appendChild(tr)}}
 function cell(n){
   var b=document.createElement("button"),lg=S.l[n],pl=P.m[n],past=n<TODAY&&n>=day1(),before=n<TODAY&&!past,c="d";b.type="button";
   if(lg!=null&&lg>0)c+=" did";else if(lg===0||before||(past&&!pl))c+=" miss";else if(!pl)c+=" rest";else if(dow(n)===longDow())c+=" long";
@@ -138,7 +146,7 @@ function draw(){
   seg("wk",[[0,"0"],[5,"5"],[10,"10"],[15,"15"],[20,"20"],[25,"25"],[30,"30+"]],function(v){return S.b===v},function(v){S.b=v});
   seg("dy",[[0,"Sun"],[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"]],function(v){return!!S.d[v]},function(v){var c=S.d.filter(Boolean).length;if(S.d[v]&&c===1)return;S.d[v]=S.d[v]?0:1;for(var n in S.o)if(dow(+n)===v)delete S.o[n];for(n in S.p)if(dow(+n)===v)delete S.p[n]});
   $("verdict").textContent=verdict();$("st").textContent=st[0];$("su").textContent=st[1];$("hill").innerHTML=hill(Math.min(1,d/S.g));prize(d);
-  grid($("cal"),true);editor();grid($("pcal"),false);course();$("ptitle").textContent=S.g+" miles in January "+Y;
+  grid($("cal"),true);editor();grid($("pcal"),false);course();weeks();$("ptitle").textContent=S.g+" miles in January "+Y;
   $("share").textContent=d>0?"Share my progress":"Share that I'm in";calbox();bar();
 }
 /* Set the miles of a day ahead (Dec 28 2026): the first runner who spent minutes on this page tapped the 5.5 on January 2 five times, and all it said was "you can log it on the day". */
