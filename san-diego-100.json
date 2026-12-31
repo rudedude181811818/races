@@ -1,0 +1,21 @@
+{
+ "url": "https://sandiego100.com/registration/",
+ "tried": "2026-12-31",
+ "read": "2026-12-31",
+ "misses": 0,
+ "keys": [
+  "dates d:1-1 d:4-1 n:13h n:50mi y:2025 y:2027 must",
+  "dates d:1-7 y:2023",
+  "dates d:2-16 y:2023",
+  "dates d:3-23 y:2023",
+  "dates d:4-10 y:2023",
+  "dates d:4-24 must",
+  "dates n:100mi",
+  "dates n:100mi n:2y",
+  "dates n:6h must",
+  "fees 50% d:3-15 y:2027 refund tbd",
+  "fees cancelled refund",
+  "fees no not",
+  "fees no permitted transfers"
+ ]
+}
