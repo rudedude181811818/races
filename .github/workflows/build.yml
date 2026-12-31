@@ -4,6 +4,11 @@ name: build-race-guides
 on:
   schedule:
     - cron: "25 */3 * * *"   # every 3 hours; GitHub schedules can lag, so this self-heals
+    # Prices and dates change in the first build after midnight on the US west coast (08:00 UTC). GitHub skips many of the slots above:
+    # from Dec 27 to 31 2026 no build came between 07:30 and 12:00 UTC, so a new price stood on the site only by noon. Three more tries; joinbuilds.mjs drops what is not needed.
+    - cron: "9 8 * * *"
+    - cron: "41 8 * * *"
+    - cron: "52 9 * * *"
   workflow_dispatch:
     inputs:
       allow_smaller:

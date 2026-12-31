@@ -145,14 +145,18 @@ var CAL="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal?route=y
 function half(n){return Math.round(n*2)/2}
 function weeks(){var a=[],s=P.from,e,t=0,c;if(s>N||!P.left)return a;while(s<=N){e=Math.min(N,s+(7-(date(s).getUTCDay()||7)));c=half(P.cum(e)-total());a.push([s,e,c-t]);t=c;s=e+1}return a}
 function iso(d){return date(d).toISOString().slice(0,10)}
-function icsUrl(w){return CAL+"&s="+iso(w[0][0])+"&g="+S.g+"&u="+S.u+"&w="+w.map(function(x){return x[2]}).join("_")+"&t="+pack(true)}
+/* The file's one alarm rings at 9 AM on its first day (races-cal). After 9 today that would never ring, so the file then starts next Monday (job 1526, Dec 31 2026). */
+function rungOut(w){return w[0][0]===TODAY&&(q.get("today")?now:new Date()).getHours()>=9}
+function fileWeeks(w){return rungOut(w)&&w.length>1?w.slice(1):w}
+function icsUrl(w){w=fileWeeks(w);return CAL+"&s="+iso(w[0][0])+"&g="+S.g+"&u="+S.u+"&w="+w.map(function(x){return x[2]}).join("_")+"&t="+pack(true)}
 function gcalUrl(w){var s=(w[1]||w[0])[0],p=function(d){return iso(d).replace(/-/g,"")};return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Log my miles ("+big(S.g)+" "+unit()+" in "+Y+")")+"&dates="+p(s)+"/"+p(s+1)+"&recur="+encodeURIComponent("RRULE:FREQ=WEEKLY;UNTIL="+Y+"1231")+"&details="+encodeURIComponent("This week's "+unit()+" and your log: "+location.origin+PATH+"?utm_source=calendar&utm_medium=google&utm_campaign=year1000#t="+pack(true))}
 function calbox(){
   var w=weeks(),on=w.length>0,c=$("cal2"),s=$("share"),g=$("gcal"),lead=on&&!total();c.hidden=$("calnote").hidden=!on;g.hidden=!on||INAPP&&!DROID;s.className=lead?"btn alt":"btn";c.className=lead?"btn":"btn alt";if((c.nextElementSibling===s)!==lead)s.parentNode.insertBefore(c,lead?s:null);if(!on)return;
   c.textContent=total()?"Put the weeks left in my calendar":"Put my weeks in my calendar";c.href=DROID?gcalUrl(w):icsUrl(w);c.target=DROID?"_blank":"";g.href=DROID?icsUrl(w):gcalUrl(w);g.target=DROID?"":"_blank";
-  g.textContent=DROID?"Or get the calendar file, with the "+unit()+" for each week":"Use Google Calendar? Add a weekly reminder";
-  $("calnote").textContent=DROID?"A repeating entry every Monday, with a link to your log. No email needed.":"One entry each Monday with that week's "+unit()+" and a link to log them. One reminder, on "+day(w[0][0])+". No email needed."}
-function calTap(e){ev("plan_ics","year:"+(this.id==="gcal"?"2nd":this.id==="kbgo"?took?"bar":"first":"main")+(DROID?":android":"")+(INAPP?":inapp":""));
+  g.textContent=DROID?"Or get the calendar file, with the "+unit()+" for each week":"Use Google Calendar? Add a weekly reminder";var f=fileWeeks(w);
+  $("calnote").textContent=DROID?"A repeating entry every Monday, with a link to your log. No email needed.":"One entry each Monday with that week's "+unit()+" and a link to log them."+(rungOut(f)?"":" One reminder, on "+day(f[0][0])+" at 9 AM.")+" No email needed."}
+function calTap(e){calbox();if(kb)bar(); // the page may have been open since before 9
+  ev("plan_ics","year:"+(this.id==="gcal"?"2nd":this.id==="kbgo"?took?"bar":"first":"main")+(DROID?":android":"")+(INAPP?":inapp":""));
   if(INAPP&&!DROID){e.preventDefault();var n=$("calnote"),t=myLink(),f=function(){window.prompt("Copy this link and open it in Safari:",t)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){n.textContent="This app's browser often can't open a calendar file. The link to your plan is copied: paste it in Safari and tap the button there.";n.style.cssText+=";color:#a9cf4b;font-weight:600";n.scrollIntoView({block:"center",behavior:"smooth"})},f);else f()}}
 
 /* ---- one line at the bottom of the screen after somebody opens a chart (Dec 28 2026): of the first nine visitors from Google four took the chart, and nothing asked them to come back.
