@@ -66,6 +66,7 @@ import { racePicker } from "./liststep.mjs";
 import { firstPick } from "./firstpick.mjs";
 import { stillOpen } from "./stillopen.mjs";
 import { sharePics } from "./sharepics.mjs";
+import { withAidPicture, withSitemapPictures, CHART_PICS } from "./aidpics.mjs";
 import { appLine, hubStart, smartBar, janLine, raceLead, stateLead, HUB_APP, APP_LINE, APP_FACT, navApp, PHONES } from "./appline.mjs";
 import { clashes, crewRaces, dateClashes, emailClash, outsideClashes } from "./agree.mjs";
 import { firstWeekPage, weekLink, paidPlan, FIRST_WEEK, FIRST_WEEK_PATH } from "./firstweek.mjs";
@@ -133,7 +134,10 @@ rmSync(OUT, { recursive: true, force: true });
 // order with a warning in the log; the other races must not wait for it.
 const orAsItWas = (fn, html, p) => { if (!html.includes("<main")) return html; // the small forwarding files
   try { return fn(html); } catch (e) { console.log(`::warning::${p}: ${e.message}`); return html; } };
-const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(BASE.length) : p}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, f.endsWith(".html") ? [calendarFirst, nextDates, tenFirst, firstPick, stillOpen, sharePics].reduce((h, fn) => orAsItWas(fn, h, p), answerFirst(s.replace(/\bthe The /g, "the "))) : s); }; // race names that start with "The"
+// Then the picture of the aid station table goes under it (aidpics.mjs; the files are in the shop's /img/aid/). Only a guide's own page: /races/<slug>/index.html.
+const AID_PICS = JSON.parse(readFileSync(new URL("./aidpics.json", import.meta.url), "utf8")), withPicture = new Map();
+const aidPicture = (html, p) => { const slug = /^\/races\/([^/]+)\/index\.html$/.exec(p)?.[1], out = slug ? withAidPicture(html, slug, AID_PICS) : html; if (out !== html) withPicture.set(slug, `/img/aid/${AID_PICS[slug].file}`); return out; };
+const write = (p, s) => { const f = `${OUT}${p.startsWith(BASE + "/") ? p.slice(BASE.length) : p}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, f.endsWith(".html") ? [calendarFirst, nextDates, tenFirst, firstPick, stillOpen, sharePics, aidPicture].reduce((h, fn) => orAsItWas(fn, h, p), answerFirst(s.replace(/\bthe The /g, "the "))) : s); }; // race names that start with "The"
 // GitHub Pages answers a folder URL without its trailing slash (/races/bear-100) with a 301 to rudedude181811818.github.io,
 // and the 100milesupply.com proxy passes that on, so visitors left the domain. A same-named .html file is served for the
 // no-slash URL instead; it sends the visitor to the real page on the same domain (keeping ?query and #hash).
@@ -1015,7 +1019,10 @@ const dated = pageDates(urls.map((url) => {
   return { url, file: `${url.slice(`${ORIGIN}${BASE}/`.length)}index.html`, day: (r?.updated_at || newest.get(url) || buildTime).slice(0, 10),
     floor: week ? week.rows.map((x) => x.read).sort().at(-1) : url.includes(`${BASE}/guides/`) ? newest.get(url) : "" };
 }), { liveDir: process.env.LAST_SITE, read: (f) => readFileSync(`${OUT}/${f}`, "utf8"), today: buildTime.slice(0, 10) });
-write(`${BASE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${dated.days.get(u)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+// A chart is named only if its page still shows it.
+const charts = Object.entries(CHART_PICS).filter(([slug, src]) => existsSync(`${OUT}/${slug}/index.html`) && readFileSync(`${OUT}/${slug}/index.html`, "utf8").includes(`src="${src}"`));
+write(`${BASE}/sitemap.xml`, withSitemapPictures(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${dated.days.get(u)}</lastmod></url>`).join("\n")}\n</urlset>\n`, [...withPicture, ...charts]));
+console.log(`Pictures of the aid station table: ${withPicture.size} of ${Object.keys(AID_PICS).length}`);
 if (data.indexnow_key) write(`${BASE}/${data.indexnow_key}.txt`, data.indexnow_key);
 write(`${BASE}/assets/site.css`, CSS);
 write(`${BASE}/assets/race.js`, readFileSync(new URL("./assets/race.js", import.meta.url), "utf8").replace("__API__", API));
