@@ -2,7 +2,7 @@
 // fields from races.facts (time limit, climbing, course format, aid spacing, altitude, entry rules). No AI text, no invented facts:
 // every number and every "why" line on the page comes straight from the data, and the scoring rules are shown on the page.
 import { racePicker } from "./liststep.mjs";
-import { regType, isLottery, entryLabel, isOver, aheadFirst } from "./entrystatus.mjs";
+import { regType, isLottery, entryLabel, entryStatus, isOver, aheadFirst } from "./entrystatus.mjs";
 
 const FORMAT = {
   "multi-loop": { pts: 2, label: "Loops", why: "Loop course: you pass the same aid stations and your drop bag every lap" },
@@ -10,9 +10,19 @@ const FORMAT = {
 };
 // Some entries can't be a first 100 at all: the race only takes runners with a finish in its qualifying races, or invites them.
 const NOT_FOR_FIRST = /^invitational|must first have a finish in one of/i;
-const QUALIFIER = /qualifier for the 100|qualifier is required|you need a|entrants need|must have finished|must show proof|must first have|qualifying requirement|qualifying race finish|must qualify|must complete a qualifying|requires a completed/i;
+const QUALIFIER = /qualifier for the 100|qualifier is required|you need an?\b(?! \w+ account)|entrants need|must have finished|must show proof|must first have|qualifying requirement|qualifying race finish|must qualify|must complete a qualifying|requires a completed/i;
 
 const r1 = (n) => Math.round(n * 10) / 10;
+
+/** Price and entry in one or two whole sentences for the cards (firstpick.mjs, tool-firstpick.js), from the race's own checked entry note. "" when there is none. */
+export function entryNote(r, max = 170) {
+  const s = entryStatus(r), note = String(r.facts?.registration?.note || "").trim();
+  if (/^(full|closed|done)$/.test(s.key)) return "";
+  if (s.moved) return s.long; // the note was written before that day
+  let out = "";
+  for (const p of note.split(/(?<=[.!?])\s+(?=[A-Z0-9$])/)) { if ((out + " " + p).trim().length > (out ? max : 230)) break; out = (out + " " + p).trim(); }
+  return out;
+}
 
 // Scores every published 100-miler for a first attempt; also used by the post-lottery page (open100.mjs).
 export function rankFirst100(races, aidRows) {
@@ -90,7 +100,7 @@ export function first100Page(races, h) {
 <a href="${BASE}/${esc(s.r.slug)}/">Course, cutoffs and pace chart →</a></div>`;
 
   const row = (s, i) => `<tr><td class="n">${i + 1}</td><td><a href="${BASE}/${esc(s.r.slug)}/"><b>${esc(shortName(s.r))}</b></a><br><small>${esc(date(s.r))} · ${esc(s.r.state || "")}</small></td>
-<td class="n">${s.tl ? `${r1(s.tl)} h` : "—"}</td><td class="n">${s.gpm != null ? `${s.gpm} ft` : "—"}</td><td>${esc(fmt(s))}</td><td class="n">${s.gap != null ? `${s.gap} mi` : "—"}</td><td class="n">${s.hp ? `${s.hp.toLocaleString("en-US")} ft` : "—"}</td><td>${esc(entryCell(s))}</td><td class="n"><b>${s.score}</b></td></tr>`;
+<td class="n">${s.tl ? `${r1(s.tl)} h` : "—"}</td><td class="n">${s.gpm != null ? `${s.gpm} ft` : "—"}</td><td>${esc(fmt(s))}</td><td class="n">${s.gap != null ? `${s.gap} mi` : "—"}</td><td class="n">${s.hp ? `${s.hp.toLocaleString("en-US")} ft` : "—"}</td><td${entryNote(s.r) ? ` data-n="${esc(entryNote(s.r))}"` : ""}>${esc(entryCell(s))}</td><td class="n"><b>${s.score}</b></td></tr>`;
 
   const n = pool.length;
   const limits = scored.filter((s) => s.tl).map((s) => s.tl);
