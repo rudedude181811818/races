@@ -108,3 +108,14 @@ test("the week table under the January calendar shows the same miles as the cale
     if (day === "2027-01-04") { await log(p, 2, "7.3"); await log(p, 4, "0"); assert.match(await ok(p, "logged"), /\|7\.3\|/); }
     if (day === "2026-12-31") { await p.locator("#cal button").nth(8).click(); await p.locator(".setmi button").last().click(); await ok(p, "a day set by hand"); }
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${day} scrolls sideways`); await f.done(); } });
+test("the calendar file's one reminder is never in the past: after 9 AM the file starts with the next run, or the next Monday, and the page names that day (job 1526)", async () => {
+  const YEAR = `${HOST}/races/1000-miles-in-a-year/`, first = async (p) => { const u = new URL(await p.getAttribute("#cal2", "href")); return u.searchParams.get("s") || Number(u.searchParams.get("d").split("-")[0]); };
+  for (const [day, jan, janSays, year, yearSays] of [
+    ["2026-12-31T20:00:00-06:00", 1, /January 1 at 9 AM/, "2027-01-01", /January 1 at 9 AM/], ["2027-01-01T08:59:00-06:00", 1, /January 1 at 9 AM/, "2027-01-01", /January 1 at 9 AM/],
+    ["2027-01-01T09:00:00-06:00", null, null, "2027-01-04", /January 4 at 9 AM/], ["2027-01-04T10:00:00-06:00", null, null, "2027-01-11", /January 11 at 9 AM/]]) {
+    const f = await phone(day), p = await f.tab(JAN), today = day < "2027" ? 0 : +day.slice(8, 10), n = await first(p), says = await p.innerText("#calnote");
+    if (jan) { assert.equal(n, jan, day); assert.match(says, janSays); } else { assert.ok(n > today, `${day}: ${n}`); assert.ok(says.includes(`One reminder, on January ${n} at 9 AM.`), says); }
+    const y = await f.tab(YEAR); assert.equal(await first(y), year, day); assert.match(await y.innerText("#calnote"), yearSays); await f.done(); }
+  // Opened before 9, tapped after 9: the link is made again at the tap.
+  const f = await phone("2027-01-01T08:50:00-06:00"), p = await f.tab(JAN); assert.equal(await first(p), 1); await p.clock.setFixedTime(new Date("2027-01-01T09:20:00-06:00"));
+  await p.evaluate(() => document.addEventListener("click", (e) => e.preventDefault())); await p.click("#cal2"); assert.ok(await first(p) > 1); await f.done(); });

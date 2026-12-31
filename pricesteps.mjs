@@ -45,10 +45,9 @@ export const STEPS = [
       ["facts.entry", "The 50 starts at $130 and the 150 at $350", "The 50 started at $130 and the 150 at $350"],
       ["content.faq", "The 100 is $225 until December 31, 2026, $250 from January 1, $275 from August 1", "The 100 is $250 through July 31, $275 from August 1"],
       ["facts.entry", "The 100 costs $225 until December 31, 2026, $250 from January 1, $275 from August 1", "The 100 costs $250 through July 31, $275 from August 1"],
-      ["facts.registration.note", "The 100 is $225 until December 31, then $250.", "The 100 is $250 through July 31, 2027."],
+      ["facts.registration.note", "The 100 Mile is $225 plus fees through December 31, 2026, then $250.", "The 100 Mile is $250 plus fees through July 31, 2027."],
     ],
     "kettle-moraine-100": [
-      ["content.faq", "The 100-mile fee is $345, or $375 after December 31, plus signup fees.", "The 100-mile fee is $375 plus signup fees."],
       ["content.faq", "at $345 ($391.13 with taxes and fees) through December 31, then $375 ($424.84).", "at $375 ($424.84 with taxes and fees)."],
       ["facts.entry", "at $345 ($391.13 with taxes and fees) through December 31, then $375 ($424.84).", "at $375 ($424.84 with taxes and fees)."],
     ],

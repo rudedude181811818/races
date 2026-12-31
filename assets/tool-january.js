@@ -181,16 +181,20 @@ function editor(){
    Until the first miles are logged this is the main button, afterwards sharing is. The file is made by races-cal ?route=jan from the link alone. ---- */
 var CAL="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/races-cal?route=jan",UA=navigator.userAgent,DROID=/Android/i.test(UA),INAPP=/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok/i.test(UA);
 function runDays(){var a=[],n;for(n=1;n<=31;n++)if(P.m[n])a.push(n);return a}
-function icsUrl(){return CAL+"&y="+Y+"&g="+S.g+"&d="+runDays().map(function(n){return n+"-"+Math.round(P.m[n]*10)/10}).join("_")+"&t="+pack()}
+/* The file's one alarm rings at 9 AM on its first day (races-cal). After 9 today that would never ring, so the file then starts with the next run (job 1526, Dec 31 2026). */
+function rungOut(n){return n===TODAY&&(q.get("today")?now:new Date()).getHours()>=9}
+function fileDays(){var a=runDays();return rungOut(a[0])&&a.length>1?a.slice(1):a}
+function icsUrl(){return CAL+"&y="+Y+"&g="+S.g+"&d="+fileDays().map(function(n){return n+"-"+Math.round(P.m[n]*10)/10}).join("_")+"&t="+pack()}
 function gcalUrl(){var f=runDays().filter(function(n){return S.d[dow(n)]})[0]||runDays()[0],p=function(n){return Y+"01"+(n<10?"0":"")+n},end=f===31?Y+"0201":p(f+1),by=["SU","MO","TU","WE","TH","FR","SA"].filter(function(_,i){return S.d[i]||i===dow(f)}).join(",");
   return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Run or walk ("+S.g+" miles in January)")+"&dates="+p(f)+"/"+end+"&recur="+encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY="+by+";UNTIL="+Y+"0131")+"&details="+encodeURIComponent("Today's miles and your log: "+location.origin+"/races/100-miles-in-january/?utm_source=calendar&utm_medium=google&utm_campaign=jan100#t="+pack())}
 function calbox(){
-  var a=runDays(),on=a.length>0,c=$("cal2"),s=$("share"),lead=on&&!done(),g=$("gcal");c.hidden=$("calnote").hidden=!on;g.hidden=!on||INAPP&&!DROID;s.className=lead?"btn alt":"btn";c.className=lead?"btn":"btn alt";if((c.nextElementSibling===s)!==lead)s.parentNode.insertBefore(c,lead?s:null);if(!on)return;
+  var a=runDays(),f=fileDays(),on=a.length>0,c=$("cal2"),s=$("share"),lead=on&&!done(),g=$("gcal");c.hidden=$("calnote").hidden=!on;g.hidden=!on||INAPP&&!DROID;s.className=lead?"btn alt":"btn";c.className=lead?"btn":"btn alt";if((c.nextElementSibling===s)!==lead)s.parentNode.insertBefore(c,lead?s:null);if(!on)return;
   c.textContent=TODAY<1||!done()?"Put my runs in my calendar":"Put the days left in my calendar";
   c.href=DROID?gcalUrl():icsUrl();c.target=DROID?"_blank":"";g.href=DROID?icsUrl():gcalUrl();g.target=DROID?"":"_blank";
   g.textContent=DROID?"Or get the calendar file, with the miles for each day":"Use Google Calendar? Add a weekly reminder";
-  $("calnote").textContent=DROID?"A repeating entry on your running days, with a link to that day's miles. No email needed.":"Each run on its day, with its miles and a link to log it. One reminder, on January "+a[0]+" at 9 AM. No email needed."}
-function calTap(e){ev("plan_ics","jan:"+(this.id==="gcal"?"2nd":this.id==="kbgo"?"bar":"main")+(DROID?":android":"")+(INAPP?":inapp":""));
+  $("calnote").textContent=DROID?"A repeating entry on your running days, with a link to that day's miles. No email needed.":"Each run on its day, with its miles and a link to log it."+(rungOut(f[0])?"":" One reminder, on January "+f[0]+" at 9 AM.")+" No email needed."}
+function calTap(e){calbox();if(kb)bar(); // the page may have been open since before 9
+  ev("plan_ics","jan:"+(this.id==="gcal"?"2nd":this.id==="kbgo"?"bar":"main")+(DROID?":android":"")+(INAPP?":inapp":""));
   if(INAPP&&!DROID){e.preventDefault();var n=$("calnote"),t=myLink(),f=function(){window.prompt("Copy this link and open it in Safari:",t)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){n.textContent="This app's browser often can't open a calendar file. The link to your plan is copied: paste it in Safari and tap the button there.";n.style.cssText+=";color:#a9cf4b;font-weight:600";n.scrollIntoView({block:"center",behavior:"smooth"})},f);else f()}}
 
 /* ---- one line at the bottom of the screen (Dec 28 2026): the button that brings people back sat two phone screens down, and the first three who set a plan left without it.
