@@ -493,6 +493,87 @@ export const STEPS = [
       ["content.faq", "If you cancel more than 30 days ahead, by April 28, 2027, you get a 50% credit for the next year's race.", "The 50% credit for the next year's race ended on April 28, 2027."],
     ],
   } },
+  // Not prices: the written lines about a lottery or an opening day that go stale when the day passes (Dec 31 2026, job 1528). The labels change by themselves (entrystatus.mjs).
+  // A new line only says what the race itself announced, never that a page was looked at after the day. Morning openings switch the day after: the first build of the day comes before them.
+  { from: "2027-01-01", races: {
+    "crazy-mountain-100": [
+      ["content.faq", "The race says results go out by email on Thursday, December 31, 2026 at 8:00 AM Mountain Time. You can also check", "The race set Thursday, December 31, 2026 at 8:00 AM Mountain Time for the results, by email. You can also check"],
+      ["content.intro", "The 2027 Crazy Mountain 100 lottery results go out by email on Thursday, December 31, 2026 at 8:00 AM Mountain Time.", "The 2027 Crazy Mountain 100 lottery results were due by email on Thursday, December 31, 2026."],
+      ["content.meta_description", "Crazy Mountain 100 lottery results go out by email December 31, 2026 at 8 AM Mountain Time.", "Crazy Mountain 100 lottery results were due by email on December 31, 2026."],
+      ["facts.entry", "Results go out by email on Thursday, December 31, 2026 at 8:00 AM Mountain Time.", "Results were due by email on Thursday, December 31, 2026."],
+      ["facts.registration.note", "Results go out by email on Thursday, December 31, 2026 at 8:00 AM Mountain Time.", "Results were due by email on Thursday, December 31, 2026."],
+    ],
+    "javelina-jundred": [
+      ["content.faq", "The 100 Mile and 100K open January 1, 2027 at 12:00 AM Arizona time (MST), the 31K on January 3 at 12:00 PM. The race says to make your RaceGoat account, save your details and add a card before midnight on December 31.", "The race set January 1, 2027 at 12:00 AM Arizona time (MST) as the opening for the 100 Mile and 100K, and January 3 at 12:00 PM for the 31K. You need a RaceGoat account."],
+      ["content.faq", "The 100 Mile and 100K open January 1, 2027 at 12:00 AM Arizona time. Source", "The race set January 1, 2027 as the opening day for the 100 Mile and 100K. Source"],
+      ["content.meta_description", "Javelina Jundred 2027 entry opens January 1 at midnight Arizona time, on RaceGoat this year.", "Javelina Jundred 2027 entry is on RaceGoat this year, with January 1 as the opening day."],
+      ["facts.entry", "The 100 Mile and 100K open January 1, 2027 at 12:00 AM Arizona time (MST), the 31K on January 3 at 12:00 PM. The race says to make your RaceGoat account, save your details and add a card before midnight on December 31.", "The race set January 1, 2027 at 12:00 AM Arizona time (MST) as the opening for the 100 Mile and 100K, and January 3 at 12:00 PM for the 31K. You need a RaceGoat account."],
+      ["facts.registration.note", "The 100 Mile and 100K open Friday, January 1, 2027 at 12:00 AM Arizona time (MST), on RaceGoat this year, not UltraSignup. The race says to make your RaceGoat account and add a card before midnight on December 31. The 31K opens January 3 at 12:00 PM MST.", "The race set Friday, January 1, 2027 at 12:00 AM Arizona time (MST) as the opening for the 100 Mile and 100K, on RaceGoat this year, not UltraSignup, and January 3 at 12:00 PM for the 31K."],
+    ],
+    "midstate-massive-ultra-trail-100-mile": [
+      ["facts.registration.note", "Opened Dec 1, 2026 on UltraSignup (past participants get 10% off through Dec 31).", "Opened Dec 1, 2026 on UltraSignup."],
+    ],
+  } },
+  { from: "2027-01-02", races: {
+    "crazy-mountain-100": [
+      ["content.faq", "You can decline until Friday, January 1, 2027 at 8:00 AM Mountain Time. After that the card you saved is charged $472.70.", "The time to decline ended on Friday, January 1, 2027 at 8:00 AM Mountain Time. After that the race charges the card you saved $472.70."],
+      ["content.faq", "January 1, 2027 at 8:00 AM Mountain Time is the last moment to decline a place; after that, the race charges the runners it picked.", "January 1, 2027 at 8:00 AM Mountain Time was the last moment to decline a place; after that, the race charges the runners it picked."],
+      ["content.intro", "Drawn runners can decline until January 1 at 8:00 AM, then the saved card is charged.", "Drawn runners could decline until January 1 at 8:00 AM; after that the saved card is charged."],
+      ["facts.entry", "If you are drawn, you have until Friday, January 1, 2027 at 8:00 AM Mountain Time to decline; after that your saved card is charged $472.70.", "Drawn runners had until Friday, January 1, 2027 at 8:00 AM Mountain Time to decline; after that the saved card is charged $472.70."],
+    ],
+    "superior-100": [
+      ["content.faq", "It opens Friday, January 1, 2027 at 9:00 AM Central and closes Friday, January 15 at 11:59 PM Central.", "It runs until Friday, January 15, 2027 at 11:59 PM Central. The race set January 1 at 9:00 AM as the opening."],
+      ["content.intro", "The 2027 Superior 100 lottery opens January 1 at 9:00 AM Central and closes January 15, with the start list due by January 25.", "The 2027 Superior 100 lottery runs until January 15 at 11:59 PM Central, with the start list due by January 25."],
+      ["content.meta_description", "The Superior 100 lottery is open January 1 at 9 AM Central to January 15, 2027.", "The Superior 100 lottery runs until January 15, 2027."],
+    ],
+  } },
+  { from: "2027-01-05", races: {
+    "cascade-crest-100": [
+      ["content.faq", "The lottery closes January 4.", "The lottery closed January 4."],
+      ["content.faq", "Entry is a lottery on UltraSignup, open Dec 6, 2026 to Jan 4, 2027, with results posted Jan 15.", "Entry is a lottery on UltraSignup. For 2027 it closed on Jan 4, and results are due Jan 15."],
+      ["content.intro", "The 2027 Cascade Crest 100 lottery closes on January 4, and results are posted on January 15.", "The 2027 Cascade Crest 100 lottery closed on January 4, and results are due on January 15."],
+      ["content.meta_description", "The Cascade Crest 100 lottery closes January 4, 2027, with results on January 15.", "The 2027 Cascade Crest 100 lottery is closed, with results due on January 15."],
+      ["facts.date_note", "The 2027 lottery registration is open Dec 6, 2026 to Jan 4, 2027, and results post Jan 15.", "The 2027 lottery closed on Jan 4, 2027, and results are due Jan 15."],
+      ["facts.entry", "Lottery on UltraSignup, open Dec 6, 2026 to Jan 4, 2027, with results posted Jan 15.", "Lottery on UltraSignup. For 2027 it closed on Jan 4, and results are due Jan 15."],
+    ],
+    "wasatch-100": [
+      ["content.faq", "Applications run on UltraSignup from December 1 to January 4, with a $325 entry fee that is charged only if you are drawn.", "Applications for 2027 closed on January 4. The $325 entry fee is charged only if you are drawn."],
+      ["content.faq", "You apply in the UltraSignup lottery (Dec 1, 2026 to Jan 4, 2027), and the fee is charged only if you are drawn.", "The 2027 lottery on UltraSignup closed on January 4, and the fee is charged only if you are drawn."],
+      ["content.intro", "applications run from December 1 to January 4, and the fee", "applications for 2027 closed on January 4, and the fee"],
+      ["facts.date_note", "Applications run Dec 1 to Jan 4 on UltraSignup.", "Applications on UltraSignup closed on Jan 4, 2027."],
+      ["facts.entry", "Apply on UltraSignup from Dec 1 to Jan 4 with a $325 entry fee, which is charged only if you are drawn.", "Applications for 2027 closed on Jan 4. The $325 entry fee is charged only if you are drawn."],
+    ],
+  } },
+  { from: "2027-01-11", races: {
+    "moab-240": [
+      ["content.faq", "The lottery takes entries until January 10 at 11:59 PM.", "The lottery closed on January 10 at 11:59 PM."],
+      ["content.intro", "The 2027 Moab 240 lottery is open from December 27 to January 10, 2027 at 11:59 PM Mountain Time, and the draw is", "The 2027 Moab 240 lottery closed on January 10, 2027, and the draw is"],
+      ["content.meta_description", "The Moab 240 lottery is open until January 10, 2027.", "The Moab 240 lottery closed on January 10, 2027."],
+    ],
+  } },
+  { from: "2027-01-16", races: {
+    "crazy-mountain-100": [
+      ["content.faq", "The charity Reach also raffles one free place: tickets are $25 each or five for $100, on sale from January 1 at 12:00 AM until noon on January 15, 2027, when the winner is drawn. You still need a valid qualifying race.", "The charity raffle for one free place ended on January 15, 2027."],
+      ["facts.entry", "Raffle tickets for one free entry ($25, or five for $100) are sold by the charity Reach from January 1 until noon on January 15, 2027.", "The charity raffle for one free entry ended on January 15, 2027."],
+      ["facts.registration.note", "A charity raffle for one free entry runs January 1 to 15, 2027.", "The charity raffle for one free entry ended on January 15, 2027."],
+      ["facts.notable", "Raffle for one free entry from January 1, 2027", "Raffle for one free entry, ended January 15, 2027"],
+    ],
+    "superior-100": [
+      ["content.faq", "It runs until Friday, January 15, 2027 at 11:59 PM Central. The race set January 1 at 9:00 AM as the opening.", "It closed on Friday, January 15, 2027 at 11:59 PM Central."],
+      ["content.intro", "The 2027 Superior 100 lottery runs until January 15 at 11:59 PM Central, with the start list due by January 25.", "The 2027 Superior 100 lottery closed on January 15, with the start list due by January 25."],
+      ["content.meta_description", "The Superior 100 lottery runs until January 15, 2027.", "The 2027 Superior 100 lottery closed on January 15."],
+    ],
+  } },
+  { from: "2027-01-22", races: {
+    "waldo-100k": [
+      ["content.faq", "Registration is open January 1 to 21, 2027 on UltraSignup, with the drawing on January 22.", "Registration closed on January 21, 2027, with the drawing on January 22."],
+      ["content.faq", "Entry runs January 1 to 21, 2027 on UltraSignup, and the draw is January 22. It costs nothing to enter.", "Entry closed on January 21, 2027, and the draw is January 22."],
+      ["content.intro", "The 2027 Waldo 100K lottery is free to enter from January 1 to 21 on UltraSignup, with the draw on January 22.", "The 2027 Waldo 100K lottery closed on January 21, with the draw on January 22."],
+      ["content.meta_description", "The Waldo 100K lottery is free to enter January 1 to 21, 2027, with the draw on January 22.", "The Waldo 100K lottery closed on January 21, 2027, with the draw on January 22."],
+      ["facts.date_note", "Lottery registration is open January 1-21, 2027, with the drawing on January 22, 2027.", "Lottery registration closed on January 21, 2027, with the drawing on January 22."],
+      ["facts.entry", "Registration is open Jan 1–21, 2027 on UltraSignup, with the drawing on Jan 22.", "Registration closed on Jan 21, 2027, with the drawing on Jan 22."],
+    ],
+  } },
 ];
 
 /** One text put right anywhere inside a value, or null when the old text is not there exactly once. */
