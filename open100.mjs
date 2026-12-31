@@ -4,6 +4,7 @@
 // 2027 lottery numbers below, each with its source.
 import { DRAWS_PATH, DRAWS_UNTIL } from "./toolpages.mjs";
 import { regType, entrySummary, DAY } from "./entrystatus.mjs";
+import { twoWeeks, racePicker, priceBox } from "./liststep.mjs";
 import { rankFirst100 } from "./first100.mjs";
 
 export const OPEN100_PATH = "/100-mile-races-still-open-2027/";
@@ -29,7 +30,7 @@ const r1 = (n) => Math.round(n * 10) / 10;
 const n0 = (n) => Number(n).toLocaleString("en-US");
 
 export function open100Page(races, h, variant = "wser") {
-  const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewUrl, planUrl } = h;
+  const { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewUrl, planUrl } = h, step = variant !== "utmb" && h.offers ? h : null;
   const isU = variant === "utmb";
   const PATH = isU ? UTMB100_PATH : OPEN100_PATH;
   const today = DAY;
@@ -57,7 +58,7 @@ export function open100Page(races, h, variant = "wser") {
   const names = (list) => list.map((r) => shortName(r)).join(", ").replace(/, ([^,]*)$/, " and $1");
 
   const table = (list, third, cell) => `<div style="overflow-x:auto"><table class="regtable"><thead><tr><th>Race</th><th>2027 race date</th><th>${third}</th><th>How to get in</th></tr></thead><tbody>
-${list.map((r) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(r))}</b></a><br><small>${esc(where(r))}${stats(r) ? ` · ${esc(stats(r))}` : ""}</small></td>
+${list.map((r) => `<tr><td><a href="${BASE}/${esc(r.slug)}/"><b>${esc(shortName(r))}</b></a><br><small>${esc(where(r))}${stats(r) ? ` · ${esc(stats(r))}` : ""}</small>${step ? twoWeeks(r, step) : ""}</td>
 <td>${esc(date(r))}</td><td>${cell(r)}</td><td>${esc(entrySummary(r))}${regLink(r)}</td></tr>`).join("\n")}
 </tbody></table></div>`;
   const closesCell = (r) => reg(r).closes ? `Closes ${esc(fmtDate(reg(r).closes))}` : "Until full";
@@ -108,6 +109,7 @@ ${isU ? `<h2>The UTMB 2027 lottery dates</h2>
 <p class="note">Dates: ${uOff}. Entrant figure: ${uSrc}. ${buildTime.slice(0, 10) <= DRAWS_UNTIL ? `<a href="${BASE}${DRAWS_PATH}#utmb">All results days</a>. ` : ""}We're independent and not affiliated with UTMB or any race.</p>
 <p class="noprint">Training for a 100 either way? Start with the <a href="${esc(planUrl)}">free 100-mile training plan</a> and the <a href="${esc(crewUrl)}">free crew sheet</a>.</p>` : ""}
 
+${step ? priceBox(openFree, h) : ""}
 <h2 id="open">Open now: no lottery, no qualifier (${openFree.length})</h2>
 <p>Sign up today, first come. Many raise prices on set dates, listed in each row.</p>
 ${table(openFree, "Registration", closesCell)}
@@ -150,9 +152,10 @@ ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></det
 <style>.regtable td{vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}.regtable th{text-align:left;padding:8px;color:var(--muted);font-weight:600}.regtable td:first-child{min-width:150px}.regtable td:nth-child(2),.regtable td:nth-child(3){white-space:nowrap}@media (max-width:560px){.regtable thead{display:none}.regtable tr{display:block;border-top:1px solid var(--line);padding:8px 0}.regtable td{display:block;border:0;padding:3px 0;white-space:normal!important}}.f100 ul{padding-left:18px;margin:10px 0 12px;font-size:14px}.f100 li{margin:3px 0}.f100 .ok-li::marker{color:var(--accent)}.f100 .warn-li{color:#f5d08a}.f100 .warn-li::marker{color:#f5b041}</style>
 <script src="${BASE}/assets/race.js?v=${today}" defer></script>`;
 
+  const picker = step ? racePicker([...openFree, ...openQual, ...lotteries, ...just, ...soon], step) : "";
   return page({
     title: isU ? "Missed the UTMB Lottery? US 100-Milers Open for 2027" : "100-Mile Races Still Open for 2027 Registration",
     description: isU ? `UTMB 2027 lottery results land ${fmtDate(U.results)}. ${open.length} US 100-milers open now for 2027, lotteries still taking entries, and the best open first-100 picks, from official sites.` : `${open.length} US 100-milers you can still enter for 2027, with closing dates, time limits and climb, plus ${lotteries.length} open lotteries. Built from the official race pages.`,
-    path: `${BASE}${PATH}`, body, jsonld: [faqLd, listLd, crumbs],
+    path: `${BASE}${PATH}`, body: body + picker, plan: !picker, jsonld: [faqLd, listLd, crumbs],
   });
 }

@@ -1,6 +1,7 @@
 // "Best first 100-mile races" hub: ranks every published 100-miler by how beginner-friendly it is, using only fact-checked
 // fields from races.facts (time limit, climbing, course format, aid spacing, altitude, entry rules). No AI text, no invented facts:
 // every number and every "why" line on the page comes straight from the data, and the scoring rules are shown on the page.
+import { racePicker } from "./liststep.mjs";
 import { regType, isLottery, entryLabel, isOver, aheadFirst } from "./entrystatus.mjs";
 
 const FORMAT = {
@@ -150,9 +151,10 @@ ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></det
 <style>.f100 ul{padding-left:18px;margin:10px 0 12px;font-size:14px}.f100 li{margin:3px 0}.f100 .ok-li::marker{color:var(--accent)}.f100 .warn-li{color:#f5d08a}.f100 .warn-li::marker{color:#f5b041}.f100t td{white-space:nowrap}.f100t td:nth-child(2){white-space:normal;min-width:170px}</style>
 <script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
 
+  const picker = h.offers ? racePicker(ranked.map((s) => s.r), h) : "";
   return page({
     title: `Best First 100-Mile Races in the US (${year}) | 100 Mile Supply`,
     description: `${n} US 100-mile races ranked for first-timers by time limit, climbing per mile, loops, aid spacing, altitude and entry rules. All from official race data.`,
-    path: `${BASE}/first-100-mile-races/`, body, jsonld: [faqLd, listLd, crumbs],
+    path: `${BASE}/first-100-mile-races/`, body: body + picker, plan: !picker, jsonld: [faqLd, listLd, crumbs],
   });
 }
