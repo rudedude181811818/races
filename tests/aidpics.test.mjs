@@ -1,4 +1,5 @@
-import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
+import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync, writeFileSync } from "node:fs"; import { join } from "node:path";
+import { build } from "./helpers.mjs"; import { fixture } from "./fixtures/export.mjs"; import { tempDir } from "./tmp.mjs";
 import { aidTable, withAidPicture, withSitemapPictures } from "../aidpics.mjs";
 const page = (cutoff = "9:00 PM") => `<main><h2 id="cutoffs">Aid stations and cutoffs</h2><table><thead><tr><th>Aid station</th><th>Mile</th><th>Cutoff</th></tr></thead><tbody><tr><td><b>Tom &amp; Ann</b></td><td>10</td><td>${cutoff}</td></tr></tbody></table><p class="mini">Check the race's own list.</p><p>After</p></main>`;
 const man = { "a-100": { file: "a-100.png", w: 1080, h: 1500, sig: aidTable(page()).sig, alt: 'A "100" & more' } };
@@ -18,4 +19,12 @@ test("the sitemap gets the picture on the right line and keeps its lines", () =>
 test("Western States has no picture (its name needs written permission), and every entry is complete", () => {
   const m = JSON.parse(readFileSync(new URL("../aidpics.json", import.meta.url), "utf8")); assert.ok(!m["western-states-100"]);
   for (const [s, p] of Object.entries(m)) { assert.match(p.file, /^[a-z0-9-]+\.png$/, s); assert.match(p.sig, /^[0-9a-f]{12}$/, s); assert.ok(p.w === 1080 && p.h > 1000 && p.alt, s); }
+});
+test("the real build puts the picture on the guide and names it in the sitemap, and leaves a guide with another table alone", async () => {
+  const plain = await build(fixture()), sig = aidTable(readFileSync(join(plain.out, "bear-100/index.html"), "utf8")).sig, file = join(tempDir("aid"), "aid.json");
+  const entry = { file: "x.png", w: 1080, h: 1500, alt: "x" }; writeFileSync(file, JSON.stringify({ "bear-100": { ...entry, sig }, "soon-50k": { ...entry, sig: "000000000000" } }));
+  const { code, out, log } = await build(fixture(), { env: { AID_PICS_FILE: file } }), read = (f) => readFileSync(join(out, f), "utf8");
+  assert.equal(code, 0, log); assert.match(log, /aid station table: 1 of 2/);
+  assert.equal(read("bear-100/index.html").split("<figure class=\"noprint\"").length, 2); assert.ok(!read("soon-50k/index.html").includes("/img/aid/"));
+  assert.match(read("sitemap.xml"), /races\/bear-100\/<\/loc><lastmod>[\d-]+<\/lastmod><image:image><image:loc>https:\/\/100milesupply\.com\/img\/aid\/x\.png</); assert.equal(read("sitemap.xml").split("/img/aid/").length, 2);
 });
