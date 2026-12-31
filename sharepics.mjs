@@ -3,7 +3,7 @@
 // Safe to run twice. A page without a picture tag stays as it was. Undo: take a line out of PICS and the page has the site's picture (pins/_races.png) again.
 const SITE = "https://100milesupply.com";
 /** Page under /races/ -> its picture, 1200 x 630, in the img folder of the shop (published there with aimax-cf ?route=store, not by this repo). */
-export const PICS = { "1000-miles-in-a-year": "1000-miles-2027-share.jpg", "finish-time-calculator": "finish-time-share.jpg", "registration-2027": "registration-share.jpg", "first-100-mile-races": "first-100-share.jpg" };
+export const PICS = { "1000-miles-in-a-year": "1000-miles-2027-share.jpg", "finish-time-calculator": "finish-time-share.jpg", "registration-2027": "registration-share.jpg", "first-100-mile-races": "first-100-share.jpg", "100-miles-in-january": "100-miles-january-2027-share.png" };
 const ROBOTS = '<meta name="robots" content="max-image-preview:large">';
 export function sharePics(html) {
   if (!/<meta[^>]+name="robots"/i.test(html)) html = html.replace("</head>", () => `${ROBOTS}\n</head>`);

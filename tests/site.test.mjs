@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { build, files, read, words, unesc } from "./helpers.mjs";
 import { fixture, crowd, INDEXNOW_KEY } from "./fixtures/export.mjs";
 import { PICS } from "../sharepics.mjs";
+import { CHART_PICS } from "../aidpics.mjs";
 import { isSelfTalk, hasFieldName, cleanNote, sourceNote } from "../racetext.mjs";
 
 const SITE = "https://100milesupply.com/races";
@@ -246,14 +247,19 @@ everySite("the sitemap lists every page search engines may show, once, and nothi
   assert.deepEqual(JSON.parse(read(out, "manifest.json")).urls, locs);
   assert.match(read(out, "robots.txt"), new RegExp(`Sitemap: ${SITE}/sitemap.xml`));
 });
-everySite("four pages have a picture of their own, all others the race's or the site's, and Google may show it large", ({ pages }) => {
+everySite("the sitemap names the two printable charts, and a guide's aid station picture only when the guide shows it", ({ out, pages }) => {
+  const xml = read(out, "sitemap.xml"), line = (slug) => xml.split("\n").find((l) => l.includes(`<loc>${SITE}/${slug}/</loc>`)) || "";
+  for (const [slug, src] of Object.entries(CHART_PICS)) if (pages.has(`${slug}/index.html`)) assert.ok(line(slug).includes(`<image:loc>https://100milesupply.com${src}</image:loc>`), slug);
+  for (const [f, s] of pages) assert.equal(s.includes('src="/img/aid/'), line(f.replace("/index.html", "")).includes("/img/aid/"), f);
+});
+everySite("five pages have a picture of their own, all others the race's or the site's, and Google may show it large", ({ pages }) => {
   const seen = new Set();
   for (const [f, s] of pages) {
     const robots = s.match(/<meta[^>]+name="robots"[^>]*>/gi) || [];
     if (s.includes("<main")) assert.equal(robots.length, 1, `${f}: ${robots.length} robots tags`);
     const own = PICS[f.replace("/index.html", "")], img = s.match(/<meta property="og:image" content="([^"]*)">/g) || [];
     if (own) { seen.add(own); assert.deepEqual(img, [`<meta property="og:image" content="https://100milesupply.com/img/${own}">`], f); assert.ok(s.includes(`<meta name="twitter:image" content="https://100milesupply.com/img/${own}">`), f); assert.equal((s.match(/og:image:width" content="1200"/g) || []).length, 1, f); assert.ok(!s.includes('og:image:height" content="1500"'), f); }
-    else assert.ok(!/-share\.jpg">/.test(img.join("")), f);
+    else assert.ok(!/-share\.(?:jpg|png)">/.test(img.join("")), f);
   }
   assert.equal(seen.size, Object.keys(PICS).length);
 });
