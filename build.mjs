@@ -62,6 +62,7 @@ import { answerFirst } from "./answerfirst.mjs";
 import { calendarFirst } from "./calendarfirst.mjs";
 import { nextDates } from "./nextdates.mjs";
 import { tenFirst } from "./tenfirst.mjs";
+import { racePicker } from "./liststep.mjs";
 import { firstPick } from "./firstpick.mjs";
 import { stillOpen } from "./stillopen.mjs";
 import { appLine, hubStart, smartBar, janLine, raceLead, stateLead, HUB_APP, APP_LINE, APP_FACT, navApp, PHONES } from "./appline.mjs";
@@ -780,7 +781,7 @@ function similarRaces(r, all) {
   return similarMap.get(r.slug) || [];
 }
 
-function listPage({ path, title, h1, intro, description = intro, items, extra = "", start = "", noindex = false, compare = false, app = "" }) {
+function listPage({ path, title, h1, intro, description = intro, items, extra = "", start = "", noindex = false, compare = false, app = "", picker = "" }) {
   const byMonth = new Map();
   for (const r of [...items].sort(aheadFirst)) { const k = isOver(r) ? "Already run" : r.edition_date ? monthKey(r.edition_date) : "Date to be announced"; if (!byMonth.has(k)) byMonth.set(k, []); byMonth.get(k).push(r); }
   const body = `<section class="hero"><div class="kicker">100 Mile Supply race guides</div><h1>${esc(h1)}</h1><p class="sub">${esc(intro)}</p>
@@ -788,9 +789,9 @@ ${start}<div class="capture noprint${start ? " later" : ""}"><p><b>New race guid
 ${compare ? "" : extra}
 ${compare ? `${compareBlock(items, { BASE, esc, shortName })}\n${app}<h2>More lists and tools</h2>\n${extra}` : [...byMonth.entries()].map(([m, rs]) => `<h2>${esc(m)}</h2><div class="cards list">${rs.map(cardHtml).join("")}</div>`).join("")}
 <h2>New race guides every week</h2><p>Get an email when we publish a guide for a race you're training for.</p>${signupBox("", "Get updates", "hub:index:end")}
-<script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>`;
+<script src="${BASE}/assets/race.js?v=${buildTime.slice(0, 10)}" defer></script>${picker}`;
   const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: items.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}${BASE}/${r.slug}/`, name: r.name })) };
-  return page({ title, description, path, body, jsonld: [ld], noindex, smart: true });
+  return page({ title, description, path, body, jsonld: [ld], noindex, smart: true, ...(picker ? { plan: false } : {}) });
 }
 
 // ---------- pages ----------
@@ -847,7 +848,7 @@ for (const g of groups.values()) {
   const p = `${BASE}/distance/${g.slug}/`, name = distTitle(g), n = g.items.length, low = name.toLowerCase().replace(/(\d)k\b/g, "$1K"), mi = g.items.map((r) => Math.round(Number(r.distance_mi || 0))).sort((a, b) => a - b);
   writeDir(p.slice(0, -1), listPage({ path: p, compare: true, title: `${name} in the US 2027: ${n} Compared`, h1: `${name.replace(/ Races$/, " races")} in 2027: ${n} compared`,
     description: listDesc(`${n} US ${low} side by side`, byNext(g.items), "2027 dates, climb, time limits, weather and entry status."),
-    intro: `The ${n} US ${low} we have a full guide for${mi[0] !== mi.at(-1) ? `, from ${mi[0]} to ${mi.at(-1)} miles` : ""}, side by side: 2027 date, usual weather, climb, the pace each time limit asks for, and the entry status from our last check.`, items: g.items, extra: listLinks }));
+    intro: `The ${n} US ${low} we have a full guide for${mi[0] !== mi.at(-1) ? `, from ${mi[0]} to ${mi.at(-1)} miles` : ""}, side by side: 2027 date, usual weather, climb, the pace each time limit asks for, and the entry status from our last check.`, items: g.items, extra: listLinks, picker: g.slug === "100-mile" ? racePicker(g.items, { BASE, esc, shortName, offers, plan50k: PLAN50K_URL }) : "" }));
   listed(p, g.items);
 }
 for (const [s, items] of states) {
@@ -870,11 +871,11 @@ writeDir(`${BASE}/registration-2027`, registrationPage(races, { BASE, ORIGIN, es
 urls.push(`${ORIGIN}${BASE}/registration-2027/`);
 
 // "Best first 100-mile races" ranking hub (first100.mjs), built from the same facts so it stays in sync.
-writeDir(`${BASE}/first-100-mile-races`, first100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewHubUrl: CREW_URL }));
+writeDir(`${BASE}/first-100-mile-races`, first100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewHubUrl: CREW_URL, offers, plan50k: PLAN50K_URL }));
 urls.push(`${ORIGIN}${BASE}/first-100-mile-races/`);
 
 // "Didn't get into Western States?" post-lottery hub: 100-milers still open for 2027 (open100.mjs, test 151).
-const open100 = open100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows });
+const open100 = open100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, offers, plan50k: PLAN50K_URL });
 if (open100) { writeDir(`${BASE}${OPEN100_PATH.slice(0, -1)}`, open100); urls.push(`${ORIGIN}${BASE}${OPEN100_PATH}`); }
 // Same page for runners in the UTMB 2027 lottery (results Feb 2 2027): open100.mjs "utmb" variant, test 165.
 const utmb100 = open100Page(races, { BASE, ORIGIN, esc, fmtDate, shortName, signupBox, buildTime, page, aidRows, crewUrl: CREW_URL, planUrl: `${BASE}${GUIDES_PATH}first-100-mile-training-plan/` }, "utmb");
