@@ -106,9 +106,16 @@
     var d = $("ft-dist").value, m = d === "own" ? num("ft-miles") : Number(d), b = document.querySelector('label[for="ft-time"] small'), l = !m ? "" : m < 5 ? ["Minutes and seconds, like 29:30", "29:30"] : m < 13 ? ["Minutes and seconds, like 58:30", "58:30"] : m < 20 ? ["Hours and minutes, like 2:10", "2:10"] : m < 27 ? ["Hours and minutes, like 4:30", "4:30"] : ["Hours and minutes, like 6:45", "6:45"];
     if (l && b) { b.textContent = l[0]; $("ft-time").placeholder = l[1]; }
   }
+  // How something was typed, never what was typed: the page promises that times are not stored.
+  function how(v) { v = String(v || "").trim(); return !v ? "empty" : /^\d+$/.test(v) ? "digits" : /^\d+(:\d+)+$/.test(v) ? "colon" : /^\d+[.,]\d+$/.test(v) ? "point" : /[a-z]/i.test(v) ? "words" : "other"; }
+  // Counts a press that got no answer: which box, which distance, how it was typed. Without it such a press looks the same as a dead button (Dec 30 2026).
+  function no(id) {
+    var l = "no:" + (id || "").replace("ft-", "") + ":" + (Number($("ft-dist").value) || "own") + ":" + how(id && $(id).value); if (counted[l]) return; counted[l] = 1;
+    try { if (root.axEv) root.axEv("plan_finish_other", l); } catch (e) { /* not loaded */ }
+  }
   // The reason stands right above the box it is about. At the end of the form it was below the edge of a phone screen: a tap seemed to do nothing (Dec 29 2026, one visitor pressed five times).
   function fail(id, t) {
-    var m = $("ft-msg"), f = id && $(id); m.textContent = t; m.hidden = false; show("ft-out", false); if (!f) return;
+    no(id); var m = $("ft-msg"), f = id && $(id); m.textContent = t; m.hidden = false; show("ft-out", false); if (!f) return;
     f.parentNode.insertBefore(m, f); m.style.margin = "6px 0 10px"; f.focus({ preventScroll: true }); m.scrollIntoView({ block: "center" });
   }
   // "30:00" with Marathon picked is a 5K time: the link in our Instagram profile opens this page with Marathon picked, and the film of January 2, 2027 asks for a 5K time.

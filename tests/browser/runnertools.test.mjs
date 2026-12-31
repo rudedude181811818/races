@@ -72,6 +72,13 @@ test("picking a marathon sets the ground to flat road until the runner picks a g
   await p.selectOption("#ft-race", "race-1"); assert.equal(await p.locator("#ft-good").count(), 0); await p.selectOption("#ft-race", "leadville-100");
   await p.selectOption("#ft-dist", "50"); assert.equal(await ground(), "rolling"); await p.selectOption("#ft-hill", "mountain"); await p.selectOption("#ft-dist", "26.2"); assert.equal(await ground(), "mountain");
   await f.done(); });
+test("a press the calculator can't answer is counted by box and way of typing, never with the time itself", async () => {
+  const csv = "race,state,distance_mi,climb_ft,time_limit_hours,race_date,race_date_status,finish_rate_pct,finish_rate_year,guide\n" + Array.from({ length: 22 }, (_, i) => `Race ${i},CO,100,5000,40,2027-08-21,confirmed,,,https://100milesupply.com/races/race-${i}/\n`).join("");
+  const f = await phone("2026-12-31T18:00:00-06:00", { "data/ultra-race-data-2027.csv": csv }), p = await f.tab(`${HOST}/races/finish-time-calculator/`);
+  await p.waitForSelector("#ft-askrows tr"); await p.evaluate(() => { window.sent = []; window.axEv = (e, l) => window.sent.push([e, l]); });
+  await p.selectOption("#ft-dist", "26.2"); for (const v of ["", "", "no idea", "99:99:99:99", "30:00"]) { await p.fill("#ft-time", v); await p.click("#ft-go"); }
+  assert.deepEqual(await p.evaluate(() => window.sent), [["plan_finish_other", "no:time:26.2:empty"], ["plan_finish_other", "no:time:26.2:words"], ["plan_finish_other", "no:time:26.2:colon"]]);
+  await p.fill("#ft-time", "4:30"); await p.click("#ft-go"); assert.equal((await p.evaluate(() => window.sent)).at(-1)[0], "plan_finish_done"); await f.done(); });
 test("someone who starts late in January gets a plan from today, not question marks and a debt", async () => {
   const cal = (p) => p.evaluate(() => [...document.querySelectorAll("#cal .d b")].map((e) => e.textContent));
   let f = await phone("2027-01-05T10:00:00-06:00"), p = await f.tab(JAN); assert.equal(await p.innerText("#st"), "100 miles, starting today"); assert.ok(!(await cal(p)).includes("?")); assert.match(await p.innerText(".tool .hero .lead"), /^Starting January 5\? 100 miles by January 31 is 3\.7 a day/);
