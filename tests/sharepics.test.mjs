@@ -1,0 +1,5 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { sharePics } from "../sharepics.mjs";
+const page = (slug, more = "") => `<head><link rel="canonical" href="https://100milesupply.com/races/${slug}/">${more}<meta property="og:image" content="x/_races.png"><meta property="og:image:width" content="1000"><meta property="og:image:height" content="1500"><meta name="twitter:image" content="x/_races.png">\n</head><main></main>`;
+test("a page with its own picture says so everywhere, once, also when run twice", () => { const o = sharePics(page("finish-time-calculator")); assert.equal(o.split("img/finish-time-share.jpg").length, 3); assert.ok(!o.includes("1500") && !o.includes("_races.png")); assert.equal(sharePics(o), o); });
+test("another page keeps its picture and only gets the line for Google", () => { const o = sharePics(page("hurt-100")); assert.equal(o.replace('<meta name="robots" content="max-image-preview:large">\n', ""), page("hurt-100")); });
+test("a private page is left alone", () => { const p = page("score", '<meta name="robots" content="noindex">'); assert.equal(sharePics(p), p); });
