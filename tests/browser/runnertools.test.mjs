@@ -95,3 +95,16 @@ test("the year page offers the first days for the calendar at once and the weeks
   await p.locator("#goal button").first().click(); await p.waitForSelector("#ansbar:not([hidden])"); assert.equal(await p.isVisible("#kb"), false); assert.match(await p.getAttribute("#kbgo", "href"), /g=500/); await p.setViewportSize(size);
   await p.locator("#cal2").scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.getElementById("kb").hidden); await p.evaluate(() => scrollTo(0, 0)); await p.goto(`${YEAR}?again=1`); await p.waitForSelector("#kb:not([hidden])"); await p.click("#kb .x"); assert.equal(await p.isVisible("#kb"), false);
   await p.goto(`${YEAR}?again=2`); await p.click("#pdf1"); await p.goto(`${YEAR}?again=3`); await p.waitForTimeout(500); assert.equal(await p.locator("#kb").count(), 0); await f.done(); });
+test("the week table under the January calendar shows the same miles as the calendar, also after a change, and the page as written matches it", async () => {
+  const same = (p) => p.evaluate(() => { const cells = [...document.querySelectorAll("#cal button")].map((b) => b.querySelector("b").textContent), rows = [...document.querySelectorAll("#weeks tr")], first = document.querySelectorAll("#cal > i").length;
+    const flat = rows.flatMap((r) => [...r.children].slice(1, 8).map((c) => c.textContent)).slice(first, first + 31), n = (t) => Number(t) || 0;
+    const bad = flat.map((t, i) => n(t) === n(cells[i]) ? "" : `Jan ${i + 1}: ${t} / ${cells[i]}`).filter(Boolean);
+    for (const r of rows) { const c = [...r.children].map((x) => x.textContent); if (Math.abs(c.slice(1, 8).reduce((a, t) => a + n(t), 0) - n(c[8])) > .05) bad.push(c.join("|")); }
+    return { bad, days: flat.length, text: rows.map((r) => [...r.children].map((c) => c.textContent).join("|")).join("\n") }; });
+  const ok = async (p, why) => { const r = await same(p); assert.deepEqual([r.bad, r.days], [[], 31], why); return r.text; };
+  const written = [...readFileSync(new URL("tools/static/100-miles-in-january.html", root), "utf8").match(/<tbody id="weeks">([\s\S]*?)<\/tbody>/)[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([, r]) => [...r.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(([, c]) => c.replace(/<[^>]+>/g, "")).join("|")).join("\n");
+  for (const day of ["2026-12-31", "2027-01-01", "2027-01-04", "2027-01-20", "2027-01-31"]) { const f = await phone(`${day}T09:00:00-06:00`), p = await f.tab(JAN), text = await ok(p, day); if (day <= "2027-01-01") assert.equal(text, written, day);
+    await p.locator("#dy button").nth(1).click(); await ok(p, `${day} with Monday`); await p.locator("#goal button").first().click(); await ok(p, `${day} goal 50`);
+    if (day === "2027-01-04") { await log(p, 2, "7.3"); await log(p, 4, "0"); assert.match(await ok(p, "logged"), /\|7\.3\|/); }
+    if (day === "2026-12-31") { await p.locator("#cal button").nth(8).click(); await p.locator(".setmi button").last().click(); await ok(p, "a day set by hand"); }
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${day} scrolls sideways`); await f.done(); } });
