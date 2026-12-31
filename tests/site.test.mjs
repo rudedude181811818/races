@@ -188,7 +188,7 @@ test("gear: 'I could not find a list' never becomes 'the race has no list'", asy
 });
 
 // ---------- links ----------
-const SHOP = new Set(["/returns/", "/products/tech-tee/", "/products/tech-long-sleeve/", "/products/first-100-tee/", "/products/1000-mile-poster/", "/img/first-100-tee-1.jpg", "/img/1000-mile-poster-2.jpg",
+const SHOP = new Set(["/returns/", "/products/tech-tee/", "/products/tech-long-sleeve/", "/products/first-100-tee/", "/products/1000-mile-poster/", "/products/first-100-miles-poster/", "/img/first-100-tee-1.jpg", "/img/1000-mile-poster-2.jpg",
   ...["1000-mile-tracker-2027-mountain-trail.pdf", "1000-mile-tracker-2027-mountain-trail.webp", "1000-mile-tracker-2027-mountain-trail-small.webp", "100-mile-tracker-mountain-trail.pdf", "100-mile-tracker-mountain-trail.webp"].map((f) => `/img/charts/${f}`)]); // shop pages and pictures outside this repo, read live on Dec 23, 28 and 31 2026
 everySite("internal links, images and #anchors all lead somewhere", ({ all, pages, stubs }) => {
   const bad = [], ids = new Map([...pages].map(([f, s]) => [f, new Set([...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
