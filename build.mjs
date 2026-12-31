@@ -501,7 +501,8 @@ const planBoxFor = (r) => {
   if (distGroup(r).slug === "marathon") return { kind: "marathon" };
   return Number(r.distance_mi || 0) >= 40 ? { name: shortName(r), kind: distGroup(r).slug === "100-mile" ? "100-mile" : "" } : {};
 };
-const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Training Guide|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/\s+\(?20\d\d\)?$/, "").trim() || r.name;
+// A title written for a search ("Superior 100 Lottery 2027: Dates, Qualifier") must not rename the race: on Dec 31 2026 lists, planner and printouts said "Superior 100 Lottery".
+const shortName = (r) => (r.content?.title || "").replace(/\s*\|\s*100 Mile Supply.*$/i, "").split(/\s+(Training Plan|Training Guide|Course Guide|Race Guide|Guide)\b|:/)[0].replace(/(\s+(\(?20\d\d\)?|Lottery|Registration|Entry))+$/i, "").trim() || r.name;
 // Race-specific 100 Mile Coach app box (job 237). Links carry ct=raceguide (App Analytics) and data-ax-app (click tracker label).
 // Which product for whom (Dec 23 2026): one race with a date = the race plan, on any phone. Running all year with an iPhone = the app. The app is iPhone only,
 // so an Android phone never gets its button. withPlan: this guide sells the plan above, so the two stand next to each other and the reader can tell them apart.
