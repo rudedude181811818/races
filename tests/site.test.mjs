@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { build, files, read, words, unesc } from "./helpers.mjs";
 import { fixture, crowd, INDEXNOW_KEY } from "./fixtures/export.mjs";
+import { PICS } from "../sharepics.mjs";
 import { isSelfTalk, hasFieldName, cleanNote, sourceNote } from "../racetext.mjs";
 
 const SITE = "https://100milesupply.com/races";
@@ -245,6 +246,18 @@ everySite("the sitemap lists every page search engines may show, once, and nothi
   assert.deepEqual(JSON.parse(read(out, "manifest.json")).urls, locs);
   assert.match(read(out, "robots.txt"), new RegExp(`Sitemap: ${SITE}/sitemap.xml`));
 });
+everySite("four pages have a picture of their own, all others the race's or the site's, and Google may show it large", ({ pages }) => {
+  const seen = new Set();
+  for (const [f, s] of pages) {
+    const robots = s.match(/<meta[^>]+name="robots"[^>]*>/gi) || [];
+    if (s.includes("<main")) assert.equal(robots.length, 1, `${f}: ${robots.length} robots tags`);
+    const own = PICS[f.replace("/index.html", "")], img = s.match(/<meta property="og:image" content="([^"]*)">/g) || [];
+    if (own) { seen.add(own); assert.deepEqual(img, [`<meta property="og:image" content="https://100milesupply.com/img/${own}">`], f); assert.ok(s.includes(`<meta name="twitter:image" content="https://100milesupply.com/img/${own}">`), f); assert.equal((s.match(/og:image:width" content="1200"/g) || []).length, 1, f); assert.ok(!s.includes('og:image:height" content="1500"'), f); }
+    else assert.ok(!/-share\.jpg">/.test(img.join("")), f);
+  }
+  assert.equal(seen.size, Object.keys(PICS).length);
+});
+test("the short addresses keep their noindex", () => { for (const f of ["score/index.html", "time/index.html", "1000/index.html"]) assert.match(read(out, f), /content="noindex">/, f); });
 test("private pages stay out of search", () => { for (const f of ["plan/index.html", "unsubscribed/index.html", "404.html"]) assert.match(pages.get(f), /<meta name="robots" content="noindex">/, f); });
 everySite("every no-slash address sends the visitor to a real page on the same site", ({ pages, stubs }) => {
   for (const [f, s] of stubs) { const to = s.match(/url=\/races\/([^"]*)"/)[1]; assert.ok(pages.has(`${to}index.html`), `${f} -> ${to}`); }
