@@ -17,7 +17,7 @@ export const CLIMB = {
   "cactus-rose-100-mile": row(10000, R, "www.tejastrails.com/cactus", "about 2,500 ft up and down per lap, 4 laps. UltraRunning's calendar lists 10,341"),
   "canal-corridor-100": row(2000, R, "www.seotrevents.com/canalcorridor"),
   "canyons-100": row(18209, R, "canyons.utmb.world/races/100M", "5,550 m"),
-  "cascade-crest-100": row(23000, R, "www.cascadecrest100.com/course-alt-route", "the usual course; the race says another one is very likely in 2027"),
+  "cascade-crest-100": row(23000, R, "www.cascadecrest100.com/course-alt", "the usual course; the race says another one is very likely in 2027"),
   "crazy-mountain-100": row(23000, R, "crazymountainultra.com/"),
   "cruel-jewel-100": row(33000, R, "dumassevents.com/cruel-jewel-100/"),
   "eastern-states-100": row(20000, R, "estea.org/eastern-states-100"),

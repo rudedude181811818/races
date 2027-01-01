@@ -165,7 +165,7 @@ Cole-Blowout Saddle 1:30 PM Fri. Tacoma Pass 5:00 PM. Stampede Pass 8:30 PM. Ola
 ## Sources
 
 - Aid stations and cutoffs (standard): https://www.cascadecrest100.com/aidstations
-- Course overview: https://cascadecrest100.com/course and https://www.cascadecrest100.com/course-alt-route
+- Course overview: https://www.cascadecrest100.com/course-alt
 - 2027 course update (fire, out and back, 35 hours): https://www.cascadecrest100.com/updates-alt
 - Crew (standard): https://www.cascadecrest100.com/crew
 - Crew (alternate): https://www.cascadecrest100.com/crew-alt
