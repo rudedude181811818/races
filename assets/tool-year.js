@@ -134,12 +134,16 @@ function logbox(){
 function seg2(id,o){var el=$(id);el.textContent="";o.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];b.setAttribute("aria-pressed",String(mode===x[0]));b.onclick=function(){mode=x[0];logbox();$("mi").value="";$("mi").focus()};el.appendChild(b)})}
 $("logf").onsubmit=function(e){e.preventDefault();var v=r1(parseFloat(String($("mi").value).replace(",","."))),m=$("lmsg2"),was=total(),n;
   if(!(v>=0)||mode==="add"&&(v<=0||v>250)||v>20000){say(m,mode==="add"?"Type the distance of the run, like 4.5.":"Type your total for the year, like 212.",false);$("mi").focus();return}
-  n=mode==="add"?r1(was+v):v;
+  n=mode==="add"?r1(was+v):v;var b4=JSON.stringify([S.a,S.h]);
   if(!days().length&&TODAY>14&&mode==="set")S.a=[TODAY,n]; // joined later in the year: the plan starts from here
   if(!days().length&&TODAY>2&&mode==="add")S.a=[TODAY-1,0]; // a first run after January 2: nobody is behind on day one
   if(mode==="set")for(var k in S.h)if(S.h[k]>n)delete S.h[k]; // a corrected, lower total
-  S.h[TODAY]=n;save();draw();ev("plan_year_log",mode);if(was<S.g&&n>=S.g)ev("plan_year_done",String(S.g));$("mi").value="";say(m,"Saved. "+dist(n)+" so far.",true);$("st").focus({preventScroll:true})};
-$("undo").onclick=function(){var k=days();delete S.h[k[k.length-1]];if(k.length===1)S.a=[0,0];save();draw();say($("lmsg2"),"The last entry is gone.",true)};
+  S.h[TODAY]=n;save();undos(undos().concat([[b4,sig()]]).slice(-10));draw();ev("plan_year_log",mode);if(was<S.g&&n>=S.g)ev("plan_year_done",String(S.g));$("mi").value="";say(m,"Saved. "+dist(n)+" so far.",true);$("st").focus({preventScroll:true})};
+/* What the log was before each save, so "Take back" removes one entry and not the whole day when somebody logs twice a day (Jan 1 2027). Without a matching record (another phone, another unit) the day goes, as before. */
+function sig(){return S.u+JSON.stringify(S.h)}
+function undos(L){try{if(L)localStorage.setItem(key(Y)+"-undo",JSON.stringify(L));else L=JSON.parse(localStorage.getItem(key(Y)+"-undo"))}catch(_){}return Array.isArray(L)?L:[]}
+$("undo").onclick=function(){var k=days(),L=undos(),x=L.pop(),o=null;if(x&&x[1]===sig())try{o=JSON.parse(x[0])}catch(_){}
+  if(o){S.a=o[0];S.h=o[1];undos(L)}else{delete S.h[k[k.length-1]];if(k.length===1)S.a=[0,0]}save();draw();say($("lmsg2"),"The last entry is gone."+(total()?" "+dist(total())+" so far.":""),true)};
 $("own").addEventListener("input",function(){var v=Math.round(+this.value);if(v>=50&&v<=9999){S.g=v;once("plan_year_start","own");save();draw()}});
 function say(el,t,ok){el.textContent=t;el.className="msg "+(ok?"ok":"err");el.hidden=false}
 
