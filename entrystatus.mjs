@@ -64,7 +64,7 @@ export function entryStatus(r, day = DAY) {
   const text = {
     open: closes ? `${L}${up("Open")} until ${S(closes)}` : lottery ? "Lottery or application" : "Open now",
     opened: `${L}${up("Opened")} ${opens && S(opens)}, check the race page`,
-    not_open: opens ? `${L}${up("Opens")} ${S(opens)}` : "Not open yet",
+    not_open: opens ? `${L}${up("Opens")} ${opens === day ? "today, " : ""}${S(opens)}` : "Not open yet", // the date stays: a page built last night may still say "today" for a few hours
     not_announced: lottery && !reg ? "Lottery or application" : "Opening date not announced",
     full: "Full",
     closed: lottery ? "Lottery closed" : "Entry closed",
@@ -74,7 +74,7 @@ export function entryStatus(r, day = DAY) {
   const long = {
     open: `${what} was open${seen ? ` when we checked on ${seen}` : " at our last check"}${closes ? ` and closes ${longDay(closes)}` : ""}.`,
     opened: `${what} opened on ${opens && longDay(opens)}, going by the date the race gave${closes ? `, and closes ${longDay(closes)}` : ""}. Check the race page ${lottery ? "before you enter" : "for what is left"}.`,
-    not_open: `${what} opens ${opens && longDay(opens)}${closes ? ` and closes ${longDay(closes)}` : ""}.`,
+    not_open: `${what} opens ${opens === day ? "today, " : ""}${opens && longDay(opens)}${closes ? ` and closes ${longDay(closes)}` : ""}.`,
     not_announced: `No opening date announced${seen ? ` when we checked on ${seen}` : " yet"}.`,
     full: `Full${seen ? ` when we checked on ${seen}` : " at our last check"}. Check the race page for a waitlist.`,
     closed: `${what} ${closes && closes < day ? `closed ${longDay(closes)}` : "is closed"}.`,
