@@ -135,3 +135,12 @@ test("skipping the first question of How far could you run still gives an answer
   assert.deepEqual(await p.evaluate(() => window.sent), [["plan_score_start", "wk"], ["plan_score_done", "Half 86 can:10K goal:ours"]]);
   await tap("goal", "100 miles"); assert.doesNotMatch(await sub(), /next step up|Another goal/); await tap("lg", "10"); assert.equal(await p.innerText("#goal [aria-pressed=true]"), "100 miles");
   const q = await f.tab(`${HOST}/races/how-far-can-i-run/?b`); await q.locator("#goal button").nth(3).click(); await q.locator("#wk button").nth(4).click(); await q.locator("#lg button").nth(3).click(); assert.equal(await q.innerText("#left"), "1 more to go: your running days"); await f.done(); });
+test("100 miles in a month starts any day, adds up to the goal, keeps the miles and crosses into the next month", async () => {
+  const M = `${HOST}/races/100-miles-in-a-month/`, f = await phone("2027-01-20T09:00:00-06:00"), p = await f.tab(M), sum = () => p.evaluate(() => Math.round(Object.values(MONTH.plan().m).reduce((a, b) => a + b, 0) * 10) / 10);
+  assert.equal(await p.innerText("#st"), "100 miles, starting today"); assert.match(await p.innerText("#su"), /Last day: Thu, Feb 18\./); assert.equal(await sum(), 100);
+  await p.locator("#dy button").nth(6).click(); assert.equal(await sum(), 100); await log(p, 1, "5.5"); assert.equal(await p.innerText("#st"), "5.5 of 100 miles"); assert.equal(await sum(), 94.5);
+  await p.locator("#cal button").nth(5).click(); assert.equal(await p.locator("#ed input").count(), 0, "a day ahead can't be logged");
+  await p.goto(`${M}?again=1`); assert.equal(await p.innerText("#st"), "5.5 of 100 miles"); assert.equal(await p.innerText("#p2a"), "Monday, February 22"); assert.equal(await p.innerText("#p2b"), "Saturday, May 15");
+  const own = await p.evaluate(() => MONTH.pack()), g = await phone("2027-01-25T09:00:00-06:00"), o = await g.tab(`${M}#t=${own}`); assert.equal(await o.innerText("#st"), "5.5 of 100 miles"); await o.goto(`${M}?again=1`); assert.equal(await o.innerText("#st"), "5.5 of 100 miles");
+  await o.goto("about:blank"); await o.goto(`${M}#t=100~2027-01-01~1111111~1-60_2-40`); assert.equal(await o.innerText("#st"), "5.5 of 100 miles", "a link never replaces miles that are there"); await g.done();
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true); await f.done(); });
