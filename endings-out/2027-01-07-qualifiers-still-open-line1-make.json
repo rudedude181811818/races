@@ -1,0 +1,47 @@
+{
+"card_from": 912,
+"full_from": 918,
+"ramp": [
+-0.0,
+-0.0,
+-0.0,
+0.14,
+0.28,
+0.43,
+0.57,
+0.72,
+0.87,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"heard": [
+[
+19.0,
+22.1,
+" The Hennepin Hundred in Illinois in October."
+],
+[
+22.1,
+24.6,
+" It's flat and you get 30 hours."
+],
+[
+24.6,
+30.6,
+" And Pinot T in Alabama, 32 hours on the very last weekend that counts."
+],
+[
+30.6,
+32.6,
+" Send this to someone who didn't get in."
+],
+[
+32.6,
+35.4,
+" Which one is yours?"
+]
+],
+"qc": "ok  endings-out/2027-01-07-qualifiers-still-open-line1-app.mp4 {\"lufs\": -15.2, \"peak_db\": -1.4, \"end_db\": -180, \"last_word_s\": null}\n"
+}

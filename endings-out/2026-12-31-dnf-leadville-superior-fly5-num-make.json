@@ -1,0 +1,46 @@
+{
+"card_from": 728,
+"full_from": 734,
+"ramp": [
+0.0,
+0.0,
+0.0,
+0.13,
+0.29,
+0.42,
+0.57,
+0.71,
+0.85,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"sound": {
+"cut": 24.46,
+"same_music": 0.998,
+"shift": 0,
+"gain": 0.74,
+"peak": 0.857,
+"line_ends": 25.87,
+"D": 30.53
+},
+"heard": [
+[
+0.0,
+6.7,
+" At these two races, both 100 miles, about 4 in 10 people who started last year did not finish."
+],
+[
+7.4,
+16.6,
+" Leadville in Colorado, 656 people started in 2026, 387 finished inside 30 hours."
+],
+[
+17.3,
+25.7,
+" Superior on Minnesota's North Shore, 256 started, 151 finished. So would you start one?"
+]
+],
+"qc": "ok  endings-out/2026-12-31-dnf-leadville-superior-fly5-num-app.mp4 {\"lufs\": -15.2, \"peak_db\": -1.4, \"end_db\": -180, \"last_word_s\": null}\n"
+}
