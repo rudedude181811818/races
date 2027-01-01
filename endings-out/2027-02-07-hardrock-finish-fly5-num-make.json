@@ -1,0 +1,47 @@
+{
+"card_from": 832,
+"full_from": 838,
+"ramp": [
+-0.02,
+-0.02,
+-0.02,
+0.13,
+0.26,
+0.41,
+0.56,
+0.7,
+0.85,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.999,
+"heard": [
+[
+0.0,
+6.6,
+" This race has the most climbing of the 11 we counted, and about 8 in 10 people still finished."
+],
+[
+6.6,
+14.8,
+" It's Hard Rock in Colorado. In 2026, 147 people started and 116 finished."
+],
+[
+15.4,
+20.3,
+" It climbs more than 33,000 feet. That's more than Mount Everest is tall."
+],
+[
+21.0,
+27.0,
+" Two things may help. You get 48 hours, and you need to finish a qualifying race before you can"
+],
+[
+27.0,
+32.0,
+" enter. That's all five, so which one would you start?"
+]
+],
+"qc": "ok  endings-out/2027-02-07-hardrock-finish-fly5-num-app.mp4 {\"lufs\": -15.1, \"peak_db\": -1.5, \"end_db\": -70, \"last_word_s\": null}\n"
+}
