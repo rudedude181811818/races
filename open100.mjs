@@ -2,6 +2,7 @@
 // Built only from races.facts.registration (same data as registration-2027) plus the first-100 scoring, so it updates itself:
 // open races drop off when they close or fill, lotteries drop off when their window ends. The only hand-written facts are the
 // 2027 lottery numbers below, each with its source.
+import { gelAsk } from "./gelask.mjs";
 import { DRAWS_PATH, DRAWS_UNTIL } from "./toolpages.mjs";
 import { regType, entrySummary, DAY } from "./entrystatus.mjs";
 import { twoWeeks, racePicker, priceBox } from "./liststep.mjs";
@@ -143,6 +144,7 @@ ${isU ? "" : `
 </div>
 <p class="note">Source: ${srcA}. Ticket counts and entry rules are on the <a href="${L.official}" rel="noopener" target="_blank">official race site</a>. We're independent and not affiliated with any race.</p>
 `}
+${isU ? "" : gelAsk("open-100-races", { version: today })}
 <h2>Questions</h2>
 ${faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("\n")}
 

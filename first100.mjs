@@ -1,6 +1,7 @@
 // "Best first 100-mile races" hub: ranks every published 100-miler by how beginner-friendly it is, using only fact-checked
 // fields from races.facts (time limit, climbing, course format, aid spacing, altitude, entry rules). No AI text, no invented facts:
 // every number and every "why" line on the page comes straight from the data, and the scoring rules are shown on the page.
+import { gelAsk } from "./gelask.mjs";
 import { racePicker } from "./liststep.mjs";
 import { regType, isLottery, entryLabel, entryStatus, isOver, aheadFirst } from "./entrystatus.mjs";
 
@@ -141,6 +142,8 @@ ${ranked.map(row).join("\n")}
 ${blocked.length ? `<h3 style="margin-top:22px">Not open to first-timers</h3><p class="note">${blocked.map((s) => `<a href="${BASE}/${esc(s.r.slug)}/">${esc(shortName(s.r))}</a>`).join(", ")}: entry is by invitation or needs a finish in the race's own qualifying races, so they are left out of the ranking.</p>` : ""}
 
 ${crewHubUrl ? `<p class="note noprint"><b>Bringing a crew or a pacer?</b> Most first-timers do. <a href="${crewHubUrl}">Make a free crew sheet</a> with your arrival time at each aid station for your goal, a printable page and a link your crew can update on race day.</p>` : ""}
+
+${gelAsk("first-100-races", { version: buildTime.slice(0, 10) })}
 
 <h2>How we score</h2>
 <div class="cards">
