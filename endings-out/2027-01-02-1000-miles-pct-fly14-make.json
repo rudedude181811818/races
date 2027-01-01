@@ -1,0 +1,56 @@
+{
+"card_from": 831,
+"full_from": 837,
+"ramp": [
+-0.02,
+-0.02,
+-0.02,
+0.13,
+0.28,
+0.43,
+0.57,
+0.71,
+0.85,
+0.99,
+0.99,
+0.99
+],
+"steady": 0.995,
+"sound": {
+"cut": 27.83,
+"same_music": 0.999,
+"shift": 0,
+"gain": 0.82,
+"peak": 0.842,
+"line_ends": 32.94,
+"D": 35.2
+},
+"heard": [
+[
+4.7,
+8.5,
+" You start at the Mexican border, on the Pacific Crest Trail."
+],
+[
+8.5,
+15.1,
+" By March, you're in the mountains above Palm Springs, mile 180. In May of McDonald's,"
+],
+[
+15.1,
+21.0,
+" it's less than half a mile off the trail. October, Forrester Pass, 13,000 feet,"
+],
+[
+21.0,
+26.0,
+" the highest point of the whole trail. And on New Year's Eve, you're just past Yosemite,"
+],
+[
+26.0,
+34.9,
+" 1,000 miles. Only 1,650 miles left to Canada. Would you keep going?"
+]
+],
+"qc": "ok  endings-out/2027-01-02-1000-miles-pct-fly14-app.mp4 {\"lufs\": -15.7, \"peak_db\": -1.4, \"end_db\": -67, \"last_word_s\": null}\n"
+}
