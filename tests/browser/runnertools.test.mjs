@@ -34,6 +34,14 @@ test("lottery results: ticks, my days in the calendar and what comes after the d
   assert.match(await p.getAttribute("#cal", "href"), /route=draws&d=20270110_vermont-100~20270112T1700_moab-240$/);
   await p.click("#vermont-100 button[data-r=in]"); assert.match(await p.innerText("#vermont-100 .nx"), /Race day is 26 weeks away\. A 24-week plan starts Monday, January 25\./);
   const q = await f.tab(DRAWS); assert.equal(await q.innerText("#next"), "Your next one: Moab 240 on Tuesday, January 12, in 2 days."); assert.match(await q.innerText("#vermont-100 .nx"), /26 weeks/); await f.done(); });
+test("the year page takes back one entry, not the whole day, also after the page was closed", async () => {
+  const YEAR = `${HOST}/races/1000-miles-in-a-year/`, f = await phone("2027-01-04T18:00:00-06:00"), p = await f.tab(YEAR), st = (t) => t.innerText("#st");
+  const add = async (t, n) => { await t.fill("#mi", n); await t.click("#logf button[type=submit]"); };
+  await add(p, "3"); await add(p, "4"); await add(p, "15"); assert.equal(await st(p), "22 of 1,000 miles");
+  await p.click("#undo"); assert.equal(await st(p), "7 of 1,000 miles"); assert.equal(await p.innerText("#lmsg2"), "The last entry is gone. 7 miles so far.");
+  await p.locator("#mode button").nth(1).click(); await add(p, "2"); assert.equal(await st(p), "2 of 1,000 miles"); await p.click("#undo"); assert.equal(await st(p), "7 of 1,000 miles");
+  const q = await f.tab(`${YEAR}?again=1`); await q.click("#undo"); assert.equal(await st(q), "3 of 1,000 miles"); await q.click("#undo"); assert.match(await st(q), /^1,000 miles, \d+ days left$/); assert.equal(await q.isHidden("#undo"), true);
+  await add(q, "3"); await add(q, "4"); await q.click("#more summary"); await q.locator("#unit button").nth(1).click(); await q.click("#undo"); assert.match(await st(q), /^1,000 km, \d+ days left$/); await f.done(); });
 test("couch to half marathon: a tick and a repeated week are there on the next visit, and the calendar knows them", async () => {
   const HALF = `${HOST}/races/couch-to-half-marathon/`, f = await phone("2027-01-04T18:00:00-06:00"), p = await f.tab(HALF);
   assert.match(await p.innerText("#verdict"), /24 weeks, from Monday, January 4 to Saturday, June 19\./); assert.match(await p.innerText("#wk"), /7 times: run 1 min, walk 2 min/);
