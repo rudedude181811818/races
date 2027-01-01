@@ -114,7 +114,7 @@ function seg(id,opts,get,set){var el=$(id);el.textContent="";opts.forEach(functi
 function hill(f){ // the month as a climb: not a real course, just a line that fills up
   var W=Math.max(300,$("hill").clientWidth||640),H=120,p=[],i,x,y,top=function(t){return 96-(34*Math.sin(t*3.1)+15*Math.sin(t*9+1)+7*Math.sin(t*23)+8*t)};
   for(i=0;i<=80;i++){x=i/80*W;y=top(i/80);p.push(x.toFixed(1)+","+y.toFixed(1))}
-  var X=f*W,Yy=top(f),marks=[[13.1,"13.1"],[26.2,"26.2"],[31.1,"50K"],[50,"50"],[62.1,"100K"],[100,"100"]].filter(function(m){return m[0]<S.g-4&&!(S.g>70&&m[0]===31.1)&&!(S.g>120&&W<500&&m[0]===13.1)});
+  var X=f*W,Yy=top(f),marks=[[13.1,"13.1"],[26.2,"26.2"],[31.1,"50K"],[50,"50"],[62.1,"100K"],[100,"100"]].filter(function(m){return m[0]<S.g-4&&!((S.g>70||S.g>60&&W<500)&&m[0]===31.1)&&!(S.g>120&&W<500&&m[0]===13.1)});
   return'<svg viewBox="0 26 '+W+' '+(H-4)+'" role="img" aria-label="'+Math.round(f*100)+' percent of the way"><defs><clipPath id="cp"><rect x="0" y="-20" width="'+X+'" height="170"/></clipPath></defs><polygon points="0,'+H+" "+p.join(" ")+" "+W+","+H+'" fill="#333a26"/><polygon clip-path="url(#cp)" points="0,'+H+" "+p.join(" ")+" "+W+","+H+'" fill="#92be2b"/>'+marks.map(function(m){var x=m[0]/S.g*W;return'<line x1="'+x+'" x2="'+x+'" y1="'+top(m[0]/S.g)+'" y2="'+H+'" stroke="#12150c" stroke-width="2"/><text x="'+x+'" y="'+(H+17)+'" text-anchor="middle" font-size="14" font-weight="600" fill="#b4bda1">'+m[1]+"</text>"}).join("")+'<circle cx="'+Math.max(9,Math.min(W-9,X))+'" cy="'+Yy+'" r="9" fill="#fff"/></svg>'}
 function verdict(){
   var D=late()?32-TODAY:31,need=S.g*7/D,b=S.b;if(D<8)return S.g+" miles in "+D+(D>1?" days":" day")+" is a lot for almost anyone. Better: 31 days of your own, starting today.";if(b==null)return S.g+" miles in "+D+" days is about "+Math.round(need)+" miles a week. Pick your normal week above to see if that's a small step or a big jump.";
@@ -133,6 +133,9 @@ function status(){
   var avg=P.left/P.n,f1=day1(),due=S.g*(TODAY-f1+(S.l[TODAY]==null?0:1))/(32-f1),x=d-due;
   if(late())return[S.g+" miles, starting today","About "+fmt(avg)+" on each of your "+P.n+" running days. Tap today to log it. Ran earlier this month? Tap those days too."+(avg>9&&(S.b||0)<30?" That's a lot per day: walk some of it.":"")];
   return[fmt(d)+" of "+S.g+" miles",mi(P.left)+" to go over "+P.n+" running day"+(P.n>1?"s":"")+": about "+fmt(avg)+" each. "+(!any?"Tap a day to log it.":x>=2?"You're "+mi(x)+" ahead of an even pace.":x<=-2?"You're "+mi(-x)+" behind an even pace.":"You're right on pace.")+(avg>9&&(S.b||0)<30?" That's a lot per day. Walk some of it, or lower the goal. Nobody is checking.":"")]}
+/* Right under the goal buttons (Jan 1 2027): on a phone the answer to a tapped goal stood off the screen, and a runner went back and forth between 50, 100K and 100 eight times. */
+function goalLine(){var b=$("gl"),D=32-Math.max(1,TODAY);if(!b)return;b.hidden=TODAY>31||!P.n||P.left<=0||!!P.much;if(b.hidden)return;
+  $("glt").textContent=(done()>0?"The "+mi(P.left)+" left: ":S.g+" miles: ")+"about "+fmt(P.left/P.n)+" on a running day"+(D>=8?", "+Math.round(P.left*7/D)+" a week":"")+"."}
 function first(){for(var n=1;n<=31;n++)if(P.m[n])return DOW[dow(n)]+", Jan "+n+" ("+fmt(P.m[n])+" mi)";return"up to you"}
 /* The First 100 Tee: a line below the log; once 100 miles are logged it moves right under "You did it". A goal under 100 miles hides it. */
 function prize(d){var b=$("prize"),yes=d>=100;if(!b)return;b.style.display=yes||S.g>=100?"flex":"none";
@@ -145,7 +148,7 @@ function draw(){
   seg("goal",[[50,"50 mi"],[62,"100K"],[100,"100 mi"],[150,"150 mi"]],function(v){return S.g===v},function(v){S.g=v});
   seg("wk",[[0,"0"],[5,"5"],[10,"10"],[15,"15"],[20,"20"],[25,"25"],[30,"30+"]],function(v){return S.b===v},function(v){S.b=v});
   seg("dy",[[0,"Sun"],[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"]],function(v){return!!S.d[v]},function(v){var c=S.d.filter(Boolean).length;if(S.d[v]&&c===1)return;S.d[v]=S.d[v]?0:1;for(var n in S.o)if(dow(+n)===v)delete S.o[n];for(n in S.p)if(dow(+n)===v)delete S.p[n]});
-  $("verdict").textContent=verdict();$("st").textContent=st[0];$("su").textContent=st[1];$("hill").innerHTML=hill(Math.min(1,d/S.g));prize(d);
+  $("verdict").textContent=verdict();goalLine();$("st").textContent=st[0];$("su").textContent=st[1];$("hill").innerHTML=hill(Math.min(1,d/S.g));prize(d);
   grid($("cal"),true);editor();grid($("pcal"),false);course();weeks();$("ptitle").textContent=S.g+" miles in January "+Y;
   $("share").textContent=d>0?"Share my progress":"Share that I'm in";calbox();bar();
 }

@@ -70,6 +70,8 @@ function long(t){return new Date(t).toLocaleDateString("en-US",{timeZone:"UTC",w
 function draw(){P=plan();var s=status();$("st").textContent=s[0];$("su").textContent=s[1];$("fill").style.width=Math.min(100,done()/S.g*100)+"%";$("start").value=S.s;
   seg("goal",[[50,"50 mi"],[62,"100K"],[100,"100 mi"]],function(v){return S.g===v},function(v){S.g=v});
   seg("dy",DOW.map(function(x,i){return[i,x]}),function(v){return S.d[v]},function(v){if(S.d[v]&&S.d.filter(Boolean).length===1)return;S.d[v]=S.d[v]?0:1});
+  var g=$("gl"),D=LEN+1-Math.max(1,today());g.hidden=D<1||!P.n||P.left<=0; // the answer to a tapped goal, next to the buttons: the status line is off the screen of a phone by then
+  if(!g.hidden)g.textContent=(done()>0?"The "+mi(P.left)+" left: ":S.g+" miles: ")+"about "+fmt(P.left/P.n)+" on a running day"+(D>=8?", "+Math.round(P.left*7/D)+" a week":"")+".";
   cal();editor();var p=next();$("p2a").textContent=long(p.s);$("p2b").textContent=long(p.r)}
 function copy(t,ok){var f=function(){window.prompt("Copy this link:",t)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say($("lmsg"),ok,true)},f);else f()}
 $("start").onchange=function(){var v=this.value,dl=isDay(v)?Math.abs(utc(v)-NOW)/DAY:999;
