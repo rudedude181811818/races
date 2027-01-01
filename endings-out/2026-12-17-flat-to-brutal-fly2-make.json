@@ -1,0 +1,47 @@
+{
+"card_from": 940,
+"full_from": 946,
+"ramp": [
+-0.0,
+-0.0,
+-0.0,
+0.14,
+0.28,
+0.42,
+0.57,
+0.71,
+0.85,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"heard": [
+[
+21.7,
+24.8,
+" Wasatch in Utah, 24,000."
+],
+[
+24.8,
+27.5,
+" And cruel jewel in the Georgia mountains,"
+],
+[
+27.7,
+29.5,
+" 33,000 feet."
+],
+[
+29.5,
+31.5,
+" Everest is 29."
+],
+[
+31.5,
+33.1,
+" Which one would you run first?"
+]
+],
+"qc": "ok  endings-out/2026-12-17-flat-to-brutal-fly2-app.mp4 {\"lufs\": -15.1, \"peak_db\": -1.4, \"end_db\": -180, \"last_word_s\": null}\n"
+}

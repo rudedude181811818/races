@@ -1,0 +1,47 @@
+{
+"card_from": 917,
+"full_from": 923,
+"ramp": [
+-0.02,
+-0.02,
+-0.02,
+0.13,
+0.28,
+0.43,
+0.56,
+0.7,
+0.85,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"heard": [
+[
+5.3,
+9.9,
+" Run Rabbit Run is full. Eight days later, also in Colorado,"
+],
+[
+9.9,
+16.8,
+" the Song Gray de Cristo 100 is still open. The Miwok 100k is full. One week later,"
+],
+[
+16.8,
+22.3,
+" down in San Jose, Quicksilver is still open. Mountain Lakes in Oregon is full."
+],
+[
+22.9,
+28.3,
+" The same day, up in Washington, there's plane. But first you need to finish a Trail 100,"
+],
+[
+28.3,
+36.5,
+" or plane's own 100k. They're not the same race, but they have room. So, which one got away from you?"
+]
+],
+"qc": "ok  endings-out/2027-01-09-full-race-swaps-b-fly5-num-app.mp4 {\"lufs\": -15.1, \"peak_db\": -1.5, \"end_db\": -180, \"last_word_s\": null}\n"
+}
