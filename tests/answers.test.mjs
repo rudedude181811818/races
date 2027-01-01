@@ -28,6 +28,8 @@ test("must-do dates: passed ones go, ones without a source never show, soonest f
   assert.deepEqual(mustDo(r, "2026-12-23").map((x) => x.text), ["Form.", "No refunds."]);
   assert.deepEqual(mustDo(r, "2027-06-21").map((x) => x.text), ["Form.", "No refunds."]);
   assert.deepEqual(mustDo(r, "2027-06-22").map((x) => x.text), ["No refunds."]);
+  const step = race({ must_do: [{ by: "2027-01-17", text: "75%.", source_url: "https://a.example/" }, { after: "2027-01-17", by: "2027-03-03", text: "50%.", source_url: "https://a.example/" }] });
+  assert.deepEqual(["2027-01-17", "2027-01-18", "2027-03-04"].map((d) => mustDo(step, d).map((x) => x.text)), [["75%."], ["50%."], []], "the next refund step takes over when the first has passed");
   assert.deepEqual(mustDo(race({ must_do: "text" })), []);
 });
 test("the built guide: answers stand before the sign-up box, every jump link lands, nothing is said twice", async () => {

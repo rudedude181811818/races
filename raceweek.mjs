@@ -93,17 +93,8 @@ export const RACE_WEEK_CSS = `
 `;
 
 // Sentences on the same guides that say something else than the lines above. Used only while the database still has exactly the old words; then the log says the line can go.
-const SOB_OLD = "Runners who miss the early 100K cutoffs at Bonsall, Zuma Edison, Kanan Road or Corral Canyon are moved to the 50 Miler instead of being pulled.";
-const SOB_NEW = "At Bonsall #1, Zuma Edison #2 and Kanan Road #2 there are two times. After the first you are moved to the 50 Miler. After the second you are pulled from the race: 12:00 PM, 3:45 PM and 4:30 PM.";
-export const TEXTS = [
-  { slug: "sean-obrien-100k", was: SOB_OLD, now: SOB_NEW },
-  { slug: "sean-obrien-100k", was: "Runners who miss some early 100K cutoffs are moved to the 50 Miler instead of being pulled.", now: "Before some of those times there is an earlier one, when you are moved to the 50 Miler: 11:15 AM at Bonsall #1, 3:00 PM at Zuma Edison #2, 3:45 PM at Kanan Road #2 and 5:15 PM at Corral Canyon #2." },
-  { slug: "sean-obrien-100k", was: "Moved to the 50 Miler, not pulled", now: "Moved to the 50 Miler, then pulled" },
-  { slug: "black-canyon-100k", was: "Registration closes Saturday, February 6, 2027 at 11:59 PM MT.", now: "UltraSignup closes registration on Monday, February 1, 2027 at 11:59 PM; the race page says Saturday, February 6. Go by the earlier date." },
-  { slug: "black-canyon-100k", was: "Registration closes February 6.", now: "UltraSignup closes registration February 1; the race page says February 6." },
-  { slug: "black-canyon-100k", was: "registration closes Feb 6, 2027.", now: "UltraSignup closes registration Feb 1, 2027 (the race page says Feb 6)." },
-  { slug: "black-canyon-100k", was: "and registration closing Saturday, February 6 at 11:59 PM MT.", now: "and registration closing Saturday, February 6 at 11:59 PM MT. UltraSignup shows Monday, February 1 instead, so go by the earlier date." },
-];
+// Empty since January 1, 2027: the database has the newer words for Sean O'Brien and Black Canyon.
+export const TEXTS = [];
 /** The race with those sentences put right in facts and content; the export itself is left alone. */
 export function agreeTexts(r, say = () => {}, texts = TEXTS) {
   let out = r;
