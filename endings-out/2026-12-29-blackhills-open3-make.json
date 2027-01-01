@@ -1,0 +1,56 @@
+{
+"card_from": 832,
+"full_from": 838,
+"ramp": [
+-0.0,
+-0.0,
+-0.0,
+0.14,
+0.28,
+0.42,
+0.57,
+0.71,
+0.85,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.999,
+"sound": {
+"cut": 27.71,
+"same_music": 0.134,
+"shift": 1432,
+"gain": 0.06,
+"peak": 0.802,
+"line_ends": 30.35,
+"D": 33.26
+},
+"heard": [
+[
+4.3,
+11.3,
+" The Black Hills Hundred starts in sturges, rocky single track out and back on the Centennial Trail,"
+],
+[
+11.3,
+19.0,
+" more than 16,000 feet of climbing, and the race itself says the course is closer to 108 miles."
+],
+[
+19.0,
+24.4,
+" Lean Horse starts in Custer five weeks later. It runs on an old railroad bed,"
+],
+[
+24.4,
+27.7,
+" crushed limestone, and long, gentle climbs."
+],
+[
+27.7,
+30.5,
+" So which one would you run, rocky or smooth?"
+]
+],
+"qc": "ok  endings-out/2026-12-29-blackhills-open3-app.mp4 {\"lufs\": -16.0, \"peak_db\": -1.9, \"end_db\": -71, \"last_word_s\": null}\n"
+}
