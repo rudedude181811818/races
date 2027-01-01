@@ -29,10 +29,11 @@ export function limitText(r) {
   return { main: rest ? `${Math.floor(min / 60)} h ${rest} min` : `${min / 60} hours` };
 }
 
-/** Dates and rules that end a runner's race or cost the entry fee: facts.must_do = [{ by: "2027-06-21" | null, text, source_url }]. A date that has passed drops out by itself. */
+/** Dates and rules that end a runner's race or cost the entry fee: facts.must_do = [{ by: "2027-06-21" | null, text, source_url }]. A date that has passed drops out by itself.
+ *  after: "2027-01-17" = shown only once that day has passed: the next step of a refund rule ("50% until March 3"), which the line before it still tells until then. */
 export function mustDo(r, day = DAY) {
   const list = Array.isArray(r.facts?.must_do) ? r.facts.must_do : [];
-  return list.filter((x) => x && typeof x.text === "string" && x.text.trim() && /^https:\/\//.test(x.source_url || "") && (x.by == null || (isDay(x.by) && x.by >= day)))
+  return list.filter((x) => x && typeof x.text === "string" && x.text.trim() && /^https:\/\//.test(x.source_url || "") && (x.by == null || (isDay(x.by) && x.by >= day)) && (x.after == null || (isDay(x.after) && x.after < day)))
     .sort((a, b) => String(a.by || "9999").localeCompare(String(b.by || "9999")));
 }
 export function mustDoBlock(r, { esc }) {

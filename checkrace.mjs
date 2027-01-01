@@ -19,7 +19,7 @@ export const READ = {
   "chuckanut-50k": 5, "co-canal-100": 3, "collegiate-peaks-50": 3, "georgia-death-race": 4, "gorge-waterfalls-100k": 3, "hardrock-100": 2,
   "hellbender-100": 3, "hurt-100": 4, "ice-age-trail-50": 2, "javelina-jundred": 1, "lake-martin-50": 2, "lake-sonoma-50": 4, "leadville-100": 1,
   "manitous-revenge": 2, "massanutten-mountain-trails-100-mile-run-mmt-100": 3, "miwok-100k-trail-race": 4, "moab-240": 5, "pikes-peak-ascent": 4,
-  "pikes-peak-marathon": 4, "quad-rock-50": 2, "rocky-raccoon-100": 5, "run-rabbit-run-100": 3, "salt-flats-100": 3, "san-diego-100": 5,
+  "pikes-peak-marathon": 4, "quad-rock-50": 2, "rocky-raccoon-100": 3, "run-rabbit-run-100": 3, "salt-flats-100": 3, "san-diego-100": 5,
   "sean-obrien-100k": 2, "siskiyou-out-back-100k": 1, "superior-100": 4, "tunnel-hill-100": 4, "umstead-100": 3, "wasatch-100": 4,
   "way-too-cool-50k": 3, "white-river-50-mile-endurance-run": 3, "worlds-end-100k": 3, "zion-100": 4, "zumbro-100": 4,
   // Second reading by nd-0040-f
@@ -37,6 +37,16 @@ export const READ = {
   "outlaw-100": 4, "lovit-100": 3, "old-pueblo-50": 3, "pistol-ultra-100": 4, "potawatomi-trail-100": 3, "hyner-trail-challenge-50k": 4,
   "cocodona-250": 5, "crazy-mountain-100": 5, "lean-horse-100": 3, "burning-river-100": 4, "never-summer-100k": 5, "loopy-looper-100-mile": 4,
   "ute-100": 3, "waldo-100k": 4, "bigfoot-200": 5, "eastern-states-100": 5, "twisted-branch-100k": 3,
+  // Second reading by nd-0400-d, December 23, 2026 (live January 1, 2027)
+  "angeles-crest-100-mile-endurance-run-ac100": 5, "arkansas-traveller-100": 3, "bear-100": 5, "brazos-bend-100": 4, "bryce-canyon-100": 4,
+  "cactus-rose-100-mile": 5, "canal-corridor-100": 4, "chicago-lakefront-50": 2, "cuyamaca-100k": 3, "des-moines-marathon": 2,
+  "door-county-fall-50": 4, "grindstone-100": 5, "guthrie-wineglass-marathon": 4, "hennepin-hundred": 5, "imtuf-100": 2,
+  "indiana-trail-100": 2, "jfk-50": 2, "kodiak-100": 3, "lake-liberty-trail-runs": 3,
+  // Second reading by nd-0400-e, December 23, 2026 (live January 1, 2027)
+  "mammoth-trailfest-50k": 3, "marquette-marathon": 3, "midstate-massive-ultra-trail-100-mile": 3, "mines-of-spain-100": 5, "mogollon-monster-100": 4,
+  "mount-desert-island-marathon": 6, "mountain-lakes-100": 6, "oil-creek-100-trail-runs": 4, "pine-creek-challenge": 5, "pinhoti-100": 6,
+  "plain-100-endurance-runs": 3, "quad-cities-marathon": 3, "rio-del-lago-100": 1, "sangre-de-cristo-100-mile": 5, "the-rut-mountain-runs": 4,
+  "tussey-mountainback-50-mile-relay-and-ultramarathon": 4, "twin-cities-marathon": 4, "vermont-50-ultra-run": 5, "yeti-100": 2,
 };
 export const isRead = (r) => (Object.hasOwn(READ, r.slug) && (Array.isArray(r.facts?.must_do) ? r.facts.must_do.length : 0) >= READ[r.slug])
   // Guides from the newer writer carry an answer, or "looked and not found", with a source for each of these.
