@@ -15,7 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         films:
+          - 2027-01-11-running-app-stops-here-short24
+          - 2026-12-29-blackhills-open3
           - 2027-01-02-1000-miles-sounds-crazy
+          - 2027-01-11-four-races-48-miles-site
+          - 2027-01-05-half-marathon-time-picks-first-ultra
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

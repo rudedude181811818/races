@@ -89,9 +89,11 @@ def resay(p, n, start, voice, bed):
     sf.write(n + "-v.wav", v, 24000)
     # Shortened films start the music somewhere else: find the place in the track by its own sound.
     from scipy.signal import fftconvolve
-    lo, hi = len(old) - int(1.6 * sr), len(old) - int(.7 * sr); x = old[lo:hi, 0]; B = pcm(bed)[:, 0]; B2 = np.concatenate([B, B[:len(x)]])
-    r = fftconvolve(B2, x[::-1], "valid")[:len(B)]; e2 = np.convolve(B2 ** 2, np.ones(1), "same").cumsum(); e2 = (np.r_[e2[len(x) - 1:len(x) - 1 + len(B)]] - np.r_[0, e2[:len(B) - 1]]).clip(1e-6)
-    r = r / np.sqrt(e2 * float((x * x).sum())); k = int(r.argmax()); off = ((k - lo) % len(B)) / sr; found = float(r[k])
+    B = pcm(bed)[:, 0]; W = int(.45 * sr); B2 = np.concatenate([B, B[:W]]); e2 = np.r_[0, np.cumsum(B2.astype(np.float64) ** 2)]; e2 = (e2[W:W + len(B)] - e2[:len(B)]).clip(1e-6)
+    at = sorted(range(int(.2 * sr), len(old) - W - int(.2 * sr), sr // 20), key=lambda i: float((old[i:i + W, 0] ** 2).sum()) + (1e9 if (old[i:i + W, 0] ** 2).mean() < 1e-6 else 0)); found, off = 0, 0
+    for lo in at[:14]:
+        x = old[lo:lo + W, 0]; r = fftconvolve(B2, x[::-1], "valid")[:len(B)] / np.sqrt(e2 * float((x * x).sum())); k = int(r.argmax())
+        if r[k] > found: found, off = float(r[k]), ((k - lo) % len(B)) / sr
     if off > len(B) / sr - .06: off = 0
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", n + "-v.wav", "-stream_loop", "-1", "-i", str(bed), "-filter_complex",
         f"[0]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:makeup=3,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[1]atrim={off if found > .5 else 0}:{(off if found > .5 else 0) + D},asetpts=PTS-STARTPTS,volume=-15dB,afade=t=out:st={D-1.3}:d=1.3[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=350[m];[v][m]amix=inputs=2:duration=first:normalize=0",
@@ -103,6 +105,7 @@ def resay(p, n, start, voice, bed):
         y = t[lo + s:hi + s, 0]; q = float((x * y).sum()) / (float((x * x).sum() * (y * y).sum()) ** .5 + 1e-9)
         if q > best[0]: best = (q, s, float((x * y).sum() / (y * y).sum()))
     q, s, g = best
+    if q < .6: s, g = 0, .8  # the old last line ran to the end: usual level of these films
     t = np.roll(t, -s, 0) * g
     f = int(.05 * sr); w = np.linspace(0, 1, f)[:, None]; out = old.copy(); out[c:] = t[c:]; out[c - f:c] = old[c - f:c] * (1 - w) + t[c - f:c] * w
     sf.write(n + "-new.wav", out, sr, subtype="FLOAT")
