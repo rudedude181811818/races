@@ -1,0 +1,47 @@
+{
+"card_from": 634,
+"full_from": 640,
+"ramp": [
+-0.05,
+-0.05,
+-0.05,
+0.13,
+0.28,
+0.42,
+0.56,
+0.71,
+0.85,
+0.99,
+0.99,
+1.0
+],
+"steady": 0.994,
+"heard": [
+[
+17.0,
+19.8,
+" And the race handbook warns you about the wild pigs."
+],
+[
+19.8,
+21.1,
+" They have tusks."
+],
+[
+21.1,
+23.7,
+" This year's race starts January 16th."
+],
+[
+23.7,
+25.5,
+" You get 36 hours."
+],
+[
+25.5,
+27.1,
+" Could you do it?"
+]
+],
+"qc": "ok  endings-out/2027-01-15-hurt-100-17-of-88-short27-app.mp4 {\"lufs\": -15.3, \"peak_db\": -1.4, \"end_db\": -51, \"last_word_s\": null}\n"
+}

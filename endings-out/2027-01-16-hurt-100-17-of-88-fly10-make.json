@@ -1,0 +1,47 @@
+{
+"card_from": 802,
+"full_from": 808,
+"ramp": [
+-0.06,
+-0.06,
+-0.06,
+0.13,
+0.28,
+0.43,
+0.57,
+0.71,
+0.86,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"heard": [
+[
+8.4,
+14.9,
+" Five laps and 24,500 feet of climbing. Almost all of it is narrow trail,"
+],
+[
+14.9,
+19.7,
+" roots, mud, and 22 stream crossings. And the race handbook warns you about the"
+],
+[
+19.7,
+25.4,
+" wild pigs. They have tusks. In 25 races, only 43% of"
+],
+[
+25.4,
+29.4,
+" the starters made it. This year's race starts January 16th."
+],
+[
+29.4,
+33.7,
+" You get 36 hours. Could you do it?"
+]
+],
+"qc": "ok  endings-out/2027-01-16-hurt-100-17-of-88-fly10-app.mp4 {\"lufs\": -15.2, \"peak_db\": -1.3, \"end_db\": -180, \"last_word_s\": null}\n"
+}
