@@ -9,3 +9,8 @@ Three pins run one line at their own paces. The answer comes at the end, so ther
 4. `node render.cjs still`, `python3 sheet.py`, LOOK at the three sheets. Then `node render.cjs video <name>` (about 1 minute) and `python3 ../bot/qc.py <name>.mp4`.
 
 Needs numpy, scipy, opencv-python-headless, pillow, playwright, ffmpeg. Say in the caption that the runners are invented, the paces include stops, and the course is drawn.
+
+## One runner instead of three
+
+`post-age.json` (24 s, `"solo": true`): the race started when the post went up, so the age of the post is the viewer's mile (idea 190, Instagram Jan 28, 2027). `cp post-age.json film.json`, then the same steps. One runner called YOU, `posts` are the mile marks, every line in `words` has `a` and `b`. `film.json` in the repo stays the three-runner film.
+The film is only true where it was posted once: no copy to another network, no replay.

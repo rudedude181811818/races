@@ -1,0 +1,236 @@
+{
+ "cutoff_h": 30,
+ "miles": 100,
+ "start_hour": 7.2,
+ "runners": {
+  "YOU": [
+   [
+    100,
+    18
+   ]
+  ]
+ },
+ "clock": [
+  [
+   0,
+   0
+  ],
+  [
+   2.9,
+   0
+  ],
+  [
+   3.9,
+   60
+  ],
+  [
+   5.3,
+   60
+  ],
+  [
+   6.7,
+   360
+  ],
+  [
+   8.3,
+   360
+  ],
+  [
+   9.7,
+   720
+  ],
+  [
+   11.3,
+   720
+  ],
+  [
+   12.9,
+   1440
+  ],
+  [
+   14.5,
+   1440
+  ],
+  [
+   15.7,
+   1800
+  ],
+  [
+   24,
+   1800
+  ]
+ ],
+ "length": 24,
+ "path": [
+  [
+   350,
+   1600
+  ],
+  [
+   335,
+   1480
+  ],
+  [
+   300,
+   1400
+  ],
+  [
+   420,
+   1340
+  ],
+  [
+   560,
+   1300
+  ],
+  [
+   720,
+   1290
+  ],
+  [
+   850,
+   1250
+  ],
+  [
+   890,
+   1190
+  ],
+  [
+   800,
+   1130
+  ],
+  [
+   650,
+   1170
+  ],
+  [
+   520,
+   1150
+  ],
+  [
+   380,
+   1160
+  ],
+  [
+   270,
+   1100
+  ],
+  [
+   300,
+   1030
+  ],
+  [
+   420,
+   1020
+  ],
+  [
+   500,
+   1010
+  ],
+  [
+   620,
+   950
+  ],
+  [
+   760,
+   965
+  ],
+  [
+   870,
+   950
+  ],
+  [
+   850,
+   880
+  ],
+  [
+   720,
+   880
+  ],
+  [
+   640,
+   830
+  ],
+  [
+   690,
+   790
+  ],
+  [
+   600,
+   780
+  ],
+  [
+   540,
+   738
+  ]
+ ],
+ "endcard": 18.9,
+ "close": [
+  13.9,
+  17.6
+ ],
+ "words": [
+  {
+   "t": 0,
+   "a": "YOUR RACE STARTED",
+   "b": "WHEN WE POSTED THIS.",
+   "s": "100 miles, 30 hours, even pace. Where are you?"
+  },
+  {
+   "t": 3.0,
+   "a": "POSTED 1 HOUR AGO?",
+   "b": "YOU'RE AT MILE 3.",
+   "s": "Feels easy. It always does here."
+  },
+  {
+   "t": 5.7,
+   "a": "6 HOURS AGO?",
+   "b": "YOU'RE AT MILE 20.",
+   "s": "Lunch, on your feet."
+  },
+  {
+   "t": 8.7,
+   "a": "12 HOURS AGO?",
+   "b": "YOU'RE AT MILE 40.",
+   "s": "The sun goes down. Lights on."
+  },
+  {
+   "t": 11.9,
+   "a": "A DAY AGO?",
+   "b": "YOU'RE AT MILE 80.",
+   "s": "You ran all night. 20 miles to go."
+  },
+  {
+   "t": 15.1,
+   "a": "30 HOURS AGO?",
+   "b": "YOU'RE AT THE FINISH.",
+   "s": "Posted longer ago? Shoes off, feet up."
+  },
+  {
+   "t": 18.9,
+   "a": "HOW OLD IS THIS POST?",
+   "b": "THAT'S YOUR MILE.",
+   "s": "Open the caption. It says how long ago."
+  }
+ ],
+ "solo": true,
+ "posts": [
+  20,
+  40,
+  60,
+  80
+ ],
+ "stills": [
+  0,
+  1.5,
+  3.4,
+  4.8,
+  6.2,
+  7.8,
+  10.6,
+  12.2,
+  14,
+  16.2,
+  18,
+  21.5
+ ]
+}
