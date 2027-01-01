@@ -1,0 +1,42 @@
+{
+"card_from": 562,
+"full_from": 568,
+"ramp": [
+-0.05,
+-0.05,
+-0.05,
+0.13,
+0.25,
+0.4,
+0.56,
+0.69,
+0.87,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.996,
+"heard": [
+[
+0.0,
+5.8,
+" 55 people finished this race, and under the new rule, every one of them would be too slow."
+],
+[
+5.8,
+12.4,
+" It's 268 miles in January, and you used to get one full week. Not anymore."
+],
+[
+12.4,
+18.7,
+" Now it's 156 hours. That's 1.7 miles an hour, and that includes sleep."
+],
+[
+18.7,
+24.2,
+" It starts on January 10th, so is that fair or too harsh?"
+]
+],
+"qc": "ok  endings-out/2027-01-12-spine-55-too-slow-short24-app.mp4 {\"lufs\": -15.2, \"peak_db\": -1.4, \"end_db\": -180, \"last_word_s\": null}\n"
+}

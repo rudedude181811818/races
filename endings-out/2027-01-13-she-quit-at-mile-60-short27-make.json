@@ -1,0 +1,47 @@
+{
+"card_from": 629,
+"full_from": 635,
+"ramp": [
+-0.07,
+-0.07,
+-0.07,
+0.13,
+0.27,
+0.41,
+0.57,
+0.71,
+0.86,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"heard": [
+[
+9.0,
+14.3,
+" The very next day, she signed up for another one, and that one she finished in tears."
+],
+[
+14.3,
+18.9,
+" Five years after she quit, she ran the MOAB 240 and beat everybody."
+],
+[
+18.9,
+21.1,
+" The men too by 10 hours."
+],
+[
+21.1,
+22.8,
+" That's Courtney Doe-Walter."
+],
+[
+22.8,
+24.8,
+" So, what did you quit a little too early?"
+]
+],
+"qc": "ok  endings-out/2027-01-13-she-quit-at-mile-60-short27-app.mp4 {\"lufs\": -15.3, \"peak_db\": -1.5, \"end_db\": -180, \"last_word_s\": null}\n"
+}
