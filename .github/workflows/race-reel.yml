@@ -14,11 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        films:
-          - 2027-01-11-running-app-stops-here-short24
-          - 2026-12-29-blackhills-open3
-          - 2027-01-11-four-races-48-miles-site
-          - 2027-01-05-half-marathon-time-picks-first-ultra
+        films: [look]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +27,7 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
           sudo curl -sSfL --create-dirs -o /usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf
           pip install -q -r reels/bot/requirements.txt
-          python reels/bot/endings.py make $FILMS
+          cd reels/bot && python -c "import endings as e; e.FILMS=['2027-01-12-hardrock-one-second-3d2','2027-01-02-hardrock-over-50-open2','box-walk-v1']; e.look()" && cp -r endings-out ../../
       - run: |
           git config user.name "race-guides-bot"; git config user.email "race-guides-bot@users.noreply.github.com"
           git add endings-out && git commit -q -m "Endings result"
