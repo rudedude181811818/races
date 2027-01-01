@@ -205,7 +205,7 @@ export const STEPS = [
   { from: "2027-01-11", races: {
     "sean-obrien-100k": [
       ["content.intro", "Every distance is sold out on UltraSignup, with a free waitlist, and registration closes January 10, 2027.", "Every distance sold out on UltraSignup, and registration closed on January 10, 2027."],
-      ["facts.entry", "Every distance is sold out with a free waitlist, and registration closes January 10, 2027.", "Every distance sold out, and registration closed on January 10, 2027."],
+      ["facts.entry", "Every distance is sold out with a free waitlist, and registration closes January 10, 2027 at 6:00 PM.", "Every distance sold out, and registration closed on January 10, 2027."],
       ["facts.date_note", "Registration is sold out with a free waitlist and is listed as closing January 10, 2027.", "Every distance sold out, and registration closed on January 10, 2027."],
       ["facts.registration.note", "Every distance is sold out with a free waitlist; registration closes Jan 10, 2027.", "Every distance sold out; registration closed on January 10, 2027."],
     ],
@@ -624,10 +624,10 @@ export const STEPS = [
   } },
   { from: "2027-02-07", races: {
     "black-canyon-100k": [
-      ["content.faq", "and registration closing Saturday, February 6 at 11:59 PM MT.", "and registration that closed on Saturday, February 6 at 11:59 PM MT."],
-      ["content.intro", "Registration closes February 6.", "Registration closed on February 6."],
+      ["content.faq", "and registration closing Saturday, February 6 at 11:59 PM MT. UltraSignup shows Monday, February 1 instead, so go by the earlier date.", "and registration that closed on Saturday, February 6 at 11:59 PM MT (UltraSignup named Monday, February 1)."],
+      ["content.intro", "UltraSignup closes registration February 1; the race page says February 6.", "Registration is closed."],
       ["content.pin_description", "The 100K is sold out, with a free waitlist open on UltraSignup.", "The 2027 100K sold out."],
-      ["facts.entry", "Registration closes Saturday, February 6, 2027 at 11:59 PM MT.", "Registration closed on Saturday, February 6, 2027 at 11:59 PM MT."],
+      ["facts.entry", "UltraSignup closes registration on Monday, February 1, 2027 at 11:59 PM; the race page says Saturday, February 6. Go by the earlier date.", "Registration is closed: UltraSignup named Monday, February 1, 2027 as the last day, the race page Saturday, February 6."],
     ],
   } },
   { from: "2027-02-10", races: {
@@ -710,7 +710,7 @@ export const STEPS = [
       ["content.pin_description", "Registration on UltraSignup closes March 3 to be safe.", "Registration closed on March 4."],
       ["facts.entry", "UltraSignup shows a March 3 close in its header and March 4, 2027 at 11:59 PM in the race text, so sign up by March 3 to be safe.", "UltraSignup named March 4, 2027 at 11:59 PM as the last moment to enter."],
       ["facts.entry", "Open registration on UltraSignup (no lottery listed), no race-day registration.", "Registration was on UltraSignup, with no race-day registration."],
-      ["facts.date_note", "Registration closes March 4, 2027 at 11:59 PM per UltraSignup.", "Registration closed on March 4, 2027 at 11:59 PM per UltraSignup."],
+      ["facts.date_note", "UltraSignup gives March 3 and March 4, 2027 as the closing day, so sign up by March 3.", "Registration closed on March 4, 2027 at 11:59 PM per UltraSignup."],
     ],
   } },
   { from: "2027-03-09", races: {
