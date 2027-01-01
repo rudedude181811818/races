@@ -1,0 +1,58 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:BC;src:url(../boxes/bc.woff2)}@font-face{font-family:SS;src:url(../boxes/ss.woff2)}body{margin:0;background:#14180d}</style><canvas id=c width=1080 height=1920></canvas><script src=data.js></script><script>
+// draws one moment: render(seconds). Numbers come from film.json, nothing here is typed by hand except the words.
+const X=c.getContext('2d'),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),out=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)};
+const O='#ff8a57',G='#b9dd6a',S='#f0ecdd',INK='#14180d',COL={A:'#ff7a45',B:'#b9dd6a',C:'#6fd0ff'};
+const CUT=F.cutoff_h*60,NAMES=Object.keys(F.runners);
+let bg=[],icon,P=[],LEN=0;
+// miles after m minutes, and minutes to reach a mile
+function miles(r,m){let a=0;for(const[to,p]of F.runners[r]){const need=(to-a)*p;if(m<=need)return a+m/p;m-=need;a=to}return F.miles}
+function mins(r,mi=F.miles){let a=0,t=0;for(const[to,p]of F.runners[r]){const e=Math.min(to,mi);t+=(e-a)*p;a=e;if(a>=mi)break}return t}
+const hm=m=>Math.floor(m/60)+':'+String(Math.floor(m%60+1e-6)).padStart(2,'0');
+function clock(t){const k=F.clockf,i=Math.min(k.length-1.001,t*30),j=Math.floor(i);return k[j]+(k[j+1]-k[j])*(i-j)}
+async function init(){const im=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
+ for(let i=0;i<=60;i++)bg.push(await im('bg/'+String(i).padStart(2,'0')+'.jpg'));icon=await im("../kit3d/app/icon.png");
+ const q=F.path;for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],d=q[i+1],e=q[Math.min(q.length-1,i+2)];for(let k=0;k<24;k++){const u=k/24,f=n=>.5*(2*b[n]+(d[n]-a[n])*u+(2*a[n]-5*b[n]+4*d[n]-e[n])*u*u+(3*b[n]-a[n]-3*d[n]+e[n])*u*u*u);P.push([f(0),f(1),0])}}P.push([...q.at(-1),0]);
+ for(let i=1;i<P.length;i++)P[i][2]=LEN+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+ await document.fonts.load('20px BC');await document.fonts.load('20px SS')}
+function at(mi){const d=cl(mi/F.miles)*LEN;let i=1;while(i<P.length-1&&P[i][2]<d)i++;const a=P[i-1],b=P[i],u=cl((d-a[2])/(b[2]-a[2]||1));return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]}
+function line(from,to,col,w){X.beginPath();let[a,b]=at(from);X.moveTo(a,b);const d0=from/F.miles*LEN,d1=to/F.miles*LEN;for(const p of P)if(p[2]>d0&&p[2]<d1)X.lineTo(p[0],p[1]);[a,b]=at(to);X.lineTo(a,b);X.strokeStyle=col;X.lineWidth=w;X.lineJoin=X.lineCap='round';X.stroke()}
+function txt(s,x,y,max,col,f='BC',w=850,al='left'){let z=max;X.font=z+'px '+f;while(X.measureText(s).width>w&&z>30){z-=2;X.font=z+'px '+f}X.textAlign=al;X.textBaseline='alphabetic';X.shadowColor='rgba(8,11,20,.55)';X.shadowBlur=14;X.fillStyle=col;X.fillText(s,x,y);X.shadowBlur=0}
+function render(t){const m=clock(t),END=t>=F.endcard;
+ const pos={};NAMES.forEach(r=>pos[r]=miles(r,m));
+ // camera: a slow push, close to the top when the lead changes
+ const near=io((t-F.close[0])/2.6)*(1-.55*io((t-F.close[1])/1.6)),z=1+.03*Math.sin(t*.35)**2+.62*near,px=585,py=745;
+ X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.save();X.translate(px,py);X.scale(z,z);X.translate(-px,-py);
+ const h=m/30,i=Math.min(59,Math.floor(h));X.drawImage(bg[i],0,0,1080,1920);X.globalAlpha=h-i;X.drawImage(bg[i+1],0,0,1080,1920);X.globalAlpha=1;
+ // the course, and the part the leader has run
+ const lead=Math.max(...Object.values(pos)),k=1/Math.sqrt(z);
+ line(0,F.miles,'rgba(10,14,24,.45)',13*k);line(0,F.miles,'rgba(255,246,220,.75)',5*k);
+ if(lead>.2){X.shadowColor='#ffb35c';X.shadowBlur=26;line(0,lead,'#ffd58a',8*k);X.shadowBlur=0;line(0,lead,'#fff3d2',3.5*k)}
+ X.restore();
+ const scr=p=>[(p[0]-px)*z+px,(p[1]-py)*z+py];
+ // mile posts and the finish
+ for(const q of[25,50,75]){const[a,b]=scr(at(q));X.fillStyle=INK;X.beginPath();X.arc(a,b,9,0,7);X.fill();X.fillStyle='#fff';X.beginPath();X.arc(a,b,5,0,7);X.fill();txt('MILE '+q,a,b+50,36,'#fff','BC',300,'center')}
+ if(t>=F.words[1].t){const[a,b]=scr(at(F.miles)),shut=m>=CUT-.5;X.fillStyle=INK;X.fillRect(a-3,b-78,7,80);for(let r=0;r<4;r++)for(let q=0;q<6;q++){X.fillStyle=shut?'#e5483d':(r+q)%2?'#fff':INK;X.fillRect(a+4+q*13,b-78+r*12+3*Math.sin(t*5+q*.8),13,12)}}
+ // glow over the top for the words, and a dark foot
+ let g=X.createLinearGradient(0,0,0,760);g.addColorStop(0,'rgba(10,14,28,.72)');g.addColorStop(.72,'rgba(10,14,28,.5)');g.addColorStop(1,'rgba(10,14,28,0)');X.fillStyle=g;X.fillRect(0,0,1080,760);
+ g=X.createLinearGradient(0,1560,0,1920);g.addColorStop(0,'rgba(10,14,20,0)');g.addColorStop(.75,'rgba(10,14,20,.85)');X.fillStyle=g;X.fillRect(0,1560,1080,360);
+ // runners: pins that lean apart, so nobody hides another
+ // pins: whoever is ahead leans forward, whoever is behind leans back; the middle one stands a little taller
+ const mean=NAMES.reduce((a,r)=>a+pos[r],0)/NAMES.length,far=cl((lead-Math.min(...Object.values(pos)))/4);
+ const order=[...NAMES].sort((a,b)=>pos[a]-pos[b]);
+ for(const r of order){const[a,b]=scr(at(pos[r])),done=pos[r]>=F.miles,late=!done&&m>=CUT-.5,bob=(t<2.6?Math.sin(t*7+r.charCodeAt(0)*2)*7:Math.sin(t*13+r.charCodeAt(0))*2.5*(done||late?0:1));
+  const big=1+.25*near+(t<2.6?.35:0),k0=NAMES.indexOf(r)-1,dir=Math.tanh((at(pos[r]+3)[0]-at(pos[r]-3)[0])/60),fd=cl((m-mins(r))/20),L=(92+(k0?0:62*far*(1-fd)))*big*(1-.2*fd),R=36*big,w=(k0*.62*(1-far)+far*.7*Math.tanh((pos[r]-mean)/4)*dir)*(1-fd)+fd*k0*1.15,x=a+Math.sin(w)*L,y=b-Math.cos(w)*L+bob;
+  X.strokeStyle=INK;X.lineWidth=11;X.beginPath();X.moveTo(a,b);X.lineTo(x,y);X.stroke();X.strokeStyle=late?'#9aa0a8':COL[r];X.lineWidth=6;X.stroke();
+  X.fillStyle=INK;X.beginPath();X.arc(x,y,R+5,0,7);X.fill();X.fillStyle=late?'#9aa0a8':COL[r];X.beginPath();X.arc(x,y,R,0,7);X.fill();
+  X.fillStyle=INK;X.font=56*big+'px BC';X.textAlign='center';X.textBaseline='middle';X.fillText(r,x,y+3)}
+ // words
+ const s=[...F.words].reverse().find(q=>t>=q.t),e=s.t?out((t-s.t)/.28):1,x0=96;
+ const gap=pos.A-pos.B,fill=q=>q.replace('{gap} MILES',(n=>n+(n>1?' MILES':' MILE'))(Math.max(1,Math.round(gap)))).replace('{B}',hm(mins('B'))).replace('{A}',hm(mins('A'))).replace('{short}',(F.miles-miles('C',CUT)).toFixed(1));
+ txt('100 MILE SUPPLY',x0,250,46,G);
+ if(t<F.words[1].t||END){txt(fill(s.a),x0,375,132,'#fff');txt(fill(s.b),x0,500,118,O)}
+ else{X.font='132px BC';txt('HOUR',x0,385,72,S);const cx=x0+150;txt(hm(m),cx,385,150,m>=CUT-60?'#ff6b57':'#fff');
+  X.globalAlpha=.1+.9*e;txt(fill(s.b),x0-(1-e)*30,520,122,s.c?COL[s.c]:O);X.globalAlpha=1}
+ if(s.s)txt(fill(s.s),x0,578,44,S,'SS');
+ if(s.rows)F.rows.forEach((q,n)=>{const y=632+n*0;const xx=x0+n*290;X.fillStyle=COL[q[0]];X.beginPath();X.arc(xx+26,y+20,27,0,7);X.fill();X.fillStyle=INK;X.font='42px BC';X.textAlign='center';X.textBaseline='middle';X.fillText(q[0],xx+26,y+22);txt(q[1],xx+64,y+16,44,'#fff','BC',215);txt(q[2],xx+64,y+54,34,S,'SS',215)});
+ if(END){const v=out((t-F.endcard-.5)/.4);X.globalAlpha=v;const y=1330+(1-v)*40;X.fillStyle='rgba(16,20,30,.9)';X.beginPath();X.roundRect(96,y,800,190,30);X.fill();X.save();X.beginPath();X.roundRect(120,y+25,140,140,30);X.clip();X.drawImage(icon,120,y+25,140,140);X.restore();txt('100 MILE COACH',290,y+92,78,'#fff','BC',580);txt('Free to start on the App Store',290,y+146,40,S,'SS',580);X.globalAlpha=1}
+}
+</script>
