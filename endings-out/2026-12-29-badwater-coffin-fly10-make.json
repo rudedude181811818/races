@@ -1,0 +1,47 @@
+{
+"card_from": 691,
+"full_from": 697,
+"ramp": [
+-0.06,
+-0.06,
+-0.06,
+0.14,
+0.27,
+0.42,
+0.56,
+0.71,
+0.86,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.999,
+"heard": [
+[
+0.0,
+6.2,
+" At mile 111 of this race, he climbed into a coffin. This is Badwater, the race through Death"
+],
+[
+6.2,
+12.6,
+" Valley in July. The coffin was full of ice water riding along in a truck. That was his cooling"
+],
+[
+12.6,
+19.2,
+" plan. He was 58 and the doctor in a little town right on the course. Then he got out and finished"
+],
+[
+19.2,
+25.3,
+" in just under 50 hours and he came back twice more. He says nobody else he's heard of got out"
+],
+[
+25.3,
+28.2,
+" of a coffin to finish a race. Would you climb in?"
+]
+],
+"qc": "ok  endings-out/2026-12-29-badwater-coffin-fly10-app.mp4 {\"lufs\": -15.2, \"peak_db\": -1.5, \"end_db\": -60, \"last_word_s\": null}\n"
+}

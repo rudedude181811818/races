@@ -1,0 +1,47 @@
+{
+"card_from": 777,
+"full_from": 783,
+"ramp": [
+0.01,
+0.01,
+0.01,
+0.13,
+0.27,
+0.42,
+0.57,
+0.71,
+0.86,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"heard": [
+[
+16.2,
+17.8,
+" There's a bridge to the finish."
+],
+[
+17.8,
+21.0,
+" They block it off and everybody goes through the creek."
+],
+[
+21.0,
+23.5,
+" And the spike, you throw it in a coffin."
+],
+[
+23.5,
+26.0,
+" Then they give you an engraved one to keep."
+],
+[
+26.0,
+28.5,
+" So would you carry it."
+]
+],
+"qc": "ok  endings-out/2027-01-03-georgia-death-race-spike-fly9-app.mp4 {\"lufs\": -15.2, \"peak_db\": -1.5, \"end_db\": -180, \"last_word_s\": null}\n"
+}
