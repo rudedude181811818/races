@@ -1,0 +1,56 @@
+{
+"card_from": 829,
+"full_from": 835,
+"ramp": [
+0.02,
+0.02,
+0.02,
+0.12,
+0.23,
+0.35,
+0.66,
+0.77,
+0.89,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.999,
+"sound": {
+"cut": 27.81,
+"same_music": 0.932,
+"shift": 473,
+"gain": 0.72,
+"peak": 0.804,
+"line_ends": 29.73,
+"D": 33.96
+},
+"heard": [
+[
+13.8,
+17.8,
+" January 15th, Finland, Minnesota, mile 49."
+],
+[
+17.8,
+19.4,
+" That's almost halfway."
+],
+[
+19.4,
+23.5,
+" January 26th, the Temperance River, 83 miles."
+],
+[
+23.5,
+27.8,
+" And on January 31st, you're at the finish line in Lutsen."
+],
+[
+27.8,
+29.6,
+" Walking counts, so who's in?"
+]
+],
+"qc": "ok  endings-out/2026-12-31-january-on-superior-line1-app.mp4 {\"lufs\": -15.8, \"peak_db\": -1.6, \"end_db\": -68, \"last_word_s\": null}\n"
+}
