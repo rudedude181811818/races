@@ -1,0 +1,69 @@
+{
+"cut": [
+575,
+81.6
+],
+"next": [
+[
+105.6,
+427
+],
+[
+81.6,
+575
+],
+[
+72.7,
+130
+],
+[
+63.8,
+263
+],
+[
+48.7,
+689
+],
+[
+20.6,
+135
+],
+[
+19.2,
+134
+],
+[
+19.1,
+493
+]
+],
+"D": 26.437,
+"heard": [
+[
+12.2,
+14.3,
+" 11,000 feet of climbing."
+],
+[
+14.3,
+19.2,
+" 205, Afton in Minnesota, 14 long climbs, nine hours."
+],
+[
+19.2,
+21.0,
+" How far could you finish today?"
+],
+[
+21.0,
+23.6,
+" Answer a few questions and see your score."
+],
+[
+23.6,
+25.9,
+" 100 mile coach on iPhone."
+]
+],
+"qc": "ok  endings-out/2027-01-05-half-marathon-time-picks-first-ultra-app.mp4 {\"lufs\": -15.6, \"peak_db\": -1.4, \"end_db\": -57, \"last_word_s\": null}\n"
+}
