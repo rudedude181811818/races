@@ -3,27 +3,49 @@ on:
   workflow_dispatch:
     inputs:
       job:
+        description: look or make
         required: false
 permissions:
   contents: write
 jobs:
-  look:
+  endings:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        k: [0,1,2,3,4,5,6,7,8,9]
+        films:
+          - 2026-12-30-100-miles-in-january
+          - 2026-12-31-january-on-superior-line1
+          - 2027-01-02-1000-miles-pct-fly14
+          - 2027-01-02-1000-miles-sounds-crazy 2027-01-03-couch-to-hidden-treasure-fly12
+          - 2027-01-08-marathon-time-picks-100-short24 2027-01-11-running-app-stops-here-short24
+          - 2027-01-10-badwater-crew-alone-short27 2026-12-29-blackhills-open3
+          - 2026-12-31-dnf-leadville-superior-fly5-num 2027-01-07-qualifiers-still-open-line1
+          - 2026-12-17-flat-to-brutal-fly2 2027-01-09-full-race-swaps-b-fly5-num
+          - 2027-01-16-eastern-states-finish-fly5-num 2027-01-24-massanutten-finish-fly5
+          - 2027-01-31-burning-river-finish-fly6 2027-01-10-grindstone-finish-fly5
+          - 2027-02-07-hardrock-finish-fly5-num 2027-01-05-plain-100-password-fly9
+          - 2027-01-03-georgia-death-race-spike-fly9 2026-12-29-badwater-coffin-fly10
+          - 2027-01-16-hurt-100-17-of-88-fly10 2027-01-15-hurt-100-17-of-88-short27
+          - 2027-01-12-spine-55-too-slow-short24 2027-01-13-she-quit-at-mile-60-short27
+          - 2027-01-09-spine-pump-milk-short27 2027-01-01-olympic-gold-first-100
+          - 2027-01-13-week-1-to-week-24 2027-01-05-miles-a-week-52-races
+          - 2027-01-11-four-races-48-miles-site 2027-01-05-half-marathon-time-picks-first-ultra
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install -q faster-whisper opencv-python-headless numpy
-          python reels/bot/looktail.py ${{ matrix.k }}
+      - env:
+          MODE: ${{ inputs.job }}
+          FILMS: ${{ matrix.films }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          sudo curl -sSfL --create-dirs -o /usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf
+          pip install -q -r reels/bot/requirements.txt
+          python reels/bot/endings.py make $FILMS
       - run: |
           git config user.name "race-guides-bot"; git config user.email "race-guides-bot@users.noreply.github.com"
-          git add tail-out && git commit -q -m "Film endings"
-          for t in 1 2 3 4 5 6 7 8 9; do git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && exit 0; sleep $((t*2)); done; exit 1
+          git add endings-out && git commit -q -m "Endings result"
+          for t in 1 2 3 4 5 6 7 8 9; do git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && exit 0; sleep $((t*3)); done; exit 1
