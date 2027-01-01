@@ -1,0 +1,47 @@
+{
+"card_from": 775,
+"full_from": 781,
+"ramp": [
+-0.02,
+-0.02,
+-0.02,
+0.13,
+0.27,
+0.42,
+0.57,
+0.71,
+0.86,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.999,
+"heard": [
+[
+0.0,
+5.8,
+" This race has the least climbing of the 11 we counted, so does that make it easy?"
+],
+[
+5.8,
+14.7,
+" It's Burning River in Ohio. In 2026, 163 people finished. The last one needed almost 32 hours."
+],
+[
+15.4,
+20.9,
+" It's about 8,000 feet of climbing. Eastern states has more than 20,000."
+],
+[
+20.9,
+25.3,
+" But it's the end of July, and the 4 a.m. start gives you 30 hours."
+],
+[
+25.3,
+32.1,
+" Next, the most climbing of all, and most people finish it. Would you start this one?"
+]
+],
+"qc": "ok  endings-out/2027-01-31-burning-river-finish-fly6-app.mp4 {\"lufs\": -15.2, \"peak_db\": -1.5, \"end_db\": -154, \"last_word_s\": null}\n"
+}

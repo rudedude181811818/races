@@ -1,0 +1,47 @@
+{
+"card_from": 745,
+"full_from": 751,
+"ramp": [
+-0.02,
+-0.02,
+-0.02,
+0.13,
+0.27,
+0.41,
+0.56,
+0.7,
+0.82,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"heard": [
+[
+0.0,
+4.3,
+" Almost half the people who started this 100-mile race didn't finish."
+],
+[
+4.9,
+13.0,
+" It's Grindstone in Virginia. In 2026, 230 people started and 121 finished."
+],
+[
+13.5,
+20.5,
+" It's about 21,000 feet of climbing on mountain single track. You start at 6 p.m. on a Friday"
+],
+[
+20.5,
+26.7,
+" and you get 36 hours, so you could run through two nights. Next in the series, a race where"
+],
+[
+26.7,
+29.8,
+" even fewer finish. So, would you start this one?"
+]
+],
+"qc": "ok  endings-out/2027-01-10-grindstone-finish-fly5-app.mp4 {\"lufs\": -15.1, \"peak_db\": -1.4, \"end_db\": -87, \"last_word_s\": null}\n"
+}
