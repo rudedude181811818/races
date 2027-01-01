@@ -6,7 +6,7 @@ from PIL import Image
 
 BASE = "https://qgwbrwqyeyvrilwemtvy.supabase.co/storage/v1/object/public/social-100mc/clips/"
 FILMS = []
-BORROW = {"2027-01-11-four-races-48-miles-site", "2027-01-05-half-marathon-time-picks-first-ultra"}
+BORROW = {"2027-01-11-four-races-48-miles-site": 710, "2027-01-05-half-marathon-time-picks-first-ultra": 689}  # first frame of the last scene
 OUT = Path("endings-out"); OUT.mkdir(exist_ok=True)
 
 
@@ -89,12 +89,16 @@ def resay(p, n, start, voice, bed):
     sf.write(n + "-v.wav", v, 24000)
     # Shortened films start the music somewhere else: find the place in the track by its own sound.
     from scipy.signal import fftconvolve
-    B = pcm(bed)[:, 0]; W = int(.45 * sr); B2 = np.concatenate([B, B[:W]]); e2 = np.r_[0, np.cumsum(B2.astype(np.float64) ** 2)]; e2 = (e2[W:W + len(B)] - e2[:len(B)]).clip(1e-6)
-    at = sorted(range(int(.2 * sr), len(old) - W - int(.2 * sr), sr // 20), key=lambda i: float((old[i:i + W, 0] ** 2).sum()) + (1e9 if (old[i:i + W, 0] ** 2).mean() < 1e-6 else 0)); found, off = 0, 0
-    for lo in at[:14]:
-        x = old[lo:lo + W, 0]; r = fftconvolve(B2, x[::-1], "valid")[:len(B)] / np.sqrt(e2 * float((x * x).sum())); k = int(r.argmax())
-        if r[k] > found: found, off = float(r[k]), ((k - lo) % len(B)) / sr
-    if off > len(B) / sr - .06: off = 0
+    W = int(.45 * sr); best_bed = (0, 0, bed)
+    for bed in sorted(p for p in Path('kit').rglob('*') if p.suffix in ('.m4a', '.mp3', '.wav') and 'music' in str(p)) or [bed]:
+        B = pcm(bed)[:, 0]; B2 = np.concatenate([B, B[:W]]); e2 = np.r_[0, np.cumsum(B2.astype(np.float64) ** 2)]; e2 = (e2[W:W + len(B)] - e2[:len(B)]).clip(1e-6)
+        at = sorted(range(int(.2 * sr), len(old) - W - int(.2 * sr), sr // 20), key=lambda i: float((old[i:i + W, 0] ** 2).sum()) + (1e9 if (old[i:i + W, 0] ** 2).mean() < 1e-6 else 0)); found, off = 0, 0
+        for lo in at[:14]:
+            x = old[lo:lo + W, 0]; r = fftconvolve(B2, x[::-1], "valid")[:len(B)] / np.sqrt(e2 * float((x * x).sum())); k = int(r.argmax())
+            if r[k] > found: found, off = float(r[k]), ((k - lo) % len(B)) / sr
+        if off > len(B) / sr - .06: off = 0
+        if found > best_bed[0]: best_bed = (found, off, bed)
+    found, off, bed = best_bed
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", n + "-v.wav", "-stream_loop", "-1", "-i", str(bed), "-filter_complex",
         f"[0]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:makeup=3,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[1]atrim={off if found > .5 else 0}:{(off if found > .5 else 0) + D},asetpts=PTS-STARTPTS,volume=-15dB,afade=t=out:st={D-1.3}:d=1.3[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=350[m];[v][m]amix=inputs=2:duration=first:normalize=0",
         "-ar", "48000", "-c:a", "pcm_f32le", n + "-t.wav"], check=True)
@@ -109,7 +113,7 @@ def resay(p, n, start, voice, bed):
     t = np.roll(t, -s, 0) * g
     f = int(.05 * sr); w = np.linspace(0, 1, f)[:, None]; out = old.copy(); out[c:] = t[c:]; out[c - f:c] = old[c - f:c] * (1 - w) + t[c - f:c] * w
     sf.write(n + "-new.wav", out, sr, subtype="FLOAT")
-    return n + "-new.wav", {"music_from": round(off, 2), "found": round(found, 3), "cut": round(float(cut), 2), "same_music": round(q, 3), "shift": s, "gain": round(g, 2), "peak": round(float(np.abs(out).max()), 3), "line_ends": round(float(cut + .1 + len(a) / 24000), 2), "D": round(D, 2)}
+    return n + "-new.wav", {"track": Path(bed).name, "music_from": round(off, 2), "found": round(found, 3), "cut": round(float(cut), 2), "same_music": round(q, 3), "shift": s, "gain": round(g, 2), "peak": round(float(np.abs(out).max()), 3), "line_ends": round(float(cut + .1 + len(a) / 24000), 2), "D": round(D, 2)}
 
 
 def film(n):
@@ -169,7 +173,7 @@ def borrow(n):
     p, e = fetch(n), fetch("2026-12-27-wasatch-pace-open2"); c = cv2.VideoCapture(p); N = int(c.get(7)); prev, d = None, []
     for i in range(N):
         ok, f = c.read(); g = cv2.resize(f, (108, 192), interpolation=cv2.INTER_AREA).astype(np.int16); d.append(0 if prev is None else float(np.abs(g - prev).mean())); prev = g
-    k = max((i for i in range(N * 6 // 10, N - 60)), key=lambda i: d[i]); C = k / 30; S = C + .1; T = round(S + 7.17, 3); X = round(C - .25, 3); ms = int(S * 1000)
+    k = BORROW[n] or max((i for i in range(N * 6 // 10, N - 60)), key=lambda i: d[i]); C = k / 30; S = C + .1; T = round(S + 7.17, 3); X = round(C - .25, 3); ms = int(S * 1000)
     fc = (f"[0:v]trim=0:{C:.3f},setpts=PTS-STARTPTS,fps=30,settb=1/30[a];[1:v]trim=20.2:27.1,setpts=PTS-STARTPTS,fps=30,settb=1/30,tpad=stop_mode=clone:stop_duration=1[b];[a][b]xfade=transition=fade:duration=0.25:offset={X}[v];"
           f"[0:a]atrim=0:{S:.3f},afade=t=out:st={S-.12:.3f}:d=0.12,apad=whole_dur={T}[p];[1:a]atrim=19.93:27.1,asetpts=PTS-STARTPTS,afade=t=in:d=0.04,adelay={ms}|{ms}[q];[p][q]amix=inputs=2:duration=longest:normalize=0[m]")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p, "-i", e, "-filter_complex", fc, "-map", "[v]", "-map", "[m]", "-t", str(T), "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", str(OUT / f"{n}-app.mp4")], check=True)
