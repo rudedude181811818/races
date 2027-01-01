@@ -1,0 +1,7 @@
+bg/
+*.npy
+*.npz
+*.wav
+*.jpg
+*.mp4
+data.js
