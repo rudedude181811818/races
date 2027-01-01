@@ -1,0 +1,69 @@
+{
+"cut": [
+562,
+41.7
+],
+"next": [
+[
+41.7,
+562
+],
+[
+39.8,
+483
+],
+[
+34.7,
+253
+],
+[
+34.6,
+710
+],
+[
+32.3,
+180
+],
+[
+8.6,
+105
+],
+[
+8.6,
+103
+],
+[
+8.5,
+500
+]
+],
+"D": 26.003,
+"heard": [
+[
+12.8,
+16.1,
+" that's 18 minutes a mile, slower than yours."
+],
+[
+16.1,
+18.7,
+" And in the canyons of Utah, it's 22."
+],
+[
+18.7,
+20.6,
+" How far could you finish today?"
+],
+[
+20.6,
+23.0,
+" Answer a few questions and see your score."
+],
+[
+23.0,
+25.8,
+" 100 mile coach on iPhone."
+]
+],
+"qc": "ok  endings-out/2027-01-11-four-races-48-miles-site-app.mp4 {\"lufs\": -15.5, \"peak_db\": -1.2, \"end_db\": -56, \"last_word_s\": null}\n"
+}
