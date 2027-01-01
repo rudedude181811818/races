@@ -1,0 +1,47 @@
+{
+"card_from": 694,
+"full_from": 700,
+"ramp": [
+-0.02,
+-0.02,
+-0.02,
+0.13,
+0.27,
+0.42,
+0.56,
+0.7,
+0.85,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"heard": [
+[
+13.2,
+15.4,
+" The climbs are short but rugged."
+],
+[
+15.4,
+19.1,
+" They add up to about 18,200 feet."
+],
+[
+19.1,
+23.3,
+" You get 36 hours, and there's no lottery to get in."
+],
+[
+23.3,
+26.5,
+" Next in this series, a race with far less climbing."
+],
+[
+26.5,
+27.7,
+" Would you start this one?"
+]
+],
+"qc": "ok  endings-out/2027-01-24-massanutten-finish-fly5-app.mp4 {\"lufs\": -15.1, \"peak_db\": -1.2, \"end_db\": -78, \"last_word_s\": null}\n"
+}

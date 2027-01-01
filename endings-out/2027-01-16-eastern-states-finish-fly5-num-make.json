@@ -1,0 +1,47 @@
+{
+"card_from": 730,
+"full_from": 736,
+"ramp": [
+-0.02,
+-0.02,
+-0.02,
+0.13,
+0.27,
+0.42,
+0.56,
+0.71,
+0.85,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.998,
+"heard": [
+[
+0.0,
+4.2,
+" fewer than half the people who started this 100-mile race finished it."
+],
+[
+4.2,
+13.0,
+" It's eastern states in Pennsylvania. In 2026, 268 people started and 123 finished."
+],
+[
+13.5,
+20.7,
+" It's one big loop, 103 miles, with more than 20,000 feet of climbing. You start at 5 am in"
+],
+[
+20.7,
+27.0,
+" the middle of August, and you get 36 hours. Of the 11 races we counted, this one had the"
+],
+[
+27.0,
+29.9,
+" lowest finish rate. So, would you start it?"
+]
+],
+"qc": "ok  endings-out/2027-01-16-eastern-states-finish-fly5-num-app.mp4 {\"lufs\": -15.1, \"peak_db\": -1.4, \"end_db\": -180, \"last_word_s\": null}\n"
+}
