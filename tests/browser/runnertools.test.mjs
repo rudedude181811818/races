@@ -127,3 +127,11 @@ test("the calendar file's one reminder is never in the past: after 9 AM the file
   // Opened before 9, tapped after 9: the link is made again at the tap.
   const f = await phone("2027-01-01T08:50:00-06:00"), p = await f.tab(JAN); assert.equal(await first(p), 1); await p.clock.setFixedTime(new Date("2027-01-01T09:20:00-06:00"));
   await p.evaluate(() => document.addEventListener("click", (e) => e.preventDefault())); await p.click("#cal2"); assert.ok(await first(p) > 1); await f.done(); });
+test("skipping the first question of How far could you run still gives an answer, and a picked goal wins", async () => { // job 1569
+  const f = await phone("2027-01-01T07:10:00-06:00"), p = await f.tab(`${HOST}/races/how-far-can-i-run/`), tap = (k, t) => p.locator(`#${k} button`, { hasText: new RegExp(`^${t.replace("+", "\\+")}$`) }).click(), sub = () => p.innerText("#sub");
+  await p.evaluate(() => { window.sent = []; window.axEv = (e, l) => window.sent.push([e, l]); });
+  await tap("wk", "30"); await tap("lg", "6"); assert.equal(await p.innerText("#left"), "2 more to go"); await tap("dy", "4");
+  assert.equal(await p.innerText("#head"), "You could likely finish a 10K today"); assert.equal(await sub(), "For a half marathon you score 86 out of 100. That's your next step up. Another goal? Pick it at the top."); assert.equal(await p.innerText("#goal [aria-pressed=true]"), "Half");
+  assert.deepEqual(await p.evaluate(() => window.sent), [["plan_score_start", "wk"], ["plan_score_done", "Half 86 can:10K goal:ours"]]);
+  await tap("goal", "100 miles"); assert.doesNotMatch(await sub(), /next step up|Another goal/); await tap("lg", "10"); assert.equal(await p.innerText("#goal [aria-pressed=true]"), "100 miles");
+  const q = await f.tab(`${HOST}/races/how-far-can-i-run/?b`); await q.locator("#goal button").nth(3).click(); await q.locator("#wk button").nth(4).click(); await q.locator("#lg button").nth(3).click(); assert.equal(await q.innerText("#left"), "1 more to go: your running days"); await f.done(); });
