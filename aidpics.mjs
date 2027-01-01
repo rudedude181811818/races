@@ -23,7 +23,7 @@ export function withAidPicture(page, slug, manifest) {
 }
 /** Printable charts that stand on their page as a picture already: page -> pictures. The trails lie with the shop's files, not in this repo. */
 export const CHART_PICS = {
-  "1000-miles-in-a-year": ["/races/assets/2027-1000-mile-chart.webp", "/img/charts/1000-mile-tracker-2027-mountain-trail.webp"],
+  "1000-miles-in-a-year": ["/races/assets/2027-1000-mile-chart.webp", "/img/charts/1000-mile-tracker-2027-mountain-trail.webp", "/img/charts/500-mile-tracker-2027-mountain-trail.webp", "/img/charts/2027-mile-tracker-2027-mountain-trail.webp"],
   "100-miles-in-january": ["/races/assets/january-2027-100-mile-chart.webp", "/img/charts/100-mile-tracker-mountain-trail.webp"],
 };
 /** Google picture search: adds the pictures to the page's own line in the sitemap. pics = [slug, path of the picture], only for pages that really show it. */
