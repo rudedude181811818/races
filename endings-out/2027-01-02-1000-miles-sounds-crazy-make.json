@@ -17,10 +17,12 @@
 ],
 "steady": 0.994,
 "sound": {
+"music_from": 10.76,
+"found": 0.974,
 "cut": 27.71,
-"same_music": 0.379,
-"shift": 154,
-"gain": 0.29,
+"same_music": 0.997,
+"shift": 2229,
+"gain": 0.78,
 "peak": 0.798,
 "line_ends": 32.82,
 "D": 35.11
@@ -29,7 +31,7 @@
 [
 0.0,
 7.2,
-" 1,000 miles sounds crazy. It's 2.75 a day. You start at the Mexican border on the Pacific"
+" 1,000 miles sounds crazy. It's 2.75 a day. You start at the Mexican border, on the Pacific"
 ],
 [
 7.2,
@@ -52,5 +54,5 @@
 " left to Canada. Would you keep going?"
 ]
 ],
-"qc": "ok  endings-out/2027-01-02-1000-miles-sounds-crazy-app.mp4 {\"lufs\": -16.2, \"peak_db\": -1.9, \"end_db\": -88, \"last_word_s\": null}\n"
+"qc": "ok  endings-out/2027-01-02-1000-miles-sounds-crazy-app.mp4 {\"lufs\": -16.3, \"peak_db\": -1.9, \"end_db\": -31, \"last_word_s\": null}\n"
 }
