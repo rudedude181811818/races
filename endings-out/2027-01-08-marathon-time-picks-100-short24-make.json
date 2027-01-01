@@ -1,0 +1,56 @@
+{
+"card_from": 523,
+"full_from": 529,
+"ramp": [
+0.02,
+0.02,
+0.02,
+0.14,
+0.28,
+0.42,
+0.57,
+0.7,
+0.84,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.995,
+"sound": {
+"cut": 17.5,
+"same_music": 0.044,
+"shift": 961,
+"gain": 0.03,
+"peak": 0.844,
+"line_ends": 20.55,
+"D": 23.7
+},
+"heard": [
+[
+0.0,
+2.0,
+" What's your marathon time?"
+],
+[
+2.0,
+5.6,
+" Because it tells you which hundred mile race you're fast enough for."
+],
+[
+5.6,
+11.3,
+" Five hours ten, Tunnel Hill in Illinois, it's almost flat, and you get 30 hours."
+],
+[
+11.3,
+17.5,
+" And Leadville, that one wants a 3.55, mountains, thin air, and only 30 hours."
+],
+[
+17.5,
+21.0,
+" So which one is yours? Tell us your marathon time."
+]
+],
+"qc": "NO  endings-out/2027-01-08-marathon-time-picks-100-short24-app.mp4 {\"lufs\": -15.5, \"peak_db\": -1.4, \"end_db\": -79, \"last_word_s\": null} \n     no sound from 21.4 s\n"
+}
