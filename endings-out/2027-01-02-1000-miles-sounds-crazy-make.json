@@ -1,0 +1,56 @@
+{
+"card_from": 828,
+"full_from": 834,
+"ramp": [
+-0.02,
+-0.02,
+-0.02,
+0.13,
+0.27,
+0.42,
+0.55,
+0.7,
+0.85,
+0.99,
+0.99,
+0.99
+],
+"steady": 0.994,
+"sound": {
+"cut": 27.71,
+"same_music": 0.379,
+"shift": 154,
+"gain": 0.29,
+"peak": 0.798,
+"line_ends": 32.82,
+"D": 35.11
+},
+"heard": [
+[
+0.0,
+7.2,
+" 1,000 miles sounds crazy. It's 2.75 a day. You start at the Mexican border on the Pacific"
+],
+[
+7.2,
+15.0,
+" Crest Trail. By March, you're in the mountains above Palm Springs, mile 180. In May, a McDonald's,"
+],
+[
+15.0,
+21.8,
+" it's less than half a mile off the trail. October, Forester Pass, 13,000 feet, the highest point of"
+],
+[
+21.9,
+30.6,
+" the whole trail. And on New Year's Eve, you're just past Yosemite, 1,000 miles. Only 1,650 miles"
+],
+[
+30.6,
+32.7,
+" left to Canada. Would you keep going?"
+]
+],
+"qc": "ok  endings-out/2027-01-02-1000-miles-sounds-crazy-app.mp4 {\"lufs\": -16.2, \"peak_db\": -1.9, \"end_db\": -88, \"last_word_s\": null}\n"
+}
