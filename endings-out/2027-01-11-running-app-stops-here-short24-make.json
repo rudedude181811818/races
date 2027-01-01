@@ -17,6 +17,8 @@
 ],
 "steady": 0.999,
 "sound": {
+"music_from": 24.92,
+"found": 0.192,
 "cut": 15.39,
 "same_music": 0.122,
 "shift": 192,
