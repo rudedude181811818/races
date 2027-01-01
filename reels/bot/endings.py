@@ -87,8 +87,14 @@ def resay(p, n, start, voice, bed):
     a, _ = voice.create(SAY[n], voice="am_michael", speed=1.13, lang="en-us"); nz = np.where(np.abs(a) > .01)[0]; a = a[max(0, nz[0] - 500):nz[-1] + 1500]
     v = np.zeros(int(D * 24000) + 1, np.float32); i = int((cut + .1) * 24000); assert i + len(a) < len(v) - 12000, "line too long"; v[i:i + len(a)] = a
     sf.write(n + "-v.wav", v, 24000)
+    # Shortened films start the music somewhere else: find the place in the track by its own sound.
+    from scipy.signal import fftconvolve
+    lo, hi = len(old) - int(1.6 * sr), len(old) - int(.7 * sr); x = old[lo:hi, 0]; B = pcm(bed)[:, 0]; B2 = np.concatenate([B, B[:len(x)]])
+    r = fftconvolve(B2, x[::-1], "valid")[:len(B)]; e2 = np.convolve(B2 ** 2, np.ones(1), "same").cumsum(); e2 = (np.r_[e2[len(x) - 1:len(x) - 1 + len(B)]] - np.r_[0, e2[:len(B) - 1]]).clip(1e-6)
+    r = r / np.sqrt(e2 * float((x * x).sum())); k = int(r.argmax()); off = ((k - lo) % len(B)) / sr; found = float(r[k])
+    if off > len(B) / sr - .06: off = 0
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", n + "-v.wav", "-stream_loop", "-1", "-i", str(bed), "-filter_complex",
-        f"[0]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:makeup=3,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[1]volume=-15dB,atrim=0:{D},afade=t=out:st={D-1.3}:d=1.3[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=350[m];[v][m]amix=inputs=2:duration=first:normalize=0",
+        f"[0]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:makeup=3,aresample=48000,aformat=channel_layouts=stereo,asplit[v][k];[1]atrim={off if found > .5 else 0}:{(off if found > .5 else 0) + D},asetpts=PTS-STARTPTS,volume=-15dB,afade=t=out:st={D-1.3}:d=1.3[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=350[m];[v][m]amix=inputs=2:duration=first:normalize=0",
         "-ar", "48000", "-c:a", "pcm_f32le", n + "-t.wav"], check=True)
     t = pcm(n + "-t.wav"); t = np.vstack([t, np.zeros((max(0, len(old) - len(t)), 2), np.float32)])[:len(old)]
     # The last 1.6 to 0.7 seconds are music only in both: that gives the level and the shift in time.
@@ -100,7 +106,7 @@ def resay(p, n, start, voice, bed):
     t = np.roll(t, -s, 0) * g
     f = int(.05 * sr); w = np.linspace(0, 1, f)[:, None]; out = old.copy(); out[c:] = t[c:]; out[c - f:c] = old[c - f:c] * (1 - w) + t[c - f:c] * w
     sf.write(n + "-new.wav", out, sr, subtype="FLOAT")
-    return n + "-new.wav", {"cut": round(float(cut), 2), "same_music": round(q, 3), "shift": s, "gain": round(g, 2), "peak": round(float(np.abs(out).max()), 3), "line_ends": round(float(cut + .1 + len(a) / 24000), 2), "D": round(D, 2)}
+    return n + "-new.wav", {"music_from": round(off, 2), "found": round(found, 3), "cut": round(float(cut), 2), "same_music": round(q, 3), "shift": s, "gain": round(g, 2), "peak": round(float(np.abs(out).max()), 3), "line_ends": round(float(cut + .1 + len(a) / 24000), 2), "D": round(D, 2)}
 
 
 def film(n):
