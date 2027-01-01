@@ -27,7 +27,7 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
           sudo curl -sSfL --create-dirs -o /usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf
           pip install -q -r reels/bot/requirements.txt
-          cd reels/bot && python -c "import endings as e; e.FILMS=['2027-01-12-hardrock-one-second-3d2','2027-01-02-hardrock-over-50-open2','box-walk-v1']; e.look()" && cp -r endings-out ../../
+          python reels/bot/endings.py make box-walk-v1
       - run: |
           git config user.name "race-guides-bot"; git config user.email "race-guides-bot@users.noreply.github.com"
           git add endings-out && git commit -q -m "Endings result"

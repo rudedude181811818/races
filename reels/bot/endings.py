@@ -6,7 +6,7 @@ from PIL import Image
 
 BASE = "https://qgwbrwqyeyvrilwemtvy.supabase.co/storage/v1/object/public/social-100mc/clips/"
 FILMS = []
-BORROW = {"2027-01-11-four-races-48-miles-site": 710, "2027-01-05-half-marathon-time-picks-first-ultra": 689}  # first frame of the last scene
+BORROW = {"box-walk-v1": 530}  # first frame of the last scene
 OUT = Path("endings-out"); OUT.mkdir(exist_ok=True)
 
 
