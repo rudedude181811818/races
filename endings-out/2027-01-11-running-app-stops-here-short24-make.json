@@ -17,12 +17,13 @@
 ],
 "steady": 0.999,
 "sound": {
-"music_from": 24.25,
-"found": 0.432,
+"track": "ad-2-glitter-nights.m4a",
+"music_from": 10.07,
+"found": 0.994,
 "cut": 15.39,
-"same_music": 0.122,
-"shift": 0,
-"gain": 0.8,
+"same_music": 0.838,
+"shift": 2229,
+"gain": 0.79,
 "peak": 0.837,
 "line_ends": 20.65,
 "D": 23.66
@@ -30,29 +31,29 @@
 "heard": [
 [
 9.0,
-11.2,
+11.0,
 " Its longest plan is a 50K."
 ],
 [
-11.2,
-13.6,
+11.0,
+13.0,
 " So it leaves you here before hope pass."
 ],
 [
-13.6,
-15.4,
+13.0,
+15.0,
 " And you have to climb that twice."
 ],
 [
-15.4,
-18.7,
+15.0,
+18.0,
 " So before you pay for a year, check how far it goes."
 ],
 [
-18.7,
-20.7,
+18.0,
+21.0,
 " Ours goes all the way to 100."
 ]
 ],
-"qc": "ok  endings-out/2027-01-11-running-app-stops-here-short24-app.mp4 {\"lufs\": -16.1, \"peak_db\": -1.5, \"end_db\": -140, \"last_word_s\": null}\n"
+"qc": "ok  endings-out/2027-01-11-running-app-stops-here-short24-app.mp4 {\"lufs\": -16.1, \"peak_db\": -1.5, \"end_db\": -28, \"last_word_s\": null}\n"
 }
