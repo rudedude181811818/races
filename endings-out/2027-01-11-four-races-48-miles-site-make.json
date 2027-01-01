@@ -1,7 +1,7 @@
 {
 "cut": [
-562,
-41.7
+710,
+34.6
 ],
 "next": [
 [
@@ -37,33 +37,33 @@
 500
 ]
 ],
-"D": 26.003,
+"D": 30.937,
 "heard": [
 [
+6.0,
 12.8,
-16.1,
-" that's 18 minutes a mile, slower than yours."
+" and you had to keep 16 minutes a mile. Now look at this, 30 hours for 100 flat miles in Illinois,"
 ],
 [
-16.1,
+12.8,
 18.7,
-" And in the canyons of Utah, it's 22."
+" that's 18 minutes a mile, slower than yours. And in the canyons of Utah, it's 22."
 ],
 [
 18.7,
-20.6,
-" How far could you finish today?"
+23.7,
+" The catch, this clock never stops. Food hills a whole night, it all counts."
 ],
 [
-20.6,
-23.0,
-" Answer a few questions and see your score."
+23.7,
+28.0,
+" How far could you finish today? Answer a few questions and see your score."
 ],
 [
-23.0,
-25.8,
+28.0,
+30.7,
 " 100 mile coach on iPhone."
 ]
 ],
-"qc": "ok  endings-out/2027-01-11-four-races-48-miles-site-app.mp4 {\"lufs\": -15.5, \"peak_db\": -1.2, \"end_db\": -56, \"last_word_s\": null}\n"
+"qc": "ok  endings-out/2027-01-11-four-races-48-miles-site-app.mp4 {\"lufs\": -15.4, \"peak_db\": -1.2, \"end_db\": -57, \"last_word_s\": null}\n"
 }
