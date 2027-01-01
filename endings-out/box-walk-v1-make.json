@@ -1,0 +1,59 @@
+{
+"cut": [
+530,
+0.0
+],
+"next": [
+[
+11.5,
+447
+],
+[
+11.2,
+199
+],
+[
+11.2,
+198
+],
+[
+10.7,
+197
+],
+[
+10.6,
+200
+],
+[
+9.6,
+201
+],
+[
+8.9,
+202
+],
+[
+8.8,
+203
+]
+],
+"D": 24.937,
+"heard": [
+[
+0.0,
+19.6,
+" How far could you finish today?"
+],
+[
+19.6,
+22.0,
+" Answer a few questions and see your score."
+],
+[
+22.0,
+24.1,
+" 100 mile coach on iPhone."
+]
+],
+"qc": "ok  endings-out/box-walk-v1-app.mp4 {\"lufs\": -14.5, \"peak_db\": -0.9, \"end_db\": -57, \"last_word_s\": null}\n"
+}
