@@ -45,6 +45,7 @@ import { sharePage } from "./share.mjs";
 import { wsqPage, WSQ_PATH, WSQ_WINDOW, isWsQualifier, qualifierLine } from "./wsq.mjs";
 import { guideWarnings } from "./guidecheck.mjs";
 import { shopLine } from "./shopline.mjs";
+import { GEL_MIN_MI, gelAsk, lateMile } from "./gelask.mjs";
 import { hrqPage, HRQ_PATH, isHrQualifier } from "./hrq.mjs";
 import { loadGuides, guidesPages, GUIDES_PATH } from "./guides.mjs";
 import { buildPodcast, liveEpisodes, PODCAST_PATH } from "./podcast.mjs";
@@ -681,6 +682,7 @@ ${sample ? kitOnly(r) : offerBlock(r)}
 </div><h2>Race-day tips</h2>
 <ul>${(c.race_day || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
 
+${raceGelAsk(r)}
 ${stageGuidesBlock(r)}
 <h2>${esc(r.name)} FAQ</h2>
 ${rest.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("")}
@@ -727,6 +729,12 @@ function stageGuidesBlock(r) {
   return `<div class="noprint"><h2 id="race-week">Free guides for race week and after</h2>
 <ul>${stages.map(([name, list]) => `<li><b>${name}:</b> ${list.map((g) => `<a href="${BASE}${GUIDES_PATH}${g.slug}/">${esc(g.text)}</a>`).join(" · ")}</li>`).join("")}</ul></div>
 `;
+}
+
+/** The question about our gel (gelask.mjs), only on races long enough to eat gels for most of a day. */
+function raceGelAsk(r) {
+  const mi = Number(r.facts?.distance_mi || r.distance_mi) || 0;
+  return mi >= GEL_MIN_MI ? gelAsk(`race-${r.slug}`.slice(0, 70), { mile: lateMile(mi), version: buildTime.slice(0, 10) }) : "";
 }
 
 // Races with their own podcast episode link straight to it.
@@ -938,7 +946,7 @@ write(`${BASE}/print/index.html`, printStub()); write(`${BASE}/print.html`, prin
 for (const [path, f] of TOOL_FILES) write(`${BASE}${path}`, toolFile(f));
 
 // Evergreen ultra guides (guides.mjs, guides/*.md): /races/guides/ index + one page per guide, each with the free plan box.
-for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, page: (o) => page({ ...o, plan: false }), planBox, appUrl, has: (p) => urls.includes(`${ORIGIN}${BASE}${p}`) })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); if (gp.updated) newest.set(`${ORIGIN}${gp.path}`, gp.updated); }
+for (const gp of guidesPages(HOWTO, { BASE, ORIGIN, esc, version: buildTime.slice(0, 10), page: (o) => page({ ...o, plan: false }), planBox, appUrl, has: (p) => urls.includes(`${ORIGIN}${BASE}${p}`) })) { writeDir(gp.path.slice(0, -1), gp.html); urls.push(`${ORIGIN}${gp.path}`); if (gp.updated) newest.set(`${ORIGIN}${gp.path}`, gp.updated); }
 
 // Retired duplicate slugs: keep the old URL working by sending visitors (and search engines) to the canonical guide.
 // Guides joined into a fuller one (Dec 22 2026): both halves covered the same search.

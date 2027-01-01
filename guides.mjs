@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { appLine } from "./appline.mjs";
 import { SCORE_TEXT, SCORE_URL, STATIC_TOOLS, TOOLS } from "./toolpages.mjs";
 import { fillFuel } from "./fuel.mjs";
+import { gelAsk } from "./gelask.mjs";
 
 export const GUIDES_PATH = "/guides/";
 const DIR = new URL("./guides/", import.meta.url);
@@ -106,6 +107,8 @@ const LISTS = [
   [/lotteries/, "/western-states-qualifiers/", "Western States qualifying races"], [/lotteries|pick-a-2027/, "/registration-2027/", "2027 entry and lottery dates"], [/pick-a-2027|first-ultra|50-miler/, "/ultramarathon-calendar-2027/", "2027 ultra calendar by month"],
 ];
 const findRace = (g, { BASE, has }) => { const l = LISTS.filter(([re, p]) => re.test(g.slug) && has(p)); return l.length ? `<p class="note noprint" id="find-race"><b>Find a race:</b> ${l.map(([, p, t]) => `<a href="${BASE}${p}">${t}</a>`).join(" · ")}</p>\n` : ""; };
+/** A line [[gel-ask:name]] in a guide becomes the question about our gel (gelask.mjs). */
+const gelMarks = (html, version) => html.replace(/<p>\[\[gel-ask:([a-z0-9-]+)\]\]<\/p>/g, (_, src) => gelAsk(src, { version }));
 const isPrintable = (g) => /checklist|log\b|first aid kit/i.test(g.title) || /printable/i.test(g.md.slice(0, 300));
 const GUIDE_CSS = `<style>
 .guide h2{margin-top:30px}.guide .planbox h2{margin-top:0}.guide p,.guide li{line-height:1.65}.guide ul,.guide ol{padding-left:22px}.guide li{margin:5px 0}
@@ -136,7 +139,7 @@ export function guidesPages(guides, h) {
 <section class="hero"><div class="kicker">${esc(catName[g.category] || "Guide")}</div><h1>${esc(g.title)}</h1>
 ${printable ? `<p class="noprint"><button class="btn ghost" type="button" onclick="window.print()">Print this page</button></p>` : ""}</section>
 <p class="planlink noprint"><a href="#plan">Free 12-week plan for your first 50K &darr;</a></p>
-<article class="guide">${renderMd(before, esc)}${after ? `\n${box}\n${renderMd(after, esc)}` : ""}</article>
+<article class="guide">${gelMarks(renderMd(before, esc), h.version)}${after ? `\n${box}\n${gelMarks(renderMd(after, esc), h.version)}` : ""}</article>
 ${g.updated ? `<p class="note">Last updated ${esc(day(g.updated))}.</p>\n` : ""}${findRace(g, h)}${g.app ? appBox(g, esc, appUrl, BASE) : ""}${after ? "" : box}
 ${related.length ? `<h2 class="noprint">More ${esc((catName[g.category] || "guides").toLowerCase())}</h2><ul class="glist noprint">${related.map((x) => `<li><a href="${url(x)}">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
 <p class="noprint"><a href="${BASE}${GUIDES_PATH}">All ultra guides</a> · <a href="${BASE}/">Race-by-race course guides</a></p>`;

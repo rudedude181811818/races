@@ -36,7 +36,7 @@ Eat a little every 20 to 30 minutes instead of a lot once an hour.
 
 **Night and late race (16 hours and beyond):** Warm foods like soup, noodles, or broth help with cold and mood. If you planned for caffeine, this is often when it helps most. Some runners switch to liquid calories, like soda or sports drink, when chewing feels like too much.
 
-Sick of sweet gels by hour eight? We are working on our own, thin and salty. It is not for sale yet. [Tell us what flavor you could still eat](https://100milesupply.com/gel/?utm_source=races&utm_medium=guide&utm_content=ultra-fueling-schedule-by-the-hour).
+[[gel-ask:schedule-guide]]
 
 ## Tips that make it work
 
