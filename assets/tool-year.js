@@ -110,10 +110,10 @@ function top(){
   var h=$("h1y"),l=$("ldy"),k=S.u==="km",u=k?"km":"miles",w=S.g/N*7,ready=Y===2027&&[500,1000,1500,2027].indexOf(S.g)>=0,f="/races/assets/2027-"+S.g+(k?"-km":"-mile")+"-chart",i=$("pdfi"),g=big(S.g)+(k?" km":"-mile");
   if(!h||!l)return;if(!FIRST)FIRST=[$("pdf1").textContent,$("pdfs").textContent];
   h.textContent="Run "+big(S.g)+" "+u+" in "+Y;l.textContent="That's "+fmt(w)+" "+u+" a week, or "+(Math.round(S.g/N*100)/100)+" a day.";
-  $("pdf1").textContent=S.g===1000&&!k?FIRST[0]:"Just a chart? Print "+big(S.g)+" "+u+(ready?" (PDF)":"");$("pdf1").href=ready?f+".pdf":"#printable";
-  /* Dec 31 2026: the mountain trail chart is for 1,000 miles and 1,000 km only */
-  ["tr0","tr1","tr2","tr3","tr4"].forEach(function(x){if(!(x=$(x)))return;x.style.display=S.g===1000?x.id==="tr4"?"inline-block":"block":"none";if(x.href)x.href="/img/charts/1000-"+(k?"km":"mile")+"-tracker-2027-mountain-trail.pdf"});
-  if($("tri3")){var z="/img/charts/1000-"+(k?"km":"mile")+"-tracker-2027-mountain-trail";if($("tri3").getAttribute("src")!==z+".webp"){$("tri3").src=z+".webp";$("tri0").src=z+"-small.webp"}$("tru").textContent="10 "+u;$("tr2").querySelector("h2").textContent="Printable 1,000-"+(k?"km":"mile")+" trail to color in"}
+  $("pdf1").textContent=ready?FIRST[0]:"Just a chart? Print "+big(S.g)+" "+u;$("pdf1").href=ready?f+".pdf":"#printable";
+  /* Jan 1 2027: every ready goal has its own mountain trail (500, 1,000, 1,500, 2,027; miles and km); another goal keeps the boxes only */
+  ["tr0","tr1","tr2","tr3","tr4"].forEach(function(x){if(!(x=$(x)))return;x.style.display=ready?x.id==="tr4"?"inline-block":"block":"none";if(x.href&&ready)x.href=f.replace("/races/assets/2027-","/img/charts/").replace("-chart","-tracker-2027-mountain-trail")+".pdf"});
+  if($("tri3")&&ready){var z=f.replace("/races/assets/2027-","/img/charts/").replace("-chart","-tracker-2027-mountain-trail"),s1=S.g===500?5:S.g===1000?10:S.g===1500?15:20;if($("tri3").getAttribute("src")!==z+".webp"){$("tri3").src=z+".webp";$("tri0").src=z+"-small.webp";$("tri3").alt="Printable "+big(S.g)+" "+(k?"km":"mile")+" challenge tracker for 2027: a mountain trail with "+(S.g===2027?102:100)+" numbered stones to color in, one for every "+s1+" "+u+", the first 23 colored green"}$("tr2").querySelector("p").innerHTML="A mountain with "+(S.g===2027?102:100)+" stones on the way up, one for every <span id=\"tru\">"+s1+" "+u+"</span>"+(S.g===2027?" and the top one for the last 7":"")+". Yours prints in thin lines, so you pick the colors.";$("tr2").querySelector("h2").textContent="Printable "+big(S.g)+"-"+(k?"km":"mile")+" trail to color in"}
   ["wall1","wall2"].forEach(function(x,i){if(x=$(x))x.style.display=S.g===1000&&!k?i?"flex":"inline-block":"none"});
   $("pdft").textContent="Printable "+(ready?g:"1,000-mile")+" tracker";
   if(!ready)f="/races/assets/2027-1000-mile-chart";$("pdf2").href=$("pdf3").href=f+".pdf";

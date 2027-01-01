@@ -45,3 +45,9 @@ test("one app line stands right under the calendar buttons, hidden on Android, w
   assert.equal(page.split('id="apptop"').length, 2); assert.match(page, /<div class="apptop ios" id="apptop">/); assert.match(page, /ct=year1000top&amp;mt=8">See my score in the app</);
   assert.ok(page.indexOf('id="cal2"') < page.indexOf('id="apptop"') && page.indexOf('id="apptop"') < page.indexOf('id="picbox"') && page.indexOf('id="picbox"') < page.indexOf('id="applink"'));
 });
+test("every ready goal has its own mountain trail: linked on the page, and the address the script makes is one of them", () => {
+  const box = page.slice(page.indexOf('<div id="trails">')), links = new Set([...box.matchAll(/href="(\/img\/charts\/[^"]+\.pdf)"/g)].map((m) => m[1]));
+  assert.equal(links.size, 8);
+  for (const u of ["mile", "km"]) for (const g of [500, 1000, 1500, 2027]) assert.ok(links.has(`/races/assets/2027-${g}-${u}-chart`.replace("/races/assets/2027-", "/img/charts/").replace("-chart", "-tracker-2027-mountain-trail") + ".pdf"), `${g} ${u}`);
+  assert.ok(js.includes('f.replace("/races/assets/2027-","/img/charts/").replace("-chart","-tracker-2027-mountain-trail")'));
+});
