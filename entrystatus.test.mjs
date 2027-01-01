@@ -15,6 +15,10 @@ const jan1 = race({ status: "not_open", opens: "2027-01-01" });
 assert.equal(over(jan1), "not_open not_open opened opened opened opened");
 assert.match(entryStatus(jan1, "2027-01-02").long, /^Entry opened on Jan 1, 2027.*Check the race page/);
 assert.equal(regType(jan1, "2027-01-02"), "opened");
+// On the day itself the page says so, with the date behind it
+assert.equal(entryStatus(jan1, "2027-01-01").text, "Opens today, Jan 1"); assert.equal(entryStatus(jan1, "2026-12-31").text, "Opens Jan 1");
+assert.equal(entryStatus(jan1, "2027-01-01").long, "Entry opens today, Jan 1, 2027.");
+assert.equal(entryStatus(race({ type: "lottery", status: "not_open", opens: "2027-01-01", closes: "2027-01-08" }), "2027-01-01").text, "Lottery opens today, Jan 1");
 // Opens Jan 3 (Twisted Branch)
 assert.equal(over(race({ status: "upcoming", opens: "2027-01-03" })), "not_open not_open not_open not_open opened opened");
 // Lottery Jan 1-8 (Vermont 100) and Dec 6-Jan 4 (Cascade Crest)
