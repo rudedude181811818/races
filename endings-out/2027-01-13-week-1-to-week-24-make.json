@@ -1,0 +1,47 @@
+{
+"card_from": 835,
+"full_from": 841,
+"ramp": [
+0.0,
+0.0,
+0.05,
+0.17,
+0.3,
+0.46,
+0.61,
+0.76,
+0.91,
+0.99,
+0.99,
+0.99
+],
+"steady": 0.99,
+"heard": [
+[
+11.8,
+15.7,
+" Three miles in week nine."
+],
+[
+15.7,
+20.2,
+" Six in week 14."
+],
+[
+20.2,
+24.3,
+" Ten in week 22, and then you race."
+],
+[
+24.3,
+26.8,
+" That's all 24 weeks on one screen."
+],
+[
+26.8,
+28.6,
+" Save it and start with week one."
+]
+],
+"qc": "ok  endings-out/2027-01-13-week-1-to-week-24-app.mp4 {\"lufs\": -16.7, \"peak_db\": -1.0, \"end_db\": -50, \"last_word_s\": null}\n"
+}
