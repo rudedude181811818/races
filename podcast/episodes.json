@@ -70,5 +70,19 @@
     "kind": "race",
     "db_id": 13,
     "hosts": "Jess and Mike (AI voices)"
+  },
+  {
+    "n": 6,
+    "title": "Vermont 100: the lottery, rolling course and cutoffs for 2027",
+    "summary": "How to get into the Vermont 100, what its rolling dirt roads and horse trails ask of your legs, and the cutoffs, crew rules and training to know for 2027. This episode is voiced by AI.",
+    "file": "006.mp3",
+    "transcript": "006.txt",
+    "pub": "2027-01-01T17:14:47Z",
+    "duration_s": 537,
+    "bytes": 4300216,
+    "race_slug": "vermont-100",
+    "kind": "race",
+    "db_id": 14,
+    "hosts": "Jess and Mike (AI voices)"
   }
 ]
