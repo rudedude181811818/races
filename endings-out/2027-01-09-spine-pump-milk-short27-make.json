@@ -1,0 +1,47 @@
+{
+"card_from": 672,
+"full_from": 678,
+"ramp": [
+-0.07,
+-0.07,
+-0.07,
+0.13,
+0.25,
+0.4,
+0.56,
+0.69,
+0.87,
+1.0,
+1.0,
+1.0
+],
+"steady": 0.997,
+"heard": [
+[
+0.0,
+5.8,
+" She stopped to pump milk, and she still beat everybody in a 268 mile race."
+],
+[
+5.8,
+11.8,
+" It's the winter spine race. England to Scotland in January, so most of it is in the dark."
+],
+[
+11.8,
+17.6,
+" Jasmine Paris had a baby at home, 14 months old, so a breast pump went into her race bag."
+],
+[
+17.6,
+22.4,
+" She took 12 hours off the record, and the next finisher, 15 hours later."
+],
+[
+22.4,
+26.6,
+" It starts again on January 10th. Would you start?"
+]
+],
+"qc": "ok  endings-out/2027-01-09-spine-pump-milk-short27-app.mp4 {\"lufs\": -15.2, \"peak_db\": -1.2, \"end_db\": -64, \"last_word_s\": null}\n"
+}
