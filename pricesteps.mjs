@@ -3,7 +3,7 @@
 // STEPS: from = the first day of the new price; races: slug -> lines [place, old, new]. Both prices were already in our text, from the race's own or
 // its sign-up page. Where the next price is not known, the new line says that the old one ended and where to look. Never put a price here that the race did not name.
 // Each line stands alone: it is used only while its old text is there exactly once, so the database wins as soon as somebody writes something newer.
-// Blocks reach to Apr 30 (Dec 29 2026, job 1390), refund and deferral dates too; the next round is May and later: add a block. A block can go once the database says the same (job 772 does that for January).
+// Blocks reach to Apr 30 (Dec 29 2026, job 1390), refund and deferral dates too; entry windows to Mar 31. Next round: run stepcheck.mjs, then add a block. A block can go once the database says the same (job 772 does that for January).
 export const STEPS = [
   { from: "2027-01-01", races: {
     "bigfoot-200": [
@@ -250,6 +250,7 @@ export const STEPS = [
     ],
     "midstate-massive-ultra-trail-100-mile": [
       ["content.faq", "The 100M costs $350 through January 31, 2027, then $385.", "The 100M costs $385."],
+      ["content.meta_description", "$350 until January 31", "$385 entry"],
       ["facts.entry", "The 100M is $350 (about $376 with fees) through January 31, 2027, then $385;", "The 100M is $385 plus fees;"],
       ["facts.registration.note", "100M $350 through Jan 31, 2027, then $385.", "100M $385 plus fees."],
     ],
@@ -572,6 +573,172 @@ export const STEPS = [
       ["content.meta_description", "The Waldo 100K lottery is free to enter January 1 to 21, 2027, with the draw on January 22.", "The Waldo 100K lottery closed on January 21, 2027, with the draw on January 22."],
       ["facts.date_note", "Lottery registration is open January 1-21, 2027, with the drawing on January 22, 2027.", "Lottery registration closed on January 21, 2027, with the drawing on January 22."],
       ["facts.entry", "Registration is open Jan 1–21, 2027 on UltraSignup, with the drawing on Jan 22.", "Registration closed on Jan 21, 2027, with the drawing on Jan 22."],
+    ],
+  } },
+  // Entry windows that open or close, and lines like "is open and closes February 9", Jan 20 to Mar 31 (Dec 31 2026). An opening nobody has looked at since reads "was set to open".
+  { from: "2027-01-20", races: {
+    "mammoth-trailfest-50k": [
+      ["content.faq", "Registration for the 2027 edition opens at 7am PST on January 19, 2027, through UltraSignup.", "Registration for the 2027 edition was set to open at 7am PST on January 19, 2027, through UltraSignup."],
+      ["content.pin_description", "Read the course, cutoffs, aid stations and training focus before 2027 registration opens.", "Read the course, cutoffs, aid stations and training focus before you enter."],
+      ["facts.entry", "The 2027 registration opens 7am PST on January 19, 2027.", "The 2027 registration was set to open at 7am PST on January 19, 2027."],
+      ["facts.date_note", "so treat the day as likely until registration opens at 7am PST on January 19, 2027.", "so check the day on UltraSignup, where registration was set to open on January 19, 2027."],
+    ],
+  } },
+  { from: "2027-01-21", races: {
+    "badwater-135": [
+      ["content.faq", "Applications are submitted online between January 2 and January 20, 2027, by 5:00 PM Pacific.", "Applications for 2027 closed on January 20, 2027 at 5:00 PM Pacific."],
+      ["content.pin_description", "The application window is January 2-20, 2027, closing at 5:00 PM Pacific.", "Applications for 2027 closed on January 20."],
+      ["facts.entry", "submit the online application between January 2 and January 20, 2027 (5:00 PM Pacific).", "submit the online application. The 2027 window closed on January 20, 2027 at 5:00 PM Pacific."],
+      ["facts.date_note", "Application window is January 2-20, 2027.", "The application window ran from January 2 to 20, 2027."],
+    ],
+  } },
+  { from: "2027-01-26", races: {
+    "superior-100": [
+      ["content.faq", "The drawing follows, with the start list due by January 25.", "The start list was due by January 25."],
+      ["content.faq", "The 15-day registration window is Jan 1 to Jan 15, 2027, opening at 9:00 AM CST, with the drawing and start list due by Jan 25.", "The 15-day registration window was Jan 1 to 15, 2027, and the start list was due by Jan 25."],
+      ["content.intro", "with the start list due by January 25.", "and the start list was due by January 25."],
+      ["facts.entry", "The 15-day registration window is Jan 1–Jan 15, 2027, with the drawing and start list by Jan 25.", "The 15-day registration window was Jan 1 to 15, 2027, and the start list was due by Jan 25."],
+      ["facts.date_note", "The 15-day lottery registration runs from Jan 1, 2027 at 9:00 AM CST to Jan 15, 2027.", "The 15-day lottery registration was open Jan 1 to 15, 2027."],
+      ["facts.date_note", "The start list is due by Jan 25.", "The start list was due by Jan 25."],
+    ],
+  } },
+  { from: "2027-02-01", races: {
+    "lovit-100": [
+      ["content.faq", "Enter by January 31 if you want the jacket and a personalized bib.", "The jacket and a personalized bib were only sure for runners who entered by January 31."],
+      ["facts.entry", "Sign up by January 31 to be sure of the 100 Mile jacket.", "The 100 Mile jacket was only sure for sign-ups by January 31."],
+      ["facts.registration.note", "The 100 Mile jacket is guaranteed only through January 31.", "The guarantee for the 100 Mile jacket ended on January 31."],
+    ],
+    "san-juan-solstice-50": [
+      ["content.faq", "Registration is open January 15-31 on Ultrasignup, and the race info page says it closes at 7 AM Mountain Time on the 31st, so do not leave it to the last day.", "Registration for 2027 closed on January 31 at 7 AM Mountain Time."],
+      ["content.intro", "Entry is by lottery, so planning starts with the January registration window.", "Entry is by lottery, and the 2027 window closed on January 31."],
+      ["content.key_challenges", "Entry is by lottery, with registration open January 15-31 on Ultrasignup.", "Entry is by lottery, and registration for 2027 closed on January 31."],
+      ["facts.entry", "Registration is open January 15–31 on Ultrasignup, and the race info page says it closes at 7 AM Mountain Time on the 31st.", "Registration for 2027 closed on January 31 at 7 AM Mountain Time."],
+      ["facts.date_note", "Lottery registration is open January 15–31 on Ultrasignup.", "Lottery registration ran from January 15 to 31 on Ultrasignup."],
+    ],
+  } },
+  { from: "2027-02-02", races: {
+    "umstead-100": [
+      ["content.faq", "Cancel before Feb 1 for a refund minus $50. There are no refunds after Feb 1, and no transfers or deferrals.", "Refunds, minus $50, ended on February 1, 2027. There are no transfers or deferrals."],
+      ["facts.entry", "Cancel before Feb 1 for a refund minus $50; no refunds after Feb 1, no transfers or deferrals.", "Refunds, minus $50, ended on February 1, 2027; no transfers or deferrals."],
+    ],
+  } },
+  { from: "2027-02-07", races: {
+    "black-canyon-100k": [
+      ["content.faq", "and registration closing Saturday, February 6 at 11:59 PM MT.", "and registration that closed on Saturday, February 6 at 11:59 PM MT."],
+      ["content.intro", "Registration closes February 6.", "Registration closed on February 6."],
+      ["content.pin_description", "The 100K is sold out, with a free waitlist open on UltraSignup.", "The 2027 100K sold out."],
+      ["facts.entry", "Registration closes Saturday, February 6, 2027 at 11:59 PM MT.", "Registration closed on Saturday, February 6, 2027 at 11:59 PM MT."],
+    ],
+  } },
+  { from: "2027-02-10", races: {
+    "outlaw-100": [
+      ["content.intro", "and entry closes February 9.", "and entry closed on February 9."],
+      ["facts.entry", "Open entry on UltraSignup.", "Entry was on UltraSignup, first come, first served."],
+      ["facts.entry", "Entry closes Tuesday, February 9, 2027 at 11:59 PM.", "Entry closed on Tuesday, February 9, 2027 at 11:59 PM."],
+    ],
+  } },
+  { from: "2027-02-15", races: {
+    "lake-martin-50": [
+      ["content.faq", "Race shirts are guaranteed only for sign-ups by February 14.", "Race shirts were guaranteed only for sign-ups by February 14."],
+      ["facts.entry", "Race shirts are guaranteed only for sign-ups by February 14.", "Race shirts were guaranteed only for sign-ups by February 14."],
+    ],
+    "lake-macbride-50k": [
+      ["content.faq", "Entry opens on Sunday, February 14, 2027 at 5:00 PM on UltraSignup, first come, first served.", "Entry was set to open on Sunday, February 14, 2027 at 5:00 PM on UltraSignup, first come, first served."],
+      ["content.intro", "Entry opens on Sunday, February 14 at 5:00 PM.", "Entry was set to open on Sunday, February 14 at 5:00 PM."],
+      ["content.meta_description", "and entry that opens February 14 at 5:00 PM.", "and how to enter."],
+      ["facts.entry", "Entry opens Sunday, February 14, 2027 at 5:00 PM.", "Entry was set to open on Sunday, February 14, 2027 at 5:00 PM."],
+      ["facts.date_note", "so check the price again when entry opens.", "so check the price on UltraSignup before you enter."],
+    ],
+  } },
+  { from: "2027-02-18", races: {
+    "hyner-trail-challenge-50k": [
+      ["content.faq", "A free waitlist is open, and volunteers and past Trail Dog participants may be invited first.", "The free waitlist closed with registration; volunteers and past Trail Dog participants may be invited from it first."],
+      ["content.faq", "Registration closes Wednesday, February 17, 2027.", "Registration closed on Wednesday, February 17, 2027."],
+      ["content.intro", "so the current option is the free waitlist, which closes with registration on February 17, 2027.", "and the free waitlist closed with registration on February 17, 2027."],
+      ["content.pin_description", "Waitlist only as both distances are sold out.", "Both distances sold out for 2027."],
+      ["facts.entry", "Registration closes Wednesday, February 17, 2027.", "Registration closed on Wednesday, February 17, 2027."],
+      ["facts.date_note", "registration closed to new entrants and a waitlist is open, with registration closing Feb 17, 2027.", "the waitlist closed with registration on Feb 17, 2027."],
+    ],
+  } },
+  { from: "2027-02-21", races: {
+    "old-pueblo-50": [
+      ["content.intro", "Entry is open and closes February 20.", "Entry closed on February 20."],
+      ["content.meta_description", "and the February 20 entry deadline.", "and entry rules."],
+      ["facts.entry", "Open entry on UltraSignup for runners 18 and older.", "Entry was on UltraSignup, for runners 18 and older."],
+      ["facts.entry", "Entry closes Saturday, February 20, 2027 at 11:59 PM.", "Entry closed on Saturday, February 20, 2027 at 11:59 PM."],
+    ],
+  } },
+  { from: "2027-02-23", races: {
+    "manitous-revenge": [
+      ["content.faq", "Past Manitou finishers can register from Feb 1 to Feb 21, 2027, and general registration opens Feb 22, 2027.", "Past Manitou finishers could register from Feb 1 to Feb 21, 2027, and general registration was set to open on Feb 22, 2027."],
+      ["facts.entry", "Feb 1-21, 2027 is for past Manitou finishers only; general registration opens Feb 22, 2027.", "Feb 1-21, 2027 was for past Manitou finishers only; general registration was set to open on Feb 22, 2027."],
+    ],
+  } },
+  { from: "2027-02-25", races: {
+    "lovit-100": [
+      ["content.intro", "Entry is open and closes February 24.", "Entry closed on February 24."],
+      ["facts.entry", "Open entry on UltraSignup.", "Entry was on UltraSignup, first come, first served."],
+      ["facts.entry", "Entry closes Wednesday, February 24, 2027 at 11:59 PM.", "Entry closed on Wednesday, February 24, 2027 at 11:59 PM."],
+    ],
+  } },
+  { from: "2027-03-02", races: {
+    "pikes-peak-ascent": [
+      ["content.faq", "It opens March 1, 2027 at 5:00 AM MST and closes when the race sells out", "It was set to open on March 1, 2027 at 5:00 AM MST and closes when the race sells out"],
+      ["facts.entry", "It opens March 1, 2027 at 5:00 AM MST and closes when the race sells out", "It was set to open on March 1, 2027 at 5:00 AM MST and closes when the race sells out"],
+      ["facts.date_note", "General registration opens Monday, March 1, 2027 at 5:00 AM MST.", "General registration was set to open on Monday, March 1, 2027 at 5:00 AM MST."],
+    ],
+    "pikes-peak-marathon": [
+      ["content.faq", "Registration opens March 1, 2027 at 5:00am MST through RunSignup.", "Registration was set to open on March 1, 2027 at 5:00am MST through RunSignup."],
+      ["content.faq", "and deferred 2026 entrants can claim entries by February 28.", "and deferred 2026 entrants had until February 28 to claim entries."],
+      ["facts.entry", "Registration opens March 1, 2027 at 5:00am MST via RunSignup", "Registration was set to open on March 1, 2027 at 5:00am MST via RunSignup"],
+      ["facts.date_note", "General registration opens March 1, 2027 at 5:00am MST, and deferred 2026 entrants can claim entries by Feb 28.", "General registration was set to open on March 1, 2027 at 5:00am MST, and deferred 2026 entrants had until Feb 28 to claim entries."],
+    ],
+    "way-too-cool-50k": [
+      ["content.faq", "The 50K entry is $226.67 through March 1, 2027.", "The last 50K entry price was $226.67, through March 1, 2027."],
+      ["content.faq", "The 10 Miler is $114.33 through March 1.", "The 10 Miler was $114.33."],
+      ["content.faq", "Registration on Race Roster closes Monday, March 1, 2027 at 11 PM, or earlier if the field fills.", "Registration on Race Roster closed on Monday, March 1, 2027 at 11 PM, or earlier if the field filled."],
+      ["facts.entry", "Open registration on Race Roster until Monday, March 1, 2027 at 11 PM or until the field fills.", "Registration on Race Roster closed on Monday, March 1, 2027 at 11 PM."],
+      ["facts.entry", " Race Roster showed 353 spots left in the 50K on Dec 21, 2026. 50K entry is $226.67 through Mar 1, 2027 (10 Miler $114.33).", " The last 50K price was $226.67 (10 Miler $114.33)."],
+      ["facts.date_note", "Registration closes March 1, 2027 at 11 PM.", "Registration closed on March 1, 2027 at 11 PM."],
+    ],
+  } },
+  { from: "2027-03-05", races: {
+    "lake-martin-50": [
+      ["content.faq", "Entry is open on UltraSignup with no lottery listed and no race-day registration.", "Entry was on UltraSignup, with no lottery and no race-day registration."],
+      ["content.faq", "UltraSignup shows a March 3 close in its header and March 4, 2027 at 11:59 PM in the race text, so sign up by March 3 to be safe.", "UltraSignup named March 4, 2027 at 11:59 PM as the last moment to enter."],
+      ["content.intro", "Entry is open on UltraSignup with no lottery listed and no race-day registration.", "Entry closed on March 4, and there is no race-day registration."],
+      ["content.pin_description", "Registration on UltraSignup closes March 3 to be safe.", "Registration closed on March 4."],
+      ["facts.entry", "UltraSignup shows a March 3 close in its header and March 4, 2027 at 11:59 PM in the race text, so sign up by March 3 to be safe.", "UltraSignup named March 4, 2027 at 11:59 PM as the last moment to enter."],
+      ["facts.entry", "Open registration on UltraSignup (no lottery listed), no race-day registration.", "Registration was on UltraSignup, with no race-day registration."],
+      ["facts.date_note", "Registration closes March 4, 2027 at 11:59 PM per UltraSignup.", "Registration closed on March 4, 2027 at 11:59 PM per UltraSignup."],
+    ],
+  } },
+  { from: "2027-03-09", races: {
+    "antelope-island-buffalo-run-50": [
+      ["content.faq", "Entry was open when checked in December 2026. It closes March 8, 2027 at 11:59 PM.", "Entry closed on March 8, 2027 at 11:59 PM."],
+      ["content.intro", "Entry is open at $240 plus fees and closes March 8.", "Entry closed on March 8."],
+      ["facts.entry", "Open on RunSignup until March 8, 2027 at 11:59 PM,", "Entry on RunSignup closed on March 8, 2027 at 11:59 PM,"],
+    ],
+  } },
+  { from: "2027-03-16", races: {
+    "potawatomi-trail-100": [
+      ["facts.entry", "Open entry on UltraSignup.", "Entry was on UltraSignup, first come, first served."],
+      ["facts.entry", "Entry closes Monday, March 15, 2027.", "Entry closed on Monday, March 15, 2027."],
+    ],
+  } },
+  { from: "2027-03-30", races: {
+    "american-river-50": [
+      ["content.faq", "The AR50 fee with mandatory charges is $349.71 through Mar 29, 2027. Registration is on Race Roster until Mon Mar 29, 2027 at 11 PM.", "Registration on Race Roster closed on Mon Mar 29, 2027 at 11 PM. The last AR50 fee with mandatory charges was $349.71."],
+      ["content.intro", "Registration is open on Race Roster until March 29, 2027.", "Registration on Race Roster closed on March 29, 2027."],
+      ["facts.entry", "Registration is open on Race Roster until Mon Mar 29, 2027 at 11 PM. The AR50 fee with mandatory charges is $349.71 through Mar 29, 2027.", "Registration on Race Roster closed on Mon Mar 29, 2027 at 11 PM. The last AR50 fee with mandatory charges was $349.71."],
+    ],
+  } },
+  { from: "2027-03-31", races: {
+    "bull-run-run-50": [
+      ["content.faq", "Entry closes March 30, 2027, and a waitlist starts if it fills first.", "Entry closed on March 30, 2027."],
+      ["content.intro", "Entry is open at $125 with no lottery or qualifying race, up to 300 runners.", "Entry closed on March 30; it cost $125, with no lottery or qualifying race, up to 300 runners."],
+      ["content.meta_description", "$125 entry open now, 13-hour limit", "13-hour limit"],
+      ["facts.entry", "Open on UltraSignup, first come, first served, until March 30, 2027 or until 300 runners have entered.", "Entry on UltraSignup closed on March 30, 2027, or earlier if 300 runners had entered."],
     ],
   } },
 ];

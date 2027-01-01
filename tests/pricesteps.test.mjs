@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { STEPS, priceStep } from "../pricesteps.mjs";
 import { isDay } from "../entrystatus.mjs";
+import { stepCheck } from "../stepcheck.mjs";
 import { build, read, words } from "./helpers.mjs";
 import { fixture } from "./fixtures/export.mjs";
 
@@ -61,4 +62,13 @@ test("a built guide shows the new price from the first day on", async () => {
   assert.match(words(read(eve.out, `${slug}/index.html`)), /through December 31, 2026, then \$330/);
   const w = words(read(day.out, `${slug}/index.html`));
   assert.match(w, /The 100 Mile is \$330 \(\$386\.58 with taxes and fees\)/); assert.doesNotMatch(w, /December 31, 2026/);
+});
+
+test("the look ahead finds a step without its text and a day that is still called ahead", () => {
+  const r = { slug: "a", facts: { entry: "Entry closes March 3, 2027." }, content: { intro: "Entry is open." } };
+  const step = (was) => [{ from: "2027-03-04", races: { a: [["facts.entry", was, "Entry closed on March 3, 2027."]] } }];
+  assert.deepEqual(stepCheck([r], "2027-03-01", "2027-03-10", step("Entry closes March 3, 2027.")), { unused: [], ahead: [] });
+  const bad = stepCheck([r], "2027-03-01", "2027-03-10", step("Entry closes March 9."));
+  assert.equal(bad.unused.length, 1);
+  assert.match(bad.ahead[0], /^2027-03-04 a facts\.entry: .*closes March 3, 2027/);
 });
