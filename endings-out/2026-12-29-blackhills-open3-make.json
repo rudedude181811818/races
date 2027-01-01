@@ -17,10 +17,11 @@
 ],
 "steady": 0.999,
 "sound": {
-"music_from": 43.49,
-"found": 0.299,
+"track": "ad-3-throwback.m4a",
+"music_from": 14.76,
+"found": 0.997,
 "cut": 27.71,
-"same_music": 0.134,
+"same_music": 0.013,
 "shift": 0,
 "gain": 0.8,
 "peak": 0.802,
@@ -30,12 +31,12 @@
 "heard": [
 [
 4.3,
-11.3,
-" The Black Hills Hundred starts in sturges, rocky single track out and back on the Centennial Trail,"
+10.6,
+" The Black Hills Hundred starts in sturges, rocky single track out and back on the centennial trail,"
 ],
 [
 11.3,
-19.0,
+18.4,
 " more than 16,000 feet of climbing, and the race itself says the course is closer to 108 miles."
 ],
 [
@@ -50,7 +51,7 @@
 ],
 [
 29.0,
-33.0,
+38.1,
 " rocky or smooth?"
 ]
 ],
