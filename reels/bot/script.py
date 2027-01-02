@@ -275,7 +275,7 @@ def rows(names):
         p = s["post"]
         post = {**p, "experiment": {"story_format": s["format"], "style": "race_data", "cta": p["cta"], "race_slug": s["course"], "script": n, "hook": p["hook"],
                                     "test": "reel-autofeed: small scripts", "explore": False, "cta_plan_dm": False, "ultra_hook": True, "platforms": ["instagram"],
-                                    "made_by": "reel autofeed", "closing": "app_card" if s["end_card"] else "no_app"}}
+                                    "made_by": "reel autofeed", "closing": "app_card" if s["end_card"] else "no_app", **({"app_screen": "1.0.6"} if s["end_card"] else {})}}
         post.pop("cta")
         out.append(f"({lit(n)}, {lit(s['format'])}, {lit(s['course'])}, {lit(s['use_by'])}, {lit(json.dumps(post))})")
     print(",\n".join(out) + "\non conflict (name) do update set format=excluded.format, course=excluded.course, use_by=excluded.use_by, post=excluded.post where reel_scripts.used_at is null;")
