@@ -3,25 +3,27 @@
 // A line with `until` leaves after that day, and the whole block leaves two days after the start. Look again on `look` (queue jobs of the same day).
 import { DAY, isDay } from "./entrystatus.mjs";
 
-const HURT = "https://hurt100.com/book-of-hurt-2027-alternate-course/";
+const HURT = "https://hurt100.com/book-of-hurt-2027-alternate-course/", HURT_WEEKEND = "https://hurt100.com/race-weekend-2027/";
 const SOB_GUIDE = "https://khraces.com/wp-content/uploads/2026/12/2027-SEAN-OBRIEN-100K-50-MILE-ATHLETE-GUIDE-updated.pdf", SOB_PAGE = "https://www.khraces.com/series/sean-obrien-trail-runs", SOB_ENTRY = "https://ultrasignup.com/register.aspx?did=137739";
 const ROCKY = "https://www.tejastrails.com/rocky100", TEJAS = "https://www.tejastrails.com/policies";
 const OUTLAW = "https://ultrasignup.com/register.aspx?dtid=66014";
 const BLACK = "https://www.aravaiparunning.com/blackcanyon/", BLACK_ENTRY = "https://ultrasignup.com/register.aspx?did=137436";
 const LOVIT_ENTRY = "https://ultrasignup.com/register.aspx?dtid=65744", LOVIT = (p) => `https://www.runlovit.com/${p}`;
-const D30 = "2026-12-30", D24 = "2026-12-24", D23 = "2026-12-23", D8 = "2026-12-08";
-const row = (label, text, url, read = D24, until = null) => ({ label, text, url, read, until });
+const J2 = "2027-01-02", D30 = "2026-12-30", D24 = "2026-12-24", D23 = "2026-12-23", D8 = "2026-12-08";
+const row = (label, text, url, read = D24, until = null, links = []) => ({ label, text, url, read, until, links }); // links: [words, address] behind the sentence
 
 export const WEEK = {
   "hurt-100": { day: "2027-01-16", look: "2027-01-08", rows: [
-    row("Briefing", "Friday, January 15 at 10:00 AM, Keehi Lagoon Memorial Park. It is mandatory, and you get your runner bag there.", HURT),
+    row("Live tracking", "A GPS map shows where each runner is, and Webscorer shows the aid station times. The finish line is on YouTube from about 3:00 AM Hawaii time on Sunday (8:00 AM Eastern).", HURT_WEEKEND, J2, null,
+      [["GPS map", "https://live.enabledtracking.com/hurt100-2027/"], ["Aid station times", "https://www.webscorer.com/hurthawaii"], ["Finish line video", "https://www.youtube.com/@hurt100/streams"]]),
+    row("Briefing", "Friday, January 15 at Keehi Lagoon Memorial. Runner bag pickup is 10:00 to 11:00 AM, the mandatory briefing 11:00 AM to 12:30 PM.", HURT_WEEKEND, J2),
     row("Bib and tracker", "Saturday, 4:45 to 5:45 AM at Makiki, before the 6:00 AM start.", HURT),
     row("Drop bags", "Bring them to Makiki on Saturday from 4:45 AM, no bigger than 12 by 12 by 18 inches. Collect them by 6:15 PM Sunday at the Halau Ku Mana School lot.", HURT),
     row("Parking", "Each runner gets one pass for one vehicle at Halau Ku Mana School. No runner or crew vehicles above the green gate at Makiki.", HURT),
     row("Crew", "Makiki, and Manoa from 10:00 AM Saturday. Never Nuuanu: if your crew or pacer shows up there, you can be disqualified.", HURT),
     row("If you can't start", "Tell the race's Director of Race Admission. A no-show who says nothing is banned for three years. The last day for any refund was November 17, 2026.", HURT),
     row("If you stop", "Tell a race official. If you leave without a word, a search can be started and you may be charged for it.", HURT),
-  ], open: ["The live tracking and timing links. The handbook says they come before the event."] },
+  ], open: [] },
   "sean-obrien-100k": { day: "2027-01-30", look: "2027-01-22", rows: [
     row("Bib pickup", "Friday, January 29, 3:00 to 6:00 PM at Fleet Feet Agoura Hills, 30125 Agoura Rd. Optional but recommended. You can also get your bib at the start on race morning.", SOB_PAGE),
     row("Start", "5:30 AM Saturday at Malibu Creek State Park, 1925 Las Virgenes Road, Calabasas.", SOB_GUIDE),
@@ -84,7 +86,7 @@ export function raceWeekBlock(r, { esc, name }, day = DAY, list = WEEK) {
   const w = raceWeek(r, day, list);
   if (!w) return "";
   return `<h2 id="week-answers">Race week at ${esc(name)}</h2>
-<ul class="rw">${w.rows.map((x) => `<li><b>${esc(x.label)}:</b> ${esc(x.text)} <small><a href="${esc(x.url)}" rel="nofollow noopener" target="_blank">${/ultrasignup\.com/.test(x.url) ? "Sign-up page" : "Race's page"}</a>, read ${esc(short(x.read))}</small></li>`).join("")}</ul>
+<ul class="rw">${w.rows.map((x) => `<li><b>${esc(x.label)}:</b> ${esc(x.text)}${(x.links || []).map(([t, u], i) => `${i ? " · " : " "}<a href="${esc(u)}" rel="nofollow noopener" target="_blank">${esc(t)}</a>`).join("")} <small><a href="${esc(x.url)}" rel="nofollow noopener" target="_blank">${/ultrasignup\.com/.test(x.url) ? "Sign-up page" : "Race's page"}</a>, read ${esc(short(x.read))}</small></li>`).join("")}</ul>
 ${w.open.length ? `<p class="note"><b>Not published on the pages we read:</b> ${w.open.map(esc).join(" ")}</p>` : ""}`;
 }
 export const RACE_WEEK_CSS = `
