@@ -5,6 +5,7 @@ description: How to dress, eat and drink in a cold ultra, what to put in your su
 source: cold-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-23
+app_lead: Need the weeks before a cold race?
 ---
 Cold races look easy on paper. No heat, no ice bandanas, fast times. Then the sun drops, a wet wind picks up, and a runner who slowed to a walk at mile 70 is shivering in a chair with a finish slipping away. Cold rarely ends a race while you are running hard. It ends it when you slow down, get wet, or stop eating.
 

@@ -5,6 +5,9 @@ description: How to get through the low points of a 100-mile race: shrink the di
 source: mental-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-23
+plan_before: Sources
+plan_line: A first 50K is a shorter place to practice all of this. This plan gets you there.
+app_lead: Need the weeks of training before the hard miles?
 ---
 Your legs get you to mile 60. Your head gets you to the finish. Almost every runner who starts a 100-mile race has done enough training to cover a lot of ground. After that, much of it comes down to how you handle the hours when everything in you wants to stop. The mental side is a skill, and you can practice it like any other.
 

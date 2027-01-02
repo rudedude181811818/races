@@ -4,6 +4,7 @@ category: training
 description: How thin air changes your pace, when to arrive for a high race like Leadville or Hardrock, and the altitude sickness signs that mean stop and go down.
 source: altitude-guide-draft.md
 published: 2026-12-22
+app_lead: Need the weeks of running before you travel up?
 ---
 You can train perfectly at sea level and still find yourself walking a gentle hill at 11,000 feet, breathing like you just finished a mile race. That is not a fitness problem. There is less oxygen in every breath, and your body has not had time to adjust.
 

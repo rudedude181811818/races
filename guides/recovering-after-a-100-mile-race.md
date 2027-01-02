@@ -5,6 +5,7 @@ description: What to do in the first day, week and month after a 100-mile race, 
 source: recovery-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-22
+app_lead: Recovered and picking the next race?
 ---
 You crossed the line. Now your body has a bigger repair job than it has ever had, and the next four weeks decide whether you come back stronger or drag a tired, half-injured body through the next season. Here is what the research and experienced ultra coaches say about recovering from 100 miles.
 

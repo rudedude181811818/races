@@ -5,6 +5,7 @@ description: When trekking poles are worth it in a 100-mile race, how to choose 
 source: trekking-poles-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-22
+app_lead: Need the weeks around your pole practice?
 ---
 Poles move some of the work from your legs to your arms and shoulders. Over 100 miles with a lot of climbing, that can keep your quads alive for the final third of the race. They are not free speed, though. They add weight, keep your hands busy, and only help if you have practiced with them.
 
