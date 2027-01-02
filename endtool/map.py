@@ -1,0 +1,46 @@
+# instagram id prefix -> file (clean version where the queued file still has the old name line)
+M="""c0fb54d1 2026-12-24-badwater-on-skis-3d2
+f1c9495c 2026-12-25-bighorn-100-3d1
+f01cb5d8 2026-12-25-hardrock-100-open2
+d9ddffa6 2026-12-26-massanutten-100-3d1
+396f5cf1 2026-12-26-massanutten-100-b-3d1
+9e697267 2026-12-27-wasatch-pace-open2
+60bbf0a6 2026-12-28-leadville-way-home-3d2-endc
+dc0e3cf7 2026-12-30-wasatch-guide-got-lost-open2
+247ad77e 2026-12-31-hardrock-low-point-3d2-enda
+39ff0b24 2027-01-01-badwater-back-at-80-3d2
+db3ac55b 2027-01-02-hardrock-over-50-open2
+ab69bb70 2027-01-02-wasatch-100-3d1
+1e10b958 2027-01-04-hardrock-28-minutes-3d2
+a9691470 2027-01-05-wasatch-nobody-finished-3d2
+0a63815b 2027-01-05-pikes-sent-back-s2
+7ddcbf63 2027-01-06-leadville-100-3d1
+2a7b6551 2027-01-09-hardrock-5-percent-3d2
+bafc6bdf 2027-01-10-leadville-five-out-then-won-s3
+5f8b1216 2027-01-11-wasatch-top-3d2
+d0b98c5a 2027-01-12-hardrock-one-second-3d2
+768e64e9 2027-01-13-wasatch-first-five-3d2
+c713b43b 2027-01-14-pikes-first-woman-1959-s3
+b579b040 2027-01-15-hardrock-average-40-hours-3d2
+3e352d98 2027-01-15-leadville-buckles-3d2
+887dee5b 2027-01-17-hardrock-6-hours-to-aid-s1
+527a57fd 2027-01-19-badwater-below-sea-level-3d2
+498e303f couldyou-run-rabbit-run-last-21
+66da698d 2027-01-21-quad-rock-halfway
+a2e2ad53 couldyou-hardrock-handies-at-night
+b7b11864 2027-01-24-worlds-end-16-finishers-v2
+b1d6cb31 2027-01-25-arrowhead-67-on-foot
+08dc2405 couldyou-speedgoat-95-minutes
+5d8cb479 2027-01-23-bull-run-no-mountains
+ebd56df7 couldyou-grindstone-all-night
+8f00bda8 2027-01-24-silverheels-55-started
+c9b1f674 couldyou-wasatch-last-150-minutes
+d7492955 2027-02-01-badwater-23-then-6-s4
+ff915555 2027-02-02-leadville-mile-64-cutoff-s1
+f4da6842 2027-02-03-wasatch-smoke-142-out-s3
+1cee2cb5 2027-02-04-hardrock-mile-92-cutoff-s1
+abb802e9 2027-02-05-badwater-everyone-finished-s3
+b1a5b28c 2027-01-31-pikes-smokers-1956-s2"""
+M=[l.split() for l in M.splitlines()]
+if __name__=='__main__':
+    import os;print(len(M),len({b for a,b in M}),[b for a,b in M if not os.path.exists(f'src/{b}.mp4')])
