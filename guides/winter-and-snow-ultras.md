@@ -5,6 +5,7 @@ description: What serious snow races like Arrowhead 135 and Susitna 100 make you
 source: winter-ultras-guide-draft.md
 published: 2026-12-22
 updated: 2026-12-23
+app_lead: Need the weeks before a winter race?
 ---
 A winter ultra can mean two very different days. One is a 50K in February with frost on the grass, aid stations every few miles and a warm car at the finish. The other is 135 miles of snowmobile trail in northern Minnesota, pulling a sled with a sleeping bag in it because the rules say you have to.
 

@@ -5,6 +5,9 @@ description: Start two to three weeks out, cut weekly running about in half and 
 source: taper-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-23
+plan_before: Sources
+plan_line: Not at 100 miles yet? This plan gets you to your first 50K, with every run on a real date.
+app_lead: Need the weeks before the taper?
 ---
 To taper for a 100-mile race, start two to three weeks before race day, cut your weekly running roughly in half step by step, and keep running on your usual days with a little faster running. The three-week table below puts hours on it. You cannot gain fitness in those weeks. You can only show up fresh or show up tired. Here is what the research and experienced ultra coaches say about doing it well.
 

@@ -5,6 +5,7 @@ description: How to get through the night in a 100-mile race: lights, warm layer
 source: night-running-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-22
+app_lead: Need the weeks before race night?
 ---
 The hardest hours of a 100 are usually the dark ones. You start in daylight, but for many runners the sun goes down somewhere between mile 50 and mile 70, the temperature drops, your body starts asking for sleep, and the trail shrinks to a small circle of light. Plenty of runners who feel great at sunset are sitting in a chair by 2 AM. This guide covers how to get through the night and still be moving when the sun comes back up.
 

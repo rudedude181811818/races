@@ -5,6 +5,9 @@ description: How many carbs and calories to eat per hour in a 100-mile race, wha
 source: ultra-nutrition-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-27
+plan_before: Sources
+plan_line: Practice eating on long training runs, well before a 100. This plan puts those long runs on real dates.
+app_lead: Need the long runs to practice this on?
 ---
 A bad stomach ends more 100-mile races than most first-timers expect. In [a survey of two big 100s](https://pubmed.ncbi.nlm.nih.gov/21487147/), nausea or vomiting was the top reason people dropped out. In another study at the Western States Endurance Run, 57% of surveyed runners reported nausea or vomiting during the race [2]. A fueling plan will not make 100 miles easy, but it gives you numbers to aim for when your brain stops being useful around mile 60.
 

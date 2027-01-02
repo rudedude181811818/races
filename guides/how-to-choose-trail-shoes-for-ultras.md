@@ -5,6 +5,7 @@ description: Which trail running shoes are best for an ultramarathon? The pair w
 source: choosing-trail-shoes-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-23
+app_lead: Shoes sorted, now need the training?
 ---
 The best trail running shoes for an ultramarathon are the ones that still fit when your feet swell and grip the ground your race is on. No single brand or model is best for everyone, so we don't rank any here. Look for about a thumb's width in front of your longest toe, a heel that does not slip, and lugs that suit your course. Then test the pair on long runs.
 

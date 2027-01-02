@@ -5,6 +5,7 @@ description: How to run a wet ultra: staying warm, looking after soaked feet, mo
 source: rain-mud-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-22
+app_lead: Need the weeks before race day?
 ---
 Rain does not ruin a race. Being unprepared for it does. A wet day changes three things: how warm you stay, how your feet hold up, and how fast you can really move. Plan for those three and a muddy 100 becomes a slower, messier version of the race you trained for.
 

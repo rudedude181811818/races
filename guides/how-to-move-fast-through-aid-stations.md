@@ -5,6 +5,7 @@ description: A 100 mile race can have 15 to 25 aid stations. Spend six minutes a
 source: aid-station-guide-draft.md
 published: 2026-12-18
 updated: 2026-12-22
+app_lead: Stops planned, now need the running?
 ---
 A 100 mile race can have 15 to 25 aid stations. Spend six minutes at each one and you have given away about two hours without running a single step slower. Aid station time is the cheapest time to save in an ultra. It takes no extra fitness, only a plan.
 
