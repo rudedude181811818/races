@@ -25,12 +25,12 @@ jobs:
           KOKORO: /tmp/tts
         run: |
           command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          pip install -q opencv-python-headless pillow scipy soundfile kokoro-onnx
+          pip install -q opencv-python-headless pillow scipy soundfile kokoro-onnx faster-whisper
           P=/tmp/db-2700-a; mkdir -p $P/cap $P/src /tmp/tts endings-out
           cp -r endtool $P/tool; cp endtool/score.png $P/cap/; ln -s "$PWD/reels/kit3d" $P/k
           case $F in box*) for m in kokoro-v1.0.onnx voices-v1.0.bin; do curl -sSfL -o /tmp/tts/$m https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$m; done;; esac
           curl -sSfL -o $P/src/$F.mp4 https://qgwbrwqyeyvrilwemtvy.supabase.co/storage/v1/object/public/social-100mc/clips/$F.mp4
-          python endtool/box.py $P/src/$F.mp4 endings-out/$F || true
+          python endtool/box.py $P/src/$F.mp4 endings-out/$F
       - run: |
           git config user.name "race-guides-bot"; git config user.email "race-guides-bot@users.noreply.github.com"
           git add endings-out && git commit -q -m "New endings"

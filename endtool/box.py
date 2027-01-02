@@ -1,15 +1,18 @@
-import sys,json
+import sys,json,subprocess
 sys.path.insert(0,'/tmp/db-2700-a/tool')
 import numpy as np,cv2,new_ending as N
-f,o=sys.argv[1:];n,cs=N.info(f);F=N.frames(f,0,n);print(n,cs)
-q=[cv2.resize(x,(135,240),interpolation=cv2.INTER_AREA).astype(np.float32) for x in F]
-d=[float(np.abs(a-b).mean()) for a,b in zip(q,q[1:])]
-pick=list(range(max(0,n-330),n,12));cv2.imwrite(o+'-strip.jpg',np.vstack([np.hstack([cv2.cvtColor(cv2.resize(F[min(i,n-1)],(162,288)),cv2.COLOR_RGB2BGR) for i in (pick[r:r+10]+[n-1]*10)[:10]]) for r in range(0,len(pick),10)]))
-best=[]
-for cut in range(n-320,n-120,1):
-    st=F[cut-1];e=[]
-    for t in (2.6,):
-        i=cut+round(t*30)
-        if i<n: e.append(np.abs(F[i].astype(np.float32)-N.oldend('A',st,t).astype(np.float32))[600:1270,90:990].mean())
-    if e: best.append((float(np.mean(e)),cut))
-best.sort();json.dump(dict(n=n,cs=cs,best=best[:8],jumps=sorted(((round(x,1),i+1) for i,x in enumerate(d)),reverse=True)[:12]),open(o+'-find.json','w'));print(best[:8])
+from faster_whisper import WhisperModel
+f,o=sys.argv[1:];n,cs=N.info(f);F=N.frames(f,495,n)
+def e(cut):
+    return float(np.mean([np.abs(F[cut-495+round(t*30)].astype(np.float32)-N.oldend('A',F[cut-496],round(t*30)/30).astype(np.float32))[250:1400,60:1000].mean() for t in (.4,.5,.6,.9,1.3,2.7,2.8)]))
+S=sorted((e(c),c) for c in range(503,521));cut=S[0][1];print(S[:4])
+N.detect=lambda g:dict(file=g,n=n,err=round(S[0][0],2),style='A',cut=cut,a=cut/30,fit='')
+q=N.make_((f,'endings-out'));new=q['new'];print(q)
+m=WhisperModel('small.en',compute_type='int8');h={}
+for k,x in (('old',f),('new',new)):
+    s,_=m.transcribe(x,word_timestamps=True);h[k]=[(round(w.start,2),w.word) for z in s for w in z.words]
+def level(x,a,b): return subprocess.run(['ffmpeg','-hide_banner','-ss',str(a),'-t',str(b-a),'-i',x,'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr.split('mean_volume:')[1].split()[0]
+t=cut/30;L={k:[level(x,t-3,t),level(x,t,t+3),level(x,t+4,n/30)] for k,x in (('old',f),('new',new))}
+json.dump(dict(S=S[:5],q={k:(v if isinstance(v,(int,float,str)) else str(v)) for k,v in q.items()},heard=h,levels=L),open(o+'-find.json','w'))
+G=N.frames(new,0,n);p=[0,90,cut-2,cut+3,cut+10,cut+20,cut+40,cut+80,cut+120,n-1]
+cv2.imwrite(o+'-strip.jpg',np.vstack([np.hstack([cv2.cvtColor(cv2.resize(G[i],(270,480),interpolation=cv2.INTER_AREA),cv2.COLOR_RGB2BGR) for i in p[r:r+5]]) for r in (0,5)]))
