@@ -5,7 +5,7 @@ from faster_whisper import WhisperModel
 f,o=sys.argv[1:];n,cs=N.info(f);F=N.frames(f,495,n)
 def e(cut):
     return float(np.mean([np.abs(F[cut-495+round(t*30)].astype(np.float32)-N.oldend('A',F[cut-496],round(t*30)/30).astype(np.float32))[250:1400,60:1000].mean() for t in (.4,.5,.6,.9,1.3,2.7,2.8)]))
-S=sorted((e(c),c) for c in range(503,521));cut=S[0][1];print(S[:4])
+S=sorted((e(c),c) for c in range(503,521));cut=510;print(S[:4])
 N.detect=lambda g:dict(file=g,n=n,err=round(S[0][0],2),style='A',cut=cut,a=cut/30,fit='')
 q=N.make_((f,'endings-out'));new=q['new'];print(q)
 m=WhisperModel('small.en',compute_type='int8');h={}
