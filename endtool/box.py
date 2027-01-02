@@ -8,9 +8,10 @@ def e(cut):
 S=sorted((e(c),c) for c in range(503,521));cut=510;print(S[:4])
 N.detect=lambda g:dict(file=g,n=n,err=round(S[0][0],2),style='A',cut=cut,a=cut/30,fit='')
 q=N.make_((f,'endings-out'));new=q['new'];print(q)
+pcm=lambda x:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',x,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,np.float32)
 m=WhisperModel('small.en',compute_type='int8');h={}
 for k,x in (('old',f),('new',new)):
-    s,_=m.transcribe(x,word_timestamps=True);h[k]=[(round(w.start,2),w.word) for z in s for w in z.words]
+    s,_=m.transcribe(pcm(x),word_timestamps=True);h[k]=[(round(w.start,2),w.word) for z in s for w in z.words]
 def level(x,a,b): return subprocess.run(['ffmpeg','-hide_banner','-ss',str(a),'-t',str(b-a),'-i',x,'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr.split('mean_volume:')[1].split()[0]
 t=cut/30;L={k:[level(x,t-3,t),level(x,t,t+3),level(x,t+4,n/30)] for k,x in (('old',f),('new',new))}
 json.dump(dict(S=S[:5],q={k:(v if isinstance(v,(int,float,str)) else str(v)) for k,v in q.items()},heard=h,levels=L),open(o+'-find.json','w'))
