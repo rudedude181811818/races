@@ -12,7 +12,7 @@ const before = (iso, n) => new Date(Date.parse(iso) - n * 864e5).toISOString().s
 
 test("every line has a label, a page and a day it was read; what is missing is said and has a day to look again", () => {
   for (const [slug, w] of Object.entries(WEEK)) {
-    assert.ok(isDay(w.day) && isDay(w.look) && w.look < w.day && w.open.length, slug);
+    assert.ok(isDay(w.day) && isDay(w.look) && w.look < w.day && Array.isArray(w.open), slug);
     assert.equal(new Set(w.rows.map((x) => x.label)).size, w.rows.length, slug);
     for (const x of w.rows) {
       assert.ok(x.label && /[.!]$/.test(x.text) && /^https:\/\//.test(x.url) && isDay(x.read) && x.read <= new Date().toISOString().slice(0, 10), `${slug} ${x.label}`);
@@ -20,6 +20,12 @@ test("every line has a label, a page and a day it was read; what is missing is s
       assert.doesNotMatch(x.text, /\b(?:oz|ounces?|ml|lit(?:er|re)s?)\b/i, "no drink amounts");
     }
   }
+});
+test("HURT names its live links, and says nothing is missing once the race has published them", () => {
+  const html = raceWeekBlock(race("hurt-100"), { esc, name: "HURT 100" }, "2027-01-02");
+  for (const u of ["https://live.enabledtracking.com/hurt100-2027/", "https://www.webscorer.com/hurthawaii", "https://www.youtube.com/@hurt100/streams"]) assert.ok(html.includes(`<a href="${u}"`), u);
+  assert.doesNotMatch(html, /Not published on the pages we read/);
+  for (const w of Object.values(WEEK)) for (const x of w.rows) for (const [t, u] of x.links) assert.ok(t && /^https:\/\//.test(u), x.label);
 });
 test("a weekday beside a date is the right one, and the credit days are 30 days before the start", () => {
   const months = { January: 1, February: 2 }, names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
