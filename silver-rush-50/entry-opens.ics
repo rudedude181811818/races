@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-silver-rush-50-2027@100milesupply.com
+DTSTAMP:20270102T154903Z
+DTSTART:20270107T170000Z
+DTEND:20270107T173000Z
+SUMMARY:Silver Rush 50 Run: entry opens
+DESCRIPTION:Opens Jan 7\, 2027 at 10 AM MST\, no lottery. $160. A Leadvil
+ le Trail 100 qualifier. Life Time members can register earlier\, from De
+ c 31\, 2026 at 10 AM MST.\n\nSource: https://www.leadvilleraceseries.com
+ /run/silverrush50run/ (checked 2026-12-31)\nRace guide: https://100miles
+ upply.com/races/silver-rush-50/\nDates can change. The race's own page a
+ lways wins.
+URL:https://www.leadvilleraceseries.com/run/silverrush50run/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Silver Rush 50 Run: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Silver Rush 50 Run: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

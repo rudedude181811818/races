@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-lake-macbride-50k-2027@100milesupply.com
+DTSTAMP:20270102T154903Z
+DTSTART:20270214T230000Z
+DTEND:20270214T233000Z
+SUMMARY:Lake Macbride 50K: entry opens
+DESCRIPTION:Opens Sunday\, Feb 14\, 2027 at 5:00 PM CST on UltraSignup\, 
+ first come\, first served. The 50K was $80 in 2026. There is a waitlist 
+ if it fills.\n\nSource: https://ultrasignup.com/register.aspx?dtid=65085
+  (checked 2026-12-27)\nRace guide: https://100milesupply.com/races/lake-
+ macbride-50k/\nDates can change. The race's own page always wins.
+URL:https://ultrasignup.com/register.aspx?dtid=65085
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lake Macbride 50K: entry opens
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lake Macbride 50K: entry opens
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

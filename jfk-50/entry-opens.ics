@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//100 Mile Supply//Entry dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entry-jfk-50-2027@100milesupply.com
+DTSTAMP:20270102T154903Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:JFK 50 Mile: entry opens
+DESCRIPTION:Opens Mar 1\, 2027\, says the race's site\; it gives no hour.
+  For 2026 it opened at midnight on March 1 and sold out in record time. 
+ No lottery\, no qualifier.\n\nSource: https://www.jfk50mile.org/registra
+ tion (checked 2027-01-01)\nRace guide: https://100milesupply.com/races/j
+ fk-50/\nDates can change. The race's own page always wins.
+URL:https://www.jfk50mile.org/registration
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JFK 50 Mile: entry opens
+TRIGGER:-PT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
