@@ -1,0 +1,652 @@
+stream,video,32.400000,972
+stream,audio,32.390000,1516
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 0.0999792  TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 0.199979   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 0.299979   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 0.399979   TARGET:-23 LUFS    M: -15.5 S:-120.7     I: -15.5 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 0.499979   TARGET:-23 LUFS    M: -13.6 S:-120.7     I: -14.5 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 0.599979   TARGET:-23 LUFS    M: -12.9 S:-120.7     I: -13.9 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 0.699979   TARGET:-23 LUFS    M: -12.8 S:-120.7     I: -13.6 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 0.799979   TARGET:-23 LUFS    M: -13.0 S:-120.7     I: -13.5 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 0.899979   TARGET:-23 LUFS    M: -14.4 S:-120.7     I: -13.6 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 0.999979   TARGET:-23 LUFS    M: -15.0 S:-120.7     I: -13.8 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 1.099979   TARGET:-23 LUFS    M: -14.2 S:-120.7     I: -13.8 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 1.199979   TARGET:-23 LUFS    M: -16.7 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 1.299979   TARGET:-23 LUFS    M: -16.1 S:-120.7     I: -14.3 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 1.399979   TARGET:-23 LUFS    M: -15.0 S:-120.7     I: -14.3 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 1.499979   TARGET:-23 LUFS    M: -14.3 S:-120.7     I: -14.3 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 1.599979   TARGET:-23 LUFS    M: -13.1 S:-120.7     I: -14.2 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 1.699979   TARGET:-23 LUFS    M: -12.2 S:-120.7     I: -14.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 1.799979   TARGET:-23 LUFS    M: -13.1 S:-120.7     I: -14.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 1.899979   TARGET:-23 LUFS    M: -14.0 S:-120.7     I: -14.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 1.999979   TARGET:-23 LUFS    M: -14.4 S:-120.7     I: -14.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 2.099979   TARGET:-23 LUFS    M: -16.2 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 2.199979   TARGET:-23 LUFS    M: -13.5 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 2.299979   TARGET:-23 LUFS    M: -13.8 S:-120.7     I: -14.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 2.399979   TARGET:-23 LUFS    M: -14.5 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 2.499979   TARGET:-23 LUFS    M: -13.6 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 2.599979   TARGET:-23 LUFS    M: -16.3 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 2.699979   TARGET:-23 LUFS    M: -17.0 S:-120.7     I: -14.2 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 2.799979   TARGET:-23 LUFS    M: -18.9 S:-120.7     I: -14.3 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 2.899979   TARGET:-23 LUFS    M: -27.7 S:-120.7     I: -14.3 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 2.999979   TARGET:-23 LUFS    M: -31.4 S: -15.1     I: -14.3 LUFS       LRA:  20.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 3.099979   TARGET:-23 LUFS    M: -21.4 S: -14.9     I: -14.5 LUFS       LRA:  20.1 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 3.199979   TARGET:-23 LUFS    M: -17.1 S: -14.8     I: -14.5 LUFS       LRA:  20.2 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 3.299979   TARGET:-23 LUFS    M: -16.7 S: -14.8     I: -14.6 LUFS       LRA:  20.1 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 3.399979   TARGET:-23 LUFS    M: -14.1 S: -14.9     I: -14.6 LUFS       LRA:   0.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 3.499979   TARGET:-23 LUFS    M: -14.9 S: -15.2     I: -14.6 LUFS       LRA:   0.4 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 3.599979   TARGET:-23 LUFS    M: -16.0 S: -15.2     I: -14.6 LUFS       LRA:   0.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 3.699979   TARGET:-23 LUFS    M: -14.5 S: -15.1     I: -14.6 LUFS       LRA:   0.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 3.799979   TARGET:-23 LUFS    M: -17.3 S: -15.5     I: -14.7 LUFS       LRA:   0.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 3.899979   TARGET:-23 LUFS    M: -17.3 S: -15.5     I: -14.8 LUFS       LRA:   0.8 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 3.999979   TARGET:-23 LUFS    M: -18.7 S: -15.6     I: -14.8 LUFS       LRA:   0.8 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 4.099979   TARGET:-23 LUFS    M: -28.6 S: -15.8     I: -14.8 LUFS       LRA:   1.0 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 4.199979   TARGET:-23 LUFS    M: -31.4 S: -15.9     I: -14.8 LUFS       LRA:   1.1 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 4.299979   TARGET:-23 LUFS    M: -30.1 S: -16.0     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 4.399979   TARGET:-23 LUFS    M: -22.3 S: -16.2     I: -14.9 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 4.499979   TARGET:-23 LUFS    M: -17.0 S: -16.2     I: -15.0 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 4.599979   TARGET:-23 LUFS    M: -14.7 S: -16.3     I: -15.0 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 4.699979   TARGET:-23 LUFS    M: -12.9 S: -16.2     I: -14.9 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 4.799979   TARGET:-23 LUFS    M: -12.5 S: -16.0     I: -14.8 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 4.899979   TARGET:-23 LUFS    M: -13.0 S: -16.0     I: -14.8 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 4.999979   TARGET:-23 LUFS    M: -13.4 S: -16.1     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 5.099979   TARGET:-23 LUFS    M: -13.8 S: -15.8     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 5.199979   TARGET:-23 LUFS    M: -14.1 S: -16.1     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 5.299979   TARGET:-23 LUFS    M: -14.5 S: -16.1     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 5.399979   TARGET:-23 LUFS    M: -14.9 S: -16.1     I: -14.7 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 5.499979   TARGET:-23 LUFS    M: -16.1 S: -16.3     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 5.599979   TARGET:-23 LUFS    M: -16.4 S: -16.1     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 5.699979   TARGET:-23 LUFS    M: -16.2 S: -16.0     I: -14.8 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 5.799979   TARGET:-23 LUFS    M: -13.3 S: -15.4     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 5.899979   TARGET:-23 LUFS    M: -12.7 S: -15.1     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 5.999979   TARGET:-23 LUFS    M: -12.4 S: -15.0     I: -14.6 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 6.099979   TARGET:-23 LUFS    M: -12.6 S: -15.0     I: -14.6 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 6.199979   TARGET:-23 LUFS    M: -15.3 S: -15.2     I: -14.6 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 6.299979   TARGET:-23 LUFS    M: -17.7 S: -15.2     I: -14.6 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 6.399979   TARGET:-23 LUFS    M: -21.4 S: -15.6     I: -14.7 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 6.499979   TARGET:-23 LUFS    M: -20.9 S: -15.5     I: -14.7 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 6.599979   TARGET:-23 LUFS    M: -18.0 S: -15.4     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 6.699979   TARGET:-23 LUFS    M: -16.3 S: -15.5     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 6.799979   TARGET:-23 LUFS    M: -14.4 S: -15.2     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 6.899979   TARGET:-23 LUFS    M: -13.8 S: -15.0     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 6.999979   TARGET:-23 LUFS    M: -15.0 S: -15.0     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 7.099979   TARGET:-23 LUFS    M: -15.5 S: -14.9     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 7.199979   TARGET:-23 LUFS    M: -17.6 S: -14.9     I: -14.8 LUFS       LRA:   1.3 LU
+frame=  203 fps=0.0 q=-0.0 size=N/A time=00:00:06.76 bitrate=N/A speed=13.5x elapsed=0:00:00.50    [Parsed_ebur128_0 @ 0x7fdaa8002000] t: 7.299979   TARGET:-23 LUFS    M: -20.0 S: -14.9     I: -14.9 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 7.399979   TARGET:-23 LUFS    M: -18.4 S: -14.9     I: -14.9 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 7.499979   TARGET:-23 LUFS    M: -18.0 S: -15.0     I: -14.9 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 7.599979   TARGET:-23 LUFS    M: -16.7 S: -15.1     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 7.699979   TARGET:-23 LUFS    M: -16.2 S: -15.4     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 7.799979   TARGET:-23 LUFS    M: -15.5 S: -15.4     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 7.899979   TARGET:-23 LUFS    M: -15.3 S: -15.4     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 7.999979   TARGET:-23 LUFS    M: -15.7 S: -15.5     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 8.099979   TARGET:-23 LUFS    M: -16.4 S: -15.8     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 8.199979   TARGET:-23 LUFS    M: -18.5 S: -15.9     I: -15.1 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 8.299979   TARGET:-23 LUFS    M: -22.1 S: -16.0     I: -15.1 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 8.399979   TARGET:-23 LUFS    M: -27.7 S: -16.2     I: -15.1 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 8.499979   TARGET:-23 LUFS    M: -29.9 S: -16.3     I: -15.1 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 8.599979   TARGET:-23 LUFS    M: -29.8 S: -16.5     I: -15.1 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 8.699979   TARGET:-23 LUFS    M: -29.3 S: -16.6     I: -15.1 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 8.799979   TARGET:-23 LUFS    M: -21.8 S: -17.3     I: -15.1 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 8.899979   TARGET:-23 LUFS    M: -16.0 S: -17.1     I: -15.2 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 8.999979   TARGET:-23 LUFS    M: -14.1 S: -17.0     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 9.099979   TARGET:-23 LUFS    M: -12.5 S: -16.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 9.199979   TARGET:-23 LUFS    M: -12.3 S: -16.5     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 9.299979   TARGET:-23 LUFS    M: -13.6 S: -16.4     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 9.399979   TARGET:-23 LUFS    M: -14.4 S: -16.2     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 9.499979   TARGET:-23 LUFS    M: -16.0 S: -16.2     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 9.599979   TARGET:-23 LUFS    M: -16.3 S: -16.3     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 9.699979   TARGET:-23 LUFS    M: -14.6 S: -16.1     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 9.799979   TARGET:-23 LUFS    M: -14.2 S: -16.2     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 9.899979   TARGET:-23 LUFS    M: -14.7 S: -16.4     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 9.999979   TARGET:-23 LUFS    M: -15.6 S: -16.4     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 10.099979  TARGET:-23 LUFS    M: -19.2 S: -16.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 10.199979  TARGET:-23 LUFS    M: -25.7 S: -16.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 10.299979  TARGET:-23 LUFS    M: -31.5 S: -16.6     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 10.399979  TARGET:-23 LUFS    M: -29.9 S: -16.7     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 10.499979  TARGET:-23 LUFS    M: -28.5 S: -16.9     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 10.599979  TARGET:-23 LUFS    M: -21.3 S: -16.9     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 10.699979  TARGET:-23 LUFS    M: -16.1 S: -16.6     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 10.799979  TARGET:-23 LUFS    M: -13.8 S: -16.4     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 10.899979  TARGET:-23 LUFS    M: -13.2 S: -16.4     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 10.999979  TARGET:-23 LUFS    M: -11.8 S: -15.9     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 11.099979  TARGET:-23 LUFS    M: -12.2 S: -15.7     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 11.199979  TARGET:-23 LUFS    M: -12.6 S: -15.4     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 11.299979  TARGET:-23 LUFS    M: -12.6 S: -15.3     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 11.399979  TARGET:-23 LUFS    M: -14.5 S: -15.2     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 11.499979  TARGET:-23 LUFS    M: -15.8 S: -15.2     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 11.599979  TARGET:-23 LUFS    M: -17.8 S: -15.1     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 11.699979  TARGET:-23 LUFS    M: -16.3 S: -14.9     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 11.799979  TARGET:-23 LUFS    M: -16.9 S: -15.0     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 11.899979  TARGET:-23 LUFS    M: -16.5 S: -15.2     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 11.999979  TARGET:-23 LUFS    M: -14.7 S: -15.2     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 12.099979  TARGET:-23 LUFS    M: -16.1 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 12.199979  TARGET:-23 LUFS    M: -14.5 S: -15.4     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 12.299979  TARGET:-23 LUFS    M: -13.7 S: -15.3     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 12.399979  TARGET:-23 LUFS    M: -14.8 S: -15.3     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 12.499979  TARGET:-23 LUFS    M: -14.5 S: -15.3     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 12.599979  TARGET:-23 LUFS    M: -15.1 S: -15.3     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 12.699979  TARGET:-23 LUFS    M: -15.2 S: -15.4     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 12.799979  TARGET:-23 LUFS    M: -15.1 S: -15.4     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 12.899979  TARGET:-23 LUFS    M: -16.2 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 12.999979  TARGET:-23 LUFS    M: -17.9 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 13.099979  TARGET:-23 LUFS    M: -22.0 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 13.199979  TARGET:-23 LUFS    M: -28.8 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 13.299979  TARGET:-23 LUFS    M: -28.8 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 13.399979  TARGET:-23 LUFS    M: -28.0 S: -15.5     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 13.499979  TARGET:-23 LUFS    M: -24.5 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 13.599979  TARGET:-23 LUFS    M: -20.9 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 13.699979  TARGET:-23 LUFS    M: -16.3 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 13.799979  TARGET:-23 LUFS    M: -13.5 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 13.899979  TARGET:-23 LUFS    M: -13.2 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 13.999979  TARGET:-23 LUFS    M: -12.8 S: -15.7     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 14.099979  TARGET:-23 LUFS    M: -14.0 S: -16.0     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 14.199979  TARGET:-23 LUFS    M: -15.9 S: -16.1     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 14.299979  TARGET:-23 LUFS    M: -15.3 S: -16.0     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 14.399979  TARGET:-23 LUFS    M: -15.9 S: -16.0     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 14.499979  TARGET:-23 LUFS    M: -15.9 S: -16.0     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 14.599979  TARGET:-23 LUFS    M: -15.7 S: -15.8     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 14.699979  TARGET:-23 LUFS    M: -16.0 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 14.799979  TARGET:-23 LUFS    M: -15.5 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 14.899979  TARGET:-23 LUFS    M: -15.5 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+frame=  435 fps=435 q=-0.0 size=N/A time=00:00:14.50 bitrate=N/A speed=14.5x elapsed=0:00:01.00    [Parsed_ebur128_0 @ 0x7fdaa8002000] t: 14.999979  TARGET:-23 LUFS    M: -15.2 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 15.099979  TARGET:-23 LUFS    M: -15.5 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 15.199979  TARGET:-23 LUFS    M: -16.9 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 15.299979  TARGET:-23 LUFS    M: -17.5 S: -16.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 15.399979  TARGET:-23 LUFS    M: -20.9 S: -16.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 15.499979  TARGET:-23 LUFS    M: -27.3 S: -16.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 15.599979  TARGET:-23 LUFS    M: -27.0 S: -16.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 15.699979  TARGET:-23 LUFS    M: -26.5 S: -17.2     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 15.799979  TARGET:-23 LUFS    M: -28.9 S: -17.3     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 15.899979  TARGET:-23 LUFS    M: -25.6 S: -17.3     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 15.999979  TARGET:-23 LUFS    M: -17.3 S: -16.8     I: -15.2 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 16.099979  TARGET:-23 LUFS    M: -14.3 S: -16.3     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 16.199979  TARGET:-23 LUFS    M: -13.2 S: -16.1     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 16.299979  TARGET:-23 LUFS    M: -12.3 S: -15.8     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 16.399979  TARGET:-23 LUFS    M: -12.5 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 16.499979  TARGET:-23 LUFS    M: -13.0 S: -15.3     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 16.599979  TARGET:-23 LUFS    M: -13.2 S: -15.2     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 16.699979  TARGET:-23 LUFS    M: -13.6 S: -15.4     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 16.799979  TARGET:-23 LUFS    M: -14.6 S: -15.7     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 16.899979  TARGET:-23 LUFS    M: -15.3 S: -15.7     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 16.999979  TARGET:-23 LUFS    M: -15.0 S: -15.6     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 17.099979  TARGET:-23 LUFS    M: -15.4 S: -15.6     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 17.199979  TARGET:-23 LUFS    M: -14.7 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 17.299979  TARGET:-23 LUFS    M: -14.9 S: -15.6     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 17.399979  TARGET:-23 LUFS    M: -14.7 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 17.499979  TARGET:-23 LUFS    M: -15.3 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 17.599979  TARGET:-23 LUFS    M: -16.5 S: -15.6     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 17.699979  TARGET:-23 LUFS    M: -17.9 S: -15.8     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 17.799979  TARGET:-23 LUFS    M: -24.1 S: -16.0     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 17.899979  TARGET:-23 LUFS    M: -25.4 S: -16.1     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 17.999979  TARGET:-23 LUFS    M: -30.7 S: -16.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 18.099979  TARGET:-23 LUFS    M: -18.5 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 18.199979  TARGET:-23 LUFS    M: -14.8 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 18.299979  TARGET:-23 LUFS    M: -13.1 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 18.399979  TARGET:-23 LUFS    M: -12.4 S: -15.2     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 18.499979  TARGET:-23 LUFS    M: -13.3 S: -15.2     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 18.599979  TARGET:-23 LUFS    M: -14.5 S: -15.0     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 18.699979  TARGET:-23 LUFS    M: -15.4 S: -14.9     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 18.799979  TARGET:-23 LUFS    M: -15.5 S: -14.7     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 18.899979  TARGET:-23 LUFS    M: -15.3 S: -14.7     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 18.999979  TARGET:-23 LUFS    M: -16.0 S: -14.9     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 19.099979  TARGET:-23 LUFS    M: -16.6 S: -15.2     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 19.199979  TARGET:-23 LUFS    M: -16.8 S: -15.2     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 19.299979  TARGET:-23 LUFS    M: -17.2 S: -15.5     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 19.399979  TARGET:-23 LUFS    M: -18.1 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 19.499979  TARGET:-23 LUFS    M: -20.4 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 19.599979  TARGET:-23 LUFS    M: -26.6 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 19.699979  TARGET:-23 LUFS    M: -30.6 S: -16.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 19.799979  TARGET:-23 LUFS    M: -32.1 S: -16.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 19.899979  TARGET:-23 LUFS    M: -21.1 S: -16.6     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 19.999979  TARGET:-23 LUFS    M: -16.8 S: -16.5     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 20.099979  TARGET:-23 LUFS    M: -15.5 S: -16.4     I: -15.2 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 20.199979  TARGET:-23 LUFS    M: -14.5 S: -16.5     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 20.299979  TARGET:-23 LUFS    M: -13.8 S: -16.3     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 20.399979  TARGET:-23 LUFS    M: -13.7 S: -16.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 20.499979  TARGET:-23 LUFS    M: -12.6 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 20.599979  TARGET:-23 LUFS    M: -12.6 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 20.699979  TARGET:-23 LUFS    M: -13.2 S: -15.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 20.799979  TARGET:-23 LUFS    M: -14.2 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 20.899979  TARGET:-23 LUFS    M: -17.0 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 20.999979  TARGET:-23 LUFS    M: -15.8 S: -15.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 21.099979  TARGET:-23 LUFS    M: -16.1 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 21.199979  TARGET:-23 LUFS    M: -15.8 S: -15.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 21.299979  TARGET:-23 LUFS    M: -15.1 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 21.399979  TARGET:-23 LUFS    M: -15.8 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 21.499979  TARGET:-23 LUFS    M: -15.1 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 21.599979  TARGET:-23 LUFS    M: -15.9 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 21.699979  TARGET:-23 LUFS    M: -16.8 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 21.799979  TARGET:-23 LUFS    M: -16.5 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 21.899979  TARGET:-23 LUFS    M: -18.8 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 21.999979  TARGET:-23 LUFS    M: -18.9 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 22.099979  TARGET:-23 LUFS    M: -18.7 S: -16.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 22.199979  TARGET:-23 LUFS    M: -17.2 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+frame=  656 fps=437 q=-0.0 size=N/A time=00:00:21.86 bitrate=N/A speed=14.6x elapsed=0:00:01.50    [Parsed_ebur128_0 @ 0x7fdaa8002000] t: 22.299979  TARGET:-23 LUFS    M: -14.3 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 22.399979  TARGET:-23 LUFS    M: -14.4 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 22.499979  TARGET:-23 LUFS    M: -14.3 S: -15.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 22.599979  TARGET:-23 LUFS    M: -15.4 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 22.699979  TARGET:-23 LUFS    M: -14.9 S: -15.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 22.799979  TARGET:-23 LUFS    M: -14.5 S: -15.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 22.899979  TARGET:-23 LUFS    M: -13.7 S: -14.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 22.999979  TARGET:-23 LUFS    M: -14.4 S: -15.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 23.099979  TARGET:-23 LUFS    M: -18.3 S: -15.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 23.199979  TARGET:-23 LUFS    M: -19.7 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 23.299979  TARGET:-23 LUFS    M: -26.8 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 23.399979  TARGET:-23 LUFS    M: -31.6 S: -16.0     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 23.499979  TARGET:-23 LUFS    M: -30.1 S: -16.5     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 23.599979  TARGET:-23 LUFS    M: -20.8 S: -16.5     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 23.699979  TARGET:-23 LUFS    M: -17.8 S: -16.5     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 23.799979  TARGET:-23 LUFS    M: -15.3 S: -16.2     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 23.899979  TARGET:-23 LUFS    M: -13.9 S: -16.0     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 23.999979  TARGET:-23 LUFS    M: -13.9 S: -16.1     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 24.099979  TARGET:-23 LUFS    M: -14.0 S: -16.1     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 24.199979  TARGET:-23 LUFS    M: -13.7 S: -15.9     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 24.299979  TARGET:-23 LUFS    M: -14.8 S: -15.9     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 24.399979  TARGET:-23 LUFS    M: -15.8 S: -16.1     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 24.499979  TARGET:-23 LUFS    M: -17.3 S: -16.4     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 24.599979  TARGET:-23 LUFS    M: -26.1 S: -16.4     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 24.699979  TARGET:-23 LUFS    M: -32.3 S: -16.4     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 24.799979  TARGET:-23 LUFS    M: -32.2 S: -16.7     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 24.899979  TARGET:-23 LUFS    M: -31.4 S: -16.7     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 24.999979  TARGET:-23 LUFS    M: -27.5 S: -16.7     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 25.099979  TARGET:-23 LUFS    M: -19.6 S: -16.5     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 25.199979  TARGET:-23 LUFS    M: -17.2 S: -16.7     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 25.299979  TARGET:-23 LUFS    M: -13.0 S: -16.4     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 25.399979  TARGET:-23 LUFS    M: -11.8 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 25.499979  TARGET:-23 LUFS    M: -11.6 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 25.599979  TARGET:-23 LUFS    M: -11.8 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 25.699979  TARGET:-23 LUFS    M: -13.7 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 25.799979  TARGET:-23 LUFS    M: -15.1 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 25.899979  TARGET:-23 LUFS    M: -13.4 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 25.999979  TARGET:-23 LUFS    M: -12.8 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 26.099979  TARGET:-23 LUFS    M: -13.2 S: -15.4     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 26.199979  TARGET:-23 LUFS    M: -13.2 S: -15.3     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 26.299979  TARGET:-23 LUFS    M: -16.8 S: -15.3     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 26.399979  TARGET:-23 LUFS    M: -19.5 S: -15.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 26.499979  TARGET:-23 LUFS    M: -22.0 S: -15.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 26.599979  TARGET:-23 LUFS    M: -25.5 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 26.699979  TARGET:-23 LUFS    M: -26.6 S: -15.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 26.799979  TARGET:-23 LUFS    M: -29.7 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 26.899979  TARGET:-23 LUFS    M: -28.2 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 26.999979  TARGET:-23 LUFS    M: -25.2 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 27.099979  TARGET:-23 LUFS    M: -18.6 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 27.199979  TARGET:-23 LUFS    M: -16.2 S: -16.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 27.299979  TARGET:-23 LUFS    M: -14.1 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 27.399979  TARGET:-23 LUFS    M: -13.8 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 27.499979  TARGET:-23 LUFS    M: -13.1 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 27.599979  TARGET:-23 LUFS    M: -13.6 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 27.699979  TARGET:-23 LUFS    M: -14.8 S: -15.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 27.799979  TARGET:-23 LUFS    M: -14.4 S: -15.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 27.899979  TARGET:-23 LUFS    M: -16.6 S: -15.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 27.999979  TARGET:-23 LUFS    M: -17.7 S: -15.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 28.099979  TARGET:-23 LUFS    M: -19.2 S: -15.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 28.199979  TARGET:-23 LUFS    M: -23.5 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 28.299979  TARGET:-23 LUFS    M: -29.9 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 28.399979  TARGET:-23 LUFS    M: -29.6 S: -16.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 28.499979  TARGET:-23 LUFS    M: -16.1 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 28.599979  TARGET:-23 LUFS    M: -13.1 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 28.699979  TARGET:-23 LUFS    M: -12.5 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 28.799979  TARGET:-23 LUFS    M: -12.1 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 28.899979  TARGET:-23 LUFS    M: -13.2 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 28.999979  TARGET:-23 LUFS    M: -15.6 S: -16.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 29.099979  TARGET:-23 LUFS    M: -14.6 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 29.199979  TARGET:-23 LUFS    M: -14.3 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 29.299979  TARGET:-23 LUFS    M: -15.4 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 29.399979  TARGET:-23 LUFS    M: -14.6 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 29.499979  TARGET:-23 LUFS    M: -15.2 S: -15.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 29.670187  TARGET:-23 LUFS    M: -15.1 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 29.770187  TARGET:-23 LUFS    M: -15.3 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 29.870188  TARGET:-23 LUFS    M: -15.3 S: -15.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 29.970187  TARGET:-23 LUFS    M: -15.1 S: -15.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 30.070187  TARGET:-23 LUFS    M: -16.3 S: -15.0     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 30.170187  TARGET:-23 LUFS    M: -14.6 S: -15.0     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 30.270187  TARGET:-23 LUFS    M: -15.2 S: -15.1     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 30.370188  TARGET:-23 LUFS    M: -16.6 S: -15.3     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 30.470187  TARGET:-23 LUFS    M: -15.6 S: -15.3     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 30.570187  TARGET:-23 LUFS    M: -16.5 S: -15.5     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 30.670187  TARGET:-23 LUFS    M: -14.1 S: -15.2     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 30.770187  TARGET:-23 LUFS    M: -14.2 S: -15.2     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 30.870188  TARGET:-23 LUFS    M: -14.5 S: -15.3     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 30.970187  TARGET:-23 LUFS    M: -15.4 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 31.070187  TARGET:-23 LUFS    M: -21.5 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 31.170187  TARGET:-23 LUFS    M: -23.5 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 31.270187  TARGET:-23 LUFS    M: -31.6 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 31.370188  TARGET:-23 LUFS    M: -31.5 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 31.470187  TARGET:-23 LUFS    M: -31.3 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 31.570187  TARGET:-23 LUFS    M: -31.4 S: -15.9     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 31.670187  TARGET:-23 LUFS    M: -31.7 S: -16.5     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 31.770187  TARGET:-23 LUFS    M: -33.5 S: -16.7     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 31.870188  TARGET:-23 LUFS    M: -34.5 S: -16.8     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 31.970187  TARGET:-23 LUFS    M: -36.2 S: -17.1     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 32.070187  TARGET:-23 LUFS    M: -37.9 S: -17.2     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 32.170187  TARGET:-23 LUFS    M: -38.5 S: -17.7     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 32.270187  TARGET:-23 LUFS    M: -39.6 S: -18.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7fdaa8002000] t: 32.370188  TARGET:-23 LUFS    M: -41.0 S: -18.1     I: -15.1 LUFS       LRA:   1.6 LU
+    I:         -15.1 LUFS
+stream,video,32.400000,972
+stream,audio,32.390000,1516
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 0.0999792  TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 0.199979   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 0.299979   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 0.399979   TARGET:-23 LUFS    M: -15.5 S:-120.7     I: -15.5 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 0.499979   TARGET:-23 LUFS    M: -13.6 S:-120.7     I: -14.5 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 0.599979   TARGET:-23 LUFS    M: -12.9 S:-120.7     I: -13.9 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 0.699979   TARGET:-23 LUFS    M: -12.8 S:-120.7     I: -13.6 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 0.799979   TARGET:-23 LUFS    M: -13.0 S:-120.7     I: -13.5 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 0.899979   TARGET:-23 LUFS    M: -14.4 S:-120.7     I: -13.6 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 0.999979   TARGET:-23 LUFS    M: -15.0 S:-120.7     I: -13.8 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 1.099979   TARGET:-23 LUFS    M: -14.2 S:-120.7     I: -13.8 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 1.199979   TARGET:-23 LUFS    M: -16.7 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 1.299979   TARGET:-23 LUFS    M: -16.1 S:-120.7     I: -14.3 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 1.399979   TARGET:-23 LUFS    M: -15.0 S:-120.7     I: -14.3 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 1.499979   TARGET:-23 LUFS    M: -14.3 S:-120.7     I: -14.3 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 1.599979   TARGET:-23 LUFS    M: -13.1 S:-120.7     I: -14.2 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 1.699979   TARGET:-23 LUFS    M: -12.2 S:-120.7     I: -14.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 1.799979   TARGET:-23 LUFS    M: -13.1 S:-120.7     I: -14.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 1.899979   TARGET:-23 LUFS    M: -14.0 S:-120.7     I: -14.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 1.999979   TARGET:-23 LUFS    M: -14.4 S:-120.7     I: -14.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 2.099979   TARGET:-23 LUFS    M: -16.2 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 2.199979   TARGET:-23 LUFS    M: -13.5 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 2.299979   TARGET:-23 LUFS    M: -13.8 S:-120.7     I: -14.0 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 2.399979   TARGET:-23 LUFS    M: -14.5 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 2.499979   TARGET:-23 LUFS    M: -13.6 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 2.599979   TARGET:-23 LUFS    M: -16.3 S:-120.7     I: -14.1 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 2.699979   TARGET:-23 LUFS    M: -17.0 S:-120.7     I: -14.2 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 2.799979   TARGET:-23 LUFS    M: -18.9 S:-120.7     I: -14.3 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 2.899979   TARGET:-23 LUFS    M: -27.7 S:-120.7     I: -14.3 LUFS       LRA:   0.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 2.999979   TARGET:-23 LUFS    M: -31.4 S: -15.1     I: -14.3 LUFS       LRA:  20.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 3.099979   TARGET:-23 LUFS    M: -21.4 S: -14.9     I: -14.5 LUFS       LRA:  20.1 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 3.199979   TARGET:-23 LUFS    M: -17.1 S: -14.8     I: -14.5 LUFS       LRA:  20.2 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 3.299979   TARGET:-23 LUFS    M: -16.7 S: -14.8     I: -14.6 LUFS       LRA:  20.1 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 3.399979   TARGET:-23 LUFS    M: -14.1 S: -14.9     I: -14.6 LUFS       LRA:   0.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 3.499979   TARGET:-23 LUFS    M: -14.9 S: -15.2     I: -14.6 LUFS       LRA:   0.4 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 3.599979   TARGET:-23 LUFS    M: -16.0 S: -15.2     I: -14.6 LUFS       LRA:   0.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 3.699979   TARGET:-23 LUFS    M: -14.5 S: -15.1     I: -14.6 LUFS       LRA:   0.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 3.799979   TARGET:-23 LUFS    M: -17.3 S: -15.5     I: -14.7 LUFS       LRA:   0.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 3.899979   TARGET:-23 LUFS    M: -17.3 S: -15.5     I: -14.8 LUFS       LRA:   0.8 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 3.999979   TARGET:-23 LUFS    M: -18.7 S: -15.6     I: -14.8 LUFS       LRA:   0.8 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 4.099979   TARGET:-23 LUFS    M: -28.6 S: -15.8     I: -14.8 LUFS       LRA:   1.0 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 4.199979   TARGET:-23 LUFS    M: -31.4 S: -15.9     I: -14.8 LUFS       LRA:   1.1 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 4.299979   TARGET:-23 LUFS    M: -30.1 S: -16.0     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 4.399979   TARGET:-23 LUFS    M: -22.3 S: -16.2     I: -14.9 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 4.499979   TARGET:-23 LUFS    M: -17.0 S: -16.2     I: -15.0 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 4.599979   TARGET:-23 LUFS    M: -14.7 S: -16.3     I: -15.0 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 4.699979   TARGET:-23 LUFS    M: -12.9 S: -16.2     I: -14.9 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 4.799979   TARGET:-23 LUFS    M: -12.5 S: -16.0     I: -14.8 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 4.899979   TARGET:-23 LUFS    M: -13.0 S: -16.0     I: -14.8 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 4.999979   TARGET:-23 LUFS    M: -13.4 S: -16.1     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 5.099979   TARGET:-23 LUFS    M: -13.8 S: -15.8     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 5.199979   TARGET:-23 LUFS    M: -14.1 S: -16.1     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 5.299979   TARGET:-23 LUFS    M: -14.5 S: -16.1     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 5.399979   TARGET:-23 LUFS    M: -14.9 S: -16.1     I: -14.7 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 5.499979   TARGET:-23 LUFS    M: -16.1 S: -16.3     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 5.599979   TARGET:-23 LUFS    M: -16.4 S: -16.1     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 5.699979   TARGET:-23 LUFS    M: -16.2 S: -16.0     I: -14.8 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 5.799979   TARGET:-23 LUFS    M: -13.3 S: -15.4     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 5.899979   TARGET:-23 LUFS    M: -12.7 S: -15.1     I: -14.7 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 5.999979   TARGET:-23 LUFS    M: -12.4 S: -15.0     I: -14.6 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 6.099979   TARGET:-23 LUFS    M: -12.6 S: -15.0     I: -14.6 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 6.199979   TARGET:-23 LUFS    M: -15.3 S: -15.2     I: -14.6 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 6.299979   TARGET:-23 LUFS    M: -17.7 S: -15.2     I: -14.6 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 6.399979   TARGET:-23 LUFS    M: -21.4 S: -15.6     I: -14.7 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 6.499979   TARGET:-23 LUFS    M: -20.9 S: -15.5     I: -14.7 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 6.599979   TARGET:-23 LUFS    M: -18.0 S: -15.4     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 6.699979   TARGET:-23 LUFS    M: -16.3 S: -15.5     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 6.799979   TARGET:-23 LUFS    M: -14.4 S: -15.2     I: -14.8 LUFS       LRA:   1.3 LU
+frame=  191 fps=0.0 q=-0.0 size=N/A time=00:00:06.36 bitrate=N/A speed=12.7x elapsed=0:00:00.50    [Parsed_ebur128_0 @ 0x7f9108002000] t: 6.899979   TARGET:-23 LUFS    M: -13.8 S: -15.0     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 6.999979   TARGET:-23 LUFS    M: -15.0 S: -15.0     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 7.099979   TARGET:-23 LUFS    M: -15.5 S: -14.9     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 7.199979   TARGET:-23 LUFS    M: -17.6 S: -14.9     I: -14.8 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 7.299979   TARGET:-23 LUFS    M: -20.0 S: -14.9     I: -14.9 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 7.399979   TARGET:-23 LUFS    M: -18.4 S: -14.9     I: -14.9 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 7.499979   TARGET:-23 LUFS    M: -18.0 S: -15.0     I: -14.9 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 7.599979   TARGET:-23 LUFS    M: -16.7 S: -15.1     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 7.699979   TARGET:-23 LUFS    M: -16.2 S: -15.4     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 7.799979   TARGET:-23 LUFS    M: -15.5 S: -15.4     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 7.899979   TARGET:-23 LUFS    M: -15.3 S: -15.4     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 7.999979   TARGET:-23 LUFS    M: -15.7 S: -15.5     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 8.099979   TARGET:-23 LUFS    M: -16.4 S: -15.8     I: -15.0 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 8.199979   TARGET:-23 LUFS    M: -18.5 S: -15.9     I: -15.1 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 8.299979   TARGET:-23 LUFS    M: -22.1 S: -16.0     I: -15.1 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 8.399979   TARGET:-23 LUFS    M: -27.7 S: -16.2     I: -15.1 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 8.499979   TARGET:-23 LUFS    M: -29.9 S: -16.3     I: -15.1 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 8.599979   TARGET:-23 LUFS    M: -29.8 S: -16.5     I: -15.1 LUFS       LRA:   1.3 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 8.699979   TARGET:-23 LUFS    M: -29.3 S: -16.6     I: -15.1 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 8.799979   TARGET:-23 LUFS    M: -21.8 S: -17.3     I: -15.1 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 8.899979   TARGET:-23 LUFS    M: -16.0 S: -17.1     I: -15.2 LUFS       LRA:   1.4 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 8.999979   TARGET:-23 LUFS    M: -14.1 S: -17.0     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 9.099979   TARGET:-23 LUFS    M: -12.5 S: -16.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 9.199979   TARGET:-23 LUFS    M: -12.3 S: -16.5     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 9.299979   TARGET:-23 LUFS    M: -13.6 S: -16.4     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 9.399979   TARGET:-23 LUFS    M: -14.4 S: -16.2     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 9.499979   TARGET:-23 LUFS    M: -16.0 S: -16.2     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 9.599979   TARGET:-23 LUFS    M: -16.3 S: -16.3     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 9.699979   TARGET:-23 LUFS    M: -14.6 S: -16.1     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 9.799979   TARGET:-23 LUFS    M: -14.2 S: -16.2     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 9.899979   TARGET:-23 LUFS    M: -14.7 S: -16.4     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 9.999979   TARGET:-23 LUFS    M: -15.6 S: -16.4     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 10.099979  TARGET:-23 LUFS    M: -19.2 S: -16.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 10.199979  TARGET:-23 LUFS    M: -25.7 S: -16.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 10.299979  TARGET:-23 LUFS    M: -31.5 S: -16.6     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 10.399979  TARGET:-23 LUFS    M: -29.9 S: -16.7     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 10.499979  TARGET:-23 LUFS    M: -28.5 S: -16.9     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 10.599979  TARGET:-23 LUFS    M: -21.3 S: -16.9     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 10.699979  TARGET:-23 LUFS    M: -16.1 S: -16.6     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 10.799979  TARGET:-23 LUFS    M: -13.8 S: -16.4     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 10.899979  TARGET:-23 LUFS    M: -13.2 S: -16.4     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 10.999979  TARGET:-23 LUFS    M: -11.8 S: -15.9     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 11.099979  TARGET:-23 LUFS    M: -12.2 S: -15.7     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 11.199979  TARGET:-23 LUFS    M: -12.6 S: -15.4     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 11.299979  TARGET:-23 LUFS    M: -12.6 S: -15.3     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 11.399979  TARGET:-23 LUFS    M: -14.5 S: -15.2     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 11.499979  TARGET:-23 LUFS    M: -15.8 S: -15.2     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 11.599979  TARGET:-23 LUFS    M: -17.8 S: -15.1     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 11.699979  TARGET:-23 LUFS    M: -16.3 S: -14.9     I: -14.9 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 11.799979  TARGET:-23 LUFS    M: -16.9 S: -15.0     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 11.899979  TARGET:-23 LUFS    M: -16.5 S: -15.2     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 11.999979  TARGET:-23 LUFS    M: -14.7 S: -15.2     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 12.099979  TARGET:-23 LUFS    M: -16.1 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 12.199979  TARGET:-23 LUFS    M: -14.5 S: -15.4     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 12.299979  TARGET:-23 LUFS    M: -13.7 S: -15.3     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 12.399979  TARGET:-23 LUFS    M: -14.8 S: -15.3     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 12.499979  TARGET:-23 LUFS    M: -14.5 S: -15.3     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 12.599979  TARGET:-23 LUFS    M: -15.1 S: -15.3     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 12.699979  TARGET:-23 LUFS    M: -15.2 S: -15.4     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 12.799979  TARGET:-23 LUFS    M: -15.1 S: -15.4     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 12.899979  TARGET:-23 LUFS    M: -16.2 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 12.999979  TARGET:-23 LUFS    M: -17.9 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 13.099979  TARGET:-23 LUFS    M: -22.0 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 13.199979  TARGET:-23 LUFS    M: -28.8 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 13.299979  TARGET:-23 LUFS    M: -28.8 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 13.399979  TARGET:-23 LUFS    M: -28.0 S: -15.5     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 13.499979  TARGET:-23 LUFS    M: -24.5 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 13.599979  TARGET:-23 LUFS    M: -20.9 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 13.699979  TARGET:-23 LUFS    M: -16.3 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+frame=  400 fps=400 q=-0.0 size=N/A time=00:00:13.33 bitrate=N/A speed=13.3x elapsed=0:00:01.00    [Parsed_ebur128_0 @ 0x7f9108002000] t: 13.799979  TARGET:-23 LUFS    M: -13.5 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 13.899979  TARGET:-23 LUFS    M: -13.2 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 13.999979  TARGET:-23 LUFS    M: -12.8 S: -15.7     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 14.099979  TARGET:-23 LUFS    M: -14.0 S: -16.0     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 14.199979  TARGET:-23 LUFS    M: -15.9 S: -16.1     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 14.299979  TARGET:-23 LUFS    M: -15.3 S: -16.0     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 14.399979  TARGET:-23 LUFS    M: -15.9 S: -16.0     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 14.499979  TARGET:-23 LUFS    M: -15.9 S: -16.0     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 14.599979  TARGET:-23 LUFS    M: -15.7 S: -15.8     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 14.699979  TARGET:-23 LUFS    M: -16.0 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 14.799979  TARGET:-23 LUFS    M: -15.5 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 14.899979  TARGET:-23 LUFS    M: -15.5 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 14.999979  TARGET:-23 LUFS    M: -15.2 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 15.099979  TARGET:-23 LUFS    M: -15.5 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 15.199979  TARGET:-23 LUFS    M: -16.9 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 15.299979  TARGET:-23 LUFS    M: -17.5 S: -16.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 15.399979  TARGET:-23 LUFS    M: -20.9 S: -16.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 15.499979  TARGET:-23 LUFS    M: -27.3 S: -16.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 15.599979  TARGET:-23 LUFS    M: -27.0 S: -16.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 15.699979  TARGET:-23 LUFS    M: -26.5 S: -17.2     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 15.799979  TARGET:-23 LUFS    M: -28.9 S: -17.3     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 15.899979  TARGET:-23 LUFS    M: -25.6 S: -17.3     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 15.999979  TARGET:-23 LUFS    M: -17.3 S: -16.8     I: -15.2 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 16.099979  TARGET:-23 LUFS    M: -14.3 S: -16.3     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 16.199979  TARGET:-23 LUFS    M: -13.2 S: -16.1     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 16.299979  TARGET:-23 LUFS    M: -12.3 S: -15.8     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 16.399979  TARGET:-23 LUFS    M: -12.5 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 16.499979  TARGET:-23 LUFS    M: -13.0 S: -15.3     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 16.599979  TARGET:-23 LUFS    M: -13.2 S: -15.2     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 16.699979  TARGET:-23 LUFS    M: -13.6 S: -15.4     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 16.799979  TARGET:-23 LUFS    M: -14.6 S: -15.7     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 16.899979  TARGET:-23 LUFS    M: -15.3 S: -15.7     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 16.999979  TARGET:-23 LUFS    M: -15.0 S: -15.6     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 17.099979  TARGET:-23 LUFS    M: -15.4 S: -15.6     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 17.199979  TARGET:-23 LUFS    M: -14.7 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 17.299979  TARGET:-23 LUFS    M: -14.9 S: -15.6     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 17.399979  TARGET:-23 LUFS    M: -14.7 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 17.499979  TARGET:-23 LUFS    M: -15.3 S: -15.5     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 17.599979  TARGET:-23 LUFS    M: -16.5 S: -15.6     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 17.699979  TARGET:-23 LUFS    M: -17.9 S: -15.8     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 17.799979  TARGET:-23 LUFS    M: -24.1 S: -16.0     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 17.899979  TARGET:-23 LUFS    M: -25.4 S: -16.1     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 17.999979  TARGET:-23 LUFS    M: -30.7 S: -16.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 18.099979  TARGET:-23 LUFS    M: -18.5 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 18.199979  TARGET:-23 LUFS    M: -14.8 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 18.299979  TARGET:-23 LUFS    M: -13.1 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 18.399979  TARGET:-23 LUFS    M: -12.4 S: -15.2     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 18.499979  TARGET:-23 LUFS    M: -13.3 S: -15.2     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 18.599979  TARGET:-23 LUFS    M: -14.5 S: -15.0     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 18.699979  TARGET:-23 LUFS    M: -15.4 S: -14.9     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 18.799979  TARGET:-23 LUFS    M: -15.5 S: -14.7     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 18.899979  TARGET:-23 LUFS    M: -15.3 S: -14.7     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 18.999979  TARGET:-23 LUFS    M: -16.0 S: -14.9     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 19.099979  TARGET:-23 LUFS    M: -16.6 S: -15.2     I: -15.0 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 19.199979  TARGET:-23 LUFS    M: -16.8 S: -15.2     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 19.299979  TARGET:-23 LUFS    M: -17.2 S: -15.5     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 19.399979  TARGET:-23 LUFS    M: -18.1 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 19.499979  TARGET:-23 LUFS    M: -20.4 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 19.599979  TARGET:-23 LUFS    M: -26.6 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 19.699979  TARGET:-23 LUFS    M: -30.6 S: -16.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 19.799979  TARGET:-23 LUFS    M: -32.1 S: -16.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 19.899979  TARGET:-23 LUFS    M: -21.1 S: -16.6     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 19.999979  TARGET:-23 LUFS    M: -16.8 S: -16.5     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 20.099979  TARGET:-23 LUFS    M: -15.5 S: -16.4     I: -15.2 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 20.199979  TARGET:-23 LUFS    M: -14.5 S: -16.5     I: -15.1 LUFS       LRA:   1.7 LU
+frame=  595 fps=397 q=-0.0 size=N/A time=00:00:19.83 bitrate=N/A speed=13.2x elapsed=0:00:01.50    [Parsed_ebur128_0 @ 0x7f9108002000] t: 20.299979  TARGET:-23 LUFS    M: -13.8 S: -16.3     I: -15.1 LUFS       LRA:   1.7 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 20.399979  TARGET:-23 LUFS    M: -13.7 S: -16.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 20.499979  TARGET:-23 LUFS    M: -12.6 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 20.599979  TARGET:-23 LUFS    M: -12.6 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 20.699979  TARGET:-23 LUFS    M: -13.2 S: -15.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 20.799979  TARGET:-23 LUFS    M: -14.2 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 20.899979  TARGET:-23 LUFS    M: -17.0 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 20.999979  TARGET:-23 LUFS    M: -15.8 S: -15.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 21.099979  TARGET:-23 LUFS    M: -16.1 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 21.199979  TARGET:-23 LUFS    M: -15.8 S: -15.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 21.299979  TARGET:-23 LUFS    M: -15.1 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 21.399979  TARGET:-23 LUFS    M: -15.8 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 21.499979  TARGET:-23 LUFS    M: -15.1 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 21.599979  TARGET:-23 LUFS    M: -15.9 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 21.699979  TARGET:-23 LUFS    M: -16.8 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 21.799979  TARGET:-23 LUFS    M: -16.5 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 21.899979  TARGET:-23 LUFS    M: -18.8 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 21.999979  TARGET:-23 LUFS    M: -18.9 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 22.099979  TARGET:-23 LUFS    M: -18.7 S: -16.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 22.199979  TARGET:-23 LUFS    M: -17.2 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 22.299979  TARGET:-23 LUFS    M: -14.3 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 22.399979  TARGET:-23 LUFS    M: -14.4 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 22.499979  TARGET:-23 LUFS    M: -14.3 S: -15.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 22.599979  TARGET:-23 LUFS    M: -15.4 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 22.699979  TARGET:-23 LUFS    M: -14.9 S: -15.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 22.799979  TARGET:-23 LUFS    M: -14.5 S: -15.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 22.899979  TARGET:-23 LUFS    M: -13.7 S: -14.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 22.999979  TARGET:-23 LUFS    M: -14.4 S: -15.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 23.099979  TARGET:-23 LUFS    M: -18.3 S: -15.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 23.199979  TARGET:-23 LUFS    M: -19.7 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 23.299979  TARGET:-23 LUFS    M: -26.8 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 23.399979  TARGET:-23 LUFS    M: -31.6 S: -16.0     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 23.499979  TARGET:-23 LUFS    M: -30.1 S: -16.5     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 23.599979  TARGET:-23 LUFS    M: -20.8 S: -16.5     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 23.699979  TARGET:-23 LUFS    M: -17.8 S: -16.5     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 23.799979  TARGET:-23 LUFS    M: -15.3 S: -16.2     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 23.899979  TARGET:-23 LUFS    M: -13.9 S: -16.0     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 23.999979  TARGET:-23 LUFS    M: -13.9 S: -16.1     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 24.099979  TARGET:-23 LUFS    M: -14.0 S: -16.1     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 24.199979  TARGET:-23 LUFS    M: -13.7 S: -15.9     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 24.299979  TARGET:-23 LUFS    M: -14.8 S: -15.9     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 24.399979  TARGET:-23 LUFS    M: -15.8 S: -16.1     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 24.499979  TARGET:-23 LUFS    M: -17.3 S: -16.4     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 24.599979  TARGET:-23 LUFS    M: -26.1 S: -16.4     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 24.699979  TARGET:-23 LUFS    M: -32.3 S: -16.4     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 24.799979  TARGET:-23 LUFS    M: -32.2 S: -16.7     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 24.899979  TARGET:-23 LUFS    M: -31.4 S: -16.7     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 24.999979  TARGET:-23 LUFS    M: -27.5 S: -16.7     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 25.099979  TARGET:-23 LUFS    M: -19.6 S: -16.5     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 25.199979  TARGET:-23 LUFS    M: -17.2 S: -16.7     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 25.299979  TARGET:-23 LUFS    M: -13.0 S: -16.4     I: -15.2 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 25.399979  TARGET:-23 LUFS    M: -11.8 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 25.499979  TARGET:-23 LUFS    M: -11.6 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 25.599979  TARGET:-23 LUFS    M: -11.8 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 25.699979  TARGET:-23 LUFS    M: -13.7 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 25.799979  TARGET:-23 LUFS    M: -15.1 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 25.899979  TARGET:-23 LUFS    M: -13.4 S: -15.7     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 25.999979  TARGET:-23 LUFS    M: -12.8 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 26.099979  TARGET:-23 LUFS    M: -13.2 S: -15.4     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 26.199979  TARGET:-23 LUFS    M: -13.2 S: -15.3     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 26.299979  TARGET:-23 LUFS    M: -16.8 S: -15.3     I: -15.0 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 26.399979  TARGET:-23 LUFS    M: -19.5 S: -15.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 26.499979  TARGET:-23 LUFS    M: -22.0 S: -15.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 26.599979  TARGET:-23 LUFS    M: -25.5 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 26.699979  TARGET:-23 LUFS    M: -26.6 S: -15.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 26.799979  TARGET:-23 LUFS    M: -29.7 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 26.899979  TARGET:-23 LUFS    M: -28.2 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 26.999979  TARGET:-23 LUFS    M: -25.2 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 27.099979  TARGET:-23 LUFS    M: -18.6 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 27.199979  TARGET:-23 LUFS    M: -16.2 S: -16.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 27.299979  TARGET:-23 LUFS    M: -14.1 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 27.399979  TARGET:-23 LUFS    M: -13.8 S: -15.9     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 27.499979  TARGET:-23 LUFS    M: -13.1 S: -15.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 27.599979  TARGET:-23 LUFS    M: -13.6 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+frame=  816 fps=408 q=-0.0 size=N/A time=00:00:27.20 bitrate=N/A speed=13.6x elapsed=0:00:02.00    [Parsed_ebur128_0 @ 0x7f9108002000] t: 27.699979  TARGET:-23 LUFS    M: -14.8 S: -15.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 27.799979  TARGET:-23 LUFS    M: -14.4 S: -15.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 27.899979  TARGET:-23 LUFS    M: -16.6 S: -15.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 27.999979  TARGET:-23 LUFS    M: -17.7 S: -15.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 28.099979  TARGET:-23 LUFS    M: -19.2 S: -15.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 28.199979  TARGET:-23 LUFS    M: -23.5 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 28.299979  TARGET:-23 LUFS    M: -29.9 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 28.399979  TARGET:-23 LUFS    M: -29.6 S: -16.5     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 28.499979  TARGET:-23 LUFS    M: -16.1 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 28.599979  TARGET:-23 LUFS    M: -13.1 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 28.699979  TARGET:-23 LUFS    M: -12.5 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 28.799979  TARGET:-23 LUFS    M: -12.1 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 28.899979  TARGET:-23 LUFS    M: -13.2 S: -16.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 28.999979  TARGET:-23 LUFS    M: -15.6 S: -16.3     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 29.099979  TARGET:-23 LUFS    M: -14.6 S: -16.1     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 29.199979  TARGET:-23 LUFS    M: -14.3 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 29.299979  TARGET:-23 LUFS    M: -15.4 S: -16.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 29.399979  TARGET:-23 LUFS    M: -14.6 S: -15.8     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 29.499979  TARGET:-23 LUFS    M: -15.2 S: -15.6     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 29.670187  TARGET:-23 LUFS    M: -15.1 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 29.770187  TARGET:-23 LUFS    M: -15.3 S: -15.4     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 29.870188  TARGET:-23 LUFS    M: -15.3 S: -15.2     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 29.970187  TARGET:-23 LUFS    M: -15.1 S: -15.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 30.070187  TARGET:-23 LUFS    M: -16.3 S: -15.0     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 30.170187  TARGET:-23 LUFS    M: -14.6 S: -15.0     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 30.270187  TARGET:-23 LUFS    M: -15.2 S: -15.1     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 30.370188  TARGET:-23 LUFS    M: -16.6 S: -15.3     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 30.470187  TARGET:-23 LUFS    M: -15.6 S: -15.3     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 30.570187  TARGET:-23 LUFS    M: -16.5 S: -15.5     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 30.670187  TARGET:-23 LUFS    M: -14.1 S: -15.2     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 30.770187  TARGET:-23 LUFS    M: -14.2 S: -15.2     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 30.870188  TARGET:-23 LUFS    M: -14.5 S: -15.3     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 30.970187  TARGET:-23 LUFS    M: -15.4 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 31.070187  TARGET:-23 LUFS    M: -21.5 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 31.170187  TARGET:-23 LUFS    M: -23.5 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 31.270187  TARGET:-23 LUFS    M: -31.6 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 31.370188  TARGET:-23 LUFS    M: -31.5 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 31.470187  TARGET:-23 LUFS    M: -31.3 S: -15.4     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 31.570187  TARGET:-23 LUFS    M: -31.4 S: -15.9     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 31.670187  TARGET:-23 LUFS    M: -31.7 S: -16.5     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 31.770187  TARGET:-23 LUFS    M: -33.5 S: -16.7     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 31.870188  TARGET:-23 LUFS    M: -34.5 S: -16.8     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 31.970187  TARGET:-23 LUFS    M: -36.2 S: -17.1     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 32.070187  TARGET:-23 LUFS    M: -37.9 S: -17.2     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 32.170187  TARGET:-23 LUFS    M: -38.5 S: -17.7     I: -15.1 LUFS       LRA:   1.5 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 32.270187  TARGET:-23 LUFS    M: -39.6 S: -18.0     I: -15.1 LUFS       LRA:   1.6 LU
+[Parsed_ebur128_0 @ 0x7f9108002000] t: 32.370188  TARGET:-23 LUFS    M: -41.0 S: -18.1     I: -15.1 LUFS       LRA:   1.6 LU
+    I:         -15.1 LUFS
